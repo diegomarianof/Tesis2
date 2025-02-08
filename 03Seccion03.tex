@@ -1,0 +1,280 @@
+\chapter{Marco teórico}
+
+\section{Fenómenos de transporte}
+
+Los fenómenos de transporte corresponden a procesos en los que suceden intercambios de masa, energía, momento lineal, y otras magnitudes, entre sistemas. Fenómenos de transporte están presentes desde el agua hasta la tierra. Por lo tanto, debido a su presencia e importancia tanto para procesos naturales, como para sistemas artificiales, los fenómenos de transporte constituyen un tema de interés en campos de ingeniería de procesos, química, biología y mecánica de fluidos. 
+ 
+IMPORTANCA EXPLÍCITA PARA LA COMPRENSIÓN DE FENÓMENOS
+
+IMPORTANCIA EN EL DISEÑO Y OPTIMIZACIÓN
+
+\section{Difusión}
+
+Cuando un sistema contiene dos o más componentes, cuya concentración varía de un punto a otro, existe una tendencia natural a que la masa se transfiera, minimizando cualquier diferencia de concentración dentro del sistema. Este fenómeno, denominado difusión, corresponde a uno de los principales procesos de transporte de masa.
+ 
+La difusión, en esencia, es una manifestación estadística que surge de la distribución de partículas en la escala microscópica. De esta manera, el movimiento de una sustancia A,  se vincula al gradiente de su concentración.  Esto conduce a que, desde la escala macroscópica, se observe una clara tendencia por parte del soluto a llenar más uniformemente el recinto. 
+
+Es decir, el soluto parece moverse suave y sistemáticamente desde las áreas de alta concentración a las áreas de baja concentración. Este tipo de flujo es descrito por las leyes de Fick.
+
+Para estudiar este fenómeno es necesario definir previamente la magnitud densidad de flujo de masa \(\mathbf{j}\), como la variación de masa en el tiempo a través de una unidad de superficie. Para una especie reactiva A, matemáticamente se define de la siguiente manera: 
+
+\begin {equation}
+\label{eqn:densidad de flujo de masa} 
+\mathbf{j_{A}}=\rho_{A}\; (\mathbf{V_{A}}-\mathbf{V})
+\end {equation}
+ 
+donde, 
+
+ \(\mathbf{j_{A}}\) :  Densidad de flujo de masa para la especie A
+
+ \(\rho_{A}\) :  Densidad de la especie A
+ 
+ \(\mathbf{v_{A}}\) : Velocidad de la especie A con respecto a ejes estacionarios
+ 
+ \(\mathbf{V}\) : Velocidad media de masa para la mezcla de  \(n\) componentes respecto a ejes estacionarios\\
+
+Expresada de esta forma, \(\mathbf{j_{A}}\) contempla tanto el movimiento de la especie A como la velocidad media de masa de la mezcla completa, ambas con respecto a ejes estacionarios. 
+En forma equivalente, se pueden definir los \(\mathbf{j_{i}}\) de cada especie \(i\)  para los \(n\) componentes de una mezcla. En lo que sigue, y para simplificar el análisis, se considerará una mezcla de solo dos especies reactivas A y B. Esto permitirá explorar las ecuaciones que luego serán aplicadas a la construcción del modelo matemático para la disolución de \(CO_2\).
+
+Ya definida la magnitud \(\mathbf{j_{A}}\) puede recurrirse a la primera Ley de Fick. En la literatura es posible hallar diferentes maneras de expresar matemáticamente esta ley, aunque todas ellas equivalentes entre sí. Para este desarrollo se apela a una forma en la que son explícitas la densidad de la mezcla y la fracción de masa de la especie involucrada: 
+\begin {equation}
+\label{eqn:Primera Ley de Fick} 
+\mathbf{j_{A}}=-\rho \; D_{A}\; \mathbf{\nabla} \omega_{A}
+\end {equation}
+
+donde, 
+ 
+ \( \rho\) :  Densidad de la mezcla
+ 
+ \( D_{A}\) : Difusividad de la especie A
+ 
+ \( \omega_{A}\) : fracción de masa de la especie A  (\(\omega_{A}=\frac{\rho_{A}}{\rho}\) )\\
+ 
+En esencia, esta ley sostiene que el flujo difusivo para una especie es directamente proporcional a su gradiente de concentración. En la forma elegida, significa que la especie A difunde en la dirección decreciente de su fracción de masa.
+
+
+\section{Ecuación de continuidad}
+Si se realiza un análisis de balance de materia a un elemento estacionario de volumen, a través del cual circula fluido, se obtiene la denominada ecuación de continuidad:
+
+\begin {equation}
+\label{eqn:Continuidad A} 
+\partial_{t}\rho_{A}+\nabla\cdot(\rho_{A}\mathbf{V}_{A})=r_{A}
+\end {equation}
+
+donde, \( \rho_{A}\) es la densidad de la especie A y \( r_{A}\)   es el término reactivo para esa misma especie.
+
+ Expresada de esta manera, representa a la ecuación de continuidad para el componente A de la mezcla binaria supuesta. Esta expresión describe la variación de concentración de A con respecto al tiempo para un punto fijo en el espacio. Dicha variación resulta tanto del movimiento como de las reacciones químicas asociadas a la especie A. En forma equivalente, puede expresarse la ecuación de continuidad para el componente B. Posteriormente, la suma de esas ecuaciones conduce a
+\begin {equation}
+\label{eqn:Continuidad} 
+\partial_{t} \rho+( \nabla \cdot \rho \mathbf{V})= 0
+\end {equation}
+que corresponde a la ecuación de continuidad para la mezcla completa. Es fácil observar que si se trata con fluidos de densidad constante:
+
+\begin {equation}
+\label{eqn:incompresibilidad} 
+ \nabla \cdot \mathbf{V} = 0
+\end {equation}
+
+La ecuación de continuidad, expresada en \ref{eqn:Continuidad A}, no resulta un modo útil para obtener perfiles de concentración. Por esa razón, y con el fin de hallar las ecuaciones generales utilizadas para describir la difusión binaria, se deben igualar la densidad de flujo de masa \ref{eqn:densidad de flujo de masa} y la expresión para la primera Ley de Fick \ref{eqn:Primera Ley de Fick}. Posteriormente, puede incorporarse esta igualdad en la forma de masa de la ecuación de continuidad \ref{eqn:Continuidad} de A para obtener:
+
+\begin {equation}
+\partial_{t} \rho_{A} + \nabla \cdot(- \rho D_{A} \nabla \omega_{A} )+ \nabla \cdot( \rho_{A} \mathbf{V})=r_{A}
+\end {equation}
+La cual puede expresarse como:
+
+\begin{equation}
+\label{eqn:Continuidad A masa grl}
+\partial_{t} \rho_{A} + \rho_{A} \nabla \cdot \mathbf{V}+\mathbf{V} \cdot \nabla \rho_{A} = \nabla \cdot (D_{A} \nabla \rho_{A} )+r_{A}
+\end{equation}
+
+ecuación que es válida para sistemas cuya densidad total y difusividad pueden ser variables.
+
+%Condiciones sobre \( \rho\) y \( D_{AB}\)
+
+Con frecuencia, al llevar adelante estudios sobre sistemas difusivos, alcanza con considerar que tanto la densidad como la difusividad son constantes, como sucede en el presente trabajo. Bajo estas suposiciones la expresión \ref{eqn:Continuidad A masa grl} se reduce a:
+
+\begin{equation}
+\label{eqn:Continuidad A concentración grl}
+\partial_{t} \rho_{A} +\mathbf{V} \cdot \nabla \rho_{A} =D_{AB}  \nabla^2 \rho_{A} +r_{A}
+\end{equation}
+
+Estas hipótesis simplifican la ecuación, lo cual favorece su manejo. Para finalizar, puede obtenerse una expresión en términos de \(C_{A}\) (concentración de la especie A), si simplemente se divide por \(M_A\) (masa molar de la especie A):
+\begin{equation}
+\label{eqn:Continuidad A concentración}
+\partial_{t} C_{A} +\mathbf{V} \cdot \nabla C_{A} =D_{A} \nabla^2 C_{A} +R_{A}
+\end{equation}
+Debe notarse que el término reactivo \( R_{A}\), que representa la contribución de los procesos químicos o reacciones químicas a la evolución de la especie transportada, ahora se encuentra expresada en unidades de velocidad molar de producción de A por unidad de volumen.
+
+En forma general, y utilizando subíndices, puede expresarse la ecuación para otras especies \( C_{i}\) del sistema de la siguiente manera:
+
+\begin{equation}
+\label{eqn:Continuidad i concentración}
+\partial_{t} C_{i} +\mathbf{V} \cdot \nabla C_{i} =D_{i} \nabla^2 C_{i} +R_{i}
+\end{equation}
+Habitualmente, la ecuación \ref{eqn:Continuidad i concentración} se utiliza para estudiar sistemas en los que tanto la temperatura como la presión son constantes y para soluciones líquidas que se encuentran diluidas. 
+
+Por otro lado, puede mencionarse que la advección está representada en esta ecuación por el término que incluye a \(\mathbf{V}\). Dicho término corresponde al transporte de alguna propiedad física, en este caso una especie química (aunque podría ser calor, energía, etc.), debido al movimiento del fluido en sí mismo. Es decir, en el contexto de interés, la advección describe el transporte de partículas que son arrastradas por el flujo del fluido y, como consecuencia, el desplazamiento a lo largo del campo de velocidad.
+
+\section{Aproximación de Boussinesq}
+
+Si bien se mencionó que en el presente trabajo se considera la hipótesis de fluido incompresible, también es cierto que existen pequeñas variaciones en las concentraciones, las cuales inciden en la densidad. Es decir, la densidad puede expresarse como \( \rho=\rho(C_{i})\). Sin embargo, eso no invalida la hipótesis establecida, dado que en los sistemas de interés esas variaciones resultan pequeñas respecto a la densidad promedio. Es decir, se considerarán sistemas líquidos diluidos. Por lo tanto, puede describirse matemáticamante a la densidad como una constante, excepto por un término asociado a una pequeña variación en las concentraciones:
+\begin{equation}
+\label{eqn:Boussinesq}
+\rho(A,B,C,...)=\rho_{0} (1+\alpha_{A}\:A +\alpha_{B}\:B+\alpha_{C}\:C+...+\alpha_{i}\:C_{i})
+\end{equation}
+
+Esta expresión es la denominada aproximación de Boussinesq. Aquí, \( \rho_{0}\) es la densidad del medio libre de especies disueltas y \( \alpha_{i}\) son los coeficientes de expansión de concentración de cada especie \( C_{i}\) involucrada en la mezcla, cuya expresión es:
+
+\begin{equation}
+\alpha_{i}=\frac{1}{\rho_0}\frac{\partial\rho}{\partial_{C_i}}
+\end{equation}
+
+Resumidamente, la aproximación de Boussinesq expresa a la densidad \( \rho(C_{i})\) como una aproximación a primer orden en términos de cada una de las concentraciones \(C_{i}\). El trabajo bajo esta condición simplifica el estudio, dado que limita los efectos de las variaciones en la densidad al término gravitatorio presente en las ecuaciones de Navier-Stokes.
+
+\section{Ecuaciones de Navier-Stokes}
+
+A las consideraciones anteriores, acerca de las características y propiedades de los fluidos que constituyen los sistemas de estudio de este trabajo, es necesario agregar que las viscosidades de los fluidos involucradas se toman constantes. Esto se debe a que se trabaja bajo la hipótesis de fluido newtoniano. Como consecuencia, las ecuaciones de Navier-Stokes, que describen el movimiento de un elemento de fluido para los problemas de interés, en forma vectorial, se expresan de la siguiente manera:
+
+\begin{equation}
+\label{eqn:Navier-Stokes}
+\rho [\: \partial_{t}\mathbf{V}+ \: (\mathbf{V}\cdot \nabla)\: \mathbf{V}]=-\nabla P+\mu \nabla^{2}\mathbf{V}+\rho \: \mathbf{g}
+\end{equation}
+
+donde,
+
+\(P \): Es la presión
+
+\(\mu \): Es la viscosidad dinámica. Vale recordar que a partir de \(\mu \) se define la viscosidad cinemática como \(\nu=\frac{\mu}{\rho} \)
+
+\(\mathbf{g} \): Es la aceleración de la gravedad\\
+
+Con las ecuaciones de Navier-Stokes se completaría la base que sustenta el modelo matemático más general que se desarrollará a lo largo de este trabajo. Sin embargo, la expresión anterior debe simplificarse para que pueda aplicarse razonablemente a la geometría en la que se manifiestan los fenómenos de interés.
+
+
+\section{Celdas de Hele-Shaw}
+Como se mencionó en la sección \ref{cap:Ddde}, el tipo de fenómenos que aquí se describe suele estudiarse experimentalmente en dispositivos denominados celdas de Hele Shaw. Una celda de esta clase puede describirse como una cámara formada por dos placas paralelas transparentes, de largo  \( L_{x}\) y ancho \( L_{y}\), separadas por un pequeño espesor \(e=2d\), de modo que el flujo en el interior puede aproximarse a un sistema bidimensional (ver figura \ref{fig:Celda de Hele-Shaw}).
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.7\textwidth]{00Figuras/Celda de Hele-Shaw.jpg}
+
+\caption{\label{fig:Celda de Hele-Shaw} Represetación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los efectos gravitatorios sobre el flujo.}
+\end{figure}
+
+Esta aproximación es compatible con la suposición de flujo de Poiseuille dentro de la celda. Como consecuencia, las componentes \( V_{x}\) y \( V_{y}\) deben cumplir con la condición de no deslizamiento en \(z=\pm d\) y su distribución debe estar modelada por un función parabólica \( f(z)\):
+\begin{equation}
+ V_{x}(x,y,z,t)=f(z) \: U_{x}(x,y,t) 
+\end{equation}
+ \begin{equation}
+ V_{y}(x,y,z,t)=f(z) \: U_{y}(x,y,t) 
+ \end{equation}
+ \begin{equation}
+  V_{z}(x,y,z,t)=0 
+\end{equation}
+
+donde  \( U_{x}\) y \( U_{y}\) representan los valores medios de velocidad en X e Y. Por su parte, \(f(z)\) debe ser \(f(z)=\frac{3}{2}(1-\frac{z^{2}}{d^{2}})\)
+para asegurar que el valor medio, entre \(-d\leq z\leq d\), sea \(<f(z)> = 1\). Aquí, y en lo que sigue, el valor medio entre ambas placas en la dirección \(z\)
+está representado por el operador:
+
+\begin{equation}
+<...> = \frac{1}{2d}\int_{-d}^{+d} \: dz
+\end{equation}
+
+Este operador es el elemento que, efectivamente, conduce la aproximación de la celda de un espacio tridimensional a un dominio bidimensional. 
+Para completar la aproximación es necesario reescribir la ecuación \ref{eqn:incompresibilidad} (incompresibilidad) en términos de  \(U_{x}\) y \( U_{y}\). Si se realiza tal sustitución se obtiene:
+
+\begin{equation}
+\label{eqn:incompresibilidad 2D}
+\nabla \cdot \: \textbf{U}=0\ 
+\end{equation}
+
+Por otro lado, la aproximación de dominio bidimensional también requiere aplicar el operador \(<...>\) sobre cada término de las ecuaciones \ref{eqn:Navier-Stokes} (Ec. Navier-Stokes) que dependan de \(z\) para obtener las ecuaciones de movimiento correspondientes.
+
+El término de derivada temporal sobre \(V_{x}\), por ejemplo, queda expresado del siguiente modo:
+~\\~
+
+\(< \frac{\partial \: V_{x}}{\partial\: t}>=\frac{\partial \: U_{x}}{\partial\: t} \: \frac{1}{2d} \:\int_{-d}^{+d} dz \: f(z)=\frac{\partial \: U_{x}}{\partial\: t}\) 
+
+~\\~
+en forma equivalente resulta la operación sobre \( V_{y}\).
+
+Por otra parte, el operador aplicado sobre el término no lineal conduce a:
+~\\~
+
+\(< V_{x} \: \frac{\partial \: V_{x}}{\partial\: t}>=U_{x} \: \frac{\partial U_{x}}{\partial x} \: \frac{1}{2d} \:\int_{-d}^{+d} dz \: f(z)^2= \frac{6}{5} \: U_{x} \: \frac{\partial U_{x}}{\partial x}\) 
+~\\~
+
+Mientras que sobre el término difusivo conduce a:
+~\\~
+
+\(\displaystyle < \nu \: \nabla^2 V_{x}>=\nu < \left(\nabla^2 +  \frac{\partial}{\partial z^2}\right) U_{x} f(z)> \) 
+~\\~
+
+\(\displaystyle= \nu \: \nabla^2 U_{x} + \nu \: U_{x} \int_{-d}^{+d} dz \: \frac{\partial f^2(z)}{\partial z^2} \) 
+
+\(\displaystyle= \nu \: \nabla^2 U_{x} - \frac{3 \nu}{d^2} U_{x} \) 
+
+\(\displaystyle< \nu \: \nabla^2 V_{x}>=\nu < \left(\nabla^2 +  \frac{\partial}{\partial z^2}\right) U_{x} f(z)> \) 
+
+\(\displaystyle= \nu \: \nabla^2 U_{x} + \nu \: U_{x} \int_{-d}^{+d} dz \: \frac{\partial f^2(z)}{\partial z^2} \) 
+
+\(\displaystyle= \nu \: \nabla^2 U_{x} - \frac{3 \nu}{d^2} U_{x} \) 
+
+De esta manera, tras la aplicación del operador sobre las ecuaciones de Navier-Stokes estas quedan reescritas como:
+
+\begin{equation}
+\label{eqn:Navier-Stokes 2D}
+\frac{\partial \mathbf{U}}{\partial\: t} + \frac{6}{5} \mathbf{U} \cdot \nabla \mathbf{U}=- \frac{1}{\rho} \nabla P  + \nu \nabla ^2 \mathbf{U} -\frac{3 \nu}{d^2} \mathbf{U} + \mathbf{g} 
+\end{equation}
+
+Sin embargo, esta expresión todavía puede simplificarse si se realizan algunas consideraciones.
+
+En primer lugar, y en consonancia con el flujo de Poiseuille postulado, el número de Re bajo asociado al flujo en la celda permite despreciar el término  \(\frac{6}{5} \mathbf{U} \cdot \nabla \mathbf{U}\) frente a  \(\nu \nabla ^2 \mathbf{U} \) .
+
+En segundo lugar, el término \(\frac{ 3 \nu}{d^2} \mathbf{U} \)  es lo suficientemente importante para ser despreciado, dado que escala como \(d^{-2}\), siendo \(d\) la mitad del espesor de la celda. Sin embargo, este término, al que puede atribuírsele efectos de fricción que estabilizan el sistema rápidamente (aproximación cuasiestática) junto al bajo número de Reynolds, sí permiten despreciar la derivada temporal \(\frac{\partial \mathbf{U}}{\partial\: t} \) 
+
+Por lo tanto, a partir de estas consideraciones la expresión \ref{eqn:Navier-Stokes 2D} se puede reducir a la siguiente forma:
+
+\begin{equation}
+\label{eqn:Brinkman} 
+\nabla P \approx \mu \nabla^2 \mathbf{U}-\frac{3\mu}{d^2} \: \mathbf{U}+\rho \: \mathbf{g}
+\end{equation}
+
+Comúnmente, se hace referencia a esta ecuación como aproximación de Brinkman.
+
+\section{Ecuación de Darcy}
+
+La aproximación de Brinkman aplicada a la dinámica en una celda de Hele-Shaw puede simplificarse aún más mediante un pequeño análisis dimensional.
+
+Para empezar es necesario notar que mientras el término difusivo escala como \(L\) , el término lineal lo hace como \(d\). Aquí, \(L\) está vinculada directamente a la longitud característica referida al cambio de velocidad, en tanto que \(d\) corresponde, como ya se mencionó, a la mitad del espesor de la celda \(e=2d\).
+
+Como para los sistemas de interés en este trabajo sucede que \(L\gg d\), el término difusivo puede despreciarse frente al lineal. Por lo tanto, la aproximación de Brinkman \ref{eqn:Brinkman} se reduce a
+
+\begin{equation}
+\label{eqn:Darcy} 
+\nabla P \approx -\frac{\mu}{k} \: \mathbf{U}+\rho \: \mathbf{g}
+\end{equation}
+
+cuya expresión es equivalente a la Ley de Darcy que describe el flujo en un medio poroso.
+En esta expresión \(K=\frac{4d^2}{12}\) corresponde a la permeabilidad de la celda de Hele Shaw. 
+
+
+\section{Modelo matemático}
+Hasta aquí, se han expuesto una serie de ecuaciones y consideraciones que constituyen la base para un modelo matemático general, que describe la dinámica de los sistemas de interés dentro de una celda de Hele-Shaw.
+
+El sistema de ecuaciones queda conformado de la siguiente manera:
+
+
+\(\rho(A,B,C,...)=\rho_{0} (1+\alpha_{A}\:A +\alpha_{B}\:B+\alpha_{C}\:C+...+\alpha_{i}\:C_{i})\)  \ref{eqn:Boussinesq}
+
+\(\nabla P = -\frac{\mu}{k} \: \mathbf{U}+\rho \: \mathbf{g}\) \ref{eqn:Darcy}
+
+
+\(\nabla \cdot \: \textbf{U}=0\)  \ref{eqn:incompresibilidad 2D}
+
+\(\partial_{t} C_{i} +\mathbf{U} \cdot \nabla C_{i} =D_{i} \nabla^2 C_{i} +R_{i}\)   \ref{eqn:Continuidad i concentración}
+
+Es necesario aclarar que este modelo, utilizado comúnmente en el campo de la hidrodinámica y la transferencia de masa, es un modelo general. El sistema de ecuaciones debe adaptarse, por ejemplo, contemplando la cantidad de especies involucradas y la posibilidad de reacción entre ellas. De hecho, para modelar el caso de disolución de \(CO_{2}\) en agua, basta con considerar la presencia de una única especie y obviar el término reactivo en la ecuación \ref{eqn:Continuidad i concentración}.
+Esto se debe a que las reacciones involucradas suceden en una región muy próxima a la interfaz del sistema y sus tiempos característicos son demasiados pequeños respectos a los del surgimiento y desarrollo de las inestabilidades observadas.
+Por otro lado, deben definirse las condiciones de borde, las cuales, como se verá en capítulos siguientes, serán importantes para explicar ciertos comportamientos de las inestabilidades de Rayleigh-Talor.

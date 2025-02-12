@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2025.2.9)  10 FEB 2025 18:13
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2025.2.9)  12 FEB 2025 14:49
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -812,7 +812,7 @@ Package: fontenc 2020/02/11 v2.0o Standard LaTeX package
 LaTeX Warning: Unused global option(s):
     [A4paper].
 
-(/workspaces/Tesis/0000.aux)
+No file 0000.aux.
 \openout1 = `0000.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 223.
@@ -847,7 +847,7 @@ LaTeX Info: Redefining \showhyphens on input line 223.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
- (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 ) (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -1219,238 +1219,238 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 <00Figuras/Efecto mov lateral.jpg, id=253, 906.441pt x 317.769pt>
 File: 00Figuras/Efecto mov lateral.jpg Graphic file (type jpg)
 <use 00Figuras/Efecto mov lateral.jpg>
-Package pdftex.def Info: 00Figuras/Efecto mov lateral.jpg  used on input line 19.
+Package pdftex.def Info: 00Figuras/Efecto mov lateral.jpg  used on input line 20.
 (pdftex.def)             Requested size: 467.0pt x 163.71346pt.
-LaTeX Info: Redefining \. on input line 34.
-LaTeX Info: Redefining \% on input line 34.
-LaTeX Info: Redefining \. on input line 34.
-LaTeX Info: Redefining \% on input line 34.
+LaTeX Info: Redefining \. on input line 36.
+LaTeX Info: Redefining \% on input line 36.
+LaTeX Info: Redefining \. on input line 36.
+LaTeX Info: Redefining \% on input line 36.
  [22 </workspaces/Tesis/00Figuras/Efecto mov lateral.jpg>]
 
-LaTeX Warning: Reference `fig:HS para mov lat' on page 23 undefined on input line 40.
+LaTeX Warning: Reference `fig:HS para mov lat' on page 23 undefined on input line 42.
 
 <00Figuras/HS para mov lat.jpg, id=261, 552.537pt x 455.739pt>
 File: 00Figuras/HS para mov lat.jpg Graphic file (type jpg)
 <use 00Figuras/HS para mov lat.jpg>
-Package pdftex.def Info: 00Figuras/HS para mov lat.jpg  used on input line 45.
+Package pdftex.def Info: 00Figuras/HS para mov lat.jpg  used on input line 47.
 (pdftex.def)             Requested size: 326.89857pt x 269.62775pt.
 
-LaTeX Warning: Reference `fig:HS para mov lat' on page 23 undefined on input line 51.
-
-LaTeX Info: Redefining \. on input line 52.
-LaTeX Info: Redefining \% on input line 52.
-LaTeX Info: Redefining \. on input line 52.
-LaTeX Info: Redefining \% on input line 52.
-[23 </workspaces/Tesis/00Figuras/HS para mov lat.jpg>]
-
-LaTeX Warning: Reference `eqn:Boussinesq' on page 24 undefined on input line 56.
+LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `eqn:Darcy' on page 24 undefined on input line 58.
+LaTeX Warning: Reference `fig:HS para mov lat' on page 23 undefined on input line 53.
 
 
-LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 24 undefined on input line 60.
+LaTeX Warning: Reference `eqn:Boussinesq' on page 23 undefined on input line 58.
 
 
-LaTeX Warning: Reference `eqn:Continuidad i concentración' on page 24 undefined on input line 62.
+LaTeX Warning: Reference `eqn:Darcy' on page 23 undefined on input line 60.
 
 
-LaTeX Warning: Reference `eqn:Boussinesq' on page 24 undefined on input line 72.
+LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 23 undefined on input line 62.
 
 
-LaTeX Warning: Reference `eqn:Darcy' on page 24 undefined on input line 72.
+LaTeX Warning: Reference `eqn:Continuidad i concentración' on page 23 undefined on input line 64.
+
+
+Underfull \vbox (badness 3579) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 66.
+LaTeX Info: Redefining \% on input line 66.
+LaTeX Info: Redefining \. on input line 66.
+LaTeX Info: Redefining \% on input line 66.
+ [23]
+
+LaTeX Warning: Reference `eqn:Boussinesq' on page 24 undefined on input line 74.
 
 
 LaTeX Warning: Reference `eqn:Darcy' on page 24 undefined on input line 74.
 
+LaTeX Info: Redefining \. on input line 75.
+LaTeX Info: Redefining \% on input line 75.
+LaTeX Info: Redefining \. on input line 75.
+LaTeX Info: Redefining \% on input line 75.
+[24 </workspaces/Tesis/00Figuras/HS para mov lat.jpg>]
 
-Underfull \vbox (badness 6236) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 76.
-LaTeX Info: Redefining \% on input line 76.
-LaTeX Info: Redefining \. on input line 76.
-LaTeX Info: Redefining \% on input line 76.
- [24]
-
-LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 25 undefined on input line 76.
+LaTeX Warning: Reference `eqn:Darcy' on page 25 undefined on input line 76.
 
 
-LaTeX Warning: Reference `eqn:Continuidad i concentración' on page 25 undefined on input line 78.
+LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 25 undefined on input line 78.
 
 
-LaTeX Warning: Reference `eqn:Darcy' on page 25 undefined on input line 84.
+LaTeX Warning: Reference `eqn:Continuidad i concentración' on page 25 undefined on input line 80.
 
 
-LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 25 undefined on input line 110.
+LaTeX Warning: Reference `eqn:Darcy' on page 25 undefined on input line 86.
 
-LaTeX Info: Redefining \. on input line 112.
-LaTeX Info: Redefining \% on input line 112.
-LaTeX Info: Redefining \. on input line 112.
-LaTeX Info: Redefining \% on input line 112.
+LaTeX Info: Redefining \. on input line 110.
+LaTeX Info: Redefining \% on input line 110.
+LaTeX Info: Redefining \. on input line 110.
+LaTeX Info: Redefining \% on input line 110.
 [25]
 
-LaTeX Warning: Reference `eqn:Rotor Darcy adimensional' on page 26 undefined on input line 152.
+LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 26 undefined on input line 112.
 
 
-LaTeX Warning: Reference `eqn:concentración' on page 26 undefined on input line 154.
+LaTeX Warning: Reference `eqn:Rotor Darcy adimensional' on page 26 undefined on input line 154.
 
-LaTeX Info: Redefining \. on input line 155.
-LaTeX Info: Redefining \% on input line 155.
-LaTeX Info: Redefining \. on input line 155.
-LaTeX Info: Redefining \% on input line 155.
+
+LaTeX Warning: Reference `eqn:concentración' on page 26 undefined on input line 156.
+
+LaTeX Info: Redefining \. on input line 157.
+LaTeX Info: Redefining \% on input line 157.
+LaTeX Info: Redefining \. on input line 157.
+LaTeX Info: Redefining \% on input line 157.
 [26]
 
-LaTeX Warning: Reference `eqn:Condicion de borde con frontera' on page 27 undefined on input line 186.
+LaTeX Warning: Reference `eqn:Condicion de borde con frontera' on page 27 undefined on input line 188.
 
-LaTeX Info: Redefining \. on input line 200.
-LaTeX Info: Redefining \% on input line 200.
-LaTeX Info: Redefining \. on input line 200.
-LaTeX Info: Redefining \% on input line 200.
+LaTeX Info: Redefining \. on input line 197.
+LaTeX Info: Redefining \% on input line 197.
+LaTeX Info: Redefining \. on input line 197.
+LaTeX Info: Redefining \% on input line 197.
 [27]
 
-LaTeX Warning: Reference `eqn:Henry' on page 28 undefined on input line 202.
+LaTeX Warning: Reference `eqn:Henry' on page 28 undefined on input line 204.
 
-<00Figuras/CO2_disolución.png, id=307, 913.449pt x 341.64pt>
+<00Figuras/CO2_disolución.png, id=306, 913.449pt x 341.64pt>
 File: 00Figuras/CO2_disolución.png Graphic file (type png)
 <use 00Figuras/CO2_disolución.png>
-Package pdftex.def Info: 00Figuras/CO2_disolución.png  used on input line 212.
+Package pdftex.def Info: 00Figuras/CO2_disolución.png  used on input line 214.
 (pdftex.def)             Requested size: 467.0pt x 174.66156pt.
 
-LaTeX Warning: Reference `fig:Efecto mov lateral' on page 28 undefined on input line 219.
+LaTeX Warning: Reference `fig:Efecto mov lateral' on page 28 undefined on input line 221.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:disolucion_numerica' on page 28 undefined on input line 224.
+LaTeX Warning: Reference `fig:disolucion_numerica' on page 28 undefined on input line 226.
 
-LaTeX Info: Redefining \. on input line 231.
-LaTeX Info: Redefining \% on input line 231.
-LaTeX Info: Redefining \. on input line 231.
-LaTeX Info: Redefining \% on input line 231.
+LaTeX Info: Redefining \. on input line 233.
+LaTeX Info: Redefining \% on input line 233.
+LaTeX Info: Redefining \. on input line 233.
+LaTeX Info: Redefining \% on input line 233.
 [28]
 
-LaTeX Warning: Reference `fig:Ejemplo_sin_frontera' on page 29 undefined on input line 232.
+LaTeX Warning: Reference `fig:Ejemplo_sin_frontera' on page 29 undefined on input line 234.
 
 <00Figuras/Evolucion_sin_frontera.png, id=314, 913.449pt x 315.579pt>
 File: 00Figuras/Evolucion_sin_frontera.png Graphic file (type png)
 <use 00Figuras/Evolucion_sin_frontera.png>
-Package pdftex.def Info: 00Figuras/Evolucion_sin_frontera.png  used on input line 237.
+Package pdftex.def Info: 00Figuras/Evolucion_sin_frontera.png  used on input line 239.
 (pdftex.def)             Requested size: 467.0pt x 161.33801pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:ejemplo_espaciotemporal' on page 29 undefined on input line 248.
+LaTeX Warning: Reference `fig:ejemplo_espaciotemporal' on page 29 undefined on input line 250.
 
 <00Figuras/construccion_espaciotemporal.png, id=315, 938.196pt x 542.901pt>
 File: 00Figuras/construccion_espaciotemporal.png Graphic file (type png)
 <use 00Figuras/construccion_espaciotemporal.png>
-Package pdftex.def Info: 00Figuras/construccion_espaciotemporal.png  used on input line 253.
+Package pdftex.def Info: 00Figuras/construccion_espaciotemporal.png  used on input line 255.
 (pdftex.def)             Requested size: 467.0pt x 270.23209pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-LaTeX Info: Redefining \. on input line 272.
-LaTeX Info: Redefining \% on input line 272.
-LaTeX Info: Redefining \. on input line 272.
-LaTeX Info: Redefining \% on input line 272.
+LaTeX Info: Redefining \. on input line 273.
+LaTeX Info: Redefining \% on input line 273.
+LaTeX Info: Redefining \. on input line 273.
+LaTeX Info: Redefining \% on input line 273.
 [29 </workspaces/Tesis/00Figuras/CO2_disolución.png>]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 287.
-LaTeX Info: Redefining \% on input line 287.
-LaTeX Info: Redefining \. on input line 287.
-LaTeX Info: Redefining \% on input line 287.
+LaTeX Info: Redefining \. on input line 280.
+LaTeX Info: Redefining \% on input line 280.
+LaTeX Info: Redefining \. on input line 280.
+LaTeX Info: Redefining \% on input line 280.
  [30 </workspaces/Tesis/00Figuras/Evolucion_sin_frontera.png>]
-<00Figuras/espaciotemporales_con_frontera.png, id=330, 656.562pt x 443.475pt>
+<00Figuras/espaciotemporales_con_frontera.png, id=329, 656.562pt x 443.475pt>
 File: 00Figuras/espaciotemporales_con_frontera.png Graphic file (type png)
 <use 00Figuras/espaciotemporales_con_frontera.png>
-Package pdftex.def Info: 00Figuras/espaciotemporales_con_frontera.png  used on input line 291.
+Package pdftex.def Info: 00Figuras/espaciotemporales_con_frontera.png  used on input line 293.
 (pdftex.def)             Requested size: 373.60143pt x 252.35706pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-LaTeX Warning: Reference `fig:ejemplo_medicion_velocidad' on page 31 undefined on input line 311.
-
-LaTeX Info: Redefining \. on input line 312.
-LaTeX Info: Redefining \% on input line 312.
-LaTeX Info: Redefining \. on input line 312.
-LaTeX Info: Redefining \% on input line 312.
+LaTeX Info: Redefining \. on input line 308.
+LaTeX Info: Redefining \% on input line 308.
+LaTeX Info: Redefining \. on input line 308.
+LaTeX Info: Redefining \% on input line 308.
 [31 </workspaces/Tesis/00Figuras/construccion_espaciotemporal.png>]
-<00Figuras/medicion_velocidad.png, id=339, 950.022pt x 358.503pt>
+
+LaTeX Warning: Reference `fig:ejemplo_medicion_velocidad' on page 32 undefined on input line 313.
+
+<00Figuras/medicion_velocidad.png, id=338, 950.022pt x 358.503pt>
 File: 00Figuras/medicion_velocidad.png Graphic file (type png)
 <use 00Figuras/medicion_velocidad.png>
-Package pdftex.def Info: 00Figuras/medicion_velocidad.png  used on input line 316.
+Package pdftex.def Info: 00Figuras/medicion_velocidad.png  used on input line 318.
 (pdftex.def)             Requested size: 467.0pt x 176.23145pt.
-
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:grafico_velocidad' on page 32 undefined on input line 329.
-
-
-LaTeX Warning: Reference `fig:grafico_velocidad' on page 32 undefined on input line 330.
+LaTeX Warning: Reference `fig:grafico_velocidad' on page 32 undefined on input line 331.
 
 
 LaTeX Warning: Reference `fig:grafico_velocidad' on page 32 undefined on input line 332.
 
+LaTeX Info: Redefining \. on input line 334.
+LaTeX Info: Redefining \% on input line 334.
+LaTeX Info: Redefining \. on input line 334.
+LaTeX Info: Redefining \% on input line 334.
+[32 </workspaces/Tesis/00Figuras/espaciotemporales_con_frontera.png>]
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+LaTeX Warning: Reference `fig:grafico_velocidad' on page 33 undefined on input line 334.
 
-LaTeX Info: Redefining \. on input line 336.
-LaTeX Info: Redefining \% on input line 336.
-LaTeX Info: Redefining \. on input line 336.
-LaTeX Info: Redefining \% on input line 336.
- [32 </workspaces/Tesis/00Figuras/espaciotemporales_con_frontera.png>]
 <00Figuras/velocidad.png, id=346, 734.526pt x 512.241pt>
 File: 00Figuras/velocidad.png Graphic file (type png)
 <use 00Figuras/velocidad.png>
-Package pdftex.def Info: 00Figuras/velocidad.png  used on input line 346.
+Package pdftex.def Info: 00Figuras/velocidad.png  used on input line 348.
 (pdftex.def)             Requested size: 420.29715pt x 293.11374pt.
 
-
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:grafico_amplitud' on page 33 undefined on input line 358.
+LaTeX Warning: Reference `fig:grafico_amplitud' on page 33 undefined on input line 360.
 
 
-LaTeX Warning: Reference `fig:grafico_velocidad' on page 33 undefined on input line 358.
+LaTeX Warning: Reference `fig:grafico_velocidad' on page 33 undefined on input line 360.
 
-<00Figuras/amplitud.png, id=347, 660.504pt x 468.003pt>
+
+Underfull \vbox (badness 8151) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 361.
+LaTeX Info: Redefining \% on input line 361.
+LaTeX Info: Redefining \. on input line 361.
+LaTeX Info: Redefining \% on input line 361.
+ [33 </workspaces/Tesis/00Figuras/medicion_velocidad.png>]
+<00Figuras/amplitud.png, id=353, 660.504pt x 468.003pt>
 File: 00Figuras/amplitud.png Graphic file (type png)
 <use 00Figuras/amplitud.png>
-Package pdftex.def Info: 00Figuras/amplitud.png  used on input line 363.
+Package pdftex.def Info: 00Figuras/amplitud.png  used on input line 365.
 (pdftex.def)             Requested size: 420.29715pt x 297.79988pt.
+
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:grafico_k' on page 33 undefined on input line 377.
+LaTeX Warning: Reference `fig:grafico_k' on page 34 undefined on input line 379.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 378.
-LaTeX Info: Redefining \% on input line 378.
-LaTeX Info: Redefining \. on input line 378.
-LaTeX Info: Redefining \% on input line 378.
- [33 </workspaces/Tesis/00Figuras/medicion_velocidad.png>]
-Underfull \vbox (badness 4193) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 380.
-LaTeX Info: Redefining \% on input line 380.
-LaTeX Info: Redefining \. on input line 380.
-LaTeX Info: Redefining \% on input line 380.
+LaTeX Info: Redefining \. on input line 382.
+LaTeX Info: Redefining \% on input line 382.
+LaTeX Info: Redefining \. on input line 382.
+LaTeX Info: Redefining \% on input line 382.
  [34 </workspaces/Tesis/00Figuras/velocidad.png>]
 <00Figuras/nro_de_onda.png, id=360, 701.895pt x 498.006pt>
 File: 00Figuras/nro_de_onda.png Graphic file (type png)
 <use 00Figuras/nro_de_onda.png>
-Package pdftex.def Info: 00Figuras/nro_de_onda.png  used on input line 387.
+Package pdftex.def Info: 00Figuras/nro_de_onda.png  used on input line 389.
 (pdftex.def)             Requested size: 420.29715pt x 298.21318pt.
 
 
@@ -1459,15 +1459,15 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 403.
-LaTeX Info: Redefining \% on input line 403.
-LaTeX Info: Redefining \. on input line 403.
-LaTeX Info: Redefining \% on input line 403.
+LaTeX Info: Redefining \. on input line 405.
+LaTeX Info: Redefining \% on input line 405.
+LaTeX Info: Redefining \. on input line 405.
+LaTeX Info: Redefining \% on input line 405.
  [35 </workspaces/Tesis/00Figuras/amplitud.png>]
 <00Figuras/espaciotemporales_sin_frontera.png, id=367, 656.562pt x 443.475pt>
 File: 00Figuras/espaciotemporales_sin_frontera.png Graphic file (type png)
 <use 00Figuras/espaciotemporales_sin_frontera.png>
-Package pdftex.def Info: 00Figuras/espaciotemporales_sin_frontera.png  used on input line 407.
+Package pdftex.def Info: 00Figuras/espaciotemporales_sin_frontera.png  used on input line 409.
 (pdftex.def)             Requested size: 467.0pt x 315.44463pt.
 
 
@@ -1476,15 +1476,15 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 424.
-LaTeX Info: Redefining \% on input line 424.
-LaTeX Info: Redefining \. on input line 424.
-LaTeX Info: Redefining \% on input line 424.
+LaTeX Info: Redefining \. on input line 426.
+LaTeX Info: Redefining \% on input line 426.
+LaTeX Info: Redefining \. on input line 426.
+LaTeX Info: Redefining \% on input line 426.
  [36 </workspaces/Tesis/00Figuras/nro_de_onda.png>]
 <00Figuras/espaciotemporal_otra_interfaz.png, id=375, 930.75pt x 220.971pt>
 File: 00Figuras/espaciotemporal_otra_interfaz.png Graphic file (type png)
 <use 00Figuras/espaciotemporal_otra_interfaz.png>
-Package pdftex.def Info: 00Figuras/espaciotemporal_otra_interfaz.png  used on input line 428.
+Package pdftex.def Info: 00Figuras/espaciotemporal_otra_interfaz.png  used on input line 430.
 (pdftex.def)             Requested size: 467.0pt x 110.87297pt.
 
 
@@ -1493,24 +1493,24 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 <00Figuras/zoom_rol_frontera.png, id=376, 932.283pt x 456.177pt>
 File: 00Figuras/zoom_rol_frontera.png Graphic file (type png)
 <use 00Figuras/zoom_rol_frontera.png>
-Package pdftex.def Info: 00Figuras/zoom_rol_frontera.png  used on input line 451.
+Package pdftex.def Info: 00Figuras/zoom_rol_frontera.png  used on input line 453.
 (pdftex.def)             Requested size: 467.0pt x 228.51253pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:grafico_zoom' on page 37 undefined on input line 465.
+LaTeX Warning: Reference `fig:grafico_zoom' on page 37 undefined on input line 467.
 
 
-LaTeX Warning: Reference `fig:grafico_zoom' on page 37 undefined on input line 465.
+LaTeX Warning: Reference `fig:grafico_zoom' on page 37 undefined on input line 467.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 466.
-LaTeX Info: Redefining \% on input line 466.
-LaTeX Info: Redefining \. on input line 466.
-LaTeX Info: Redefining \% on input line 466.
+LaTeX Info: Redefining \. on input line 468.
+LaTeX Info: Redefining \% on input line 468.
+LaTeX Info: Redefining \. on input line 468.
+LaTeX Info: Redefining \% on input line 468.
  [37 </workspaces/Tesis/00Figuras/espaciotemporales_sin_frontera.png>])
 LaTeX Info: Redefining \. on input line 339.
 LaTeX Info: Redefining \% on input line 339.
@@ -1627,10 +1627,14 @@ LaTeX Info: Redefining \% on input line 1.
 
 ]
 \sffamilyFB Anexo A.
-) [51]
-No file 0000.bbl.
-[52
+) [51] (/workspaces/Tesis/0000.bbl [52
 
+
+]
+
+Package natbib Warning: Empty `thebibliography' environment on input line 11.
+
+) [53] [54
 
 ]
 Package atveryend Info: Empty hook `BeforeClearDocument' on input line 363.
@@ -1659,18 +1663,18 @@ LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 363.
  ) 
 Here is how much of TeX's memory you used:
- 25435 strings out of 481239
- 475178 string characters out of 5920378
- 796178 words of memory out of 5000000
- 39737 multiletter control sequences out of 15000+600000
+ 25440 strings out of 481239
+ 475215 string characters out of 5920378
+ 795178 words of memory out of 5000000
+ 39739 multiletter control sequences out of 15000+600000
  562499 words of font info for 155 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 60i,12n,71p,1359b,813s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,12n,71p,1359b,821s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2074.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfcc1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfsx2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1728.pfb>
-Output written on /workspaces/Tesis/0000.pdf (71 pages, 28449064 bytes).
+Output written on /workspaces/Tesis/0000.pdf (73 pages, 28450819 bytes).
 PDF statistics:
- 614 PDF objects out of 1000 (max. 8388607)
- 479 compressed objects within 5 object streams
- 186 named destinations out of 1000 (max. 500000)
+ 626 PDF objects out of 1000 (max. 8388607)
+ 489 compressed objects within 5 object streams
+ 189 named destinations out of 1000 (max. 500000)
  32349 words of extra memory for PDF output out of 35830 (max. 10000000)
 

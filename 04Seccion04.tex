@@ -196,8 +196,6 @@ Para este caso, el dominio de integración ahora es \(-L_{x} \leq x \leq L_{x} \
 
 \subsection{Parámetros}
 
-Cambio para visualizar
-Cambio desde Ubuntu
 
 Tal como se señaló al principio de este capítulo, su objetivo consiste en estudiar el movimiento transversal de la digitación, en la región próxima a la interfaz (\(x=0\)), que sucede durante el desarrollo de la inestabilidad de Rayleigh-Taylor para una especie en disolución. Para eso se analizó la dependencia de estos movimientos laterales de la digitación con respecto al número \(Ra\) en ambos tipos de sistemas. 
 
@@ -206,7 +204,7 @@ Hay que recordar que la ley de Henry (\ref{eqn:Henry}) establece una relación e
 
 \section{Resultados}
 
-Antes de comenzar el análisis principal de este capítulo es importante presentar las similitudes cualitativas entre las imágenes obtenidas numéricamente y las presentadas en REF de los ensayos experimentales. 
+Antes de comenzar con el análisis principal es importante presentar las similitudes cualitativas entre las imágenes obtenidas numéricamente y las presentadas en REF de los ensayos experimentales.
 
 \begin{figure}[h]
 \centering
@@ -223,15 +221,23 @@ Antes de comenzar el análisis principal de este capítulo es importante present
 \end{figure}
 
 
-Como se puede observar en la figura \ref{fig:disolucion_numerica} ambas imágenes muestran una similar evolución de la digitación. Nótese que las etapas descriptas acerca de la evolución de la inestabilidad referidas al surgimiento, desarrollo y coalescencia de las digitación son visibles tanto en los ensayos numéricos como en los experimentales. 
+Como se puede observar en la figura \ref{fig:disolucion_numerica}, la evolución de la inestabilidad resulta
+similar a la presentada en la figura (AGREGAR referencia). Las etapas descriptas referidas al surgimiento, desarrollo y
+coalescencia de la digitación son visibles tanto en los ensayos numéricos como en los experimentales. 
 
-Una primera etapa difusiva domina el proceso. Seguidamente, el aumento de la densidad próximo a la interfaz dispara la inestabilidad. Así, las estructuras caracterísiticas similares a dedos surgen y, tras su desarrollo, se observa la coalescencia.
+Nuevamente, una primera etapa difusiva domina el proceso. Seguidamente, el aumento de la densidad en las proximidades de la 
+interfaz dispara la inestabilidad. Así, las estructuras caracterísiticas similares a dedos surgen y, tras su desarrollo, se 
+observa la coalescencia. Estas similitudes proporcionan una base sólida para la comparación y comprensión de los fenómenos
+asociados a los patrones de movimiento lateral.
 
-Estas similitudes proporcionan una base sólida para la comparación y comprensión de los fenómenos asociados a los patrones de movimiento lateral.
+Además del desarrollo y movimiento lateral que puede observarse en La Fig. 2 (a), se puede percibir también un engrosamiento 
+de los dedos. Como es sabido, este fenómeno a menudo se asocia con efectos difusivos y reacciones químicas. El avance del
+frente químico se produce alrededor de toda la superficie del dedo. Sin embargo, dado que aquí no hay reacción el engrosamiento 
+de los dedos se debe únicamente a efectos de difusión. 
 
-Además del desarrollo y movimiento lateral que puede observarse en La Fig. 2 (a), se puede percibir también un engrosamiento de los dedos. Como es sabido, este engrosamiento de los dedos a menudo se asocia con efectos difusos y reacciones químicas. El avance del frente químico se produce alrededor de toda la superficie del dedo, provocando un efecto de engrosamiento. Sin embargo, dado que aquí no hay reacción el engrosamiento de los dedos se debe únicamente a efectos de difusión. 
-
-Como ya se adelantó, también se realizaron ensayos, a modo de comparación, en los que la interfaz está lejos de la frontera. La figura \ref{fig:Ejemplo_sin_frontera} representa esta situación.
+Por otro lado, como ya se adelantó, también se realizaron ensayos en los que la interfaz está lejos de la frontera se hallara
+lejos de la interfaz original para exponer las diferencias entre ambas situaciones. La figura \ref{fig:Ejemplo_sin_frontera} 
+representa esta situación.
 
 \begin{figure}[h]
 \centering
@@ -247,7 +253,15 @@ Como ya se adelantó, también se realizaron ensayos, a modo de comparación, en
 \end{minipage}
 \end{figure}
 
-En cuanto al movimiento lateral, es más sencillo de interpretar mediante una representación espacio-temporal. Este diagrama se construye a partir de las imágenes de la disolución tomando una delgada franja paralela y próxima a la interfaz. Es decir, el gráfico representa el movimiento lateral de la ``raíz'' de los dedos formados. La figura \ref{fig:ejemplo_espaciotemporal} muestra cómo se construye la representación espacio-temporal mencionada.
+Lo primero que puede distinguirse en la imagen es la simetría de la digitación presente en las inestabilidades de Rayleigh-Taylor
+puras (ver, por ejemplo, Lemaigre 5 y sus referencias). Es decir, la forma de las estructuras es equivalente hacia cada lado de
+la separación inicial de los fluidos. En cuanto al movimiento lateral, en este caso no se observan desplazamientos transversales
+evidentes en la proximidad de la interfaz original. Por lo que esta diferencia resulta útil para el análisis.
+
+Para interpretar más sencillamente la dinámica de los movimientos laterales se han realizado mapas espacio-temporales. Estos 
+diagramas son representaciones que se obtienen a partir de las imágenes de la disolución tomando una delgada franja paralela y 
+próxima a la interfaz inicial. Es decir, el gráfico representa el movimiento lateral de la ``raíz'' de los dedos formados. La 
+figura \ref{fig:ejemplo_espaciotemporal} muestra cómo se construye la representación espacio-temporal.
 
 \begin{figure}[h]
 \centering
@@ -263,20 +277,21 @@ En cuanto al movimiento lateral, es más sencillo de interpretar mediante una re
 \end{minipage}
 \end{figure}
 
-Dos situaciones son sencillas de observar desde estos diagramas. Por un lado, que el engrosamiento por difusión es mucho menor que el desplazamiento lateral del dedo de su trayectoria original. Esto permite afirmar que el movimiento lateral es el efecto predominante. Por otro lado, si dos dedos se encuentran próximos, la unión de sus trayectorias da cuenta de la coalescencia a la que se hacía referencia previamente.
+Particularmente, estos diagramas se realizaron a partir de una secuencia de imágenes de 0,15 de espesor (1 píxel), tomadas a una 
+distancia determinada (\(l=1.5\) en unidades adimensionales) de la interfaz. De esta manera, se consigue registrar la evolución 
+temporal de un dedo en estos puntos específicos del espacio de manera similar a la que se realiza al graficar el movimiento de un 
+punto fijo en una cuerda oscilante. 
 
+Para el estudio acerca del comportamiento del sistema se analizó la relación entre la digitación y el número de Rayleigh \(Ra\), 
+cuyo aumento está vinculado a una mayor concentración inicial de la especie \(A\) y por ende de la presión de trabajo.
 
+La figura \ref{fig:ET_con_frontera} muestra los mapas espacio-temporales para el caso con frontera para diferentes \(Ra\). En estos
+sistemas, es posible identificar movimientos laterales que eventualmente producen colapsos entre dedos vecinos. Se puede ver que a
+medida que \(Ra\) aumenta, hay más dedos en la interfaz y los colapsos de los dedos se producen en tiempos más cortos. Estos 
+colapsos provocan una disminución en el número de onda \(k\) de la inestabilidad junto a la interfaz. Por el contrario, si los 
+movimientos no alcanzan a producir colapsos, los dedos inician un movimiento oscilatorio similar a un oscilador amortiguado. 
+Estas observaciones están de acuerdo con los resultados experimentales informados por Binda et al.
 
-
-La Figura 2 (Vista multimedia) muestra las imágenes obtenidas para sistemas con y sin barrera en diferentes momentos.  
-
-Para visualizar cuidadosamente la evolución temporal del sistema cerca de la frontera, también se realizaron los mapas espacio-temporales correspondientes [parte inferior de la Fig. 2 (a)]. Los mapas espacio-temporales de los dedos se obtienen a partir de una secuencia de imágenes de 0,15 de espesor (1 píxel), tomadas a una distancia determinada (\(l=1.5\) en unidades adimensionales) de la interfaz. De esta manera, seguimos la evolución temporal de un dedo en estos puntos específicos del espacio de manera similar a seguir el movimiento de un punto fijo en una cuerda ondulada. La Figura 2 (a) (abajo) muestra el comportamiento de los puntos específicos de los dedos situados a una distancia de la interfaz.
-
-Para comparar con un sistema sin fronteras, en la Fig. 2 (b) se muestran imágenes similares. En este caso no se observan desplazamientos laterales. La Figura 2(b) (arriba) muestra la simetría de la digitación en inestabilidades RT puras (ver, por ejemplo, Lemaigre5 y sus referencias). El mapa espacio-temporal muestra claramente que no hay movimiento lateral de los dedos.
-
-En caso de que exista una frontera, en los mapas espacio-temporales, a veces se ve que los movimientos laterales producen un colapso de los dedos vecinos. Este colapso disminuye el número de ondas en la región cercana a la interfaz. Si no se producen colapsos, los dedos inician un movimiento oscilatorio similar a un oscilador amortiguado. Estas observaciones están de acuerdo con los resultados experimentales informados por Binda et al.
-
-Para analizar el comportamiento del sistema se estudia la relación entre la digitación y el número de Rayleigh, donde aumentar \(Ra\) significa aumentar la concentración inicial de la especie a. La Figura 3 muestra los mapas espacio-temporales para el caso frontera para diferentes Ra. Podemos ver que a medida que Ra aumenta, hay más dedos en la interfaz y los colapsos de los dedos se producen en tiempos más cortos. Estos colapsos provocan una disminución en el número de onda de la inestabilidad junto a la interfaz.
 
 \section{Análisis}
 

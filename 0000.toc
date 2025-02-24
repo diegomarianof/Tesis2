@@ -34,34 +34,34 @@
 \contentsline {subsection}{\numberline {5.1.5}Condiciones de borde}{27}{subsection.5.1.5}%
 \contentsline {subsection}{\numberline {5.1.6}Parámetros}{28}{subsection.5.1.6}%
 \contentsline {section}{\numberline {5.2}Resultados}{28}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Análisis}{31}{section.5.3}%
-\contentsline {subsubsection}{Sistemas con frontera}{31}{section.5.3}%
-\contentsline {subsubsection}{Sistemas sin frontera}{36}{figure.5.10}%
+\contentsline {section}{\numberline {5.3}Análisis}{32}{section.5.3}%
+\contentsline {subsubsection}{Sistemas con frontera}{32}{section.5.3}%
+\contentsline {subsubsection}{Sistemas sin frontera}{36}{figure.5.8}%
 \contentsline {section}{\numberline {5.4}Discusión}{38}{section.5.4}%
-\contentsline {chapter}{\numberline {6}Optimización}{41}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Introducción}{41}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Contexto físico y matemático}{44}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Estrategia numérica de implementación}{44}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Optimización}{44}{subsection.6.3.1}%
-\contentsline {subsection}{\numberline {6.3.2}Vectorización}{44}{subsection.6.3.2}%
-\contentsline {subsection}{\numberline {6.3.3}Memoria compartida y distribuida}{44}{subsection.6.3.3}%
-\contentsline {subsection}{\numberline {6.3.4}Esquema ADI}{44}{subsection.6.3.4}%
-\contentsline {subsection}{\numberline {6.3.5}Algoritmo}{44}{subsection.6.3.5}%
-\contentsline {section}{\numberline {6.4}Experimentos numéricos}{44}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}Caso A A}{44}{subsection.6.4.1}%
-\contentsline {subsection}{\numberline {6.4.2}Benchmarking}{44}{subsection.6.4.2}%
-\contentsline {section}{\numberline {6.5}A+B C}{44}{section.6.5}%
-\contentsline {subsection}{\numberline {6.5.1}Benchmarking}{44}{subsection.6.5.1}%
-\contentsline {section}{\numberline {6.6}A+B C+D}{44}{section.6.6}%
-\contentsline {subsection}{\numberline {6.6.1}Benchmarking}{44}{subsection.6.6.1}%
-\contentsline {section}{\numberline {6.7}Discusión}{44}{section.6.7}%
-\contentsline {chapter}{\numberline {7}Flujo}{45}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Definición}{45}{section.7.1}%
-\contentsline {subsection}{\numberline {7.1.1}Medición numérica}{45}{subsection.7.1.1}%
-\contentsline {section}{\numberline {7.2}Limitaciones experimentales}{45}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Estrategia}{45}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Análisis y comparaciones}{45}{section.7.4}%
-\contentsline {chapter}{\numberline {8}Recomendaciones}{47}{chapter.8}%
-\contentsline {chapter}{\numberline {9}Conclusiones}{49}{chapter.9}%
-\contentsline {chapter}{\numberline {A}Apéndice 1}{51}{appendix.Alph1}%
-\contentsline {chapter}{Referencias Bibliográficas}{52}{appendix.Alph1}%
+\contentsline {chapter}{\numberline {6}Optimización}{39}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introducción}{39}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Contexto físico y matemático}{42}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Estrategia numérica de implementación}{42}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Optimización}{42}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Vectorización}{42}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Memoria compartida y distribuida}{42}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.3.4}Esquema ADI}{42}{subsection.6.3.4}%
+\contentsline {subsection}{\numberline {6.3.5}Algoritmo}{42}{subsection.6.3.5}%
+\contentsline {section}{\numberline {6.4}Experimentos numéricos}{42}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Caso A A}{42}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Benchmarking}{42}{subsection.6.4.2}%
+\contentsline {section}{\numberline {6.5}A+B C}{42}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Benchmarking}{42}{subsection.6.5.1}%
+\contentsline {section}{\numberline {6.6}A+B C+D}{42}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Benchmarking}{42}{subsection.6.6.1}%
+\contentsline {section}{\numberline {6.7}Discusión}{42}{section.6.7}%
+\contentsline {chapter}{\numberline {7}Flujo}{43}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Definición}{43}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Medición numérica}{43}{subsection.7.1.1}%
+\contentsline {section}{\numberline {7.2}Limitaciones experimentales}{43}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Estrategia}{43}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Análisis y comparaciones}{43}{section.7.4}%
+\contentsline {chapter}{\numberline {8}Recomendaciones}{45}{chapter.8}%
+\contentsline {chapter}{\numberline {9}Conclusiones}{47}{chapter.9}%
+\contentsline {chapter}{\numberline {A}Apéndice 1}{49}{appendix.Alph1}%
+\contentsline {chapter}{Referencias Bibliográficas}{50}{appendix.Alph1}%

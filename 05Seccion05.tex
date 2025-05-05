@@ -5,20 +5,70 @@ La ecuación de Reacción de Advección-Difusión (ADR) aparece en muchos proble
 
 \section{Introducción}
 
-La modelización numérica de un fenómeno natural suele demandar un trabajo computacional exigente. Por ejemplo, la dinámica de la interacción entre dos fluidos es un caso típico que requiere el uso de varias ecuaciones específicas como la ecuación de Reacción-Advección-Difusión (ADR) o la ecuación de Darcy-Brinkman (DB). Este caso constituye un modelo general útil en varios fenómenos físicos, desde medios porosos hasta procesos atmosféricos, donde pueden estar involucradas varias variables y las estrategias de resolución son generalmente muy exigentes en términos de costo computacional. Aunque este capítulo se restringe a fenómenos naturales, existen otras disciplinas, como la economía en las ciencias sociales, que pueden abordarse como sistemas complejos donde comportamientos altamente sensibles a perturbaciones pueden modelarse matemáticamente para describir diversos procesos económicos [1]. Además, en ocasiones para describir adecuadamente un sistema o para tener una mejor resolución de los resultados numéricos, el refinamiento de la malla aumenta los requerimientos computacionales.
+La modelización numérica de un fenómeno natural suele demandar un trabajo computacional exigente. Por ejemplo, la dinámica de la interacción entre 
+dos fluidos es un caso típico que requiere el uso de varias ecuaciones específicas como la ecuación de Reacción-Advección-Difusión (ADR) o la 
+ecuación de Darcy-Brinkman (DB). Este caso constituye un modelo general útil en varios fenómenos físicos, desde medios porosos hasta procesos 
+atmosféricos, donde pueden estar involucradas varias variables y las estrategias de resolución son generalmente muy exigentes en términos de costo 
+computacional. Aunque este capítulo se restringe a fenómenos naturales, existen otras disciplinas, como la economía en las ciencias sociales, que 
+pueden abordarse como sistemas complejos donde comportamientos altamente sensibles a perturbaciones pueden modelarse matemáticamente para describir 
+diversos procesos económicos [1]. Además, en ocasiones para describir adecuadamente un sistema o para tener una mejor resolución de los resultados 
+numéricos, el refinamiento de la malla aumenta los requerimientos computacionales.
 
-Para la resolución de la ecuación ADR, con el fin de simular el desplazamiento de fluidos miscibles, se han aplicado diversos métodos, entre ellos, diferencias finitas, métodos pseudoespectrales y métodos modificados de características. También se han aplicado métodos de elementos finitos (véase [2] y las referencias allí citadas).
+Para la resolución de la ecuación ADR, con el fin de simular el desplazamiento de fluidos miscibles, se han aplicado diversos métodos, entre ellos, 
+diferencias finitas, métodos pseudoespectrales y métodos modificados de características. También se han aplicado métodos de elementos finitos (véase [2] 
+y las referencias allí citadas).
 
-En problemas de campo o situaciones con varias especies interactuando, la creciente complejidad del problema hace necesario apelar a criterios de optimización que ahorren recursos computacionales y reduzcan el tiempo de las simulaciones. Claramente, las estrategias de optimización son dependientes del hardware y del software. Habitualmente se utilizan códigos secuenciales, pero no son adecuados para la paralelización. Sin embargo, la paralelización y los recursos computacionales de alto rendimiento se han convertido en estrategias fundamentales para mejorar el rendimiento numérico (ver [3] y referencias allí). A pesar de este nuevo paradigma, el procedimiento no es sencillo. En multiprocesadores basados ​​en bus de memoria compartida, cuando el número de procesadores crece, los procesadores pasan una cantidad cada vez mayor de tiempo esperando el acceso al bus (y a la memoria compartida). Esta afirmación reduce el rendimiento de los procesadores e impone una limitación en el número de procesadores que pueden usarse eficientemente en sistemas basados en bus. Por ejemplo, en [4] se realiza un estudio detallado sobre la relación entre el comportamiento de un sistema multiprocesador basado en bus de memoria compartida y su rendimiento temporal.
+En problemas de campo o situaciones con varias especies interactuando, la creciente complejidad del problema hace necesario apelar a criterios de 
+optimización que ahorren recursos computacionales y reduzcan el tiempo de las simulaciones. Claramente, las estrategias de optimización son 
+dependientes del hardware y del software. Habitualmente se utilizan códigos secuenciales, pero no son adecuados para la paralelización. Sin embargo, 
+la paralelización y los recursos computacionales de alto rendimiento se han convertido en estrategias fundamentales para mejorar el rendimiento 
+numérico (ver [3] y referencias allí). A pesar de este nuevo paradigma, el procedimiento no es sencillo. En multiprocesadores basados ​​en bus de 
+memoria compartida, cuando el número de procesadores crece, los procesadores pasan una cantidad cada vez mayor de tiempo esperando el acceso al 
+bus (y a la memoria compartida). Esta afirmación reduce el rendimiento de los procesadores e impone una limitación en el número de procesadores 
+que pueden usarse eficientemente en sistemas basados en bus. Por ejemplo, en [4] se realiza un estudio detallado sobre la relación entre el 
+comportamiento de un sistema multiprocesador basado en bus de memoria compartida y su rendimiento temporal.
 
-En la literatura aparecen varios ejemplos en los que se aplica la ecuación ADR no solo para resolver procesos ambientales, sino también la mayoría de los problemas de la vida diaria [5]. Mientras tanto, el uso de la Unidad de Procesamiento Gráfico (GPU) ha merecido mucha atención últimamente. Por ejemplo, en [6], el tiempo de procesamiento podría mejorarse en un factor de 70 utilizando un código de Unidad de Procesamiento Gráfico de Propósito General (GPGPU) considerando medios heterogéneos y anisotrópicos. En [7], se aplicó un algoritmo GPU a procesos hidrogeológicos que mostraban diferentes puntos de referencia. Su et al. [8] presentó la paralelización de un código bien conocido (MIN3P-THCm) ampliamente utilizado para la simulación de modelado de transporte reactivo para evaluar procesos geoquímicos a largo plazo. Li et al. [9] propuso códigos de paralelización para estudiar problemas hidrológicos en ríos de cuenca. Otras aplicaciones de la GPU son posibles, por ejemplo, para acelerar la Transformación Rápida de Fourier para el procesamiento de imágenes [10].
+En la literatura aparecen varios ejemplos en los que se aplica la ecuación ADR no solo para resolver procesos ambientales, sino también la mayoría 
+de los problemas de la vida diaria [5]. Mientras tanto, el uso de la Unidad de Procesamiento Gráfico (GPU) ha merecido mucha atención últimamente. 
+Por ejemplo, en [6], el tiempo de procesamiento podría mejorarse en un factor de 70 utilizando un código de Unidad de Procesamiento Gráfico de 
+Propósito General (GPGPU) considerando medios heterogéneos y anisotrópicos. En [7], se aplicó un algoritmo GPU a procesos hidrogeológicos que 
+mostraban diferentes puntos de referencia. Su et al. [8] presentó la paralelización de un código bien conocido (MIN3P-THCm) ampliamente utilizado 
+para la simulación de modelado de transporte reactivo para evaluar procesos geoquímicos a largo plazo. Li et al. [9] propuso códigos de paralelización 
+para estudiar problemas hidrológicos en ríos de cuenca. Otras aplicaciones de la GPU son posibles, por ejemplo, para acelerar la Transformación Rápida 
+de Fourier para el procesamiento de imágenes [10].
 
-Aquí, utilizamos un entorno de alto nivel como MATLAB [11] que tiene muchas herramientas amigables disponibles para el perfilado y visualización que también incluye una batería de recursos de GPU NVIDIA que nos permiten implementar criterios de paralelización. Nuestro objetivo principal es tener un código de bajo costo dedicado a modelar fenómenos de digitación realizados experimentalmente en una celda Hele-Shaw para analizar varios procesos. Para validar los resultados, los comparamos con trabajos experimentales y numéricos previos. Para validar la precisión de nuestro algoritmo, compararemos nuestros resultados con trabajos experimentales y numéricos previos [12] [13] [14]. Para verificar su eficiencia, compararemos el tiempo de cómputo de varias simulaciones.
+Aquí, utilizamos un entorno de alto nivel como MATLAB [11] que tiene muchas herramientas amigables disponibles para el perfilado y visualización que 
+también incluye una batería de recursos de GPU NVIDIA que nos permiten implementar criterios de paralelización. Nuestro objetivo principal es tener 
+un código de bajo costo dedicado a modelar fenómenos de digitación realizados experimentalmente en una celda Hele-Shaw para analizar varios procesos. 
+Para validar los resultados, los comparamos con trabajos experimentales y numéricos previos. Para validar la precisión de nuestro algoritmo, compararemos 
+nuestros resultados con trabajos experimentales y numéricos previos [12] [13] [14]. Para verificar su eficiencia, compararemos el tiempo de cómputo de 
+varias simulaciones.
 
-En la siguiente sección, presentamos el contexto físico. En la Sección 3, presentamos el método ADI para resolver este tipo de problemas y las características esenciales de nuestro algoritmo y discutimos estrategias de optimización y paralelización. En la Sección 4, realizamos pruebas de calidad de renderizado y evaluación comparativa. Finalmente, presentamos nuestras conclusiones.
+En la siguiente sección, presentamos el contexto físico. En la Sección 3, presentamos el método ADI para resolver este tipo de problemas y las 
+características esenciales de nuestro algoritmo y discutimos estrategias de optimización y paralelización. En la Sección 4, realizamos pruebas de 
+calidad de renderizado y evaluación comparativa. Finalmente, presentamos nuestras conclusiones.
 
 \section{Contexto físico y matemático}
 
+El fenómeno de deformación de una interfaz entre dos fluidos aparece en diversas ramas de la ciencia y la tecnología. Su dinámica se ha estudiado 
+ampliamente de forma experimental, teórica y numérica (véanse trabajos anteriores de Whitaker [15] [16], Turner et al. [17] y Homsy [18]). Dichas 
+deformaciones se manifiestan como dedos que invaden la fase de menor movilidad, provocando un fuerte aumento de la velocidad de avance de un fluido 
+sobre otro. Las inestabilidades pueden deberse a diferencias de densidad (Rayleigh-Taylor, un fluido más denso sobre uno menos denso [19]), diferencias 
+de viscosidad (Saffman-Taylor, un fluido menos viscoso desplazando a uno más viscoso), diferencias en los coeficientes de difusión o diferencias de 
+concentración del mismo soluto en ambos fluidos y en la doble difusión [20]. Por ejemplo, el caso de la inestabilidad de Turner se encuentra en los 
+océanos cuando dos masas de agua con diferentes concentraciones de sal y a diferentes temperaturas entran en contacto [21].
+
+Últimamente, se ha prestado especial atención al caso de las reacciones bimoleculares de la forma A + B → C [22] [23] y a la disolución de CO₂ (g) 
+en soluciones acuosas (véase también [24] y sus referencias). En todos estos sistemas aparecen inestabilidades de tipo Rayleigh-Taylor (RT), Doble 
+Difusión (DD) y/o Convección Dinámica de Capas. El caso de las interfaces líquido-líquido ha merecido estudios detallados, tanto numéricos como 
+experimentales. Se ha demostrado que, generalmente, en sistemas a priori estables, la ocurrencia de inestabilidades hidrodinámicas está regulada 
+por la existencia de reacciones químicas [25]. En situaciones que podrían dar lugar a procesos tanto de RT como de DD, la existencia de reacciones 
+químicas provoca cambios importantes en el patrón de digitación [22]. La disolución de CO₂ también se ha analizado ampliamente en el contexto de su 
+secuestro geológico.
+
+Debido a la dificultad de realizar un experimento realista para analizar y caracterizar los mecanismos que originan estas inestabilidades, un 
+conjunto experimental típico de laboratorio es una celda de Hele-Shaw, como se muestra en la Figura 1, que consta de dos placas separadas por un 
+espacio delgado. La celda tiene una anchura Ly, una altura Lx y un espesor e, donde e = Ly, Lx (véanse más detalles en [23]).
 
 \section{Estrategia numérica de implementación}
 \subsection{Optimización}

@@ -432,6 +432,7 @@ INPUT /workspaces/Tesis/00Figuras/zoom_rol_frontera.png
 OUTPUT /workspaces/Tesis/05Seccion05.aux
 INPUT /workspaces/Tesis/05Seccion05.tex
 INPUT /workspaces/Tesis/05Seccion05.tex
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm
 OUTPUT /workspaces/Tesis/06Seccion06.aux
 INPUT /workspaces/Tesis/06Seccion06.tex
 INPUT /workspaces/Tesis/06Seccion06.tex
@@ -475,6 +476,7 @@ INPUT /workspaces/Tesis/09Apendice01.aux
 INPUT /workspaces/Tesis/09Apendice01.aux
 INPUT /workspaces/Tesis/0000.out
 INPUT /workspaces/Tesis/0000.out
+INPUT /usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc
 INPUT /usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb

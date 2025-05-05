@@ -40,7 +40,7 @@
 \contentsline {section}{\numberline {5.4}Discusión}{37}{section.5.4}%
 \contentsline {chapter}{\numberline {6}Optimización}{41}{chapter.6}%
 \contentsline {section}{\numberline {6.1}Introducción}{41}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Contexto físico y matemático}{44}{section.6.2}%
+\contentsline {section}{\numberline {6.2}Contexto físico y matemático}{43}{section.6.2}%
 \contentsline {section}{\numberline {6.3}Estrategia numérica de implementación}{44}{section.6.3}%
 \contentsline {subsection}{\numberline {6.3.1}Optimización}{44}{subsection.6.3.1}%
 \contentsline {subsection}{\numberline {6.3.2}Vectorización}{44}{subsection.6.3.2}%

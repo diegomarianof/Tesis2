@@ -85,10 +85,53 @@ impulsados ​​por flotabilidad.
 
 
 \section{Estrategia numérica de implementación}
+
+Para resolver el tipo de problemas descritos por las ecuaciones mencionadas anteriormente, existen diferentes estrategias, 
+pero generalmente las más frecuentes son los códigos pseudoespectrales [25] que utilizan bibliotecas de Transformada Rápida 
+de Fourier (FFT) y esquemas de diferencias finitas semi-implícitas [26] [27].
+
+AGREGAR FIGURAS
+
+En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
+computacional, como se muestra en la Figura 2(A), y En los códigos pseudoespectrales, es necesario imponer condiciones de 
+contorno periódicas, lo que requiere duplicar el dominio computacional, como se muestra en la Figura 2(A), y aumentar los 
+recursos de memoria. Por otro lado, en los esquemas de diferencias finitas semiimplícitos, los dominios físicos y numéricos 
+son los mismos, y las condiciones de contorno se imponen de forma más directa (véase la Figura 2(B)). A continuación, 
+utilizaremos el método semiimplícito y aplicaremos técnicas de optimización.
+
 \subsection{Optimización}
+
+En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
+computacional, como se muestra en la Figura 2(A), y aumentar los recursos de memoria. En general, para aplicaciones 
+científicas específicas, los códigos numéricos se escriben para resolver un problema específico. Esto significa que 
+probablemente no haya lugar para la eficiencia ni la aceleración en el primer paso para lograr este objetivo. La computación 
+paralela es el camino a seguir. Sin embargo, antes de implementar un código paralelo, es fundamental asegurar una versión 
+serial óptima del mismo. Posteriormente, es necesario elegir la estrategia de paralelización adecuada.
+
 \subsection{Vectorización}
+
+En pseudoespectrales, para reducir el número de cálculos, en MATLAB es fácil optimizar mediante la vectorización del conjunto 
+de variables en el sistema de ecuaciones (1)-(5). Algunas ventajas de implementar esta estrategia son la programación concisa 
+y sencilla, y la reducción del tiempo de procesamiento.
+
 \subsection{Memoria compartida y distribuida}
+
+En una arquitectura de memoria compartida, varios procesadores independientes comparten una única memoria y pueden acceder 
+directamente a cualquier ubicación de datos. En la memoria distribuida, se utilizan mensajes para coordinar la transmisión 
+de datos entre procesadores. El tiempo necesario para intercambiar datos entre procesadores favorece a los ordenadores con 
+memoria compartida, que se comunican más rápido que los ordenadores con memoria distribuida. Los paradigmas de CPU y GPU 
+combinan inteligentemente las mejores características de ambos para lograr aún mayores ganancias computacionales. Ambos se 
+consideran cada vez más como coprocesadores indispensables, en lugar de sustitutos mutuos. Aprovechamos los paralelismos en 
+la computación mediante el modelo de programación NVIDIA CUDA.
+
 \subsection{Esquema ADI}
+
+Los códigos semi-implícitos son condicionalmente estables y su estabilidad es fácil de gestionar numéricamente. Utilizamos 
+el método de Dirección Alternada Implícita (ADI), que calcula los vecinos más cercanos en direcciones alternadas en un solo 
+paso intermedio (véase el esquema de plantilla en la Figura 3). Para más detalles, véase [27] y sus referencias. El uso de 
+este esquema presenta las siguientes ventajas: las condiciones de contorno son más realistas y permiten utilizar 
+aproximadamente el 90 % del dominio de integración, como se muestra en la Figura 2(B).
+
 \subsection{Algoritmo}
 \section{Experimentos numéricos}
 \subsection{Caso A A}

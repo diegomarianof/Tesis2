@@ -130,14 +130,128 @@ Los códigos semi-implícitos son condicionalmente estables y su estabilidad es 
 el método de Dirección Alternada Implícita (ADI), que calcula los vecinos más cercanos en direcciones alternadas en un solo 
 paso intermedio (véase el esquema de plantilla en la Figura 3). Para más detalles, véase [27] y sus referencias. El uso de 
 este esquema presenta las siguientes ventajas: las condiciones de contorno son más realistas y permiten utilizar 
-aproximadamente el 90 % del dominio de integración, como se muestra en la Figura 2(B).
+aproximadamente el 90% del dominio de integración, como se muestra en la Figura 2(B).
 
 \subsection{Algoritmo}
+
+Implementamos nuestro modelo, ecuaciones (1)-(5), en un entorno MATLAB. Para el problema que enfrentamos, las condiciones 
+de contorno utilizadas son:
+vn = 0 (sin condición de flujo).
+Y las condiciones de Wood sobre la vorticidad [28]:
+
+AGREGAR ecuaciones
+
+El algoritmo sigue el diagrama de flujo mostrado en la Figura 4. Los módulos presentados son:
+• Inicialización: Inicializa todas las variables y campos.
+• Entradas: Introducimos los valores de entrada del experimento numérico, que incluyen valores 
+de concentración, difusividades, tipos de reacciones, números de Rayleigh y velocidades iniciales.
+• Stability condition checking: In each iteration, step is necessary to assure that
+numerical information speed is lower than physical information speed:
+
+AGREGAR ecuaciones
+
+• Sentencia if de la base de datos: el punto clave del algoritmo es determinar si se trata de un 
+problema de Darcy-Brinkman.
+En caso afirmativo, el código activa:
+• Módulo de vorticidad: El código calcula la vorticidad, incluyendo el término de difusión. En caso 
+negativo, pasa directamente al siguiente módulo:
+• Módulo de línea de corriente. Este módulo calcula las funciones de línea de corriente y sus 
+condiciones de contorno. Posteriormente, inicia el bucle en el tiempo final deseado.
+• Velocidad: En cada paso, se calcula el campo de velocidad mediante iteración directa hacia adelante 
+y se vuelve a comprobar la estabilidad.
+• Módulo ADR (ADI): Calcula la evolución química de la difusión reactiva y la advección. Aquí, 
+implementamos el esquema ADI y resolvemos el sistema tridiagonal que aparece en este tipo de resolución 
+[26].
+• Salidas: Finalmente, se guardan las salidas.
+En esencia, este diagrama de flujo es para la versión en serie, pero la versión en paralelo tiene la 
+misma esencia.
+
 \section{Experimentos numéricos}
+
+En las secciones anteriores, expusimos las ideas principales para desarrollar dos versiones de un 
+código que simula la aparición de inestabilidades en ciertas situaciones físicas: una versión vectorizada 
+secuencialmente por CPU y una versión paralelizada por GPU-CUDA. A continuación, comprobaremos su eficacia 
+para reproducir los resultados experimentales. Por otro lado, veremos que los códigos son lo 
+suficientemente versátiles como para gestionar un número creciente de variables. Por otro lado, la versión 
+GPU es más eficiente en el procesamiento de la información.
+
 \subsection{Caso A A}
+
+El primer ejemplo a estudiar es un experimento numérico que considera una sola especie. Esto corresponde 
+a la absorción de CO₂ gaseoso en un medio líquido (A → A), como es el caso del secuestro de CO₂. La Figura 
+5 muestra la comparación del mapa de concentración en la misma simulación de tiempo final para las 
+versiones de CPU y GPU, lo cual es consistente con los experimentos reales y numéricos realizados en [12] y 
+[13]. La similitud entre los resultados previos y actuales es notable. En la Figura 6, comparamos cada punto 
+de la cuadrícula para los resultados de ambas versiones del código, con las mismas y diferentes semillas 
+iniciales, para verificar la consistencia de las salidas del sistema. Para diferentes semillas iniciales, 
+las soluciones son cualitativamente idénticas en un rango del 10% con respecto a la concentración total. 
+Con base en estos resultados, podemos concluir que ambos códigos reproducen correctamente los experimentos.
+
 \subsection{Benchmarking}
+
+También consideramos la aceleración de la versión de GPU en comparación con la de CPU. La Figura 7 
+muestra que una GPU de muy baja resolución no es conveniente debido a que el tiempo necesario para la 
+inicialización de las variables es de aproximadamente 40 segundos. Para resoluciones más altas, la versión 
+optimizada es claramente más rápida que la de CPU.
+
 \section{A+B C}
+
+Aquí, aplicamos ambos códigos a una situación más compleja: una reacción bimolecular, es decir, dos especies 
+A y B que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 
+un momento dado de las versiones de CPU (izquierda) y GPU (derecha). Ambos resultados numéricos son bastante 
+similares a los experimentos reales [29].
+Para verificar la precisión entre versiones, calculamos, para las simulaciones correspondientes a la Figura 8, 
+la diferencia para cada punto de la cuadrícula comparando las concentraciones A, B y C en ambas versiones. 
+En la Figura 9(A), mostramos que si utilizamos la misma semilla de ruido inicial para generar la evolución, 
+obtenemos el mismo resultado. En las Figuras 9(B)-(D), utilizamos diferentes semillas de ruido inicial en las 
+versiones de CPU y GPU. Como se observa en las figuras, la diferencia de concentración para cada caso es del 
+orden del 1% al 5% con respecto a los valores absolutos de concentración para cada especie reactiva. La 
+diferencia para la concentración C en esta escala no es apreciable.
+
 \subsection{Benchmarking}
+
+Para tener una idea del rendimiento comparativo de ambas versiones del código, realizamos varios experimentos 
+con una cuadrícula de 50 × 50 a 900 × 900 puntos para el mismo tiempo final. Los resultados se muestran en la 
+Figura 10(A). Se observa claramente, a escala logarítmica, que la estrategia de GPU se ejecuta más de un orden 
+de magnitud más rápido que la de CPU. En la Figura 10(B), mostramos la relación de tiempo computacional entre 
+CPU y GPU. Como se observa, la versión de GPU es más rápida que la de CPU después de aproximadamente 40 000 
+puntos. Con 900 000 puntos, la relación de tiempo computacional es de aproximadamente 18.
+Ambas figuras muestran que la configuración e inicialización del código requieren tiempo adicional para la 
+versión de GPU. Este tiempo es relevante para cuadrículas más pequeñas, pero para dominios numéricos del orden 
+de 100 × 100 puntos, el coste computacional es similar. Por lo tanto, para mallas más grandes, el tiempo de 
+simulación aumenta considerablemente en la versión con CPU en comparación con la versión con GPU. Esto 
+significa que, para experimentos de baja resolución, no es estrictamente necesario usar paralelización, pero sí 
+es obligatorio cuando los requisitos de resolución implican muchos puntos de malla.
+
 \section{A+B C+D}
+
+Los códigos presentados aquí se pueden adaptar fácilmente a problemas con un número creciente de variables. 
+Por ejemplo, el análisis de una reacción bimolecular a veces se realiza utilizando indicadores de color para 
+visualizar cómo procede la reacción.
+Recientemente, se descubrió que los indicadores de color no son especies pasivas, pero juegan un papel en el 
+desarrollo de las inestabilidades. De esta manera, se debe aumentar el número de especies involucradas. Para 
+comparar el rendimiento de ambos códigos cuando el número de variables aumenta, estudiamos una reacción 
+bimolecular que incluye un indicador de color (A + B → C + D) [29]. Además, en este caso, los resultados de 
+las simulaciones numéricas utilizando versiones de CPU y GPU del código son como los experimentos reales. En 
+la Figura 11, presentamos el mapa de la densidad y la concentración total. Permítanos observar que 
+numéricamente, podemos estudiar cada especie por separado para comprender mejor los procesos subyacentes físicos.
+La Figura 12 muestra cómo cada reactivo y producto contribuye al comportamiento de todo el sistema.
+
 \subsection{Benchmarking}
 \section{Discusión}
+
+Presentamos un solucionador optimizado para problemas relacionados con la ecuación de reacción de 
+advección-difusión. Desarrollamos dos versiones utilizando un esquema semiimplícito. Los códigos se implementan 
+en MATLAB utilizando arquitecturas vectorizadas para CPU y GPU-CUDA. Con estas herramientas, podemos analizar el
+ estudio de cómo resolver fenómenos de digitación utilizando modelos ADR. Para resumir las ideas principales 
+ presentadas, podemos decir que:
+1) El problema de digitación se resuelve explícitamente utilizando las versiones del código vectorizadas 
+secuencialmente y para GPU.
+2) Los resultados numéricos de los casos presentados concuerdan con los resultados experimentales y otros 
+resultados numéricos mostrados en trabajos previos.
+3) Para simulaciones de baja resolución, el rendimiento de ambos códigos es similar, pero para mallas con un 
+mayor número de puntos, el uso de GPU es más adecuado. Se observa que a medida que aumenta el número de puntos 
+de la malla, la versión para GPU se vuelve más eficiente.
+4) Este solucionador podría implementarse en un número arbitrario de variables; esto nos permitirá estudiar 
+fenómenos como la temperatura, por ejemplo. En resumen, obtenemos un código que puede ser útil incluso en un 
+entorno donde no hay mucha potencia de hardware disponible.

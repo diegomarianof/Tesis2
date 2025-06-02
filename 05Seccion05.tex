@@ -1,7 +1,24 @@
 \chapter{Optimización}
 
-La ecuación de Reacción de Advección-Difusión (ADR) aparece en muchos problemas de la naturaleza. Esta constituye un modelo general que es útil en diversos escenarios, desde medios porosos hasta procesos atmosféricos. Particularmente, se utiliza en la interfaz entre dos fluidos donde pueden aparecer diferentes tipos de inestabilidades debido a la movilidad superficial. Junto con la ecuación ADR, el modelo Darcy-Brinkman describe los fenómenos conocidos como fingering que aparecen en diferentes contextos. El estudio de este tipo de sistemas gana en complejidad cuando aumenta el número de especies químicas disueltas en ambos fluidos. A mayor cantidad de solutos, la creciente complejidad de este fenómeno generalmente requiere mucho poder computacional. Para hacer frente a la necesidad de mayores recursos computacionales, construimos una herramienta de resolución basada en un esquema de Dirección Alternativa Implícita (ADI) que puede ejecutarse en arquitecturas de Unidad Central de Procesamiento (CPU) y Unidad de Procesamiento Gráfico (GPU) en cualquier computadora portátil. La implementación se realiza utilizando la plataforma MATLAB para comparar ambas versiones. Se demuestra que el uso de la versión GPU ahorra fuertemente tanto recursos como tiempos de cálculo.
+La disolución de CO₂ en agua es un proceso que ha merecido atención en el contexto del secuestro geológico de carbono. El gas se transfiere desde 
+la fase gaseosa a la fase líquida, dentro de la cual se transporta.  En el capítulo anterior se mostró que el proceso de disolución puede estar 
+acompañado de inestabilidades del tipo Rayleigh-Taylor, que favorecen la mezcla y, en consecuencia, la disolución. En estos fenómenos se hallan 
+involucrados una combinación de diferentes procesos. De hecho, para comprender y realizar predicciones acerca de este tipo de comportamiento, puede 
+modelarse el sistema como un problema advectivo-difusivo-reactivo, tal como se mostró anteriormente. Sin embargo, el sistema analizado sólo 
+constituye un caso particular de otros escenarios fisicoquímicos. Es decir, de forma similar al caso analizado, una modelización equivalente es 
+aplicable a una amplia variedad de situaciones naturales y de interés industrial. 
 
+Esto ocurre dado que, la ecuación de Reacción-Advección-Difusión (ADR) forma parte de un modelo general ampliamente utilizado para describir 
+procesos de transporte reactivo en medios fluidos, como en medios porosos e interfaces entre fluidos, donde diferencias en la movilidad en la 
+proximidad de una interfaz puede provocar el surgimiento de inestabilidades hidrodinámicas. Además, la combinación con la ecuación de Darcy-Brinkman, 
+permite analizar estos fenómenos a diferentes escalas características. Por otro lado, los sistemas adquieren mayor complejidad al aumentar la 
+cantidad de especies químicas o al incluir distintos tipos de reacciones y condiciones de borde específicas. Todas estas variaciones, que modelan 
+el comportamiento de estos sistemas, exigen una resolución cuidadosa de las ecuaciones involucradas y un considerable poder computacional.
+
+Para hacer frente a la necesidad de mayores recursos computacionales, se construyó para este trabajo una herramienta de resolución basada en un 
+esquema de Dirección Alternativa Implícita (ADI) que puede ejecutarse en arquitecturas de Unidad Central de Procesamiento (CPU) y Unidad de 
+Procesamiento Gráfico (GPU) en cualquier computadora portátil. La implementación se realiza utilizando la plataforma MATLAB para comparar ambas 
+versiones. En este capítulo se verá que el uso de la versión GPU ahorra fuertemente tanto recursos como tiempos de cálculo.
 
 \section{Introducción}
 

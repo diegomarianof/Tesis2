@@ -35,18 +35,18 @@ Para la resolución de la ecuación ADR, con el fin de simular el desplazamiento
 diferencias finitas, métodos pseudoespectrales y métodos modificados de características. También se han aplicado métodos de elementos finitos (véase [2] 
 y las referencias allí citadas).
 
-En problemas de campo o situaciones con varias especies interactuando, la creciente complejidad del problema hace necesario apelar a criterios de 
-optimización que ahorren recursos computacionales y reduzcan el tiempo de las simulaciones. Claramente, las estrategias de optimización son 
-dependientes del hardware y del software. Habitualmente se utilizan códigos secuenciales, pero no son adecuados para la paralelización. Sin embargo, 
-la paralelización y los recursos computacionales de alto rendimiento se han convertido en estrategias fundamentales para mejorar el rendimiento 
-numérico (ver [3] y referencias allí). A pesar de este nuevo paradigma, el procedimiento no es sencillo. En multiprocesadores basados ​​en bus de 
-memoria compartida, cuando el número de procesadores crece, los procesadores pasan una cantidad cada vez mayor de tiempo esperando el acceso al 
-bus (y a la memoria compartida). Esta afirmación reduce el rendimiento de los procesadores e impone una limitación en el número de procesadores 
-que pueden usarse eficientemente en sistemas basados en bus. Por ejemplo, en [4] se realiza un estudio detallado sobre la relación entre el 
-comportamiento de un sistema multiprocesador basado en bus de memoria compartida y su rendimiento temporal.
+Por otro lado, en problemas de campo o situaciones con varias especies interactuando, la creciente complejidad del problema hace necesario apelar a 
+criterios de optimización que ahorren recursos computacionales y reduzcan el tiempo de las simulaciones. Claramente, las estrategias de 
+optimización son dependientes del hardware y del software. Habitualmente se utilizan códigos secuenciales, pero no son adecuados para la 
+paralelización. Sin embargo, la paralelización y los recursos computacionales de alto rendimiento se han convertido en estrategias fundamentales 
+para mejorar el rendimiento numérico (ver [3] y referencias allí). A pesar de este nuevo paradigma, el procedimiento no es sencillo. En 
+multiprocesadores basados ​​en bus de memoria compartida, cuando el número de procesadores crece, los procesadores pasan una cantidad cada vez 
+mayor de tiempo esperando el acceso al bus (y a la memoria compartida). Esta afirmación reduce el rendimiento de los procesadores e impone una 
+limitación en el número de procesadores que pueden usarse eficientemente en sistemas basados en bus. Por ejemplo, en [4] se realiza un estudio 
+detallado sobre la relación entre el comportamiento de un sistema multiprocesador basado en bus de memoria compartida y su rendimiento temporal.
 
-En la literatura aparecen varios ejemplos en los que se aplica la ecuación ADR no solo para resolver procesos ambientales, sino también la mayoría 
-de los problemas de la vida diaria [5]. Mientras tanto, el uso de la Unidad de Procesamiento Gráfico (GPU) ha merecido mucha atención últimamente. 
+En la literatura aparecen varios ejemplos en los que se aplica la ecuación ADR no solo para resolver procesos ambientales, sino también en 
+otros problemas de índole cotidiana [5]. Mientras tanto, el uso de la Unidad de Procesamiento Gráfico (GPU) ha merecido mucha atención últimamente. 
 Por ejemplo, en [6], el tiempo de procesamiento podría mejorarse en un factor de 70 utilizando un código de Unidad de Procesamiento Gráfico de 
 Propósito General (GPGPU) considerando medios heterogéneos y anisotrópicos. En [7], se aplicó un algoritmo GPU a procesos hidrogeológicos que 
 mostraban diferentes puntos de referencia. Su et al. [8] presentó la paralelización de un código bien conocido (MIN3P-THCm) ampliamente utilizado 
@@ -162,8 +162,8 @@ El algoritmo sigue el diagrama de flujo mostrado en la Figura 4. Los módulos pr
 • Inicialización: Inicializa todas las variables y campos.
 • Entradas: Introducimos los valores de entrada del experimento numérico, que incluyen valores 
 de concentración, difusividades, tipos de reacciones, números de Rayleigh y velocidades iniciales.
-• Stability condition checking: In each iteration, step is necessary to assure that
-numerical information speed is lower than physical information speed:
+• Comprobación de la condición de estabilidad: en cada iteración, es necesario un paso para garantizar 
+que la velocidad de la información numérica sea menor que la velocidad de la información física.
 
 AGREGAR ecuaciones
 

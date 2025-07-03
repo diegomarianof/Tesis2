@@ -46,24 +46,23 @@ limitación en el número de procesadores que pueden usarse eficientemente en si
 detallado sobre la relación entre el comportamiento de un sistema multiprocesador basado en bus de memoria compartida y su rendimiento temporal.
 
 En la literatura aparecen varios ejemplos en los que se aplica la ecuación ADR no solo para resolver procesos ambientales, sino también en 
-otros problemas de índole cotidiana [5]. Mientras tanto, el uso de la Unidad de Procesamiento Gráfico (GPU) ha merecido mucha atención últimamente. 
-Por ejemplo, en [6], el tiempo de procesamiento podría mejorarse en un factor de 70 utilizando un código de Unidad de Procesamiento Gráfico de 
-Propósito General (GPGPU) considerando medios heterogéneos y anisotrópicos. En [7], se aplicó un algoritmo GPU a procesos hidrogeológicos que 
-mostraban diferentes puntos de referencia. Su et al. [8] presentó la paralelización de un código bien conocido (MIN3P-THCm) ampliamente utilizado 
-para la simulación de modelado de transporte reactivo para evaluar procesos geoquímicos a largo plazo. Li et al. [9] propuso códigos de paralelización 
-para estudiar problemas hidrológicos en ríos de cuenca. Otras aplicaciones de la GPU son posibles, por ejemplo, para acelerar la Transformación Rápida 
-de Fourier para el procesamiento de imágenes [10].
+otros problemas de índole cotidiana [5]. Mientras tanto, el uso de la Unidad de Procesamiento Gráfico (GPU) para optimizar el rendimiento computacional 
+ha merecido atención últimamente. Por ejemplo, en [6], el tiempo de procesamiento podría mejorarse en un factor de 70 utilizando un código de Unidad 
+de Procesamiento Gráfico de Propósito General (GPGPU) considerando medios heterogéneos y anisotrópicos. En [7], se aplicó un algoritmo GPU a procesos 
+hidrogeológicos que mostraban diferentes puntos de referencia. Su et al. [8] presentó la paralelización de un código bien conocido (MIN3P-THCm) 
+ampliamente utilizado para la simulación de modelado de transporte reactivo para evaluar procesos geoquímicos a largo plazo. Li et al. [9] propuso 
+códigos de paralelización para estudiar problemas hidrológicos en ríos de cuenca. Otras aplicaciones de la GPU son posibles, por ejemplo, para acelerar 
+la Transformación Rápida de Fourier para el procesamiento de imágenes [10].
 
-Aquí, utilizamos un entorno de alto nivel como MATLAB [11] que tiene muchas herramientas amigables disponibles para el perfilado y visualización que 
-también incluye una batería de recursos de GPU NVIDIA que nos permiten implementar criterios de paralelización. Nuestro objetivo principal es tener 
-un código de bajo costo dedicado a modelar fenómenos de digitación realizados experimentalmente en una celda Hele-Shaw para analizar varios procesos. 
-Para validar los resultados, los comparamos con trabajos experimentales y numéricos previos. Para validar la precisión de nuestro algoritmo, compararemos 
-nuestros resultados con trabajos experimentales y numéricos previos [12] [13] [14]. Para verificar su eficiencia, compararemos el tiempo de cómputo de 
-varias simulaciones.
+Aquí, se utilizó un entorno de alto nivel como MATLAB [11] que cuenta con herramientas disponibles para el perfilado e incluye una batería de 
+recursos de GPU NVIDIA que nos permiten implementar criterios de paralelización. Nuestro objetivo principal es disponer de un código de bajo costo 
+dedicado a modelar fenómenos de digitación realizados experimentalmente en una celda Hele-Shaw para analizar varios procesos. Para validar el 
+los resultados y la precisión del algoritmo aplicado, los comparamos con trabajos experimentales y numéricos previos [12] [13] [14]. Para verificar 
+su eficiencia, compararemos el tiempo de cómputo de varias simulaciones.
 
-En la siguiente sección, presentamos el contexto físico. En la Sección 3, presentamos el método ADI para resolver este tipo de problemas y las 
-características esenciales de nuestro algoritmo y discutimos estrategias de optimización y paralelización. En la Sección 4, realizamos pruebas de 
-calidad de renderizado y evaluación comparativa. Finalmente, presentamos nuestras conclusiones.
+En la siguiente sección, se presenta el contexto físico. En la Sección 3, presenta el método ADI para resolver este tipo de problemas y las 
+características esenciales del algoritmo implementado y se discute acerca de estrategias de optimización y paralelización. En la Sección 4, se realizan
+pruebas de calidad de renderizado y evaluación comparativa. Finalmente, se presentan las conclusiones.
 
 \section{Contexto físico y matemático}
 

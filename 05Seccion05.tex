@@ -55,14 +55,14 @@ códigos de paralelización para estudiar problemas hidrológicos en ríos de cu
 la Transformación Rápida de Fourier para el procesamiento de imágenes [10].
 
 Aquí, se utilizó un entorno de alto nivel como MATLAB [11] que cuenta con herramientas disponibles para el perfilado e incluye una batería de 
-recursos de GPU NVIDIA que nos permiten implementar criterios de paralelización. Nuestro objetivo principal es disponer de un código de bajo costo 
+recursos de GPU NVIDIA que permiten implementar criterios de paralelización. El objetivo principal es disponer de un código de bajo costo 
 dedicado a modelar fenómenos de digitación realizados experimentalmente en una celda Hele-Shaw para analizar varios procesos. Para validar el 
-los resultados y la precisión del algoritmo aplicado, los comparamos con trabajos experimentales y numéricos previos [12] [13] [14]. Para verificar 
-su eficiencia, compararemos el tiempo de cómputo de varias simulaciones.
+los resultados y la precisión del algoritmo aplicado, lse comparó con trabajos experimentales y numéricos previos [12] [13] [14]. Además, 
+para verificar su eficiencia, se comparó el tiempo de cómputo de varias simulaciones.
 
 En la siguiente sección, se presenta el contexto físico. En la Sección 3, presenta el método ADI para resolver este tipo de problemas y las 
-características esenciales del algoritmo implementado y se discute acerca de estrategias de optimización y paralelización. En la Sección 4, se realizan
-pruebas de calidad de renderizado y evaluación comparativa. Finalmente, se presentan las conclusiones.
+características esenciales del algoritmo implementado y se discute acerca de estrategias de optimización y paralelización. En la Sección 4, 
+se realizan pruebas de calidad de renderizado y evaluación comparativa. Finalmente, se presentan las conclusiones.
 
 \section{Contexto físico y matemático}
 
@@ -77,18 +77,18 @@ océanos cuando dos masas de agua con diferentes concentraciones de sal y a dife
 Últimamente, se ha prestado especial atención al caso de las reacciones bimoleculares de la forma A + B → C [22] [23] y a la disolución de CO₂ (g) 
 en soluciones acuosas (véase también [24] y sus referencias). En todos estos sistemas aparecen inestabilidades de tipo Rayleigh-Taylor (RT), Doble 
 Difusión (DD) y/o Convección Dinámica de Capas. El caso de las interfaces líquido-líquido ha merecido estudios detallados, tanto numéricos como 
-experimentales. Se ha demostrado que, generalmente, en sistemas a priori estables, la ocurrencia de inestabilidades hidrodinámicas está regulada 
-por la existencia de reacciones químicas [25]. En situaciones que podrían dar lugar a procesos tanto de RT como de DD, la existencia de reacciones 
-químicas provoca cambios importantes en el patrón de digitación [22]. La disolución de CO₂ también se ha analizado ampliamente en el contexto de su 
-secuestro geológico.
+experimentales. Se ha demostrado que, generalmente, en sistemas a priori estables, el surgimiento y desarrollo de inestabilidades hidrodinámicas 
+está regulada por la existencia de reacciones químicas [25]. En situaciones que podrían dar lugar a procesos tanto de RT como de DD, la 
+existencia de reacciones químicas provoca cambios importantes en el patrón de digitación [22]. La disolución de CO₂ también se ha analizado 
+ampliamente en el contexto de su secuestro geológico.
 
-Debido a la dificultad de realizar un experimento realista para analizar y caracterizar los mecanismos que originan estas inestabilidades, un 
+Debido a la dificultad de realizar ensayos in situ para analizar y caracterizar los mecanismos que originan estas inestabilidades, un 
 conjunto experimental típico de laboratorio es una celda de Hele-Shaw, como se muestra en la Figura 1, que consta de dos placas separadas por un 
-espacio delgado. La celda tiene una anchura Ly, una altura Lx y un espesor e, donde e MUCHO MENOR QUE Ly, Lx (véanse más detalles en [23]).
+espacio delgado. La celda tiene un ancho Ly, una altura Lx y un espesor e, donde e MUCHO MENOR QUE Ly, Lx (véanse más detalles en [23]).
 
-Para estudiar la variedad de procesos que podrían considerarse, presentamos un ejemplo con una reacción bimolecular en una celda de Hele-Shaw. 
-De esta manera, consideramos un flujo bidimensional estacionario, laminar, incompresible e isotérmico. Dado que el problema es bidimensional, 
-podemos expresar la velocidad de campo en términos de la función de corriente ψ (xyvψ=∂ y v y = ψx−∂).
+Para estudiar la variedad de procesos que podrían considerarse, se presenta aquí un ejemplo con una reacción bimolecular en una celda de Hele-Shaw. 
+De esta manera, se considera un flujo bidimensional estacionario, laminar, incompresible e isotérmico. Dado que el problema es bidimensional, 
+se puede expresar la velocidad de campo en términos de la función de corriente ψ (xyvψ=∂ y v y = ψx−∂).
 Para el caso de un sistema reactivo como A + B → C, tras algunos pasos matemáticos, el conjunto de ecuaciones dinámicas que describe el problema 
 puede escribirse en su forma adimensional como [24]:
 
@@ -113,7 +113,7 @@ computacional, como se muestra en la Figura 2(A), y En los códigos pseudoespect
 contorno periódicas, lo que requiere duplicar el dominio computacional, como se muestra en la Figura 2(A), y aumentar los 
 recursos de memoria. Por otro lado, en los esquemas de diferencias finitas semiimplícitos, los dominios físicos y numéricos 
 son los mismos, y las condiciones de contorno se imponen de forma más directa (véase la Figura 2(B)). A continuación, 
-utilizaremos el método semiimplícito y aplicaremos técnicas de optimización.
+utilizaremos el método semi-implícito y aplicaremos técnicas de optimización.
 
 \subsection{Optimización}
 

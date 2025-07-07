@@ -74,12 +74,12 @@ de viscosidad (Saffman-Taylor, un fluido menos viscoso desplazando a uno más vi
 concentración del mismo soluto en ambos fluidos y en la doble difusión [20]. Por ejemplo, el caso de la inestabilidad de Turner se encuentra en los 
 océanos cuando dos masas de agua con diferentes concentraciones de sal y a diferentes temperaturas entran en contacto [21].
 
-Últimamente, se ha prestado especial atención al caso de las reacciones bimoleculares de la forma A + B → C [22] [23] y a la disolución de CO₂ (g) 
+En muchos trabajos se ha prestado especial atención al caso de las reacciones bimoleculares de la forma A + B → C [22] [23] y a la disolución de CO₂ (g) 
 en soluciones acuosas (véase también [24] y sus referencias). En todos estos sistemas aparecen inestabilidades de tipo Rayleigh-Taylor (RT), Doble 
-Difusión (DD) y/o Convección Dinámica de Capas. El caso de las interfaces líquido-líquido ha merecido estudios detallados, tanto numéricos como 
-experimentales. Se ha demostrado que, generalmente, en sistemas a priori estables, el surgimiento y desarrollo de inestabilidades hidrodinámicas 
+Difusión (DD) y/o Convección Dinámica de Capas. Por otro lado, el caso de las interfaces líquido-líquido ha merecido estudios detallados, tanto numéricos 
+como experimentales. Se ha demostrado que, generalmente, en sistemas a priori estables, el surgimiento y desarrollo de inestabilidades hidrodinámicas 
 está regulada por la existencia de reacciones químicas [25]. En situaciones que podrían dar lugar a procesos tanto de RT como de DD, la 
-existencia de reacciones químicas provoca cambios importantes en el patrón de digitación [22]. La disolución de CO₂ también se ha analizado 
+existencia de reacciones químicas provoca cambios importantes en el patrón de digitación [22]. A su vez, la disolución de CO₂ también se ha analizado 
 ampliamente en el contexto de su secuestro geológico.
 
 Debido a la dificultad de realizar ensayos in situ para analizar y caracterizar los mecanismos que originan estas inestabilidades, un 
@@ -89,8 +89,8 @@ espacio delgado. La celda tiene un ancho Ly, una altura Lx y un espesor e, donde
 Para estudiar la variedad de procesos que podrían considerarse, se presenta aquí un ejemplo con una reacción bimolecular en una celda de Hele-Shaw. 
 De esta manera, se considera un flujo bidimensional estacionario, laminar, incompresible e isotérmico. Dado que el problema es bidimensional, 
 se puede expresar la velocidad de campo en términos de la función de corriente ψ (xyvψ=∂ y v y = ψx−∂).
-Para el caso de un sistema reactivo como A + B → C, tras algunos pasos matemáticos, el conjunto de ecuaciones dinámicas que describe el problema 
-puede escribirse en su forma adimensional como [24]:
+Particularmente, para el caso de un sistema reactivo como A + B → C, tras algunos pasos matemáticos, el conjunto de ecuaciones dinámicas que describe 
+el problema puede escribirse en su forma adimensional como [24]:
 
 AGREGAR ecuaciones
 
@@ -109,26 +109,26 @@ de Fourier (FFT) y esquemas de diferencias finitas semi-implícitas [26] [27].
 AGREGAR FIGURAS
 
 En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
-computacional, como se muestra en la Figura 2(A), y En los códigos pseudoespectrales, es necesario imponer condiciones de 
+computacional, como se muestra en la Figura 2(A), y en los códigos pseudoespectrales, es necesario imponer condiciones de 
 contorno periódicas, lo que requiere duplicar el dominio computacional, como se muestra en la Figura 2(A), y aumentar los 
-recursos de memoria. Por otro lado, en los esquemas de diferencias finitas semiimplícitos, los dominios físicos y numéricos 
+recursos de memoria. Por otro lado, en los esquemas de diferencias finitas semi-implícitos, los dominios físicos y numéricos 
 son los mismos, y las condiciones de contorno se imponen de forma más directa (véase la Figura 2(B)). A continuación, 
-utilizaremos el método semi-implícito y aplicaremos técnicas de optimización.
+se utilizará el método semi-implícito y se aplicarán técnicas de optimización.
 
 \subsection{Optimización}
 
 En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
 computacional, como se muestra en la Figura 2(A), y aumentar los recursos de memoria. En general, para aplicaciones 
 científicas específicas, los códigos numéricos se escriben para resolver un problema específico. Esto significa que 
-probablemente no haya lugar para la eficiencia ni la aceleración en el primer paso para lograr este objetivo. La computación 
-paralela es el camino a seguir. Sin embargo, antes de implementar un código paralelo, es fundamental asegurar una versión 
+probablemente no haya lugar para la eficiencia ni la aceleración en el primer paso para lograr este objetivo. En estos casos, 
+la paralelización es el camino a seguir. Sin embargo, antes de implementar un código paralelo, es fundamental asegurar una versión 
 serial óptima del mismo. Posteriormente, es necesario elegir la estrategia de paralelización adecuada.
 
 \subsection{Vectorización}
 
-En pseudoespectrales, para reducir el número de cálculos, en MATLAB es fácil optimizar mediante la vectorización del conjunto 
-de variables en el sistema de ecuaciones (1)-(5). Algunas ventajas de implementar esta estrategia son la programación concisa 
-y sencilla, y la reducción del tiempo de procesamiento.
+En esquemas pseudoespectrales, para reducir el número de cálculos, MATLAB permite fácilmente optimizar mediante la 
+vectorización del conjunto de variables el sistema de ecuaciones (1)-(5). Algunas ventajas de implementar esta estrategia 
+son la programación concisa y sencilla, y la reducción del tiempo de procesamiento.
 
 \subsection{Memoria compartida y distribuida}
 
@@ -137,27 +137,26 @@ directamente a cualquier ubicación de datos. En la memoria distribuida, se util
 de datos entre procesadores. El tiempo necesario para intercambiar datos entre procesadores favorece a los ordenadores con 
 memoria compartida, que se comunican más rápido que los ordenadores con memoria distribuida. Los paradigmas de CPU y GPU 
 combinan inteligentemente las mejores características de ambos para lograr aún mayores ganancias computacionales. Ambos se 
-consideran cada vez más como coprocesadores indispensables, en lugar de sustitutos mutuos. Aprovechamos los paralelismos en 
-la computación mediante el modelo de programación NVIDIA CUDA.
+consideran cada vez más como coprocesadores indispensables, en lugar de sustitutos mutuos. VER ESTA FRASE: Aprovechamos 
+los paralelismos en la computación mediante el modelo de programación NVIDIA CUDA.
 
 \subsection{Esquema ADI}
 
-Los códigos semi-implícitos son condicionalmente estables y su estabilidad es fácil de gestionar numéricamente. Utilizamos 
-el método de Dirección Alternada Implícita (ADI), que calcula los vecinos más cercanos en direcciones alternadas en un solo 
-paso intermedio (véase el esquema de plantilla en la Figura 3). Para más detalles, véase [27] y sus referencias. El uso de 
-este esquema presenta las siguientes ventajas: las condiciones de contorno son más realistas y permiten utilizar 
+Los códigos semi-implícitos son condicionalmente estables y su estabilidad es fácil de gestionar numéricamente. Aquí, se 
+utilizó el método de Dirección Alternada Implícita (ADI), que calcula los vecinos más cercanos en direcciones alternadas 
+en un solo paso intermedio (véase el esquema de plantilla en la Figura 3). Para más detalles, véase [27] y sus referencias. 
+El uso de este esquema presenta las siguientes ventajas: las condiciones de contorno son más realistas y permiten utilizar 
 aproximadamente el 90% del dominio de integración, como se muestra en la Figura 2(B).
 
 \subsection{Algoritmo}
 
-Implementamos nuestro modelo, ecuaciones (1)-(5), en un entorno MATLAB. Para el problema que enfrentamos, las condiciones 
-de contorno utilizadas son:
+Para este trabajo se implementó el modelo, ecuaciones (1)-(5), en un entorno MATLAB cuyas condiciones de contorno son:
 vn = 0 (sin condición de flujo).
-Y las condiciones de Wood sobre la vorticidad [28]:
+Y las condiciones de Wood para la vorticidad [28]:
 
 AGREGAR ecuaciones
 
-El algoritmo sigue el diagrama de flujo mostrado en la Figura 4. Los módulos presentados son:
+En este caso, el algoritmo sigue el diagrama de flujo mostrado en la Figura 4 que cuenta con los siguientes módulos:
 • Inicialización: Inicializa todas las variables y campos.
 • Entradas: Introducimos los valores de entrada del experimento numérico, que incluyen valores 
 de concentración, difusividades, tipos de reacciones, números de Rayleigh y velocidades iniciales.

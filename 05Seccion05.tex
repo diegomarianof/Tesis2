@@ -178,23 +178,23 @@ y se vuelve a comprobar la estabilidad.
 implementamos el esquema ADI y resolvemos el sistema tridiagonal que aparece en este tipo de resolución 
 [26].
 • Salidas: Finalmente, se guardan las salidas.
-En esencia, este diagrama de flujo es para la versión en serie, pero la versión en paralelo tiene la 
-misma esencia.
+En esencia, este diagrama de flujo es para la versión en serie, pero la versión en paralelo reproduce la 
+misma lógica.
 
 \section{Experimentos numéricos}
 
-En las secciones anteriores, expusimos las ideas principales para desarrollar dos versiones de un 
-código que simula la aparición de inestabilidades en ciertas situaciones físicas: una versión vectorizada 
-secuencialmente por CPU y una versión paralelizada por GPU-CUDA. A continuación, comprobaremos su eficacia 
-para reproducir los resultados experimentales. Por otro lado, veremos que los códigos son lo 
-suficientemente versátiles como para gestionar un número creciente de variables. Por otro lado, la versión 
+En las secciones anteriores, se expusieron las ideas principales para desarrollar dos versiones de un 
+código que simula el surgimiento de inestabilidades en ciertas situaciones físicas: una versión vectorizada 
+secuencialmente por CPU y una versión paralelizada por GPU-CUDA. A continuación, se comprueba su eficacia 
+para reproducir los resultados experimentales. Por otro lado, se verá que los códigos son lo 
+suficientemente versátiles como para gestionar un número creciente de variables y finalmente que la versión 
 GPU es más eficiente en el procesamiento de la información.
 
 \subsection{Caso A A}
 
-El primer ejemplo a estudiar es un experimento numérico que considera una sola especie. Esto corresponde 
-a la absorción de CO₂ gaseoso en un medio líquido (A → A), como es el caso del secuestro de CO₂. La Figura 
-5 muestra la comparación del mapa de concentración en la misma simulación de tiempo final para las 
+El primer ejemplo a estudiar corresponde a un experimento numérico que considera una sola especie. Esto  
+es equivalente a la absorción de CO₂ gaseoso en un medio líquido (A → A), como es el caso del secuestro de CO₂. 
+La Figura 5 muestra la comparación del mapa de concentración en la misma simulación de tiempo final para las 
 versiones de CPU y GPU, lo cual es consistente con los experimentos reales y numéricos realizados en [12] y 
 [13]. La similitud entre los resultados previos y actuales es notable. En la Figura 6, comparamos cada punto 
 de la cuadrícula para los resultados de ambas versiones del código, con las mismas y diferentes semillas 

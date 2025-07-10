@@ -175,7 +175,7 @@ condiciones de contorno. Posteriormente, inicia el bucle en el tiempo final dese
 • Velocidad: En cada paso, se calcula el campo de velocidad mediante iteración directa hacia adelante 
 y se vuelve a comprobar la estabilidad.
 • Módulo ADR (ADI): Calcula la evolución química de la difusión reactiva y la advección. Aquí, 
-implementamos el esquema ADI y resolvemos el sistema tridiagonal que aparece en este tipo de resolución 
+se implementa el esquema ADI y se resuelve el sistema tridiagonal que aparece en este tipo de resolución 
 [26].
 • Salidas: Finalmente, se guardan las salidas.
 En esencia, este diagrama de flujo es para la versión en serie, pero la versión en paralelo reproduce la 

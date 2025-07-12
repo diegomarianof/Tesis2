@@ -178,7 +178,7 @@ y se vuelve a comprobar la estabilidad.
 se implementa el esquema ADI y se resuelve el sistema tridiagonal que aparece en este tipo de resolución 
 [26].
 • Salidas: Finalmente, se guardan las salidas.
-En esencia, este diagrama de flujo es para la versión en serie, pero la versión en paralelo reproduce la 
+En esencia, aunque este diagrama de flujo representa la ejecución de la versión en serie, la versión en paralelo reproduce la 
 misma lógica.
 
 \section{Experimentos numéricos}
@@ -196,7 +196,7 @@ El primer ejemplo a estudiar corresponde a un experimento numérico que consider
 es equivalente a la absorción de CO₂ gaseoso en un medio líquido (A → A), como es el caso del secuestro de CO₂. 
 La Figura 5 muestra la comparación del mapa de concentración en la misma simulación de tiempo final para las 
 versiones de CPU y GPU, lo cual es consistente con los experimentos reales y numéricos realizados en [12] y 
-[13]. La similitud entre los resultados previos y actuales es notable. En la Figura 6, comparamos cada punto 
+[13]. La similitud entre los resultados previos y actuales es notable. En la Figura 6, se compara cada punto 
 de la cuadrícula para los resultados de ambas versiones del código, con las mismas y diferentes semillas 
 iniciales, para verificar la consistencia de las salidas del sistema. Para diferentes semillas iniciales, 
 las soluciones son cualitativamente idénticas en un rango del 10% con respecto a la concentración total. 
@@ -204,14 +204,14 @@ Con base en estos resultados, podemos concluir que ambos códigos reproducen cor
 
 \subsection{Benchmarking}
 
-También consideramos la aceleración de la versión de GPU en comparación con la de CPU. La Figura 7 
+También se consideró el factor de speed-up de la versión de GPU en comparación con la de CPU. La Figura 7 
 muestra que una GPU de muy baja resolución no es conveniente debido a que el tiempo necesario para la 
 inicialización de las variables es de aproximadamente 40 segundos. Para resoluciones más altas, la versión 
 optimizada es claramente más rápida que la de CPU.
 
 \section{A+B C}
 
-Aquí, aplicamos ambos códigos a una situación más compleja: una reacción bimolecular, es decir, dos especies 
+Aquí, se aplicaron ambos códigos a una situación más compleja: una reacción bimolecular, es decir, dos especies 
 A y B que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 
 un momento dado de las versiones de CPU (izquierda) y GPU (derecha). Ambos resultados numéricos son bastante 
 similares a los experimentos reales [29].

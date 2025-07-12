@@ -215,20 +215,20 @@ Aquí, se aplicaron ambos códigos a una situación más compleja: una reacción
 A y B que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 
 un momento dado de las versiones de CPU (izquierda) y GPU (derecha). Ambos resultados numéricos son bastante 
 similares a los experimentos reales [29].
-Para verificar la precisión entre versiones, calculamos, para las simulaciones correspondientes a la Figura 8, 
+Para verificar la precisión entre versiones se calcularon, para las simulaciones correspondientes a la Figura 8, 
 la diferencia para cada punto de la cuadrícula comparando las concentraciones A, B y C en ambas versiones. 
-En la Figura 9(A), mostramos que si utilizamos la misma semilla de ruido inicial para generar la evolución, 
-obtenemos el mismo resultado. En las Figuras 9(B)-(D), utilizamos diferentes semillas de ruido inicial en las 
+En la Figura 9(A), muestra que si se utiliza la misma semilla de ruido inicial para generar la evolución, 
+se obtiene el mismo resultado. En las Figuras 9(B)-(D), se utilizó diferentes semillas de ruido inicial en las 
 versiones de CPU y GPU. Como se observa en las figuras, la diferencia de concentración para cada caso es del 
 orden del 1% al 5% con respecto a los valores absolutos de concentración para cada especie reactiva. La 
 diferencia para la concentración C en esta escala no es apreciable.
 
 \subsection{Benchmarking}
 
-Para tener una idea del rendimiento comparativo de ambas versiones del código, realizamos varios experimentos 
+Para tener una idea del rendimiento comparativo de ambas versiones del código, se realizaron varios experimentos 
 con una cuadrícula de 50 × 50 a 900 × 900 puntos para el mismo tiempo final. Los resultados se muestran en la 
 Figura 10(A). Se observa claramente, a escala logarítmica, que la estrategia de GPU se ejecuta más de un orden 
-de magnitud más rápido que la de CPU. En la Figura 10(B), mostramos la relación de tiempo computacional entre 
+de magnitud más rápido que la de CPU. En la Figura 10(B), se muestra la relación de tiempo computacional entre 
 CPU y GPU. Como se observa, la versión de GPU es más rápida que la de CPU después de aproximadamente 40 000 
 puntos. Con 900 000 puntos, la relación de tiempo computacional es de aproximadamente 18.
 Ambas figuras muestran que la configuración e inicialización del código requieren tiempo adicional para la 
@@ -243,23 +243,23 @@ es obligatorio cuando los requisitos de resolución implican muchos puntos de ma
 Los códigos presentados aquí se pueden adaptar fácilmente a problemas con un número creciente de variables. 
 Por ejemplo, el análisis de una reacción bimolecular a veces se realiza utilizando indicadores de color para 
 visualizar cómo procede la reacción.
-Recientemente, se descubrió que los indicadores de color no son especies pasivas, pero juegan un papel en el 
+De hecho, se sabe que si bien los indicadores de color no son especies pasiva y juegan un papel en el 
 desarrollo de las inestabilidades. De esta manera, se debe aumentar el número de especies involucradas. Para 
-comparar el rendimiento de ambos códigos cuando el número de variables aumenta, estudiamos una reacción 
+comparar el rendimiento de ambos códigos cuando el número de variables aumenta, se estudió una reacción 
 bimolecular que incluye un indicador de color (A + B → C + D) [29]. Además, en este caso, los resultados de 
-las simulaciones numéricas utilizando versiones de CPU y GPU del código son como los experimentos reales. En 
-la Figura 11, presentamos el mapa de la densidad y la concentración total. Permítanos observar que 
-numéricamente, podemos estudiar cada especie por separado para comprender mejor los procesos subyacentes físicos.
+las simulaciones numéricas utilizando versiones de CPU y GPU del código son compatibles con los experimentos reales. 
+En la Figura 11, se presenta el mapa de la densidad y la concentración total. Nótese que 
+numéricamente, se puede estudiar cada especie por separado para comprender mejor los procesos físicos subyacentes .
 La Figura 12 muestra cómo cada reactivo y producto contribuye al comportamiento de todo el sistema.
 
 \subsection{Benchmarking}
 \section{Discusión}
 
-Presentamos un solucionador optimizado para problemas relacionados con la ecuación de reacción de 
-advección-difusión. Desarrollamos dos versiones utilizando un esquema semiimplícito. Los códigos se implementan 
-en MATLAB utilizando arquitecturas vectorizadas para CPU y GPU-CUDA. Con estas herramientas, podemos analizar el
+Aquí se presenta un solucionador optimizado para problemas relacionados con la ecuación de reacción de 
+advección-difusión. Se desarrollaron dos versiones utilizando un esquema semi-implícito. Los códigos se implementan 
+en MATLAB utilizando arquitecturas vectorizadas para CPU y GPU-CUDA. Con estas herramientas, se puede analizar el
  estudio de cómo resolver fenómenos de digitación utilizando modelos ADR. Para resumir las ideas principales 
- presentadas, podemos decir que:
+ presentadas, se puede decir que:
 1) El problema de digitación se resuelve explícitamente utilizando las versiones del código vectorizadas 
 secuencialmente y para GPU.
 2) Los resultados numéricos de los casos presentados concuerdan con los resultados experimentales y otros 

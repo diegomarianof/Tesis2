@@ -74,7 +74,7 @@ de viscosidad (Saffman-Taylor, un fluido menos viscoso desplazando a uno más vi
 concentración del mismo soluto en ambos fluidos y en la doble difusión [20]. Por ejemplo, el caso de la inestabilidad de Turner se encuentra en los 
 océanos cuando dos masas de agua con diferentes concentraciones de sal y a diferentes temperaturas entran en contacto [21].
 
-En muchos trabajos se ha prestado especial atención al caso de las reacciones bimoleculares de la forma A + B → C [22] [23] y a la disolución de \(CO_2\) (g) 
+En muchos trabajos se ha prestado especial atención al caso de las reacciones bimoleculares de la forma \( A+B \rightarrow C\) [22] [23] y a la disolución de \(CO_2\) (g) 
 en soluciones acuosas (véase también [24] y sus referencias). En todos estos sistemas aparecen inestabilidades de tipo Rayleigh-Taylor (RT), Doble 
 Difusión (DD) y/o Convección Dinámica de Capas. Por otro lado, el caso de las interfaces líquido-líquido ha merecido estudios detallados, tanto numéricos 
 como experimentales. Se ha demostrado que, generalmente, en sistemas a priori estables, el surgimiento y desarrollo de inestabilidades hidrodinámicas 
@@ -166,7 +166,7 @@ Los códigos semi-implícitos son condicionalmente estables y su estabilidad es 
 utilizó el método de Dirección Alternada Implícita (ADI), que calcula los vecinos más cercanos en direcciones alternadas 
 en un solo paso intermedio (véase el esquema de plantilla en la Figura 3). Para más detalles, véase [27] y sus referencias. 
 El uso de este esquema presenta las siguientes ventajas: las condiciones de contorno son más realistas y permiten utilizar 
-aproximadamente el 90% del dominio de integración, como se muestra en la Figura 2(B).
+aproximadamente el 90\% del dominio de integración, como se muestra en la Figura 2(B).
 
 \subsection{Algoritmo}
 
@@ -210,29 +210,29 @@ para reproducir los resultados experimentales. Por otro lado, se verá que los c
 suficientemente versátiles como para gestionar un número creciente de variables y finalmente que la versión 
 GPU es más eficiente en el procesamiento de la información.
 
-\subsection{Caso A A}
+\subsection{Caso \( A \rightarrow A\)}
 
 El primer ejemplo a estudiar corresponde a un experimento numérico que considera una sola especie. Esto  
-es equivalente a la absorción de \(CO_2\) gaseoso en un medio líquido (A → A), como es el caso del secuestro de \(CO_2\). 
+es equivalente a la absorción de \(CO_2\) gaseoso en un medio líquido (\( A \rightarrow A\)), como es el caso del secuestro de \(CO_2\). 
 La Figura 5 muestra la comparación del mapa de concentración en la misma simulación de tiempo final para las 
 versiones de CPU y GPU, lo cual es consistente con los experimentos reales y numéricos realizados en [12] y 
 [13]. La similitud entre los resultados previos y actuales es notable. En la Figura 6, se compara cada punto 
 de la cuadrícula para los resultados de ambas versiones del código, con las mismas y diferentes semillas 
 iniciales, para verificar la consistencia de las salidas del sistema. Para diferentes semillas iniciales, 
-las soluciones son cualitativamente idénticas en un rango del 10% con respecto a la concentración total. 
+las soluciones son cualitativamente idénticas en un rango del 10\% con respecto a la concentración total. 
 Con base en estos resultados, podemos concluir que ambos códigos reproducen correctamente los experimentos.
 
 \subsection{Benchmarking}
 
 También se consideró el factor de speed-up de la versión de GPU en comparación con la de CPU. La Figura 7 
 muestra que una GPU de muy baja resolución no es conveniente debido a que el tiempo necesario para la 
-inicialización de las variables es de aproximadamente 40 segundos. Para resoluciones más altas, la versión 
+inicialización de las variables es de aproximadamente 40 s. Para resoluciones más altas, la versión 
 optimizada es claramente más rápida que la de CPU.
 
 \section{A+B C}
 
 Aquí, se aplicaron ambos códigos a una situación más compleja: una reacción bimolecular, es decir, dos especies 
-A y B que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 
+\(A\) y \(B\) que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 
 un momento dado de las versiones de CPU (izquierda) y GPU (derecha). Ambos resultados numéricos son bastante 
 similares a los experimentos reales [29].
 Para verificar la precisión entre versiones se calcularon, para las simulaciones correspondientes a la Figura 8, 
@@ -240,7 +240,7 @@ la diferencia para cada punto de la cuadrícula comparando las concentraciones A
 En la Figura 9(A), muestra que si se utiliza la misma semilla de ruido inicial para generar la evolución, 
 se obtiene el mismo resultado. En las Figuras 9(B)-(D), se utilizó diferentes semillas de ruido inicial en las 
 versiones de CPU y GPU. Como se observa en las figuras, la diferencia de concentración para cada caso es del 
-orden del 1% al 5% con respecto a los valores absolutos de concentración para cada especie reactiva. La 
+orden del 1\% al 5\% con respecto a los valores absolutos de concentración para cada especie reactiva. La 
 diferencia para la concentración C en esta escala no es apreciable.
 
 \subsection{Benchmarking}
@@ -258,7 +258,7 @@ simulación aumenta considerablemente en la versión con CPU en comparación con
 significa que, para experimentos de baja resolución, no es estrictamente necesario usar paralelización, pero sí 
 es obligatorio cuando los requisitos de resolución implican muchos puntos de malla.
 
-\section{A+B C+D}
+\section{\( A+B \rightarrow C+D\)}
 
 Los códigos presentados aquí se pueden adaptar fácilmente a problemas con un número creciente de variables. 
 Por ejemplo, el análisis de una reacción bimolecular a veces se realiza utilizando indicadores de color para 
@@ -266,7 +266,7 @@ visualizar cómo procede la reacción.
 De hecho, se sabe que si bien los indicadores de color no son especies pasiva y juegan un papel en el 
 desarrollo de las inestabilidades. De esta manera, se debe aumentar el número de especies involucradas. Para 
 comparar el rendimiento de ambos códigos cuando el número de variables aumenta, se estudió una reacción 
-bimolecular que incluye un indicador de color (A + B → C + D) [29]. Además, en este caso, los resultados de 
+bimolecular que incluye un indicador de color (\( A+B \rightarrow C+D\)) [29]. Además, en este caso, los resultados de 
 las simulaciones numéricas utilizando versiones de CPU y GPU del código son compatibles con los experimentos reales. 
 En la Figura 11, se presenta el mapa de la densidad y la concentración total. Nótese que 
 numéricamente, se puede estudiar cada especie por separado para comprender mejor los procesos físicos subyacentes .

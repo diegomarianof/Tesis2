@@ -48,11 +48,11 @@
 \contentsline {subsection}{\numberline {6.3.4}Esquema ADI}{46}{subsection.6.3.4}%
 \contentsline {subsection}{\numberline {6.3.5}Algoritmo}{46}{subsection.6.3.5}%
 \contentsline {section}{\numberline {6.4}Experimentos numéricos}{47}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}Caso A A}{47}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.1}Caso \( A \rightarrow A\)}{47}{subsection.6.4.1}%
 \contentsline {subsection}{\numberline {6.4.2}Benchmarking}{48}{subsection.6.4.2}%
 \contentsline {section}{\numberline {6.5}A+B C}{48}{section.6.5}%
 \contentsline {subsection}{\numberline {6.5.1}Benchmarking}{48}{subsection.6.5.1}%
-\contentsline {section}{\numberline {6.6}A+B C+D}{49}{section.6.6}%
+\contentsline {section}{\numberline {6.6}\( A+B \rightarrow C+D\)}{49}{section.6.6}%
 \contentsline {subsection}{\numberline {6.6.1}Benchmarking}{49}{subsection.6.6.1}%
 \contentsline {section}{\numberline {6.7}Discusión}{49}{section.6.7}%
 \contentsline {chapter}{\numberline {7}Flujo}{51}{chapter.7}%

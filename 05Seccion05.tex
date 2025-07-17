@@ -84,19 +84,39 @@ ampliamente en el contexto de su secuestro geológico.
 
 Debido a la dificultad de realizar ensayos in situ para analizar y caracterizar los mecanismos que originan estas inestabilidades, un 
 conjunto experimental típico de laboratorio es una celda de Hele-Shaw, como se muestra en la Figura 1, que consta de dos placas separadas por un 
-espacio delgado. La celda tiene un ancho Ly, una altura Lx y un espesor e, donde e MUCHO MENOR QUE Ly, Lx (véanse más detalles en [23]).
+espacio delgado. La celda tiene un ancho \(L_y\), una altura \(L_x\) y un espesor \(e\), con \(e \ll L_y\), \(L_x\) (véanse más detalles en [23]).
 
 Para estudiar la variedad de procesos que podrían considerarse, se presenta aquí un ejemplo con una reacción bimolecular en una celda de Hele-Shaw. 
 De esta manera, se considera un flujo bidimensional estacionario, laminar, incompresible e isotérmico. Dado que el problema es bidimensional, 
-se puede expresar la velocidad de campo en términos de la función de corriente ψ (xyvψ=∂ y v y = ψx−∂).
-Particularmente, para el caso de un sistema reactivo como A + B → C, tras algunos pasos matemáticos, el conjunto de ecuaciones dinámicas que describe 
+se puede expresar la velocidad de campo en términos de la función de corriente  
+\(\psi \hspace{0.5cm} (u_{x} = \partial_{y} \psi ,\hspace{0.5cm}  u_{y} = -\partial_{x} \psi\)).
+Particularmente, para el caso de un sistema reactivo como \( A+B \rightarrow C\), tras algunos pasos matemáticos, el conjunto de ecuaciones dinámicas que describe 
 el problema puede escribirse en su forma adimensional como [24]:
 
 AGREGAR ecuaciones
 
-Las primeras tres ecuaciones corresponden a las ecuaciones de transporte para dos reactivos (a y b) y el producto (c), la cuarta describe el 
-movimiento del fluido (ecuación de Brinkmann), en términos del rizo adimensional de la velocidad 2 ω=∇×V=∇ψ [24] y la última es la densidad (Γ) 
-del fluido. v es la velocidad y δ es el coeficiente de dispersión, mientras que R es el número de Rayleigh correspondiente asociado con flujos 
+\begin{equation}
+%\label{eqn:modelo optimizacion}
+\begin{aligned}
+\partial_t a + (u \cdot \nabla)a &= \delta_a \nabla^2 a - ab \\
+\partial_t b + (u \cdot \nabla)b &= \delta_b \nabla^2 b - ab \\
+\partial_t c + (u \cdot \nabla)c &= \delta_c \nabla^2 c + ab
+\end{aligned}
+\end{equation}
+\begin{equation}
+%\label{eqn:velocidades}
+\omega-\nabla^2 \omega=-\partial_y \Gamma(a,b,c)
+\end{equation}
+\begin{equation}
+%\label{eqn:concentración}
+\Gamma(a,b,c)=R_a a+R_b b+R_c c
+\end{equation}
+
+
+
+Las primeras tres ecuaciones corresponden a las ecuaciones de transporte para dos reactivos (\(a\) y \(b\)) y el producto (\(c\)), la cuarta describe el 
+movimiento del fluido (ecuación de Brinkmann), en términos del rotor adimensional de la velocidad \(\omega=\nabla \times u=\nabla^2 \psi\) [24] y la última es la densidad (\(\Gamma\)) 
+del fluido. \(u\) es la velocidad y \(\delta\) es el coeficiente de dispersión, mientras que \(R\) es el número de Rayleigh correspondiente asociado con flujos 
 impulsados ​​por flotabilidad.
 
 

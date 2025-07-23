@@ -98,9 +98,9 @@ AGREGAR ecuaciones
 \begin{equation}
 %\label{eqn:modelo optimizacion}
 \begin{aligned}
-\partial_t a + (u \cdot \nabla)a &= \delta_a \nabla^2 a - ab \\
-\partial_t b + (u \cdot \nabla)b &= \delta_b \nabla^2 b - ab \\
-\partial_t c + (u \cdot \nabla)c &= \delta_c \nabla^2 c + ab
+\partial_t a + (\mathbf{u} \cdot \nabla)a &= \delta_a \nabla^2 a - ab \\
+\partial_t b + (\mathbf{u} \cdot \nabla)b &= \delta_b \nabla^2 b - ab \\
+\partial_t c + (\mathbf{u} \cdot \nabla)c &= \delta_c \nabla^2 c + ab
 \end{aligned}
 \end{equation}
 \begin{equation}
@@ -254,7 +254,7 @@ muestra que una GPU de muy baja resolución no es conveniente debido a que el ti
 inicialización de las variables es de aproximadamente 40 s. Para resoluciones más altas, la versión 
 optimizada es claramente más rápida que la de CPU.
 
-\section{A+B C}
+\section{A+B \rightarrow C}
 
 Aquí, se aplicaron ambos códigos a una situación más compleja: una reacción bimolecular, es decir, dos especies 
 \(A\) y \(B\) que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 

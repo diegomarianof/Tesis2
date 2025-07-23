@@ -50,7 +50,7 @@
 \contentsline {section}{\numberline {6.4}Experimentos numéricos}{47}{section.6.4}%
 \contentsline {subsection}{\numberline {6.4.1}Caso \( A \rightarrow A\)}{48}{subsection.6.4.1}%
 \contentsline {subsection}{\numberline {6.4.2}Benchmarking}{48}{subsection.6.4.2}%
-\contentsline {section}{\numberline {6.5}A+B C}{48}{section.6.5}%
+\contentsline {section}{\numberline {6.5}A+B \rightarrow C}{48}{section.6.5}%
 \contentsline {subsection}{\numberline {6.5.1}Benchmarking}{49}{subsection.6.5.1}%
 \contentsline {section}{\numberline {6.6}\( A+B \rightarrow C+D\)}{49}{section.6.6}%
 \contentsline {subsection}{\numberline {6.6.1}Benchmarking}{50}{subsection.6.6.1}%

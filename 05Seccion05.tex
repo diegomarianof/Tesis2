@@ -174,7 +174,23 @@ Para este trabajo se implementó el modelo, ecuaciones (1)-(5), en un entorno MA
 \(\mathbf{u}\cdot \mathbf{\check{n}}=0\) (sin condición de flujo).
 Y las condiciones de Wood para la vorticidad [28]:
 
-AGREGAR ecuaciones
+\begin{equation}
+%\label{eqn:velocidades}
+\omega \Big|_x=\frac{-3\psi\Big|_{x+\Delta x}}{(\Delta x)^2}-\frac{1}{2}\omega\Big|_{x+\Delta x}  \text{en} \;  x=0
+\end{equation}
+\begin{equation}
+%\label{eqn:velocidades}
+\omega \Big|_x=\frac{-3\psi\Big|_{x-\Delta x}}{(\Delta x)^2}-\frac{1}{2}\omega\Big|_{L_x-\Delta x} \text{en} \; x=L_x
+\end{equation}
+\begin{equation}
+%\label{eqn:velocidades}
+\omega \Big|_y=\frac{-3\psi\Big|_{y+\Delta y}}{(\Delta y)^2}-\frac{1}{2}\omega\Big|_{y+\Delta y} \text{en} \; y=0
+\end{equation}
+\begin{equation}
+%\label{eqn:velocidades}
+\omega \Big|_y=\frac{-3\psi\Big|_{L_y-\Delta y}}{(\Delta y)^2}-\frac{1}{2}\omega\Big|_{L_y-\Delta y} \text{en} \; y=L_y
+\end{equation}
+
 
 En este caso, el algoritmo sigue el diagrama de flujo mostrado en la Figura 4 que cuenta con los siguientes módulos:
 • Inicialización: Inicializa todas las variables y campos.
@@ -184,6 +200,15 @@ de concentración, difusividades, tipos de reacciones, números de Rayleigh y ve
 que la velocidad de la información numérica sea menor que la velocidad de la información física.
 
 AGREGAR ecuaciones
+\begin{equation}
+%\label{eqn:velocidades}
+\left (\frac{u_x\: \Delta t}{\Delta x}\right)^2<2\frac{\delta_i\Delta t}{\Delta x^2}<1
+\end{equation}
+\begin{equation}
+%\label{eqn:velocidades}
+\left (\frac{u_y\: \Delta t}{\Delta y}\right)^2<2\frac{\delta_i\Delta t}{\Delta y^2}<1
+\end{equation}
+
 
 • Sentencia if de la base de datos: el punto clave del algoritmo es determinar si se trata de un 
 problema de Darcy-Brinkman.

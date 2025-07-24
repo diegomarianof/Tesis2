@@ -135,6 +135,21 @@ recursos de memoria. Por otro lado, en los esquemas de diferencias finitas semi-
 son los mismos, y las condiciones de contorno se imponen de forma más directa (véase la Figura 2(B)). A continuación, 
 se utilizará el método semi-implícito y se aplicarán técnicas de optimización.
 
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.6\textwidth]{00Figuras/Pseudo VS DifF.png}
+
+\caption{\label{fig:Comparación_esquemas} Modelado de dos especies en celda de Hele-Shaw en presencia de gravedad.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{a) Configuración incial para esquema FFT el cual necesita condiciones de borde periódicas (c.b.p). b) Configuración
+para esquema ADI con condiciones arbitrarias de borde (c.a.b). }
+\end{minipage}
+\end{figure}
+
 \subsection{Optimización}
 
 En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
@@ -168,6 +183,21 @@ en un solo paso intermedio (véase el esquema de plantilla en la Figura 3). Para
 El uso de este esquema presenta las siguientes ventajas: las condiciones de contorno son más realistas y permiten utilizar 
 aproximadamente el 90\% del dominio de integración, como se muestra en la Figura 2(B).
 
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.6\textwidth]{00Figuras/Esquema ADI.png}
+
+\caption{\label{fig:ADI} Esquema ADI.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{Esquema ADI en tres medios pasos \(t_n\): se muestra cómo se usan los nodos \(i-1, i , i+1 \:\: \text{y}\:\: j-1, j, j+1\)
+para avanzar la solución alternando direcciones, lo cual mejora la estabilidad y eficiencia.}
+\end{minipage}
+\end{figure}
+
 \subsection{Algoritmo}
 
 Para este trabajo se implementó el modelo, ecuaciones (1)-(5), en un entorno MATLAB cuyas condiciones de contorno son:
@@ -199,7 +229,6 @@ de concentración, difusividades, tipos de reacciones, números de Rayleigh y ve
 • Comprobación de la condición de estabilidad: en cada iteración, es necesario un paso para garantizar 
 que la velocidad de la información numérica sea menor que la velocidad de la información física.
 
-AGREGAR ecuaciones
 \begin{equation}
 %\label{eqn:velocidades}
 \left (\frac{u_x\: \Delta t}{\Delta x}\right)^2<2\frac{\delta_i\Delta t}{\Delta x^2}<1
@@ -254,7 +283,7 @@ muestra que una GPU de muy baja resolución no es conveniente debido a que el ti
 inicialización de las variables es de aproximadamente 40 s. Para resoluciones más altas, la versión 
 optimizada es claramente más rápida que la de CPU.
 
-\section{A+B \rightarrow C}
+\section{\(A+B \rightarrow C\)}
 
 Aquí, se aplicaron ambos códigos a una situación más compleja: una reacción bimolecular, es decir, dos especies 
 \(A\) y \(B\) que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 

@@ -434,6 +434,14 @@ INPUT /workspaces/Tesis/00Figuras/zoom_rol_frontera.png
 OUTPUT /workspaces/Tesis/05Seccion05.aux
 INPUT /workspaces/Tesis/05Seccion05.tex
 INPUT /workspaces/Tesis/05Seccion05.tex
+INPUT /workspaces/Tesis/00Figuras/Pseudo VS DifF.png
+INPUT /workspaces/Tesis/00Figuras/Pseudo VS DifF.png
+INPUT /workspaces/Tesis/00Figuras/Pseudo VS DifF.png
+INPUT /workspaces/Tesis/00Figuras/Esquema ADI.png
+INPUT /workspaces/Tesis/00Figuras/Esquema ADI.png
+INPUT /workspaces/Tesis/00Figuras/Esquema ADI.png
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecti0800.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecti0600.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr17.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm

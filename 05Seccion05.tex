@@ -255,6 +255,22 @@ se implementa el esquema ADI y se resuelve el sistema tridiagonal que aparece en
 En esencia, aunque este diagrama de flujo representa la ejecución de la versión en serie, la versión en paralelo reproduce la 
 misma lógica.
 
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.9\textwidth]{00Figuras/Diagrama_flujo.png}
+
+\caption{\label{fig:Diag-flujo} Diagrama de flujo para resolver el sistema Advectivo-Difusivo-Reactivo (ADR).}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{Representación de funcionamiento programa.}
+\end{minipage}
+\end{figure}
+
+
+
 \section{Experimentos numéricos}
 
 En las secciones anteriores, se expusieron las ideas principales para desarrollar dos versiones de un 

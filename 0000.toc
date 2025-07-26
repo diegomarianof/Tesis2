@@ -47,14 +47,14 @@
 \contentsline {subsection}{\numberline {6.3.3}Memoria compartida y distribuida}{46}{subsection.6.3.3}%
 \contentsline {subsection}{\numberline {6.3.4}Esquema ADI}{46}{subsection.6.3.4}%
 \contentsline {subsection}{\numberline {6.3.5}Algoritmo}{47}{subsection.6.3.5}%
-\contentsline {section}{\numberline {6.4}Experimentos numéricos}{48}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}Caso \( A \rightarrow A\)}{48}{subsection.6.4.1}%
+\contentsline {section}{\numberline {6.4}Experimentos numéricos}{49}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Caso \( A \rightarrow A\)}{49}{subsection.6.4.1}%
 \contentsline {subsection}{\numberline {6.4.2}Benchmarking}{49}{subsection.6.4.2}%
 \contentsline {section}{\numberline {6.5}\(A+B \rightarrow C\)}{49}{section.6.5}%
-\contentsline {subsection}{\numberline {6.5.1}Benchmarking}{49}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.1}Benchmarking}{50}{subsection.6.5.1}%
 \contentsline {section}{\numberline {6.6}\( A+B \rightarrow C+D\)}{50}{section.6.6}%
-\contentsline {subsection}{\numberline {6.6.1}Benchmarking}{50}{subsection.6.6.1}%
-\contentsline {section}{\numberline {6.7}Discusión}{50}{section.6.7}%
+\contentsline {subsection}{\numberline {6.6.1}Benchmarking}{51}{subsection.6.6.1}%
+\contentsline {section}{\numberline {6.7}Discusión}{51}{section.6.7}%
 \contentsline {chapter}{\numberline {7}Flujo}{53}{chapter.7}%
 \contentsline {section}{\numberline {7.1}Definición}{53}{section.7.1}%
 \contentsline {subsection}{\numberline {7.1.1}Medición numérica}{53}{subsection.7.1.1}%

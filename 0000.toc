@@ -49,19 +49,19 @@
 \contentsline {subsection}{\numberline {6.3.5}Algoritmo}{47}{subsection.6.3.5}%
 \contentsline {section}{\numberline {6.4}Experimentos numéricos}{49}{section.6.4}%
 \contentsline {subsection}{\numberline {6.4.1}Caso \( A \rightarrow A\)}{49}{subsection.6.4.1}%
-\contentsline {subsection}{\numberline {6.4.2}Benchmarking}{49}{subsection.6.4.2}%
-\contentsline {section}{\numberline {6.5}\(A+B \rightarrow C\)}{49}{section.6.5}%
-\contentsline {subsection}{\numberline {6.5.1}Benchmarking}{50}{subsection.6.5.1}%
-\contentsline {section}{\numberline {6.6}\( A+B \rightarrow C+D\)}{50}{section.6.6}%
-\contentsline {subsection}{\numberline {6.6.1}Benchmarking}{51}{subsection.6.6.1}%
-\contentsline {section}{\numberline {6.7}Discusión}{51}{section.6.7}%
-\contentsline {chapter}{\numberline {7}Flujo}{53}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Definición}{53}{section.7.1}%
-\contentsline {subsection}{\numberline {7.1.1}Medición numérica}{53}{subsection.7.1.1}%
-\contentsline {section}{\numberline {7.2}Limitaciones experimentales}{53}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Estrategia}{53}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Análisis y comparaciones}{53}{section.7.4}%
-\contentsline {chapter}{\numberline {8}Recomendaciones}{55}{chapter.8}%
-\contentsline {chapter}{\numberline {9}Conclusiones}{57}{chapter.9}%
-\contentsline {chapter}{\numberline {A}Apéndice 1}{59}{appendix.Alph1}%
-\contentsline {chapter}{Referencias Bibliográficas}{60}{appendix.Alph1}%
+\contentsline {subsection}{\numberline {6.4.2}Benchmarking}{50}{subsection.6.4.2}%
+\contentsline {section}{\numberline {6.5}\(A+B \rightarrow C\)}{50}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Benchmarking}{51}{subsection.6.5.1}%
+\contentsline {section}{\numberline {6.6}\( A+B \rightarrow C+D\)}{51}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Benchmarking}{52}{subsection.6.6.1}%
+\contentsline {section}{\numberline {6.7}Discusión}{52}{section.6.7}%
+\contentsline {chapter}{\numberline {7}Flujo}{55}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Definición}{55}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Medición numérica}{55}{subsection.7.1.1}%
+\contentsline {section}{\numberline {7.2}Limitaciones experimentales}{55}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Estrategia}{55}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Análisis y comparaciones}{55}{section.7.4}%
+\contentsline {chapter}{\numberline {8}Recomendaciones}{57}{chapter.8}%
+\contentsline {chapter}{\numberline {9}Conclusiones}{59}{chapter.9}%
+\contentsline {chapter}{\numberline {A}Apéndice 1}{61}{appendix.Alph1}%
+\contentsline {chapter}{Referencias Bibliográficas}{62}{appendix.Alph1}%

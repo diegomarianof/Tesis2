@@ -292,6 +292,39 @@ iniciales, para verificar la consistencia de las salidas del sistema. Para difer
 las soluciones son cualitativamente idénticas en un rango del 10\% con respecto a la concentración total. 
 Con base en estos resultados, podemos concluir que ambos códigos reproducen correctamente los experimentos.
 
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.9\textwidth]{00Figuras/A_A.png}
+
+\caption{\label{fig:Disolución_A} Disolución de A ejecutadas en CPU y GPU.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{
+Mapa de concentración de un sistema \(A (gaseoso) \rightarrow A(acuoso)\) en \(t = 150 (u.a)\), resolución espacial 128 × 256, \(\Delta x = 0,5 , \Delta y = 0,5 , \Delta t = 0,75\).
+Izquierda: versión de CPU. Derecha: versión de GPU.}
+\end{minipage}
+\end{figure}
+
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.9\textwidth]{00Figuras/comparacioni_ruido_inicial.png}
+
+\caption{\label{fig:Comp_ruido_inicial} Comparación de concentraciones para CPU y GPU con igual y diferente ruido inicial.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{Izquierda: Semilla de CPU = 500, semilla de GPU = 500. Derecha: Semilla de CPU = 500, semilla de GPU = 400. 
+Escala horizontal desde los puntos de la cuadrícula 0 hasta 32767. La escala vertical representa la diferencia absoluta 
+en el valor de concentración entre simulaciones.}
+\end{minipage}
+\end{figure}
+
 \subsection{Benchmarking}
 
 También se consideró el factor de speed-up de la versión de GPU en comparación con la de CPU. La Figura 7 
@@ -305,6 +338,39 @@ Aquí, se aplicaron ambos códigos a una situación más compleja: una reacción
 \(A\) y \(B\) que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 
 un momento dado de las versiones de CPU (izquierda) y GPU (derecha). Ambos resultados numéricos son bastante 
 similares a los experimentos reales [29].
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.95\textwidth]{00Figuras/Cocientes_CPU_GPU.png}
+
+\caption{\label{fig:CPU_GPU} Speed up entre versiones CPU y GPU.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{Izquierda: (a) Tiempo de comparación entre las versiones de GPU y CPU en función del número de puntos de la cuadrícula; 
+(b) Cociente de tiempo relativo entre las versiones de GPU y CPU.}
+\end{minipage}
+\end{figure}
+
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.95\textwidth]{00Figuras/ABC.png}
+
+\caption{\label{fig:A+B_C} CPU GPU.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{Concentraciones A, B y C para \(t = 75 (u.a.)\), \(\Delta t = 0,5\) y resolución 128 × 256. 
+Versión de CPU (izquierda) y versión de GPU (derecha) utilizando la misma semilla de ruido.}
+\end{minipage}
+\end{figure}
+
+
 Para verificar la precisión entre versiones se calcularon, para las simulaciones correspondientes a la Figura 8, 
 la diferencia para cada punto de la cuadrícula comparando las concentraciones A, B y C en ambas versiones. 
 En la Figura 9(A), muestra que si se utiliza la misma semilla de ruido inicial para generar la evolución, 
@@ -321,6 +387,21 @@ Figura 10(A). Se observa claramente, a escala logarítmica, que la estrategia de
 de magnitud más rápido que la de CPU. En la Figura 10(B), se muestra la relación de tiempo computacional entre 
 CPU y GPU. Como se observa, la versión de GPU es más rápida que la de CPU después de aproximadamente 40 000 
 puntos. Con 900 000 puntos, la relación de tiempo computacional es de aproximadamente 18.
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.95\textwidth]{00Figuras/dif_conc_ABC1.png}
+
+\caption{\label{fig:diferencia entre concentraciones ABC} CPU GPU.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{Agregar texto.}
+\end{minipage}
+\end{figure}
+
 Ambas figuras muestran que la configuración e inicialización del código requieren tiempo adicional para la 
 versión de GPU. Este tiempo es relevante para cuadrículas más pequeñas, pero para dominios numéricos del orden 
 de 100 × 100 puntos, el coste computacional es similar. Por lo tanto, para mallas más grandes, el tiempo de 

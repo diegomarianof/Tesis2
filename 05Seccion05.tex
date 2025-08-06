@@ -402,6 +402,21 @@ puntos. Con 900 000 puntos, la relación de tiempo computacional es de aproxima
 \end{minipage}
 \end{figure}
 
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.95\textwidth]{00Figuras/Cocientes-CPU_GPU_2.png}
+
+\caption{\label{fig:CPU_GPU2} CPU GPU.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{Agregar texto.}
+\end{minipage}
+\end{figure}
+
 Ambas figuras muestran que la configuración e inicialización del código requieren tiempo adicional para la 
 versión de GPU. Este tiempo es relevante para cuadrículas más pequeñas, pero para dominios numéricos del orden 
 de 100 × 100 puntos, el coste computacional es similar. Por lo tanto, para mallas más grandes, el tiempo de 

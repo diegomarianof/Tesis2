@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2025.4.7)  14 AUG 2025 13:42
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2025.4.7)  18 AUG 2025 15:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -812,7 +812,7 @@ Package: fontenc 2020/02/11 v2.0o Standard LaTeX package
 LaTeX Warning: Unused global option(s):
     [A4paper].
 
-No file 0000.aux.
+(/workspaces/Tesis/0000.aux)
 \openout1 = `0000.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 223.
@@ -847,7 +847,7 @@ LaTeX Info: Redefining \showhyphens on input line 223.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+ (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 ) (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -1632,155 +1632,160 @@ Package pdftex.def Info: 00Figuras/Esquema ADI.png  used on input line 189.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+<00Figuras/Diagrama_flujo.png, id=434, 711.969pt x 422.013pt>
+File: 00Figuras/Diagrama_flujo.png Graphic file (type png)
+<use 00Figuras/Diagrama_flujo.png>
+Package pdftex.def Info: 00Figuras/Diagrama_flujo.png  used on input line 205.
+(pdftex.def)             Requested size: 420.29715pt x 249.1336pt.
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
 
 Underfull \vbox (badness 6236) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 206.
-LaTeX Info: Redefining \% on input line 206.
-LaTeX Info: Redefining \. on input line 206.
-LaTeX Info: Redefining \% on input line 206.
+LaTeX Info: Redefining \. on input line 220.
+LaTeX Info: Redefining \% on input line 220.
+LaTeX Info: Redefining \. on input line 220.
+LaTeX Info: Redefining \% on input line 220.
  [46]
-LaTeX Info: Redefining \. on input line 235.
-LaTeX Info: Redefining \% on input line 235.
-LaTeX Info: Redefining \. on input line 235.
-LaTeX Info: Redefining \% on input line 235.
+LaTeX Info: Redefining \. on input line 251.
+LaTeX Info: Redefining \% on input line 251.
+LaTeX Info: Redefining \. on input line 251.
+LaTeX Info: Redefining \% on input line 251.
  [47 </workspaces/Tesis/00Figuras/Esquema ADI.png>]
-<00Figuras/Diagrama_flujo.png, id=454, 711.969pt x 422.013pt>
-File: 00Figuras/Diagrama_flujo.png Graphic file (type png)
-<use 00Figuras/Diagrama_flujo.png>
-Package pdftex.def Info: 00Figuras/Diagrama_flujo.png  used on input line 261.
-(pdftex.def)             Requested size: 420.29715pt x 249.1336pt.
-
-Underfull \vbox (badness 3148) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 282.
-LaTeX Info: Redefining \% on input line 282.
-LaTeX Info: Redefining \. on input line 282.
-LaTeX Info: Redefining \% on input line 282.
+LaTeX Info: Redefining \. on input line 271.
+LaTeX Info: Redefining \% on input line 271.
+LaTeX Info: Redefining \. on input line 271.
+LaTeX Info: Redefining \% on input line 271.
  [48 </workspaces/Tesis/00Figuras/Diagrama_flujo.png>]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `math shift' on input line 283.
+(hyperref)                removing `math shift' on input line 287.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\rightarrow' on input line 283.
+(hyperref)                removing `\rightarrow' on input line 287.
 
-<00Figuras/A_A.png, id=465, 947.832pt x 398.361pt>
+<00Figuras/A_A.png, id=463, 947.832pt x 398.361pt>
 File: 00Figuras/A_A.png Graphic file (type png)
 <use 00Figuras/A_A.png>
-Package pdftex.def Info: 00Figuras/A_A.png  used on input line 298.
+Package pdftex.def Info: 00Figuras/A_A.png  used on input line 302.
 (pdftex.def)             Requested size: 420.29715pt x 176.64703pt.
-<00Figuras/comparacioni_ruido_inicial.png, id=466, 918.048pt x 372.738pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<00Figuras/comparacioni_ruido_inicial.png, id=464, 918.048pt x 372.738pt>
 File: 00Figuras/comparacioni_ruido_inicial.png Graphic file (type png)
 <use 00Figuras/comparacioni_ruido_inicial.png>
-Package pdftex.def Info: 00Figuras/comparacioni_ruido_inicial.png  used on input line 315.
+Package pdftex.def Info: 00Figuras/comparacioni_ruido_inicial.png  used on input line 319.
 (pdftex.def)             Requested size: 420.29715pt x 170.64255pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-LaTeX Info: Redefining \. on input line 334.
-LaTeX Info: Redefining \% on input line 334.
-LaTeX Info: Redefining \. on input line 334.
-LaTeX Info: Redefining \% on input line 334.
-[49 </workspaces/Tesis/00Figuras/A_A.png>]
+LaTeX Info: Redefining \. on input line 338.
+LaTeX Info: Redefining \% on input line 338.
+LaTeX Info: Redefining \. on input line 338.
+LaTeX Info: Redefining \% on input line 338.
+[49]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `math shift' on input line 335.
+(hyperref)                removing `math shift' on input line 339.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\rightarrow' on input line 335.
+(hyperref)                removing `\rightarrow' on input line 339.
 
-<00Figuras/Cocientes_CPU_GPU.png, id=476, 948.051pt x 332.661pt>
+<00Figuras/Cocientes_CPU_GPU.png, id=472, 948.051pt x 332.661pt>
 File: 00Figuras/Cocientes_CPU_GPU.png Graphic file (type png)
 <use 00Figuras/Cocientes_CPU_GPU.png>
-Package pdftex.def Info: 00Figuras/Cocientes_CPU_GPU.png  used on input line 345.
+Package pdftex.def Info: 00Figuras/Cocientes_CPU_GPU.png  used on input line 349.
 (pdftex.def)             Requested size: 443.64857pt x 155.6705pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<00Figuras/ABC.png, id=477, 677.586pt x 413.472pt>
+<00Figuras/ABC.png, id=473, 677.586pt x 413.472pt>
 File: 00Figuras/ABC.png Graphic file (type png)
 <use 00Figuras/ABC.png>
-Package pdftex.def Info: 00Figuras/ABC.png  used on input line 361.
+Package pdftex.def Info: 00Figuras/ABC.png  used on input line 365.
 (pdftex.def)             Requested size: 443.64857pt x 270.72835pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-LaTeX Info: Redefining \. on input line 390.
-LaTeX Info: Redefining \% on input line 390.
-LaTeX Info: Redefining \. on input line 390.
-LaTeX Info: Redefining \% on input line 390.
-[50 </workspaces/Tesis/00Figuras/comparacioni_ruido_inicial.png>]
-<00Figuras/dif_conc_ABC1.png, id=487, 921.114pt x 636.852pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 394.
+LaTeX Info: Redefining \% on input line 394.
+LaTeX Info: Redefining \. on input line 394.
+LaTeX Info: Redefining \% on input line 394.
+ [50 </workspaces/Tesis/00Figuras/A_A.png>]
+<00Figuras/dif_conc_ABC1.png, id=484, 921.114pt x 636.852pt>
 File: 00Figuras/dif_conc_ABC1.png Graphic file (type png)
 <use 00Figuras/dif_conc_ABC1.png>
-Package pdftex.def Info: 00Figuras/dif_conc_ABC1.png  used on input line 394.
+Package pdftex.def Info: 00Figuras/dif_conc_ABC1.png  used on input line 398.
 (pdftex.def)             Requested size: 443.64857pt x 306.73499pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<00Figuras/Cocientes-CPU_GPU_2.png, id=488, 951.336pt x 321.054pt>
+<00Figuras/Cocientes-CPU_GPU_2.png, id=485, 951.336pt x 321.054pt>
 File: 00Figuras/Cocientes-CPU_GPU_2.png Graphic file (type png)
 <use 00Figuras/Cocientes-CPU_GPU_2.png>
-Package pdftex.def Info: 00Figuras/Cocientes-CPU_GPU_2.png  used on input line 409.
+Package pdftex.def Info: 00Figuras/Cocientes-CPU_GPU_2.png  used on input line 413.
 (pdftex.def)             Requested size: 443.64857pt x 149.71967pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `math shift' on input line 427.
+(hyperref)                removing `math shift' on input line 431.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\rightarrow' on input line 427.
+(hyperref)                removing `\rightarrow' on input line 431.
 
-LaTeX Info: Redefining \. on input line 440.
-LaTeX Info: Redefining \% on input line 440.
-LaTeX Info: Redefining \. on input line 440.
-LaTeX Info: Redefining \% on input line 440.
-[51 </workspaces/Tesis/00Figuras/Cocientes_CPU_GPU.png>]
-<00Figuras/densidad_concentracion.png, id=496, 941.043pt x 490.341pt>
+LaTeX Info: Redefining \. on input line 444.
+LaTeX Info: Redefining \% on input line 444.
+LaTeX Info: Redefining \. on input line 444.
+LaTeX Info: Redefining \% on input line 444.
+[51 </workspaces/Tesis/00Figuras/comparacioni_ruido_inicial.png>]
+<00Figuras/densidad_concentracion.png, id=494, 941.043pt x 490.341pt>
 File: 00Figuras/densidad_concentracion.png Graphic file (type png)
 <use 00Figuras/densidad_concentracion.png>
-Package pdftex.def Info: 00Figuras/densidad_concentracion.png  used on input line 444.
+Package pdftex.def Info: 00Figuras/densidad_concentracion.png  used on input line 448.
 (pdftex.def)             Requested size: 443.64857pt x 231.1636pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<00Figuras/ABCD.png, id=497, 957.906pt x 423.984pt>
+<00Figuras/ABCD.png, id=495, 957.906pt x 423.984pt>
 File: 00Figuras/ABCD.png Graphic file (type png)
 <use 00Figuras/ABCD.png>
-Package pdftex.def Info: 00Figuras/ABCD.png  used on input line 458.
+Package pdftex.def Info: 00Figuras/ABCD.png  used on input line 462.
 (pdftex.def)             Requested size: 443.64857pt x 196.3677pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-)
+LaTeX Info: Redefining \. on input line 487.
+LaTeX Info: Redefining \% on input line 487.
+LaTeX Info: Redefining \. on input line 487.
+LaTeX Info: Redefining \% on input line 487.
+[52 </workspaces/Tesis/00Figuras/Cocientes_CPU_GPU.png>])
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
- [52 </workspaces/Tesis/00Figuras/ABC.png>]
+ [53 </workspaces/Tesis/00Figuras/ABC.png>]
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
- [53 </workspaces/Tesis/00Figuras/dif_conc_ABC1.png>]
+ [54 </workspaces/Tesis/00Figuras/dif_conc_ABC1.png> </workspaces/Tesis/00Figuras/Cocientes-CPU_GPU_2.png>]
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
- [54 </workspaces/Tesis/00Figuras/Cocientes-CPU_GPU_2.png> </workspaces/Tesis/00Figuras/densidad_concentracion.png>]
-LaTeX Info: Redefining \. on input line 340.
-LaTeX Info: Redefining \% on input line 340.
-LaTeX Info: Redefining \. on input line 340.
-LaTeX Info: Redefining \% on input line 340.
- [55 </workspaces/Tesis/00Figuras/ABCD.png>]
+ [55 </workspaces/Tesis/00Figuras/densidad_concentracion.png> </workspaces/Tesis/00Figuras/ABCD.png>]
 \openout2 = `06Seccion06.aux'.
 
  (/workspaces/Tesis/06Seccion06.tex
@@ -1868,18 +1873,18 @@ LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 363.
  ) 
 Here is how much of TeX's memory you used:
- 25602 strings out of 481239
- 478516 string characters out of 5920378
- 795179 words of memory out of 5000000
+ 25608 strings out of 481239
+ 478584 string characters out of 5920378
+ 796179 words of memory out of 5000000
  39838 multiletter control sequences out of 15000+600000
  567573 words of font info for 175 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 60i,12n,71p,1165b,825s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,12n,71p,1165b,822s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2074.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfcc1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfsx2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1728.pfb>
-Output written on /workspaces/Tesis/0000.pdf (85 pages, 41960692 bytes).
+Output written on /workspaces/Tesis/0000.pdf (85 pages, 41960271 bytes).
 PDF statistics:
- 736 PDF objects out of 1000 (max. 8388607)
- 563 compressed objects within 6 object streams
- 221 named destinations out of 1000 (max. 500000)
+ 741 PDF objects out of 1000 (max. 8388607)
+ 568 compressed objects within 6 object streams
+ 225 named destinations out of 1000 (max. 500000)
  39060 words of extra memory for PDF output out of 42996 (max. 10000000)
 

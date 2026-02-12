@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2025.4.7)  15 OCT 2025 19:46
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2025.4.7)  12 FEB 2026 14:59
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1011,42 +1011,409 @@ l.1 \chapter
 ]
 \sffamilyFB Cap√≠tulo 3.
 
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `math shift' on input line 5.
+/workspaces/Tesis/02Seccion02.tex:3: Package inputenc Error: Unicode character ‚ÇÇ (U+2082)
+(inputenc)                not set up for use with LaTeX.
+
+See the inputenc package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.3 El CO‚ÇÇ
+             es un gas que forma parte naturalmente de la atm√≥sfera, pero h...
+You may provide a definition with
+\DeclareUnicodeCharacter 
 
 
-Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `subscript' on input line 5.
+/workspaces/Tesis/02Seccion02.tex:29: Package inputenc Error: Unicode character ‚ÇÇ (U+2082)
+(inputenc)                not set up for use with LaTeX.
 
-[5]
-LaTeX Info: Redefining \. on input line 41.
-LaTeX Info: Redefining \% on input line 41.
-LaTeX Info: Redefining \. on input line 41.
-LaTeX Info: Redefining \% on input line 41.
+See the inputenc package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.29 ...e, en el almacenamiento residual, el CO‚ÇÇ
+                                                   queda atrapado en los por...
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+
+/workspaces/Tesis/02Seccion02.tex:30: Package inputenc Error: Unicode character ‚ÇÇ (U+2082)
+(inputenc)                not set up for use with LaTeX.
+
+See the inputenc package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.30 ...en medios porosos. La inyecci√≥n del CO‚ÇÇ
+                                                   se realiza mediante
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+
+/workspaces/Tesis/02Seccion02.tex:45: Package inputenc Error: Unicode character ‚ÇÇ (U+2082)
+(inputenc)                not set up for use with LaTeX.
+
+See the inputenc package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.45 Concretamente, el CO‚ÇÇ
+                             disuelto modifica localmente la densidad del me...
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+
+/workspaces/Tesis/02Seccion02.tex:51: Package inputenc Error: Unicode character ‚ÇÇ (U+2082)
+(inputenc)                not set up for use with LaTeX.
+
+See the inputenc package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.51 CO‚ÇÇ
+           disuelto y su redistribuci√≥n. Esto conduce a un aumento de la ef...
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+
+/workspaces/Tesis/02Seccion02.tex:74: Package inputenc Error: Unicode character ‚ÇÇ (U+2082)
+(inputenc)                not set up for use with LaTeX.
+
+See the inputenc package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.74 ...onsiderar escenarios de secuestro de CO‚ÇÇ
+                                                   m√°s cercanos a situacion...
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [5]
+LaTeX Info: Redefining \. on input line 75.
+LaTeX Info: Redefining \% on input line 75.
+LaTeX Info: Redefining \. on input line 75.
+LaTeX Info: Redefining \% on input line 75.
  [6]
+/workspaces/Tesis/02Seccion02.tex:96: Misplaced alignment tab character &.
+l.96 ..., A., Hallworth, M. A., Tchelepi, H. A., &
+                                                   Huppert, H. E. Convective...
+I can't figure out why you would want to use a tab mark
+here. If you just want an ampersand, the remedy is
+simple: Just type `I\&' now. But if some right brace
+up above has ended a previous alignment prematurely,
+you're probably due for more error messages, and you
+might try typing `S' now just to see what is salvageable.
 
-LaTeX Warning: Reference `eqn:Henry' on page 7 undefined on input line 54.
-
-LaTeX Info: Redefining \. on input line 68.
-LaTeX Info: Redefining \% on input line 68.
-LaTeX Info: Redefining \. on input line 68.
-LaTeX Info: Redefining \% on input line 68.
+LaTeX Info: Redefining \. on input line 98.
+LaTeX Info: Redefining \% on input line 98.
+LaTeX Info: Redefining \. on input line 98.
+LaTeX Info: Redefining \% on input line 98.
 [7]
-<00Figuras/Inestabilidad de RT.jpg, id=147, 436.686pt x 447.855pt>
+/workspaces/Tesis/02Seccion02.tex:122: Missing $ inserted.
+<inserted text> 
+                $
+l.122 ....ar/bitstream/handle/11336/38555/CONICET_
+                                                  Digital_Nro.7e8d4409-1ba5-...
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+/workspaces/Tesis/02Seccion02.tex:122: Misplaced alignment tab character &.
+l.122 ...4a76-ac07-ee4984e1afe1_A.pdf?isAllowed=y&
+                                                  sequence=2.
+I can't figure out why you would want to use a tab mark
+here. If you just want an ampersand, the remedy is
+simple: Just type `I\&' now. But if some right brace
+up above has ended a previous alignment prematurely,
+you're probably due for more error messages, and you
+might try typing `S' now just to see what is salvageable.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 123.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 124.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 124.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 125.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 125.
+
+
+LaTeX Warning: Command \textrightarrow invalid in math mode on input line 125.
+
+
+LaTeX Warning: Command \textrightarrow invalid in math mode on input line 125.
+
+
+LaTeX Warning: Command \textrightarrow invalid in math mode on input line 125.
+
+
+LaTeX Warning: Command \textrightarrow invalid in math mode on input line 125.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 126.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 126.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 126.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 126.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 128.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 128.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 129.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 129.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 129.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 129.
+
+
+/workspaces/Tesis/02Seccion02.tex:129: Package inputenc Error: Unicode character ‚ÇÇ (U+2082)
+(inputenc)                not set up for use with LaTeX.
+
+See the inputenc package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.129 ... convectiva durante el secuestro de CO‚ÇÇ
+                                                   en formaciones geol√≥gica...
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 129.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 129.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 129.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 129.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 130.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 130.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 130.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 130.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 131.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 131.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 132.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 133.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 133.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 133.
+
+
+LaTeX Warning: Command \' invalid in math mode on input line 133.
+
+/workspaces/Tesis/02Seccion02.tex:135: Missing $ inserted.
+<inserted text> 
+                $
+l.135 
+      
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+Missing character: There is no Ì in font cmr12!
+Missing character: There is no · in font cmr12!
+Missing character: There is no · in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no · in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no È in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no · in font cmr12!
+Missing character: There is no È in font cmr12!
+Missing character: There is no Ì in font cmr12!
+Missing character: There is no È in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no È in font cmr12!
+Missing character: There is no È in font cmr12!
+Missing character: There is no · in font cmr12!
+Missing character: There is no · in font cmr12!
+Missing character: There is no · in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no È in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no · in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no Û in font cmr12!
+Missing character: There is no ˙ in font cmr12!
+Missing character: There is no È in font cmr12!
+Missing character: There is no È in font cmr12!
+
+Overfull \hbox (1731.21101pt too wide) in paragraph at lines 117--135
+\OT1/cmr/m/n/12 (-20) 1\OML/cmm/m/it/12 ba\OT1/cmr/m/n/12 (-20) 5 \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 (-20) 4\OML/cmm/m/it/12 a\OT1/cmr/m/n/12 (-20) 76 \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ac\OT1/cmr/m/n/12 (-20) 07 \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ee\OT1/cmr/m/n/12 (-20) 4984\OML/cmm/m/it/12 e\OT1/cmr/m/n/12 (-20) 1\OML/cmm/m/it/12 afe\OT1/cmr/m/n/12 (-20) 1[]\OML/cmm/m/it/12 :pdf\OT1/cmr/m/n/12 (-20) ?\OML/cmm/m/it/12 isAllowed \OT1/cmr/m/n/12 (-20) = \OML/cmm/m/it/12 ysequence \OT1/cmr/m/n/12 (-20) = 2\OML/cmm/m/it/12 :Asuvez; otrosestudioshanincorporadodiferenteselementosalsistemacomolapresenciadereaccionesqumicasentrelasespeciesdisueltas:Dadoquelasreaccionesincidendirectamenteenladensidaddelmedio; enconsecuencialadinmicahidrodinmicaesafectada:Porejemplo; trabajostericosdeKabbadj; RongyydeWithananalizadoelroldeunareaccinbimoleculardeltipoA \OT1/cmr/m/n/12 (-20) +
+ []
+
+
+Overfull \hbox (641.19252pt too wide) in paragraph at lines 117--135
+\OML/cmm/m/it/12 B\OT1/cmr/m/n/12 (-20) ^^Y\OML/cmm/m/it/12 CA \OT1/cmr/m/n/12 (-20) + \OML/cmm/m/it/12 B \OMS/cmsy/m/n/12 ! \OML/cmm/m/it/12 CA \OT1/cmr/m/n/12 (-20) + \OML/cmm/m/it/12 B\OT1/cmr/m/n/12 (-20) ^^Y\OML/cmm/m/it/12 Csobrelaevolucindeladisolucinydelasinestabilidades:Adems; hanmostradoquelareaccinpuedeestabilizarodesestabilizarelsistemadeacuerdoalosefectossobreelperfildedensidaddelsistema:https \OT1/cmr/m/n/12 (-20) :
+ []
+
+
+Overfull \hbox (1854.46913pt too wide) in paragraph at lines 117--135
+\OML/cmm/m/it/12 ==nlpc:ulb:be=pdf=\OT1/cmr/m/n/12 (-20) 25\OML/cmm/m/it/12 :Kabbadj[]ATRIX:pdf\OT1/cmr/m/n/12 (-20) ?\OML/cmm/m/it/12 :Enformaparalela; diversostrabajosnumricoshanexploradoestrategiasalternativasdediscretizacinymodelosquepermitanreproducirladinmicaendominiosheterogneosoconmayorfidelidadfsica:Porejemplo; hansidoutilizadomtodosmeshlessparasimularlamezclaconvectivaduranteelsecuestrodeCOenformacionesgeolgicashomogneasyestratificadasconresultadosconsistentesconotrosmtodosclsicos:https \OT1/cmr/m/n/12 (-20) :
+ []
+
+
+Overfull \hbox (222.85735pt too wide) in paragraph at lines 117--135
+\OML/cmm/m/it/12 ==www:sciencedirect:com=science=article=abs=pii=S\OT1/cmr/m/n/12 (-20) 0009250918304846\OML/cmm/m/it/12 EnelmbitomsprximoaconfiguracionesdelaboratoriotipoHele \OMS/cmsy/m/n/12 ^^@
+ []
+
+
+Overfull \hbox (2222.66376pt too wide) in paragraph at lines 117--135
+\OML/cmm/m/it/12 Shaw; diversostrabajoshanrealizadosimulacionesnumricasparareproducirlaevolucindelaestructuradededosyanalizarlasensibilidaddelospatronesconvectivosantevariacionesdeparmetrosdecontrol:Estassimulacioneshanpuestodemanifiesto; porejemplo; quelaheterogeneidaddelmedioylacondicindefronterapuedenafectartantolatasadecrecimientodelainestabilidadcomolainteraccinentreestructuras; yhanmotivadolabsquedademtodosnumricoseficacesparacapturarestosefectossinuncostocomputacionalprohibitivohttps \OT1/cmr/m/n/12 (-20) :
+ []
+
+LaTeX Info: Redefining \. on input line 135.
+LaTeX Info: Redefining \% on input line 135.
+LaTeX Info: Redefining \. on input line 135.
+LaTeX Info: Redefining \% on input line 135.
+[8]
+/workspaces/Tesis/02Seccion02.tex:158: Misplaced alignment tab character &.
+l.158 ...procesos f√≠sicos y qu√≠micos.(Golestan &
+                                                   Berg, 2024). https://www....
+I can't figure out why you would want to use a tab mark
+here. If you just want an ampersand, the remedy is
+simple: Just type `I\&' now. But if some right brace
+up above has ended a previous alignment prematurely,
+you're probably due for more error messages, and you
+might try typing `S' now just to see what is salvageable.
+
+
+Overfull \hbox (33.80066pt too wide) in paragraph at lines 142--163
+\T1/cmr/m/n/12 (-20) https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/dissolutiondriven-
+ []
+
+
+Overfull \hbox (17.11647pt too wide) in paragraph at lines 142--163
+\T1/cmr/m/n/12 (-20) convection-in-a-heterogeneous-porous-medium/3B6D8686CCA1C5E1DAA38603C6B58409, 2015;
+ []
+
+
+Overfull \hbox (192.29997pt too wide) in paragraph at lines 142--163
+\T1/cmr/m/n/12 (-20) mechanics/article/abs/dissolutiondriven-convection-in-a-heterogeneous-porous-medium/3B6D8686CCA1C5E1DAA38603C6B58409
+ []
+
+LaTeX Info: Redefining \. on input line 163.
+LaTeX Info: Redefining \% on input line 163.
+LaTeX Info: Redefining \. on input line 163.
+LaTeX Info: Redefining \% on input line 163.
+[9]
+
+/workspaces/Tesis/02Seccion02.tex:181: Package inputenc Error: Unicode character ‚ÇÇ (U+2082)
+(inputenc)                not set up for use with LaTeX.
+
+See the inputenc package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.181 ...ecci√≥n inducida por disoluci√≥n de CO‚ÇÇ
+                                                  .
+You may provide a definition with
+\DeclareUnicodeCharacter 
+
+
+Overfull \hbox (29.3798pt too wide) in paragraph at lines 165--183
+\T1/cmr/m/n/12 (-20) con cier-tas li-mi-ta-cio-nes.https://www.sciencedirect.com/science/article/abs/pii/S1750583617305984
+ []
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 185.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `subscript' on input line 185.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 188.
+LaTeX Info: Redefining \% on input line 188.
+LaTeX Info: Redefining \. on input line 188.
+LaTeX Info: Redefining \% on input line 188.
+ [10]
+LaTeX Info: Redefining \. on input line 212.
+LaTeX Info: Redefining \% on input line 212.
+LaTeX Info: Redefining \. on input line 212.
+LaTeX Info: Redefining \% on input line 212.
+ [11]
+
+LaTeX Warning: Reference `eqn:Henry' on page 12 undefined on input line 234.
+
+LaTeX Info: Redefining \. on input line 235.
+LaTeX Info: Redefining \% on input line 235.
+LaTeX Info: Redefining \. on input line 235.
+LaTeX Info: Redefining \% on input line 235.
+[12]
+<00Figuras/Inestabilidad de RT.jpg, id=176, 436.686pt x 447.855pt>
 File: 00Figuras/Inestabilidad de RT.jpg Graphic file (type jpg)
 <use 00Figuras/Inestabilidad de RT.jpg>
-Package pdftex.def Info: 00Figuras/Inestabilidad de RT.jpg  used on input line 74.
+Package pdftex.def Info: 00Figuras/Inestabilidad de RT.jpg  used on input line 254.
 (pdftex.def)             Requested size: 140.10143pt x 143.68555pt.
-LaTeX Info: Redefining \. on input line 89.
-LaTeX Info: Redefining \% on input line 89.
-LaTeX Info: Redefining \. on input line 89.
-LaTeX Info: Redefining \% on input line 89.
- [8 </workspaces/Tesis/00Figuras/Inestabilidad de RT.jpg>])
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+LaTeX Info: Redefining \. on input line 262.
+LaTeX Info: Redefining \% on input line 262.
+LaTeX Info: Redefining \. on input line 262.
+LaTeX Info: Redefining \% on input line 262.
+[13])
 LaTeX Info: Redefining \. on input line 337.
 LaTeX Info: Redefining \% on input line 337.
 LaTeX Info: Redefining \. on input line 337.
 LaTeX Info: Redefining \% on input line 337.
- [9]
+ [14 </workspaces/Tesis/00Figuras/Inestabilidad de RT.jpg>]
+LaTeX Info: Redefining \. on input line 337.
+LaTeX Info: Redefining \% on input line 337.
+LaTeX Info: Redefining \. on input line 337.
+LaTeX Info: Redefining \% on input line 337.
+ [15]
 \openout2 = `03Seccion03.aux'.
 
  (/workspaces/Tesis/03Seccion03.tex
@@ -1054,13 +1421,13 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [10
+ [16
 
 
 
 ]
 \sffamilyFB Cap√≠tulo 4.
-[11]
+[17]
 Underfull \hbox (badness 10000) in paragraph at lines 34--35
 
  []
@@ -1074,35 +1441,35 @@ LaTeX Info: Redefining \. on input line 59.
 LaTeX Info: Redefining \% on input line 59.
 LaTeX Info: Redefining \. on input line 59.
 LaTeX Info: Redefining \% on input line 59.
-[12]
+[18]
 
-LaTeX Warning: Reference `eqn:Continuidad A' on page 13 undefined on input line 78.
-
-
-LaTeX Warning: Reference `eqn:densidad de flujo de masa' on page 13 undefined on input line 78.
+LaTeX Warning: Reference `eqn:Continuidad A' on page 19 undefined on input line 78.
 
 
-LaTeX Warning: Reference `eqn:Primera Ley de Fick' on page 13 undefined on input line 78.
+LaTeX Warning: Reference `eqn:densidad de flujo de masa' on page 19 undefined on input line 78.
 
 
-LaTeX Warning: Reference `eqn:Continuidad' on page 13 undefined on input line 78.
+LaTeX Warning: Reference `eqn:Primera Ley de Fick' on page 19 undefined on input line 78.
 
 
-LaTeX Warning: Reference `eqn:Continuidad A masa grl' on page 13 undefined on input line 94.
+LaTeX Warning: Reference `eqn:Continuidad' on page 19 undefined on input line 78.
+
+
+LaTeX Warning: Reference `eqn:Continuidad A masa grl' on page 19 undefined on input line 94.
 
 LaTeX Info: Redefining \. on input line 96.
 LaTeX Info: Redefining \% on input line 96.
 LaTeX Info: Redefining \. on input line 96.
 LaTeX Info: Redefining \% on input line 96.
-[13]
+[19]
 
-LaTeX Warning: Reference `eqn:Continuidad i concentraci√≥n' on page 14 undefined on input line 114.
+LaTeX Warning: Reference `eqn:Continuidad i concentraci√≥n' on page 20 undefined on input line 114.
 
 LaTeX Info: Redefining \. on input line 124.
 LaTeX Info: Redefining \% on input line 124.
 LaTeX Info: Redefining \. on input line 124.
 LaTeX Info: Redefining \% on input line 124.
-[14]
+[20]
 Underfull \hbox (badness 10000) in paragraph at lines 149--150
 
  []
@@ -1111,14 +1478,14 @@ LaTeX Info: Redefining \. on input line 154.
 LaTeX Info: Redefining \% on input line 154.
 LaTeX Info: Redefining \. on input line 154.
 LaTeX Info: Redefining \% on input line 154.
-[15]
+[21]
 
-LaTeX Warning: Reference `cap:Ddde' on page 16 undefined on input line 155.
+LaTeX Warning: Reference `cap:Ddde' on page 22 undefined on input line 155.
 
 
-LaTeX Warning: Reference `fig:Celda de Hele-Shaw' on page 16 undefined on input line 155.
+LaTeX Warning: Reference `fig:Celda de Hele-Shaw' on page 22 undefined on input line 155.
 
-<00Figuras/Celda de Hele-Shaw.jpg, id=211, 561.735pt x 472.821pt>
+<00Figuras/Celda de Hele-Shaw.jpg, id=243, 561.735pt x 472.821pt>
 File: 00Figuras/Celda de Hele-Shaw.jpg Graphic file (type jpg)
 <use 00Figuras/Celda de Hele-Shaw.jpg>
 Package pdftex.def Info: 00Figuras/Celda de Hele-Shaw.jpg  used on input line 160.
@@ -1127,12 +1494,12 @@ LaTeX Info: Redefining \. on input line 179.
 LaTeX Info: Redefining \% on input line 179.
 LaTeX Info: Redefining \. on input line 179.
 LaTeX Info: Redefining \% on input line 179.
-[16 </workspaces/Tesis/00Figuras/Celda de Hele-Shaw.jpg>]
+[22 </workspaces/Tesis/00Figuras/Celda de Hele-Shaw.jpg>]
 
-LaTeX Warning: Reference `eqn:incompresibilidad' on page 17 undefined on input line 185.
+LaTeX Warning: Reference `eqn:incompresibilidad' on page 23 undefined on input line 185.
 
 
-LaTeX Warning: Reference `eqn:Navier-Stokes' on page 17 undefined on input line 192.
+LaTeX Warning: Reference `eqn:Navier-Stokes' on page 23 undefined on input line 192.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 194--196
@@ -1163,9 +1530,9 @@ LaTeX Info: Redefining \. on input line 218.
 LaTeX Info: Redefining \% on input line 218.
 LaTeX Info: Redefining \. on input line 218.
 LaTeX Info: Redefining \% on input line 218.
-[17]
+[23]
 
-LaTeX Warning: Reference `eqn:Navier-Stokes 2D' on page 18 undefined on input line 237.
+LaTeX Warning: Reference `eqn:Navier-Stokes 2D' on page 24 undefined on input line 237.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -1174,36 +1541,36 @@ LaTeX Info: Redefining \. on input line 250.
 LaTeX Info: Redefining \% on input line 250.
 LaTeX Info: Redefining \. on input line 250.
 LaTeX Info: Redefining \% on input line 250.
- [18]
+ [24]
 
-LaTeX Warning: Reference `eqn:Brinkman' on page 19 undefined on input line 252.
-
-
-LaTeX Warning: Reference `eqn:Boussinesq' on page 19 undefined on input line 269.
+LaTeX Warning: Reference `eqn:Brinkman' on page 25 undefined on input line 252.
 
 
-LaTeX Warning: Reference `eqn:Darcy' on page 19 undefined on input line 271.
+LaTeX Warning: Reference `eqn:Boussinesq' on page 25 undefined on input line 269.
 
 
-LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 19 undefined on input line 274.
+LaTeX Warning: Reference `eqn:Darcy' on page 25 undefined on input line 271.
 
 
-LaTeX Warning: Reference `eqn:Continuidad i concentraci√≥n' on page 19 undefined on input line 276.
+LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 25 undefined on input line 274.
 
 
-LaTeX Warning: Reference `eqn:Continuidad i concentraci√≥n' on page 19 undefined on input line 278.
+LaTeX Warning: Reference `eqn:Continuidad i concentraci√≥n' on page 25 undefined on input line 276.
+
+
+LaTeX Warning: Reference `eqn:Continuidad i concentraci√≥n' on page 25 undefined on input line 278.
 
 )
 LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
 LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
- [19]
+ [25]
 LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
 LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
- [20]
+ [26]
 \openout2 = `04Seccion04.aux'.
 
  (/workspaces/Tesis/04Seccion04.tex
@@ -1211,12 +1578,12 @@ LaTeX Info: Redefining \% on input line 338.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [21
+ [27
 
 
 
 ]
-<00Figuras/Efecto mov lateral.jpg, id=253, 906.441pt x 317.769pt>
+<00Figuras/Efecto mov lateral.jpg, id=285, 906.441pt x 317.769pt>
 File: 00Figuras/Efecto mov lateral.jpg Graphic file (type jpg)
 <use 00Figuras/Efecto mov lateral.jpg>
 Package pdftex.def Info: 00Figuras/Efecto mov lateral.jpg  used on input line 20.
@@ -1225,11 +1592,11 @@ LaTeX Info: Redefining \. on input line 36.
 LaTeX Info: Redefining \% on input line 36.
 LaTeX Info: Redefining \. on input line 36.
 LaTeX Info: Redefining \% on input line 36.
- [22 </workspaces/Tesis/00Figuras/Efecto mov lateral.jpg>]
+ [28 </workspaces/Tesis/00Figuras/Efecto mov lateral.jpg>]
 
-LaTeX Warning: Reference `fig:HS para mov lat' on page 23 undefined on input line 42.
+LaTeX Warning: Reference `fig:HS para mov lat' on page 29 undefined on input line 42.
 
-<00Figuras/HS para mov lat.jpg, id=261, 552.537pt x 455.739pt>
+<00Figuras/HS para mov lat.jpg, id=293, 552.537pt x 455.739pt>
 File: 00Figuras/HS para mov lat.jpg Graphic file (type jpg)
 <use 00Figuras/HS para mov lat.jpg>
 Package pdftex.def Info: 00Figuras/HS para mov lat.jpg  used on input line 47.
@@ -1238,19 +1605,19 @@ Package pdftex.def Info: 00Figuras/HS para mov lat.jpg  used on input line 47.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:HS para mov lat' on page 23 undefined on input line 53.
+LaTeX Warning: Reference `fig:HS para mov lat' on page 29 undefined on input line 53.
 
 
-LaTeX Warning: Reference `eqn:Boussinesq' on page 23 undefined on input line 58.
+LaTeX Warning: Reference `eqn:Boussinesq' on page 29 undefined on input line 58.
 
 
-LaTeX Warning: Reference `eqn:Darcy' on page 23 undefined on input line 60.
+LaTeX Warning: Reference `eqn:Darcy' on page 29 undefined on input line 60.
 
 
-LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 23 undefined on input line 62.
+LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 29 undefined on input line 62.
 
 
-LaTeX Warning: Reference `eqn:Continuidad i concentraci√≥n' on page 23 undefined on input line 64.
+LaTeX Warning: Reference `eqn:Continuidad i concentraci√≥n' on page 29 undefined on input line 64.
 
 
 Underfull \vbox (badness 3579) has occurred while \output is active []
@@ -1259,83 +1626,83 @@ LaTeX Info: Redefining \. on input line 66.
 LaTeX Info: Redefining \% on input line 66.
 LaTeX Info: Redefining \. on input line 66.
 LaTeX Info: Redefining \% on input line 66.
- [23]
+ [29]
 
-LaTeX Warning: Reference `eqn:Boussinesq' on page 24 undefined on input line 74.
+LaTeX Warning: Reference `eqn:Boussinesq' on page 30 undefined on input line 74.
 
 
-LaTeX Warning: Reference `eqn:Darcy' on page 24 undefined on input line 74.
+LaTeX Warning: Reference `eqn:Darcy' on page 30 undefined on input line 74.
 
 LaTeX Info: Redefining \. on input line 75.
 LaTeX Info: Redefining \% on input line 75.
 LaTeX Info: Redefining \. on input line 75.
 LaTeX Info: Redefining \% on input line 75.
-[24 </workspaces/Tesis/00Figuras/HS para mov lat.jpg>]
+[30 </workspaces/Tesis/00Figuras/HS para mov lat.jpg>]
 
-LaTeX Warning: Reference `eqn:Darcy' on page 25 undefined on input line 76.
-
-
-LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 25 undefined on input line 78.
+LaTeX Warning: Reference `eqn:Darcy' on page 31 undefined on input line 76.
 
 
-LaTeX Warning: Reference `eqn:Continuidad i concentraci√≥n' on page 25 undefined on input line 80.
+LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 31 undefined on input line 78.
 
 
-LaTeX Warning: Reference `eqn:Darcy' on page 25 undefined on input line 86.
+LaTeX Warning: Reference `eqn:Continuidad i concentraci√≥n' on page 31 undefined on input line 80.
+
+
+LaTeX Warning: Reference `eqn:Darcy' on page 31 undefined on input line 86.
 
 LaTeX Info: Redefining \. on input line 110.
 LaTeX Info: Redefining \% on input line 110.
 LaTeX Info: Redefining \. on input line 110.
 LaTeX Info: Redefining \% on input line 110.
-[25]
+[31]
 
-LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 26 undefined on input line 112.
-
-
-LaTeX Warning: Reference `eqn:Rotor Darcy adimensional' on page 26 undefined on input line 154.
+LaTeX Warning: Reference `eqn:incompresibilidad 2D' on page 32 undefined on input line 112.
 
 
-LaTeX Warning: Reference `eqn:concentraci√≥n' on page 26 undefined on input line 156.
+LaTeX Warning: Reference `eqn:Rotor Darcy adimensional' on page 32 undefined on input line 154.
+
+
+LaTeX Warning: Reference `eqn:concentraci√≥n' on page 32 undefined on input line 156.
 
 LaTeX Info: Redefining \. on input line 157.
 LaTeX Info: Redefining \% on input line 157.
 LaTeX Info: Redefining \. on input line 157.
 LaTeX Info: Redefining \% on input line 157.
-[26]
+[32]
 
-LaTeX Warning: Reference `eqn:Condicion de borde con frontera' on page 27 undefined on input line 188.
+LaTeX Warning: Reference `eqn:Condicion de borde con frontera' on page 33 undefined on input line 188.
 
 LaTeX Info: Redefining \. on input line 197.
 LaTeX Info: Redefining \% on input line 197.
 LaTeX Info: Redefining \. on input line 197.
 LaTeX Info: Redefining \% on input line 197.
-[27]
+[33]
 
-LaTeX Warning: Reference `eqn:Henry' on page 28 undefined on input line 202.
+LaTeX Warning: Reference `eqn:Henry' on page 34 undefined on input line 202.
 
-<00Figuras/CO2_disoluci√≥n.png, id=306, 913.449pt x 341.64pt>
+<00Figuras/CO2_disoluci√≥n.png, id=337, 913.449pt x 341.64pt>
 File: 00Figuras/CO2_disoluci√≥n.png Graphic file (type png)
 <use 00Figuras/CO2_disoluci√≥n.png>
 Package pdftex.def Info: 00Figuras/CO2_disoluci√≥n.png  used on input line 212.
 (pdftex.def)             Requested size: 467.0pt x 174.66156pt.
 
-LaTeX Warning: Reference `fig:Efecto mov lateral' on page 28 undefined on input line 224.
+LaTeX Warning: Reference `fig:Efecto mov lateral' on page 34 undefined on input line 224.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:disolucion_numerica' on page 28 undefined on input line 229.
+LaTeX Warning: Reference `fig:disolucion_numerica' on page 34 undefined on input line 229.
 
 LaTeX Info: Redefining \. on input line 242.
 LaTeX Info: Redefining \% on input line 242.
 LaTeX Info: Redefining \. on input line 242.
 LaTeX Info: Redefining \% on input line 242.
-[28]
+[34]
 
-LaTeX Warning: Reference `fig:Ejemplo_sin_frontera' on page 29 undefined on input line 244.
+LaTeX Warning: Reference `fig:Ejemplo_sin_frontera' on page 35 undefined on input line 244.
 
-<00Figuras/Evolucion_sin_frontera.png, id=314, 913.449pt x 315.579pt>
+<00Figuras/Evolucion_sin_frontera.png, id=345, 913.449pt x 315.579pt>
 File: 00Figuras/Evolucion_sin_frontera.png Graphic file (type png)
 <use 00Figuras/Evolucion_sin_frontera.png>
 Package pdftex.def Info: 00Figuras/Evolucion_sin_frontera.png  used on input line 250.
@@ -1344,9 +1711,9 @@ Package pdftex.def Info: 00Figuras/Evolucion_sin_frontera.png  used on input lin
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:ejemplo_espaciotemporal' on page 29 undefined on input line 269.
+LaTeX Warning: Reference `fig:ejemplo_espaciotemporal' on page 35 undefined on input line 269.
 
-<00Figuras/construccion_espaciotemporal.png, id=315, 938.196pt x 542.901pt>
+<00Figuras/construccion_espaciotemporal.png, id=346, 938.196pt x 542.901pt>
 File: 00Figuras/construccion_espaciotemporal.png Graphic file (type png)
 <use 00Figuras/construccion_espaciotemporal.png>
 Package pdftex.def Info: 00Figuras/construccion_espaciotemporal.png  used on input line 274.
@@ -1358,16 +1725,16 @@ LaTeX Info: Redefining \. on input line 289.
 LaTeX Info: Redefining \% on input line 289.
 LaTeX Info: Redefining \. on input line 289.
 LaTeX Info: Redefining \% on input line 289.
-[29 </workspaces/Tesis/00Figuras/CO2_disoluci√≥n.png>]
+[35 </workspaces/Tesis/00Figuras/CO2_disoluci√≥n.png>]
 
-LaTeX Warning: Reference `fig:ET_con_frontera' on page 30 undefined on input line 293.
+LaTeX Warning: Reference `fig:ET_con_frontera' on page 36 undefined on input line 293.
 
 LaTeX Info: Redefining \. on input line 310.
 LaTeX Info: Redefining \% on input line 310.
 LaTeX Info: Redefining \. on input line 310.
 LaTeX Info: Redefining \% on input line 310.
-[30 </workspaces/Tesis/00Figuras/Evolucion_sin_frontera.png>]
-<00Figuras/espaciotemporales_con_frontera.png, id=331, 656.562pt x 443.475pt>
+[36 </workspaces/Tesis/00Figuras/Evolucion_sin_frontera.png>]
+<00Figuras/espaciotemporales_con_frontera.png, id=362, 656.562pt x 443.475pt>
 File: 00Figuras/espaciotemporales_con_frontera.png Graphic file (type png)
 <use 00Figuras/espaciotemporales_con_frontera.png>
 Package pdftex.def Info: 00Figuras/espaciotemporales_con_frontera.png  used on input line 314.
@@ -1377,9 +1744,9 @@ Package pdftex.def Info: 00Figuras/espaciotemporales_con_frontera.png  used on i
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:ejemplo_medicion_velocidad' on page 31 undefined on input line 334.
+LaTeX Warning: Reference `fig:ejemplo_medicion_velocidad' on page 37 undefined on input line 334.
 
-<00Figuras/medicion_velocidad.png, id=332, 950.022pt x 358.503pt>
+<00Figuras/medicion_velocidad.png, id=363, 950.022pt x 358.503pt>
 File: 00Figuras/medicion_velocidad.png Graphic file (type png)
 <use 00Figuras/medicion_velocidad.png>
 Package pdftex.def Info: 00Figuras/medicion_velocidad.png  used on input line 341.
@@ -1388,18 +1755,18 @@ Package pdftex.def Info: 00Figuras/medicion_velocidad.png  used on input line 34
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:grafico_velocidad' on page 31 undefined on input line 353.
+LaTeX Warning: Reference `fig:grafico_velocidad' on page 37 undefined on input line 353.
 
 LaTeX Info: Redefining \. on input line 359.
 LaTeX Info: Redefining \% on input line 359.
 LaTeX Info: Redefining \. on input line 359.
 LaTeX Info: Redefining \% on input line 359.
-[31 </workspaces/Tesis/00Figuras/construccion_espaciotemporal.png>]
+[37 </workspaces/Tesis/00Figuras/construccion_espaciotemporal.png>]
 
-LaTeX Warning: Reference `fig:grafico_velocidad' on page 32 undefined on input line 360.
+LaTeX Warning: Reference `fig:grafico_velocidad' on page 38 undefined on input line 360.
 
 
-LaTeX Warning: Reference `fig:grafico_velocidad' on page 32 undefined on input line 365.
+LaTeX Warning: Reference `fig:grafico_velocidad' on page 38 undefined on input line 365.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -1408,8 +1775,8 @@ LaTeX Info: Redefining \. on input line 377.
 LaTeX Info: Redefining \% on input line 377.
 LaTeX Info: Redefining \. on input line 377.
 LaTeX Info: Redefining \% on input line 377.
- [32 </workspaces/Tesis/00Figuras/espaciotemporales_con_frontera.png>]
-<00Figuras/velocidad.png, id=346, 734.526pt x 512.241pt>
+ [38 </workspaces/Tesis/00Figuras/espaciotemporales_con_frontera.png>]
+<00Figuras/velocidad.png, id=377, 734.526pt x 512.241pt>
 File: 00Figuras/velocidad.png Graphic file (type png)
 <use 00Figuras/velocidad.png>
 Package pdftex.def Info: 00Figuras/velocidad.png  used on input line 382.
@@ -1419,12 +1786,12 @@ Package pdftex.def Info: 00Figuras/velocidad.png  used on input line 382.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:grafico_amplitud' on page 33 undefined on input line 396.
+LaTeX Warning: Reference `fig:grafico_amplitud' on page 39 undefined on input line 396.
 
 
-LaTeX Warning: Reference `fig:grafico_velocidad' on page 33 undefined on input line 402.
+LaTeX Warning: Reference `fig:grafico_velocidad' on page 39 undefined on input line 402.
 
-<00Figuras/amplitud.png, id=347, 660.504pt x 468.003pt>
+<00Figuras/amplitud.png, id=378, 660.504pt x 468.003pt>
 File: 00Figuras/amplitud.png Graphic file (type png)
 <use 00Figuras/amplitud.png>
 Package pdftex.def Info: 00Figuras/amplitud.png  used on input line 408.
@@ -1433,7 +1800,7 @@ Package pdftex.def Info: 00Figuras/amplitud.png  used on input line 408.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:grafico_k' on page 33 undefined on input line 426.
+LaTeX Warning: Reference `fig:grafico_k' on page 39 undefined on input line 426.
 
 
 Underfull \vbox (badness 8151) has occurred while \output is active []
@@ -1442,8 +1809,8 @@ LaTeX Info: Redefining \. on input line 431.
 LaTeX Info: Redefining \% on input line 431.
 LaTeX Info: Redefining \. on input line 431.
 LaTeX Info: Redefining \% on input line 431.
- [33 </workspaces/Tesis/00Figuras/medicion_velocidad.png>]
-<00Figuras/nro_de_onda.png, id=354, 701.895pt x 498.006pt>
+ [39 </workspaces/Tesis/00Figuras/medicion_velocidad.png>]
+<00Figuras/nro_de_onda.png, id=385, 701.895pt x 498.006pt>
 File: 00Figuras/nro_de_onda.png Graphic file (type png)
 <use 00Figuras/nro_de_onda.png>
 Package pdftex.def Info: 00Figuras/nro_de_onda.png  used on input line 445.
@@ -1459,8 +1826,8 @@ LaTeX Info: Redefining \. on input line 460.
 LaTeX Info: Redefining \% on input line 460.
 LaTeX Info: Redefining \. on input line 460.
 LaTeX Info: Redefining \% on input line 460.
- [34 </workspaces/Tesis/00Figuras/velocidad.png>]
-<00Figuras/espaciotemporales_sin_frontera.png, id=361, 656.562pt x 443.475pt>
+ [40 </workspaces/Tesis/00Figuras/velocidad.png>]
+<00Figuras/espaciotemporales_sin_frontera.png, id=392, 656.562pt x 443.475pt>
 File: 00Figuras/espaciotemporales_sin_frontera.png Graphic file (type png)
 <use 00Figuras/espaciotemporales_sin_frontera.png>
 Package pdftex.def Info: 00Figuras/espaciotemporales_sin_frontera.png  used on input line 471.
@@ -1476,8 +1843,8 @@ LaTeX Info: Redefining \. on input line 488.
 LaTeX Info: Redefining \% on input line 488.
 LaTeX Info: Redefining \. on input line 488.
 LaTeX Info: Redefining \% on input line 488.
- [35 </workspaces/Tesis/00Figuras/amplitud.png>]
-<00Figuras/espaciotemporal_otra_interfaz.png, id=368, 930.75pt x 220.971pt>
+ [41 </workspaces/Tesis/00Figuras/amplitud.png>]
+<00Figuras/espaciotemporal_otra_interfaz.png, id=399, 930.75pt x 220.971pt>
 File: 00Figuras/espaciotemporal_otra_interfaz.png Graphic file (type png)
 <use 00Figuras/espaciotemporal_otra_interfaz.png>
 Package pdftex.def Info: 00Figuras/espaciotemporal_otra_interfaz.png  used on input line 496.
@@ -1486,7 +1853,7 @@ Package pdftex.def Info: 00Figuras/espaciotemporal_otra_interfaz.png  used on in
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<00Figuras/zoom_rol_frontera.png, id=369, 932.283pt x 456.177pt>
+<00Figuras/zoom_rol_frontera.png, id=400, 932.283pt x 456.177pt>
 File: 00Figuras/zoom_rol_frontera.png Graphic file (type png)
 <use 00Figuras/zoom_rol_frontera.png>
 Package pdftex.def Info: 00Figuras/zoom_rol_frontera.png  used on input line 519.
@@ -1495,10 +1862,10 @@ Package pdftex.def Info: 00Figuras/zoom_rol_frontera.png  used on input line 519
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Reference `fig:grafico_zoom' on page 36 undefined on input line 532.
+LaTeX Warning: Reference `fig:grafico_zoom' on page 42 undefined on input line 532.
 
 
-LaTeX Warning: Reference `fig:grafico_zoom' on page 36 undefined on input line 533.
+LaTeX Warning: Reference `fig:grafico_zoom' on page 42 undefined on input line 533.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -1507,22 +1874,22 @@ LaTeX Info: Redefining \. on input line 538.
 LaTeX Info: Redefining \% on input line 538.
 LaTeX Info: Redefining \. on input line 538.
 LaTeX Info: Redefining \% on input line 538.
- [36 </workspaces/Tesis/00Figuras/nro_de_onda.png>]
+ [42 </workspaces/Tesis/00Figuras/nro_de_onda.png>]
 LaTeX Info: Redefining \. on input line 547.
 LaTeX Info: Redefining \% on input line 547.
 LaTeX Info: Redefining \. on input line 547.
 LaTeX Info: Redefining \% on input line 547.
- [37 </workspaces/Tesis/00Figuras/espaciotemporales_sin_frontera.png>])
+ [43 </workspaces/Tesis/00Figuras/espaciotemporales_sin_frontera.png>])
 LaTeX Info: Redefining \. on input line 339.
 LaTeX Info: Redefining \% on input line 339.
 LaTeX Info: Redefining \. on input line 339.
 LaTeX Info: Redefining \% on input line 339.
- [38 </workspaces/Tesis/00Figuras/espaciotemporal_otra_interfaz.png>]
+ [44 </workspaces/Tesis/00Figuras/espaciotemporal_otra_interfaz.png>]
 LaTeX Info: Redefining \. on input line 339.
 LaTeX Info: Redefining \% on input line 339.
 LaTeX Info: Redefining \. on input line 339.
 LaTeX Info: Redefining \% on input line 339.
- [39 </workspaces/Tesis/00Figuras/zoom_rol_frontera.png>]
+ [45 </workspaces/Tesis/00Figuras/zoom_rol_frontera.png>]
 \openout2 = `05Seccion05.aux'.
 
  (/workspaces/Tesis/05Seccion05.tex
@@ -1530,7 +1897,7 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [40
+ [46
 
 
 
@@ -1539,7 +1906,7 @@ LaTeX Info: Redefining \% on input line 1.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [41]
+ [47]
 
 /workspaces/Tesis/05Seccion05.tex:43: Package inputenc Error: Unicode character ‚Äã (U+200B)
 (inputenc)                not set up for use with LaTeX.
@@ -1573,12 +1940,12 @@ LaTeX Info: Redefining \. on input line 56.
 LaTeX Info: Redefining \% on input line 56.
 LaTeX Info: Redefining \. on input line 56.
 LaTeX Info: Redefining \% on input line 56.
- [42]
+ [48]
 LaTeX Info: Redefining \. on input line 84.
 LaTeX Info: Redefining \% on input line 84.
 LaTeX Info: Redefining \. on input line 84.
 LaTeX Info: Redefining \% on input line 84.
- [43]
+ [49]
 
 /workspaces/Tesis/05Seccion05.tex:120: Package inputenc Error: Unicode character ‚Äã (U+200B)
 (inputenc)                not set up for use with LaTeX.
@@ -1612,8 +1979,8 @@ LaTeX Info: Redefining \. on input line 128.
 LaTeX Info: Redefining \% on input line 128.
 LaTeX Info: Redefining \. on input line 128.
 LaTeX Info: Redefining \% on input line 128.
- [44]
-<00Figuras/Pseudo VS DifF.png, id=425, 883.884pt x 535.017pt>
+ [50]
+<00Figuras/Pseudo VS DifF.png, id=457, 883.884pt x 535.017pt>
 File: 00Figuras/Pseudo VS DifF.png Graphic file (type png)
 <use 00Figuras/Pseudo VS DifF.png>
 Package pdftex.def Info: 00Figuras/Pseudo VS DifF.png  used on input line 141.
@@ -1622,8 +1989,8 @@ LaTeX Info: Redefining \. on input line 161.
 LaTeX Info: Redefining \% on input line 161.
 LaTeX Info: Redefining \. on input line 161.
 LaTeX Info: Redefining \% on input line 161.
- [45 </workspaces/Tesis/00Figuras/Pseudo VS DifF.png>]
-<00Figuras/Esquema ADI.png, id=433, 619.113pt x 314.703pt>
+ [51 </workspaces/Tesis/00Figuras/Pseudo VS DifF.png>]
+<00Figuras/Esquema ADI.png, id=465, 619.113pt x 314.703pt>
 File: 00Figuras/Esquema ADI.png Graphic file (type png)
 <use 00Figuras/Esquema ADI.png>
 Package pdftex.def Info: 00Figuras/Esquema ADI.png  used on input line 189.
@@ -1632,7 +1999,7 @@ Package pdftex.def Info: 00Figuras/Esquema ADI.png  used on input line 189.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<00Figuras/Diagrama_flujo.png, id=434, 711.969pt x 422.013pt>
+<00Figuras/Diagrama_flujo.png, id=466, 711.969pt x 422.013pt>
 File: 00Figuras/Diagrama_flujo.png Graphic file (type png)
 <use 00Figuras/Diagrama_flujo.png>
 Package pdftex.def Info: 00Figuras/Diagrama_flujo.png  used on input line 205.
@@ -1647,17 +2014,17 @@ LaTeX Info: Redefining \. on input line 220.
 LaTeX Info: Redefining \% on input line 220.
 LaTeX Info: Redefining \. on input line 220.
 LaTeX Info: Redefining \% on input line 220.
- [46]
+ [52]
 LaTeX Info: Redefining \. on input line 251.
 LaTeX Info: Redefining \% on input line 251.
 LaTeX Info: Redefining \. on input line 251.
 LaTeX Info: Redefining \% on input line 251.
- [47 </workspaces/Tesis/00Figuras/Esquema ADI.png>]
+ [53 </workspaces/Tesis/00Figuras/Esquema ADI.png>]
 LaTeX Info: Redefining \. on input line 271.
 LaTeX Info: Redefining \% on input line 271.
 LaTeX Info: Redefining \. on input line 271.
 LaTeX Info: Redefining \% on input line 271.
- [48 </workspaces/Tesis/00Figuras/Diagrama_flujo.png>]
+ [54 </workspaces/Tesis/00Figuras/Diagrama_flujo.png>]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 287.
@@ -1666,7 +2033,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\rightarrow' on input line 287.
 
-<00Figuras/A_A.png, id=463, 947.832pt x 398.361pt>
+<00Figuras/A_A.png, id=494, 947.832pt x 398.361pt>
 File: 00Figuras/A_A.png Graphic file (type png)
 <use 00Figuras/A_A.png>
 Package pdftex.def Info: 00Figuras/A_A.png  used on input line 302.
@@ -1674,7 +2041,7 @@ Package pdftex.def Info: 00Figuras/A_A.png  used on input line 302.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<00Figuras/comparacioni_ruido_inicial.png, id=464, 918.048pt x 372.738pt>
+<00Figuras/comparacioni_ruido_inicial.png, id=495, 918.048pt x 372.738pt>
 File: 00Figuras/comparacioni_ruido_inicial.png Graphic file (type png)
 <use 00Figuras/comparacioni_ruido_inicial.png>
 Package pdftex.def Info: 00Figuras/comparacioni_ruido_inicial.png  used on input line 319.
@@ -1686,7 +2053,7 @@ LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
 LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
-[49]
+[55]
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `math shift' on input line 339.
@@ -1695,7 +2062,7 @@ Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
 (hyperref)                removing `\rightarrow' on input line 339.
 
-<00Figuras/Cocientes_CPU_GPU.png, id=472, 948.051pt x 332.661pt>
+<00Figuras/Cocientes_CPU_GPU.png, id=503, 948.051pt x 332.661pt>
 File: 00Figuras/Cocientes_CPU_GPU.png Graphic file (type png)
 <use 00Figuras/Cocientes_CPU_GPU.png>
 Package pdftex.def Info: 00Figuras/Cocientes_CPU_GPU.png  used on input line 349.
@@ -1703,7 +2070,7 @@ Package pdftex.def Info: 00Figuras/Cocientes_CPU_GPU.png  used on input line 349
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<00Figuras/ABC.png, id=473, 677.586pt x 413.472pt>
+<00Figuras/ABC.png, id=504, 677.586pt x 413.472pt>
 File: 00Figuras/ABC.png Graphic file (type png)
 <use 00Figuras/ABC.png>
 Package pdftex.def Info: 00Figuras/ABC.png  used on input line 365.
@@ -1718,8 +2085,8 @@ LaTeX Info: Redefining \. on input line 394.
 LaTeX Info: Redefining \% on input line 394.
 LaTeX Info: Redefining \. on input line 394.
 LaTeX Info: Redefining \% on input line 394.
- [50 </workspaces/Tesis/00Figuras/A_A.png>]
-<00Figuras/dif_conc_ABC1.png, id=484, 921.114pt x 636.852pt>
+ [56 </workspaces/Tesis/00Figuras/A_A.png>]
+<00Figuras/dif_conc_ABC1.png, id=515, 921.114pt x 636.852pt>
 File: 00Figuras/dif_conc_ABC1.png Graphic file (type png)
 <use 00Figuras/dif_conc_ABC1.png>
 Package pdftex.def Info: 00Figuras/dif_conc_ABC1.png  used on input line 398.
@@ -1741,7 +2108,7 @@ You may provide a definition with
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<00Figuras/Cocientes-CPU_GPU_2.png, id=485, 951.336pt x 321.054pt>
+<00Figuras/Cocientes-CPU_GPU_2.png, id=516, 951.336pt x 321.054pt>
 File: 00Figuras/Cocientes-CPU_GPU_2.png Graphic file (type png)
 <use 00Figuras/Cocientes-CPU_GPU_2.png>
 Package pdftex.def Info: 00Figuras/Cocientes-CPU_GPU_2.png  used on input line 417.
@@ -1761,8 +2128,8 @@ LaTeX Info: Redefining \. on input line 449.
 LaTeX Info: Redefining \% on input line 449.
 LaTeX Info: Redefining \. on input line 449.
 LaTeX Info: Redefining \% on input line 449.
-[51 </workspaces/Tesis/00Figuras/comparacioni_ruido_inicial.png>]
-<00Figuras/densidad_concentracion.png, id=494, 941.043pt x 490.341pt>
+[57 </workspaces/Tesis/00Figuras/comparacioni_ruido_inicial.png>]
+<00Figuras/densidad_concentracion.png, id=525, 941.043pt x 490.341pt>
 File: 00Figuras/densidad_concentracion.png Graphic file (type png)
 <use 00Figuras/densidad_concentracion.png>
 Package pdftex.def Info: 00Figuras/densidad_concentracion.png  used on input line 453.
@@ -1771,7 +2138,7 @@ Package pdftex.def Info: 00Figuras/densidad_concentracion.png  used on input lin
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<00Figuras/ABCD.png, id=495, 957.906pt x 423.984pt>
+<00Figuras/ABCD.png, id=526, 957.906pt x 423.984pt>
 File: 00Figuras/ABCD.png Graphic file (type png)
 <use 00Figuras/ABCD.png>
 Package pdftex.def Info: 00Figuras/ABCD.png  used on input line 469.
@@ -1783,22 +2150,22 @@ LaTeX Info: Redefining \. on input line 494.
 LaTeX Info: Redefining \% on input line 494.
 LaTeX Info: Redefining \. on input line 494.
 LaTeX Info: Redefining \% on input line 494.
-[52 </workspaces/Tesis/00Figuras/Cocientes_CPU_GPU.png>])
+[58 </workspaces/Tesis/00Figuras/Cocientes_CPU_GPU.png>])
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
- [53 </workspaces/Tesis/00Figuras/ABC.png>]
+ [59 </workspaces/Tesis/00Figuras/ABC.png>]
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
- [54 </workspaces/Tesis/00Figuras/dif_conc_ABC1.png> </workspaces/Tesis/00Figuras/Cocientes-CPU_GPU_2.png>]
+ [60 </workspaces/Tesis/00Figuras/dif_conc_ABC1.png> </workspaces/Tesis/00Figuras/Cocientes-CPU_GPU_2.png>]
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
 LaTeX Info: Redefining \. on input line 340.
 LaTeX Info: Redefining \% on input line 340.
- [55 </workspaces/Tesis/00Figuras/densidad_concentracion.png> </workspaces/Tesis/00Figuras/ABCD.png>]
+ [61 </workspaces/Tesis/00Figuras/densidad_concentracion.png> </workspaces/Tesis/00Figuras/ABCD.png>]
 \openout2 = `06Seccion06.aux'.
 
  (/workspaces/Tesis/06Seccion06.tex
@@ -1806,13 +2173,13 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [56
+ [62
 
 
 
 ]
 \sffamilyFB Cap√≠tulo 7.
-) [57]
+) [63]
 \openout2 = `07Seccion07.aux'.
 
  (/workspaces/Tesis/07Seccion07.tex
@@ -1820,38 +2187,44 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [58
+ [64
 
 
 
 ]
 \sffamilyFB Cap√≠tulo 8.
-) [59]
+) [65]
 \openout2 = `08Seccion08.aux'.
 
  (/workspaces/Tesis/08Seccion08.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [60
+ [66
 
 
 
 ]
 \sffamilyFB Cap√≠tulo 9.
-) [61]
+) [67]
 \openout2 = `09Apendice01.aux'.
 
  (/workspaces/Tesis/09Apendice01.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [62
+ [68
 
 
 
 ]
 \sffamilyFB Anexo A.
-) [63] (/workspaces/Tesis/0000.bbl) [64
+) [69] (/workspaces/Tesis/0000.bbl [70
 
+
+]
+
+Package natbib Warning: Empty `thebibliography' environment on input line 11.
+
+) [71] [72
 
 ]
 Package atveryend Info: Empty hook `BeforeClearDocument' on input line 363.
@@ -1870,7 +2243,7 @@ Package rerunfilecheck Warning: File `0000.out' has changed.
 
 Package rerunfilecheck Info: Checksums for `0000.out':
 (rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  97A5B672A4854AC2842CC1903CEB2058;4161.
+(rerunfilecheck)             After:  B0D65FC1A9E4516C243091CE1A2138F7;4758.
 
 LaTeX Warning: There were undefined references.
 
@@ -1880,18 +2253,18 @@ LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 363.
  ) 
 Here is how much of TeX's memory you used:
- 25608 strings out of 481239
- 478559 string characters out of 5920378
- 796179 words of memory out of 5000000
- 39837 multiletter control sequences out of 15000+600000
- 567866 words of font info for 178 fonts, out of 8000000 for 9000
+ 25642 strings out of 481239
+ 478965 string characters out of 5920378
+ 812179 words of memory out of 5000000
+ 39854 multiletter control sequences out of 15000+600000
+ 567915 words of font info for 179 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 60i,12n,71p,1165b,816s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,12n,71p,1165b,847s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2074.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfcc1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfsx2488.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1728.pfb>
-Output written on /workspaces/Tesis/0000.pdf (83 pages, 41961477 bytes).
+Output written on /workspaces/Tesis/0000.pdf (91 pages, 41986385 bytes).
 PDF statistics:
- 730 PDF objects out of 1000 (max. 8388607)
- 559 compressed objects within 6 object streams
- 222 named destinations out of 1000 (max. 500000)
+ 774 PDF objects out of 1000 (max. 8388607)
+ 595 compressed objects within 6 object streams
+ 237 named destinations out of 1000 (max. 500000)
  39060 words of extra memory for PDF output out of 42996 (max. 10000000)
 

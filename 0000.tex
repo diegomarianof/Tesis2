@@ -48,7 +48,8 @@
 
 % Evita ligadura li & fl
 \usepackage{microtype}
-\DisableLigatures{encoding = *, family = *}
+%\DisableLigatures{encoding = *, family = *}
+
 
 % Otros paquetes de tablas y colores avanzados
 \usepackage{amsmath,graphicx,rotating,float,multirow}
@@ -89,8 +90,8 @@
 \renewcommand{\thesisname}{Nombre de la tesis}
 \renewcommand{\issuedate}{Año entrega}
 \renewcommand{\submissiondate}{Fecha entrega}
-\renewcommand{\director}{Dr. Claudio D. El Hasi}
-\renewcommand{\codirector}{Dr. Carlos D. Vigh}
+\renewcommand{\director}{Dr. Carlos D. Vigh}
+\renewcommand{\codirector}{Dr. Claudio D. El Hasi}
 \renewcommand{\academictitle}{Magíster (M, MSc) o Doctor (PhD) - Modalidad }
 \renewcommand{\resgroupone}{Grupo A (Sigla Grupo Investigación 01) }
 \renewcommand{\resgrouptwo}{Grupo B (Sigla Grupo Investigación 02) }
@@ -195,11 +196,13 @@ myedge/.style={->, -{Latex[#1]}}
 
 % Definición de la fuente Ancizar Sans
 \newif\ifxetexorluatex
+\xetexorluatextrue % agregado del chat para que compile
 
 \ifxetexorluatex
   \usepackage{fontspec}
-  \usefonttheme{serif}
-  \setmainfont{AncizarSans}[Path=./AncizarSans/,Scale=1,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  %\usefonttheme{serif} El chat me dice que lo quite
+  %\setmainfont{AncizarSans}[Path=./AncizarSans/,Scale=1,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setmainfont{Latin Modern Roman}
 \else
   % Si se compila con pdfLaTeX, cargar la fuente apropiada aquí
   \usepackage[T1]{fontenc}
@@ -340,11 +343,10 @@ Albert Einstein
 \include{05Seccion05}
 \include{06Seccion06}
 \include{07Seccion07}
-\include{08Seccion08}
 
 %Inicio del apéndice o anexos
 \begin{appendix}
-\include{09Apendice01}%
+\include{08Apendice01}%
 \end{appendix}
 
 %Permite visualizar la bibliografía en la tabla de contenido

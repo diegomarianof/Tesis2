@@ -1,1 +1,284 @@
-\chapter{Planteamiento}
+\chapter{Introducción}%Estado del arte
+\section{Motivación}
+El CO₂ es un gas que forma parte naturalmente de la atmósfera, pero hoy se encuentra en niveles inusualmente 
+altos. Este aumento ha captado la atención de científicos y ciudadanos por sus posibles consecuencias sobre 
+el clima y la vida en la Tierra, lo que hace importante analizar qué lo provoca y cómo afecta nuestro planeta.
+Varias son las razones que provocan el aumento de CO2 en la atmósfera, y todas ellas se deben principalmente 
+a la actividad humana. Uno de los principales motivos corresponde a la quema de combustibles fósiles (números?). Los medios de transporte, la producción de electricidad y la industria requieren de la extracción y el uso de carbón, petróleo y/o gas natural, lo cual deriva en la liberación de grandes cantidades de este gas.
+Entre las industrias que mayor contribuyen a la emisión de CO2 se encuentran la producción de cemento y 
+concreto cuyos procesos, a diferencia de otros sectores, superan a las emisiones ligadas a la energía. 
+https://www.weforum.org/stories/2024/09/cement-production-sustainable-concrete-co2-emissions/
+A esta emisión desproporcionada debe sumarse la reducción en la capacidad del planeta para absorber co2. 
+Esto, en parte, se debe a la deforestación progresiva que año a año profundiza el problema. Números
+Dado que el CO2 es un gas de efecto invernadero, este escenario conduce a desequilibrios en la atmósfera y 
+favorece el aumento promedio de la temperatura en la Tierra. Este impacto en el clima se vincula 
+directamente, por ejemplo, a efectos meteorológicos extremos, derretimiento de hielos, aumento del nivel del 
+mar, su acidificación y la alteración de la biodiversidad para mencionar solo algunos efectos.
+La presencia de CO2 en la atmósfera en grandes cantidades debido a las desmedidas emisiones es un problema 
+que no tiene una solución específica sino que debe abordarse desde desde diversos enfoques y exige soluciones 
+combinadas. Algunas propuestas para la reducción de este gas en la atmósfera (ACUERDO DE PARIS?) incluyen la 
+reducción de las emisiones a través de la transición a fuentes de energía renovables, la mejora en la 
+eficiencia energética, la adopción de tecnologías sostenibles y la eliminación del CO2 existente mediante la 
+reforestación y las técnicas para su captura directamente desde el aire y su posterior secuestro.
+Existen varios mecanismos para el almacenamiento de CO2 tras su captura. Para empezar, todos ellos comienzan 
+con la inyección subterránea del gas (en el subsuelo parece lenguaje más técnico). Por un lado, está el 
+almacenamiento estructural que consiste en la retención del CO2 bajo una capa de roca impermeable. La 
+inyección se realiza en formaciones rocosas porosas, tales como acuíferos salinos o yacimientos agotados de 
+gas y petróleo, y que tienen una capa superior impermeable que actúa como sello, es decir funciona como 
+barrera física. 
+Por otra parte, en el almacenamiento residual, el CO₂ queda atrapado en los poros de la roca de manera 
+análoga a la retención de fases inmiscibles en medios porosos. La inyección del CO₂ se realiza mediante 
+presión. Una vez finalizada, se reduce el gradiente de presión y el gas queda inmovilizado en forma de 
+saturación residual. En este contexto, los efectos de capilaridad constituyen un mecanismo de seguridad 
+dado que funcionan como resistencia a posibles fugas.
+Otro de los procesos de almacenaje de CO2 consiste en su mineralización. En este mecanismo el gas inyectado 
+reacciona en forma química con los minerales presentes en la misma roca. Este método se caracteriza por su 
+estabilidad y seguridad debido a que los productos de la reacción son carbonatos sólidos, lo cual 
+imposibilita cualquier tipo de fuga.
+Finalmente, debe mencionarse como mecanismo de almacenamiento al proceso de disolución. En este caso, 
+el CO2 se disuelve directamente en el agua salina que se encuentra en los poros de la roca. Este proceso 
+combina la seguridad ante fugas del almacenamiento estructural y del almacenamiento residual.
+Además, la disolución resulta un proceso clave en fase acuosa, dado que puede incrementar la densidad y 
+derivar en la formación de inestabilidades convectivas. Este tipo de inestabilidades hidrodinámicas, 
+conocidas con el nombre de Rayleigh-Taylor, aceleran el transporte y absorción del CO2, lo cual incrementa 
+la eficiencia del proceso.
+Concretamente, el CO₂ disuelto modifica localmente la densidad del medio acuoso, lo que da lugar a 
+gradientes de densidad que pueden desencadenar movimientos advectivos. Esto ocurre debido a que la parte 
+del fluido más denso forma una capa sobre el resto del medio, a menor densidad, lo cual genera condiciones 
+no estratificadas. Entonces, las inestabilidades hidrodinámicas que pueden inducirse desde este escenario, 
+vinculadas fuertemente a las denominadas inestabilidades de Rayleigh-Taylor, aceleran significativamente la 
+absorción del gas. Así, el proceso rompe el régimen puramente difusivo y favorece el transporte vertical del 
+CO₂ disuelto y su redistribución. Esto conduce a un aumento de la eficiencia de la mezcla por lo que mejora 
+el proceso de disolución. 
+Debido a la imposibilidad de estudiar este mecanismo in situ, se utilizan dispositivos conformados por 
+placas paralelas transparentes entre las que hay una pequeña separación que es donde ocurre el ensayo. 
+Estos dispositivos, conocidos como celdas de Hele Shaw permiten visualizar la evolución del proceso de 
+disolución y el desarrollo de las inestabilidades.
+Su utilización es válida dado que bajo ciertas hipótesis del sistema, como número de Reynolds bajo, y 
+aproximaciones de las ecuaciones de Navier-Stokes el flujo en una celda de Hele-Shaw es análogo a una 
+formulación correspondiente a un medio poroso homogéneo y permeable. 
+Si bien es cierto que la celda resulta una simplificación del sistema de estudio, las aproximaciones 
+realizadas no invalidan su utilización. De hecho, los fenómenos físicos dominantes permanecen, son 
+accesibles de ser analizados y claves para la interpretación del mecanismo de interés.
+Debe mencionarse que aunque los ensayos en las celdas de Hele-Shaw son factibles de ser visualizados 
+directamente, resulta necesaria la incorporación de herramientas numéricas que complementen las 
+observaciones. Para empezar, el enfoque computacional permite contar con información numérica acerca de 
+las magnitudes involucradas y analizar regímenes que pueden ser difíciles de abordar desde los ensayos 
+experimentales.
+Por otro lado, el enfoque numérico ofrece la posibilidad de explorar el sistema mediante el control de 
+parámetros y números adimensionales. Esta capacidad es fundamental para identificar tendencias, umbrales 
+de inestabilidad y escalas características del sistema.
+Por estas ventajas, el enfoque numérico permite extender el análisis a condiciones físicas y espaciales 
+que exceden las limitaciones propias de los experimentos de Hele-Shaw. Particularmente, facilita la 
+extrapolación de resultados hacia escalas temporales y geométricas relevantes para aplicaciones geológicas. 
+Esto puede contribuir a considerar escenarios de secuestro de CO₂ más cercanos a situaciones reales.
+
+\section{Estado del arte}
+
+\subsection{Estudios experimentales sobre disolución e inestabilidades}
+Una gran cantidad de estudios experimentales se han orientado a la visualización de la advección inducida por gradientes de densidad en el 
+contexto de la disolución de CO2 en medios acuosos. Por ejemplo, se han utilizado celdas de Hele-Shaw como dispositivos para emular y poder 
+visualizar la dinámica del flujo que ocurre en medios porosos. https://link.springer.com/article/10.1007/s11242-009-9482-2?utm.
+Muchos de esos estudios, además, han realizado ensayos en los que la disolución ocurre bajo diferentes condiciones, como por ejemplo las 
+controladas por el número de Rayleigh. En general, estos trabajos evidencian la formación de estructuras asociadas a la inestabilidad y miden 
+su evolución. Como resultado se ha mostrado que la presencia de sal en la fase acuosa puede alterar el desarrollo de los patrones de 
+inestabilidad, dado que alteran la densidad de la solución, y en consecuencia su fuente. https://pubs.acs.org/doi/full/10.1021/acsomega.9b00627.
+Otros estudios han ampliado estas observaciones incorporando heterogeneidades en la celda, lo cual muestra que las irregularidades espaciales 
+de permeabilidad afectan la amplitud, tasa de crecimiento y forma de los patrones de la inestabilidad ( https://www.osti.gov/biblio/2345112). 
+Por otro lado, se ha estudiado el impacto de la presión y temperatura, para modelar sistemas más similares a las condiciones de yacimientos, y 
+visto cómo estas magnitudes pueden acelerar y modificar la dinámica de la inestabilidad https://www.energy-proceedings.org/experimental-and-visual-analysis-of-natural-convection-due-to-co2-dissolution-under-reservoir-conditions/.
+Por otro lado, se han explorado los límites de los métodos de visualización. Por ejemplo, el uso de indicadores de pH y las técnicas de Schlieren permiten poner de manifiesto los patrones de inestabilidad para ser registrados, aunque podrían no reflejar su extensión completa de acuerdo a lo que estos trabajos han mostrado (https://ri.conicet.gov.ar/handle/11336/38555).
+
+\subsection{Uso de imágenes experimentales y métricas observables}
+En lo que se refiere a estudios experimentales, la visualización del proceso de disolución de CO2 ha mostrado claramente que la convección 
+acelera acelera la mezcla y la transferencia de masa respecto al caso puramente difusivo. El registro de imágenes ha permitido analizar el 
+surgimiento y evolución de las estructuras digitadas asociadas a las inestabilidades hidrodinámicas en cuestión. 
+Neufeld, J. A., Hesse, M. A., Riaz, A., Hallworth, M. A., Tchelepi H. A., \& Huppert, H. E. Convective dissolution of carbon dioxide in 
+saline aquifers. Nature, 468, 780–783 (2010).
+
+https://link.springer.com/article/10.1007/s00348-020-03016-3.
+Varios estudios han cuantificado geométricamente los patrones de digitación al medir la longitud de las estructuras, su tasa de crecimiento y 
+la extensión de la zona de mezcla. Algunos trabajos han podido reconstruir el campo de velocidades en celdas de Hele-Shaw a partir de mediciones
+ de concentración.
+Experimentos también han explorado la influencia de condiciones físico-químicas específicas sobre la dinámica observable: por ejemplo, 
+variaciones de presión y temperatura han mostrado que la convección se inicia más rápidamente y con estructuras más pronunciadas cuando 
+las condiciones se acercan a las de reservorios reales 
+https://www.energy-proceedings.org/experimental-and-visual-analysis-of-natural-convection-due-to-co2-dissolution-under-reservoir-conditions. 
+Asimismo, como se mencionó anteriormente, la presencia de medios porosos con distinta permeabilidad impacta en la morfología de los dedos 
+convectivos y en la estructura de la zona de mezcla. Cambios de esta índole pueden identificarse directamente a partir de imágenes obtenidas 
+mediante técnicas de visualización. Es decir, que la heterogeneidad física del medio se manifiesta de forma observable en la configuración 
+espacial de los patrones convectivos. https://www.sciencedirect.com/science/article/pii/S1750583619307856.
+Aunque se han realizado avances en la medición de variables directamente desde los registros visuales, que permiten caracterizar el fenómeno 
+en general, sigue siendo un desafío la extracción de métricas en este sentido. La mayoría de las magnitudes que se obtienen desde las imágenes 
+suelen ser medidas globales o características específicas de los patrones. Sin embargo, no están todavía estandarizadas en la literatura. Esto 
+crea una brecha entre aquello que puede medirse y el interés por cuantificar dinámicas complejas del proceso en cuestión.
+
+\subsection{Estudios numéricos y modelos teóricos}
+Además de los estudios experimentales, se han llevado a cabo numerosos estudios numéricos y explorado modelos teóricos con el objetivo de 
+describir la dinámica de disolución de CO2 y las inestabilidades hidrodinámicas asociadas en el proceso. Estos estudios suelen basarse en 
+formulaciones para modelos de flujos en medios porosos por lo que el conjunto de ecuaciones comúnmente contempla la Ley de Darcy acoplada con 
+ecuaciones de transporte para la concentración de especies disueltas. De hecho, mediante simulaciones numéricas se han explorado las condiciones 
+para la aparición de convección en una capa inestable de fluido saturado con CO2 y establecido los parámetros que inciden en la dinámica de la 
+inestabilidad. %https://ri.conicet.gov.ar/bitstream/handle/11336/38555/CONICET_Digital_Nro.7e8d4409-1ba5-4a76-ac07-ee4984e1afe1_A.pdf?isAllowed=y&sequence=2.
+A su vez, otros estudios han incorporado diferentes elementos al sistema como la presencia de reacciones químicas entre las especies disueltas. 
+Dado que las reacciones inciden directamente en la densidad del medio, en consecuencia la dinámica hidrodinámica es afectada. 
+Por ejemplo, trabajos teóricos de Kabbadj, Rongy y de Wit han analizado el rol de una reacción bimolecular del tipo \( A+B \rightarrow C\) 
+sobre la evolución de la disolución y de las inestabilidades. Además, han mostrado que la reacción puede estabilizar o desestabilizar el 
+sistema de acuerdo a los efectos sobre el perfil de densidad del sistema. %https://nlpc.ulb.be/pdf/25.Kabbadj_MATRIX.pdf?.
+En forma paralela, diversos trabajos numéricos han explorado estrategias alternativas de discretización y modelos que permitan reproducir la 
+dinámica en dominios heterogéneos o con mayor fidelidad física. Por ejemplo, han sido utilizado métodos meshless para simular la mezcla convectiva durante el secuestro de CO₂ en formaciones geológicas homogéneas y estratificadas con resultados consistentes con otros métodos clásicos. https://www.sciencedirect.com/science/article/abs/pii/S0009250918304846
+En el ámbito más próximo a configuraciones de laboratorio tipo Hele-Shaw, diversos trabajos han realizado simulaciones numéricas para reproducir 
+la evolución de la estructura de dedos y analizar la sensibilidad de los patrones convectivos ante variaciones de parámetros de control. Estas 
+simulaciones han puesto de manifiesto, por ejemplo, que la heterogeneidad del medio y la condición de frontera pueden afectar tanto la tasa de 
+crecimiento de la inestabilidad como la interacción entre estructuras, y han motivado la búsqueda de métodos numéricos eficaces para capturar 
+estos efectos sin un costo computacional prohibitivo https://arxiv.org/html/2503.05827v1
+
+A pesar de los avances realizados por estos y otros trabajos, existen desafíos importantes asociados al costo computacional para ejecutar 
+modelos que contemplen mayores elementos para reproducir fielmente escenarios más reales. La incorporación de múltiples especies y reacciones, 
+efectos de heterogeneidad en el medio o diferentes condiciones de borde, para mencionar algunos, requieren de herramientas numéricas flexibles 
+que faciliten una exploración más amplia y profunda a los casos de interés.
+
+\subsection{Limitaciones del modelado numérico y desafíos computacionales}
+La aplicación de los modelos permiten reproducir la aparición y evolución de inestabilidades en medios porosos y sus simulaciones resultan 
+compatibles con las observaciones experimentales. Sin embargo, también ponen de manifiesto ciertos límites y desafíos asociados a la 
+complejidad física y computacional del problema (Emami-Meybodi et al. https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/dissolutiondriven-convection-in-a-heterogeneous-porous-medium/3B6D8686CCA1C5E1DAA38603C6B58409, 2015; Fos ter, 1965).
+Una de las dificultades más comunes para los estudios numéricos resulta la presencia de múltiples escalas espacio-temporales asociadas a la 
+dinámica de disolución dado que involucra los procesos de difusión, advección y eventualmente reacción entre especies disueltas. Esta 
+diferencia de escalas exige especial cuidado en la definición de la resolución para no ignorar efectos importantes ni introducir otros 
+espurios de orden numérico. La necesidad de pasos temporales pequeños o resoluciones espaciales finas exige un costo computacional elevado, 
+que a menudo conduce a limitaciones de dominio o de características del sistema.(Amooie et al., 2018) https://arxiv.org/abs/1809.02212.
+Si se desea contar con modelos que consideren otros tipos de efectos, menos elementales, la incorporación de estos elementos suelen producir 
+variaciones, en ocasiones sustanciales, que impactan en la estructura de las inestabilidades y la mezcla, lo cual exige esquemas de solución 
+más sofisticados y adecuados para mantener la estabilidad y fiabilidad de las simulaciones. (Wang et al., 2025) https://hess.copernicus.org/articles/29/2485/2025/hess-29-2485-2025-relations.html.
+En ocasiones, para explorar el espacio de parámetros relevantes o la presencia de componentes reactivos puede enfocarse en un conjunto 
+reducido de simulaciones que sean representativas. Sin embargo, esto dificulta la caracterización de regímenes y la correlación entre los 
+parámetros y las magnitudes de interés(Emami-Meybodi et al., 2015; Amooie et al., 2018). https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/dissolutiondriven-convection-in-a-heterogeneous-porous-medium/3B6D8686CCA1C5E1DAA38603C6B58409
+Por otro lado, es cierto que existen métodos alternativos, como aquellos basados en enfoques sin malla o técnicas avanzadas de CFD para 
+modelar interacciones complejas entre fases. Sin embargo, su aplicación en los casos de interés resulta todavía limitada, especialmente 
+cuando se pretende integrar múltiples procesos físicos y químicos.(Golestan \& Berg, 2024). https://www.mdpi.com/1996-1073/17/3/629
+En conjunto, estas consideraciones ponen de manifiesto que, aunque los modelos numéricos disponibles son herramientas poderosas para la 
+exploración de procesos de disolución y convección, persisten desafíos importantes relacionados con la eficiencia computacional, la 
+representación de heterogeneidades físicas y la capacidad de realizar estudios paramétricos exhaustivos que puedan ser comparados de 
+forma directa con observaciones experimentales.
+
+\subsection{Brecha global abordada por la tesis}
+Los estudios desde los diferentes enfoques han echado luz sobre los mecanismos que gobiernan la disolución de CO2 y el desarrollo de 
+inestabilidades en sistemas equivalentes a medios porosos. La visualización del fenómeno en ensayos que han utilizado celdas de Hele-Shaw, 
+ha permitido identificar patrones y cuantificar magnitudes para caracterizar la dinámica, pero con ciertas limitaciones. https://www.sciencedirect.com/science/article/abs/pii/S1750583617305984
+En cuanto al enfoque numérico, si bien existen formulaciones capaces de reproducir el surgimiento de inestabilidades y su desarrollo 
+bajo diferentes condiciones y parámetros, los desafíos metodológicos asociados a la alta demanda computacional para ejecutar programas 
+que contemplen múltiples escalas, la inclusión de más especies y acoplamientos físico-químicos continúa. En muchos casos, los estudios 
+deben limitarse a dominios acotados, configuraciones de borde alejadas de la realidad o simplificadas que dificultan una exploración de 
+escenarios más complejos.https://link.springer.com/article/10.1007/s11242-012-0031-z
+Por otro lado, la combinación de técnicas de visualización que ofrezcan más información acerca del campo de velocidades, por ejemplo más 
+detalle sobre la estructura interna de las estructuras en los patrones de inestabilidad, requiere de un robusto procesamiento de los datos 
+para integrarse con los modelos numéricos. Un balance entre la riqueza de los datos experimentales disponibles y la capacidad de procesarlos 
+para conectar los modelos con los fenómenos observables es la aspiración que pretende cualquier comparación entre enfoques. https://arxiv.org/abs/2110.03962
+En síntesis, las limitaciones de los estudios previos no solo residen en aspectos técnicos aislados, sino en la ausencia de enfoques que 
+permitan una integración coherente entre experimentación y simulación, facilitando la extracción de métricas comparables, la exploración 
+extensiva de condiciones físico-químicas y la generalización de los resultados a sistemas difusivos–reactivos de mayor complejidad. Esta 
+brecha global define un espacio de investigación donde los métodos numéricos eficientes y las estrategias de análisis cuantitativo de imágenes 
+pueden contribuir a una comprensión más completa y aplicable de la convección inducida por disolución de CO₂. 
+https://www.sciencedirect.com/science/article/abs/pii/S1750583623000609
+
+
+\section{Disolución de \(CO_2\)}
+La disolución consiste en la incorporación y mezcla de un gas en un líquido, de forma tal que forman una solución homogénea. De esta manera, las moléculas del gas quedan dispersas y distribuidas en toda la fase líquida.
+Particularmente, la disolución de \(CO_2\) en agua es un fenómeno importante en la naturaleza, de interés en ciencia y con aplicaciones en indutria y tecnología.
+
+Cuando el \(CO_2\) entra en contacto con el agua una serie de reacciones permite su disolución. Esencialmente, lo que ocurre es la formación de ácido carbónico 
+
+Las reacciones y los equilibrios establecidos en el proceso mencionado están representadas por las siguientes ecuaciones:
+
+\begin{center}
+\(CO_2+H_{2}O \rightleftharpoons  H_{2}CO_3 \)
+
+\(H_{2}CO_3 \rightleftharpoons  H^+HCO^{-}_{3} \)
+
+\(HCO^{-}_{3} \rightleftharpoons  H^+HCO^{-2}_{3} \)
+\end{center}
+
+Estas ecuaciones muestran la disociación del ácido carbónico en dos etapas. En ambos equilibrios, se liberan protones, primero para formar iones bicarbonato, y luego para formar iones carbonato.
+
+
+\section{Descripción del dispositivo experimental}
+\label{cap:Ddde}
+
+Habitualmente, los ensayos experimentales sobre flujos se realizan en dispositivos denominados celdas de Hele-Shaw. Una celda de Hele Shaw consiste en una cámara formada por dos placas paralelas transparentes, separadas por un pequeño espesor \(e\) que se utiliza con el fin de estudiar el flujo en un espacio aproximadamente bidimensional. Su principal ventaja es que permite un seguimiento óptico de la evolución del flujo. 
+
+Particulamente, la celda de Hele-Shaw utilizada para estudiar la disolución de \(CO_2\), y desde la que se obtuvieron los resultados experimentales a los cuales se hace referencia en este trabajo, está formada por dos placas circulares de acrílico cuyo espacio entre sí es de 1mm (AGREGAR REFERENCIA). El diseño cerrado de la celda cuenta con una serie de válvulas que posibilita la entrada y salida de \(CO_2\) y agua según se necesite. 
+
+Para contemplar los efectos gravitatorios, la celda se orienta en forma vertical, es decir, con las placas paralelas a la dirección de \(g\). Por otro lado, para poder visualizar el proceso de disolución del gas en la fase acuosa se puede utilizar un indicador de pH, dado que, como se mencionó anteriormente, la disociación del ácido carbónico acidifica la solución. En el caso de los ensayos de referencia el indicador utilizado fue el verde de bromocresol. 
+
+El estudio experimental consistió en la observación y análisis del proceso de disolución de \(CO_2\) dentro de la celda. Con ese fin, se configuró cada ensayo de forma tal que, inicialmente, la celda contara con la mitad inferior llena con agua y la mitado superior con \(CO_2\) a diferentes presiones de trabajo. En el estudio de referencia mencionado, las pruebas realizadas estuvieron ubicadas entre las 2atm y las 4atm.
+
+Debido a que, experimentalmente, el parámetro de control lo constituye la presión del gas, y que el interés sobre este sistema está vinculado a la disolución del \(CO_2\) en la fase acuosa, es necesario tener en cuenta una relación que contemple dicha presión y la concentración de \(CO_2\) en la solución.
+
+\section{Ley de Henry}
+La ley de Henry es un enunciado que, a temperatura constante, establece una relación directamente proporcional entre la presión parcial de un gas con su solubilidad en un líquido, con el cual se encuentra en contacto. 
+
+En este contexto, esta ley es útil para poder modelizar la disolución de \(CO_2\) en la celda de Hele-Shaw dado que, de esta manera, se vincula la presión del gas dentro del dispositivo con la cantidad disuelta en la fase acuosa. 
+
+Matemáticamente, la ley se expresa del siguiente modo:
+
+\begin {equation}
+\label{eqn:Henry} 
+C = k\:P
+\end {equation}
+
+Aquí, \(C\) representa la concentración de gas disuelto en el líquido (generalmente, expresada en mol/L o en unidades de masa/volumen, como g/L);
+\(k\) es la constante de Henry, que depende del gas y del líquido específico a una temperatura determinada; y \(P\) es la presión parcial del gas sobre el líquido (en atmósferas, mmHg u otras unidades de presión).
+
+Cabe destacar que la aplicación de esta ley es pertinente para el caso de estudio debido a que, como se verá más adelante, se trabajará sobre una sistema de baja concentración, y por lo tanto, dentro de los límites de validez de la ley. Por otro lado, esta relación ofrece un valor de concentración \(C\) útil para el planteo adimensional de las ecuaciones de transporte.
+
+Como puede observarse en la ecuación \ref{eqn:Henry}, una mayor presión \(P\) de \(CO_2\) implica mayor concentración \(C\) disuelta en la fase líquida. A partir de este punto es donde entran en juego los procesos difusivos y advectivos, dado que la acumulación de \(CO_2(aq)\) en la parte superior de la fase acuosa, puede provocar la transición de un regimen al otro, mediante el desarrollo de inestabilidades hidrodinámicas.
+
+
+\section{Inestabilidades hidrodinámicas}
+
+Cuando se habla de inestabilidades hidrodinámicas se hace referencia a un conjunto de fenómenos por el cual alguna magnitud asociada a un fluido se amplifica, tras haber sido perturbada, lo que aleja al sistema del estado de equilibrio correspondiente a esa magnitud.
+
+Habitualmente, estas inestabilidades derivan en la formación de patrones y estructuras que involucran el desarrollo de vórtices, ondas y otros fenómenos no lineales. 
+
+Algunos ejemplos de inestabilidades hidrodinámicas pueden ser la inestabilidad de Kelvin-Helmholtz, que surge debido a una diferencia en la velocidad entre dos capas de flujos próximas; la inestabilidad de Saffman-Taylor, cuyo origen se debe al desplazamiento de un flujo de menor viscosidad sobre otro de mayor viscosidad; y la inestabilidad de Rayleigh-Taylor, que se desarrolla a causa del desplazamiento que un flujo de mayor densidad realiza sobre otro de menor densidad.
+
+\section{Inestabilidades de Rayleigh-Taylor}
+
+La inestabilidad de Rayleigh-Taylor, como se mencionó anteriormente, es un fenómeno hidrodinámico que consiste en el avance de un flujo de mayor densidad sobre otro de menor densidad, por ejemplo, debido a la aceleración causada por la acción de un campo gravitatorio. 
+
+Esta inestabilidad se caracteriza por la formación de estructuras similares a "dedos" que surgen a causa de la deformación de la interfaz. Según el tipo de sistema, el desarrollo de estos dedos (digitación) puede extenderse sobre ambas fases. Por otro lado, un crecimiento y desarrollo pronunciado de la digitación provoca la fragmentación en estructuras similares más pequeñas cuya dinámica favorece la mezcla de las especies involucradas.
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.3\textwidth]{00Figuras/Inestabilidad de RT.jpg}
+
+\caption{\label{fig:Inestabilidad de RT}Patrón típico de "digitación" formado por la inestabilidad de Rayleigh-Taylor .}
+\end{figure}
+
+Es posible identificar los patrones característicos de esta inestabilidad en la naturaleza a diferentes escalas. Por ejemplo, la inestabilidad de Rayleigh-Taylor es evidente en la nebulosa del cangrejo, en fenómenos atmosféricos como las inversiones térmicas y en las formaciones geológicas conocidas como domos salinos. 
+
+Precisamente, es la inestabilidad de Rayleigh-Taylor la que se pone de manifiesto en la interfaz entre el \(CO_2\) y el agua. En este caso, es el \(CO_2(aq)\) la especie que debido a la gravedad avanza sobre el medio desarrollándose la mencionada digitación.
+
+\section{Número de Rayleigh}
+
+Bajo la acción de un campo gravitatorio, el equilibrio entre la fuerza de gravedad y la difusión de masa puede ser descripto por un parámetro adimensional conocido como número de Rayleigh. Este parámetro compara la influencia de la gravedad y la expansión del soluto con su respectiva difusión en un fluido. Matemáticamente, se define como:
+
+\begin {equation}
+Ra=\frac{g \: \alpha \: \Delta C \: h^3}{ \nu D}
+\end {equation}
+donde:
+
+\(g\) es la aceleración debida a la gravedad,
+
+\(\alpha\) es el coeficiente de expansión de concentración,
+
+\(\Delta C\) es la diferencia de concentración entre las regiones del fluido,
+
+\(h\) es una longitud característica del sistema,
+
+\(\nu\) es la viscosidad cinemática del fluido, y
+
+\(D\) es la difusividad de masa del fluido 
+
+Valores pequeños de \(Ra\) implican efectos gravitatorios pequeños respecto a la difusión de masa, lo cual, habitualmente se asocia a una estabilidad en la transferencia de masa. Por el contrario, valores grandes de \(Ra\) pueden conducir al surgimiento de inestabilidades y de flujos convectivos. De esta manera, el número \(Ra\) consiste en un parámetro de control, que caracterizará las experiencias numéricas correspondientes. En el próximo capítulo se arribará a este número tras la adimensionalización del sistema de ecuaciones a resolver.

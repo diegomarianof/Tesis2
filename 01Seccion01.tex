@@ -181,6 +181,48 @@ brecha global define un espacio de investigación donde los métodos numéricos 
 pueden contribuir a una comprensión más completa y aplicable de la convección inducida por disolución de CO₂. 
 https://www.sciencedirect.com/science/article/abs/pii/S1750583623000609
 
+\section{Objetivos}
+
+En este contexto, resulta de interés comprender los mecanismos que conducen al surgimiento y desarrollo de inestabilidades hidrodinámicas 
+durante la disolución y transporte de especies, así como también conocer su impacto en la eficiencia de mezcla y absorción.
+
+Particularmente, la presencia de gradientes de concentración puede afectar la densidad de tal forma que dé lugar a regímenes advectivos que 
+no siempre resultan sencillos de estudiar mediante un enfoque únicamente experimental.
+
+Basado en estas razones, en este trabajo se desarrolla y emplea un modelo numérico al estudio de procesos de disolución y transporte 
+acoplados a inestabilidades hidrodinámicas en celdas de Hele-Shaw. El modelo se aplica mediante simulaciones computacionales al análisis 
+principalmente de la dinámica de la inestabilidad de Rayleigh-Taylor. Por otro lado, se busca la optimización del desempeño computacional 
+y su extensión para reproducir sistemas con más de una especie y la posibilidad de contemplar efectos reactivos. 
+
+Específicamente, este trabajo busca:
+\begin{enumerate}
+\item Desarrollar un modelo y un código numérico que sean capaces de reproducir la dinámica de disolución y transporte en celdas de Hele-Shaw y 
+que contemplen el eventual surgimiento de inestabilidades de Rayleigh–Taylor.
+
+
+\item Analizar, mediante simulaciones numéricas, la formación, evolución e interacción de estructuras convectivas, con énfasis en fenómenos de 
+desplazamiento lateral, oscilaciones y coalescencia.
+
+
+\item Comparar resultados numéricos con observaciones experimentales reportadas en la literatura y en ensayos de laboratorio, evaluando la 
+capacidad del modelo para reproducir patrones observados.
+
+
+\item Optimizar el desempeño computacional del código mediante técnicas de vectorización y paralelización en GPU, evaluando el impacto en 
+tiempos de ejecución.
+
+
+\item Extender el modelo a sistemas con múltiples especies e interacciones reactivas, explorando distintos escenarios físico-químicos.
+
+
+\item Explorar la posibilidad de extraer información de flujo a partir de imágenes experimentales y contrastarla con resultados numéricos.
+\end{enumerate}
+Los objetivos planteados delimitan el alcance del presente trabajo y establecen el marco desde el cual se abordará el estudio de los 
+procesos de disolución y transporte acoplados a inestabilidades hidrodinámicas en celdas de Hele-Shaw. Para su análisis resulta necesario 
+introducir el formalismo físico y matemático que describe la dinámica del flujo, el transporte de especies y los mecanismos de acoplamiento 
+responsables de la aparición de regímenes convectivos. En consecuencia, en las secciones siguientes se presentan los fundamentos teóricos 
+que constituyen la base del modelo numérico desarrollado.
+
 
 \section{Disolución de \(CO_2\)}
 La disolución consiste en la incorporación y mezcla de un gas en un líquido, de forma tal que forman una solución homogénea. De esta manera, las moléculas del gas quedan dispersas y distribuidas en toda la fase líquida.

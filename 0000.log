@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  19 FEB 2026 21:28
+This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  20 FEB 2026 20:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1451,37 +1451,37 @@ LaTeX Info: Redefining \% on input line 25.
 (./07Seccion07.aux) (./08Apendice01.aux))
 \openout1 = `0000.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 226.
-LaTeX Font Info:    ... okay on input line 226.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 226.
-LaTeX Font Info:    ... okay on input line 226.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 226.
-LaTeX Font Info:    ... okay on input line 226.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 226.
-LaTeX Font Info:    ... okay on input line 226.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 226.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 230.
+LaTeX Font Info:    ... okay on input line 230.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 230.
+LaTeX Font Info:    ... okay on input line 230.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 230.
+LaTeX Font Info:    ... okay on input line 230.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 230.
+LaTeX Font Info:    ... okay on input line 230.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 230.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 2
-26.
+30.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 226.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 226.
-LaTeX Font Info:    ... okay on input line 226.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 226.
-LaTeX Font Info:    ... okay on input line 226.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 226.
-LaTeX Font Info:    ... okay on input line 226.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 226.
-LaTeX Font Info:    ... okay on input line 226.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 226.
-LaTeX Font Info:    ... okay on input line 226.
-LaTeX Info: Redefining \. on input line 226.
-LaTeX Info: Redefining \% on input line 226.
-LaTeX Info: Redefining \dots on input line 226.
-LaTeX Info: Redefining \up on input line 226.
-LaTeX Info: Redefining \microtypecontext on input line 226.
+LaTeX Font Info:    ... okay on input line 230.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 230.
+LaTeX Font Info:    ... okay on input line 230.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 230.
+LaTeX Font Info:    ... okay on input line 230.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 230.
+LaTeX Font Info:    ... okay on input line 230.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 230.
+LaTeX Font Info:    ... okay on input line 230.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 230.
+LaTeX Font Info:    ... okay on input line 230.
+LaTeX Info: Redefining \. on input line 230.
+LaTeX Info: Redefining \% on input line 230.
+LaTeX Info: Redefining \dots on input line 230.
+LaTeX Info: Redefining \up on input line 230.
+LaTeX Info: Redefining \microtypecontext on input line 230.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -1493,7 +1493,7 @@ File: mt-LatinModernRoman.cfg 2013/03/13 v1.0 microtype config. file: Latin Mod
 ern Roman (RS)
 )
 \AtBeginShipoutBox=\box89
-Package hyperref Info: Link coloring OFF on input line 226.
+Package hyperref Info: Link coloring OFF on input line 230.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2019/09/16 v2.46 Cross-referencing by name of section
@@ -1506,9 +1506,9 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count391
 )
-LaTeX Info: Redefining \ref on input line 226.
-LaTeX Info: Redefining \pageref on input line 226.
-LaTeX Info: Redefining \nameref on input line 226.
+LaTeX Info: Redefining \ref on input line 230.
+LaTeX Info: Redefining \pageref on input line 230.
+LaTeX Info: Redefining \nameref on input line 230.
 
 (./0000.out) (./0000.out)
 \@outlinefile=\write4
@@ -1521,64 +1521,64 @@ Package fontspec Info: Adjusting the maths setup (use [no-math] to avoid
 
 \symlegacymaths=\mathgroup4
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 226.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 226.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 226.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 226.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 226.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 226.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 226.
-LaTeX Font Info:    Redeclaring math accent \check on input line 226.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 226.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 226.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 226.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 226.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 226.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 230.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 230.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 230.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 230.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 230.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 230.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 230.
+LaTeX Font Info:    Redeclaring math accent \check on input line 230.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 230.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 230.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 230.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 230.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 226.
+(Font)              `operators' in the math version `normal' on input line 230.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/cmr/m/n --> TU/LatinModernRoman(0)/m/n on input lin
-e 226.
+e 230.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 226.
+(Font)              `operators' in the math version `bold' on input line 230.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/cmr/bx/n --> TU/LatinModernRoman(0)/m/n on input li
-ne 226.
+ne 230.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/LatinModernRoman(0)/m/n --> TU/LatinModernRoman(0)/m
-/n on input line 226.
+/n on input line 230.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> TU/LatinModernRoman(0)/m/it on input l
-ine 226.
+ine 230.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
 (Font)                  OT1/cmr/bx/n --> TU/LatinModernRoman(0)/b/n on input li
-ne 226.
+ne 230.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 226.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 230.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 226.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 230.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  TU/LatinModernRoman(0)/m/n --> TU/LatinModernRoman(0)/b
-/n on input line 226.
+/n on input line 230.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> TU/LatinModernRoman(0)/b/it on input 
-line 226.
+line 230.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 226.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 230.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 226.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 230.
 
 (/usr/share/texlive/texmf-dist/tex/generic/stringenc/se-ascii-print.def
 File: se-ascii-print.def 2019/11/29 v1.12 stringenc: Printable ASCII characters
@@ -1604,11 +1604,11 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 LaTeX Font Warning: Font shape `TU/LatinModernRoman(0)/m/sc' undefined
 (Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 32
-2.
+6.
 
 
 Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
-(spanish)                faked small caps on input line 322.
+(spanish)                faked small caps on input line 326.
 
 [1]
 \openout2 = `00Agradecimientos.aux'.
@@ -1624,7 +1624,7 @@ Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by
 ])
 
 Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
-(spanish)                faked small caps on input line 322.
+(spanish)                faked small caps on input line 326.
 
 [3]
 \openout2 = `00Abreviaturas.aux'.
@@ -1641,7 +1641,7 @@ Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by
 ])
 
 Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
-(spanish)                faked small caps on input line 323.
+(spanish)                faked small caps on input line 327.
 
 [5]
 \openout2 = `00ResumenAbstract.aux'.
@@ -1679,12 +1679,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 12--13
 )
 
 Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
-(spanish)                faked small caps on input line 324.
+(spanish)                faked small caps on input line 328.
 
 [9]
 
 Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
-(spanish)                faked small caps on input line 325.
+(spanish)                faked small caps on input line 329.
 
 [10
 
@@ -1737,7 +1737,7 @@ Overfull \hbox (0.43198pt too wide) detected at line 31
 
 
 Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
-(spanish)                faked small caps on input line 327.
+(spanish)                faked small caps on input line 331.
 
 [12] (./0000.lot
 LaTeX Info: Redefining \. on input line 1.
@@ -1749,14 +1749,14 @@ LaTeX Info: Redefining \% on input line 1.
 
 
 Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
-(spanish)                faked small caps on input line 329.
+(spanish)                faked small caps on input line 333.
 
 [13
 
 ]
 
 Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
-(spanish)                faked small caps on input line 329.
+(spanish)                faked small caps on input line 333.
 
 [14
 
@@ -1813,7 +1813,7 @@ Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by
 
 
 Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
-(spanish)                faked small caps on input line 331.
+(spanish)                faked small caps on input line 335.
 
 [17]
 \openout2 = `01Seccion01.aux'.
@@ -1948,10 +1948,10 @@ LaTeX Info: Redefining \. on input line 311.
 LaTeX Info: Redefining \% on input line 311.
 
 [11])
-LaTeX Info: Redefining \. on input line 339.
-LaTeX Info: Redefining \% on input line 339.
-LaTeX Info: Redefining \. on input line 339.
-LaTeX Info: Redefining \% on input line 339.
+LaTeX Info: Redefining \. on input line 343.
+LaTeX Info: Redefining \% on input line 343.
+LaTeX Info: Redefining \. on input line 343.
+LaTeX Info: Redefining \% on input line 343.
  [12]
 \openout2 = `02Seccion02.aux'.
 
@@ -2038,16 +2038,16 @@ LaTeX Info: Redefining \% on input line 250.
 LaTeX Info: Redefining \. on input line 250.
 LaTeX Info: Redefining \% on input line 250.
  [20])
-LaTeX Info: Redefining \. on input line 340.
-LaTeX Info: Redefining \% on input line 340.
-LaTeX Info: Redefining \. on input line 340.
-LaTeX Info: Redefining \% on input line 340.
+LaTeX Info: Redefining \. on input line 344.
+LaTeX Info: Redefining \% on input line 344.
+LaTeX Info: Redefining \. on input line 344.
+LaTeX Info: Redefining \% on input line 344.
 
 [21]
-LaTeX Info: Redefining \. on input line 340.
-LaTeX Info: Redefining \% on input line 340.
-LaTeX Info: Redefining \. on input line 340.
-LaTeX Info: Redefining \% on input line 340.
+LaTeX Info: Redefining \. on input line 344.
+LaTeX Info: Redefining \% on input line 344.
+LaTeX Info: Redefining \. on input line 344.
+LaTeX Info: Redefining \% on input line 344.
  [22]
 \openout2 = `03Seccion03.aux'.
 
@@ -2247,10 +2247,10 @@ LaTeX Info: Redefining \. on input line 563.
 LaTeX Info: Redefining \% on input line 563.
 
 [40])
-LaTeX Info: Redefining \. on input line 341.
-LaTeX Info: Redefining \% on input line 341.
-LaTeX Info: Redefining \. on input line 341.
-LaTeX Info: Redefining \% on input line 341.
+LaTeX Info: Redefining \. on input line 345.
+LaTeX Info: Redefining \% on input line 345.
+LaTeX Info: Redefining \. on input line 345.
+LaTeX Info: Redefining \% on input line 345.
  [41]
 \openout2 = `04Seccion04.aux'.
 
@@ -2428,20 +2428,20 @@ LaTeX Info: Redefining \% on input line 494.
 LaTeX Info: Redefining \. on input line 494.
 LaTeX Info: Redefining \% on input line 494.
 [54])
-LaTeX Info: Redefining \. on input line 342.
-LaTeX Info: Redefining \% on input line 342.
-LaTeX Info: Redefining \. on input line 342.
-LaTeX Info: Redefining \% on input line 342.
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
  [55]
-LaTeX Info: Redefining \. on input line 342.
-LaTeX Info: Redefining \% on input line 342.
-LaTeX Info: Redefining \. on input line 342.
-LaTeX Info: Redefining \% on input line 342.
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
  [56]
-LaTeX Info: Redefining \. on input line 342.
-LaTeX Info: Redefining \% on input line 342.
-LaTeX Info: Redefining \. on input line 342.
-LaTeX Info: Redefining \% on input line 342.
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
  [57]
 \openout2 = `05Seccion05.aux'.
 
@@ -2497,39 +2497,35 @@ LaTeX Info: Redefining \% on input line 1.
 ) [65] (./0000.bbl [66
 
 
-]
-
-Package natbib Warning: Empty `thebibliography' environment on input line 11.
-
-) [67] [68
+]) [67] [68
 
 ]
-Package atveryend Info: Empty hook `BeforeClearDocument' on input line 365.
-Package atveryend Info: Empty hook `AfterLastShipout' on input line 365.
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 369.
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 369.
  (./0000.aux
 LaTeX Info: Redefining \. on input line 25.
 LaTeX Info: Redefining \% on input line 25.
- (./00Agradecimientos.aux) (./00Abreviaturas.aux)
-(./00ResumenAbstract.aux) (./01Seccion01.aux) (./02Seccion02.aux)
-(./03Seccion03.aux) (./04Seccion04.aux) (./05Seccion05.aux) (./06Seccion06.aux)
-(./07Seccion07.aux) (./08Apendice01.aux))
-Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 365.
-Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 365.
+ (./00Agradecimientos.aux)
+(./00Abreviaturas.aux) (./00ResumenAbstract.aux) (./01Seccion01.aux)
+(./02Seccion02.aux) (./03Seccion03.aux) (./04Seccion04.aux) (./05Seccion05.aux)
+(./06Seccion06.aux) (./07Seccion07.aux) (./08Apendice01.aux))
+Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 369.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 369.
 Package rerunfilecheck Info: File `0000.out' has not changed.
 (rerunfilecheck)             Checksum: 127FA0E0DD0CF08D6C6BEA593B9FA805;4765.
 
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 365.
+Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 369.
  ) 
 Here is how much of TeX's memory you used:
- 30062 strings out of 479819
- 595406 string characters out of 5895831
- 1004359 words of memory out of 5000000
- 46475 multiletter control sequences out of 15000+600000
+ 30066 strings out of 479819
+ 595517 string characters out of 5895831
+ 1004398 words of memory out of 5000000
+ 46479 multiletter control sequences out of 15000+600000
  541224 words of font info for 96 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  60i,12n,71p,1149b,850s stack positions out of 5000i,500n,10000p,200000b,80000s
 
-Output written on 0000.xdv (89 pages, 1252928 bytes).
+Output written on 0000.xdv (89 pages, 1254864 bytes).

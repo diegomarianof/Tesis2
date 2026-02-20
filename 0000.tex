@@ -36,8 +36,12 @@
 %Usando el paquete Natbib
 %Cita normal \cite[página]{} y cita con paréntesis \citep[página]{}
 \usepackage{natbib}
-\bibpunct{[}{]}{;}{\&}{.}{}
-\bibliographystyle{dtvstyle}
+%\bibpunct{[}{]}{;}{\&}{.}{} comentado por sugerencia del chat. Reemplazado por línea siguiente
+\bibpunct{(}{)}{;}{a}{,}{,}
+
+%\bibliographystyle{dtvstyle} comentado por sugerencia del chat. Reemplazado por línea siguiente
+\bibliographystyle{abbrvnat}
+
 
 %Idioma del documento
 %Use main para el idioma principal del documento

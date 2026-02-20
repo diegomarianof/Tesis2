@@ -1,7 +1,7 @@
 This is BibTeX, Version 0.99d (TeX Live 2019/Debian)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: 0000.aux
-The style file: dtvstyle.bst
+The style file: abbrvnat.bst
 A level-1 auxiliary file: 00Agradecimientos.aux
 A level-1 auxiliary file: 00Abreviaturas.aux
 A level-1 auxiliary file: 00ResumenAbstract.aux
@@ -14,44 +14,44 @@ A level-1 auxiliary file: 06Seccion06.aux
 A level-1 auxiliary file: 07Seccion07.aux
 A level-1 auxiliary file: 08Apendice01.aux
 Database file #1: Referencias.bib
-You've used 0 entries,
-            2989 wiz_defined-function locations,
-            651 strings with 5619 characters,
-and the built_in function-call counts, 39 in all, are:
-= -- 0
-> -- 0
-< -- 0
-+ -- 0
-- -- 1
-* -- 2
-:= -- 10
-add.period$ -- 0
-call.type$ -- 0
-change.case$ -- 0
+You've used 1 entry,
+            2773 wiz_defined-function locations,
+            615 strings with 4994 characters,
+and the built_in function-call counts, 489 in all, are:
+= -- 44
+> -- 21
+< -- 1
++ -- 7
+- -- 6
+* -- 39
+:= -- 78
+add.period$ -- 3
+call.type$ -- 1
+change.case$ -- 5
 chr.to.int$ -- 1
-cite$ -- 0
-duplicate$ -- 0
-empty$ -- 1
-format.name$ -- 0
-if$ -- 1
+cite$ -- 2
+duplicate$ -- 20
+empty$ -- 41
+format.name$ -- 9
+if$ -- 97
 int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 0
-newline$ -- 10
-num.names$ -- 0
-pop$ -- 0
+missing$ -- 1
+newline$ -- 13
+num.names$ -- 4
+pop$ -- 8
 preamble$ -- 1
-purify$ -- 0
+purify$ -- 4
 quote$ -- 0
-skip$ -- 1
+skip$ -- 17
 stack$ -- 0
-substring$ -- 0
-swap$ -- 0
+substring$ -- 27
+swap$ -- 1
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 0
+type$ -- 11
 warning$ -- 0
-while$ -- 0
+while$ -- 5
 width$ -- 0
-write$ -- 9
+write$ -- 20

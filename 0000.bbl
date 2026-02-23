@@ -1,9 +1,24 @@
-\begin{thebibliography}{5}
+\begin{thebibliography}{14}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alipour et~al.(2020)Alipour, De~Paoli, and
+  Soldati]{alipour2020concentration}
+M.~Alipour, M.~De~Paoli, and A.~Soldati.
+\newblock Concentration-based velocity reconstruction in convective hele--shaw
+  flows: M. alipour et al.
+\newblock \emph{Experiments in Fluids}, 61\penalty0 (9):\penalty0 195, 2020.
+
+\bibitem[Amarasinghe et~al.(2020)Amarasinghe, Fjelde, Rydland, and
+  Guo]{amarasinghe2020effects}
+W.~Amarasinghe, I.~Fjelde, J.-{\AA}. Rydland, and Y.~Guo.
+\newblock Effects of permeability on co2 dissolution and convection at
+  reservoir temperature and pressure conditions: A visualization study.
+\newblock \emph{International Journal of Greenhouse Gas Control}, 99:\penalty0
+  103082, 2020.
 
 \bibitem[Amarasinghe et~al.(2021)Amarasinghe, Fjelde, and
   Guo]{amarasinghe2021co2}
@@ -13,12 +28,48 @@ W.~Amarasinghe, I.~Fjelde, and Y.~Guo.
 \newblock \emph{Journal of Natural Gas Science and Engineering}, 95:\penalty0
   104113, 2021.
 
+\bibitem[Bouzgarrou et~al.(2023)Bouzgarrou, Akermi, Nasr, Aouaini, Khan, Slimi,
+  Khan, and Zahmatkesh]{bouzgarrou2023co2}
+S.~Bouzgarrou, M.~Akermi, S.~Nasr, F.~Aouaini, A.~H. Khan, K.~Slimi, N.~A.
+  Khan, and S.~Zahmatkesh.
+\newblock Co2 storage in porous media unsteady thermosolutal natural
+  convection-application in deep saline aquifer reservoirs.
+\newblock \emph{International Journal of Greenhouse Gas Control}, 125:\penalty0
+  103890, 2023.
+
+\bibitem[Emami-Meybodi et~al.(2015)Emami-Meybodi, Hassanzadeh, Green, and
+  Ennis-King]{emami2015convective}
+H.~Emami-Meybodi, H.~Hassanzadeh, C.~P. Green, and J.~Ennis-King.
+\newblock Convective dissolution of co2 in saline aquifers: Progress in
+  modeling and experiments.
+\newblock \emph{International Journal of Greenhouse Gas Control}, 40:\penalty0
+  238--266, 2015.
+
+\bibitem[Golestan and Berg(2024)]{golestan2024simulations}
+M.~H. Golestan and C.~F. Berg.
+\newblock Simulations of co2 dissolution in porous media using the
+  volume-of-fluid method.
+\newblock \emph{Energies}, 17\penalty0 (3):\penalty0 629, 2024.
+
 \bibitem[Kneafsey and Pruess(2010)]{kneafsey2010laboratory}
 T.~J. Kneafsey and K.~Pruess.
 \newblock Laboratory flow experiments for visualizing carbon dioxide-induced,
   density-driven brine convection.
 \newblock \emph{Transport in porous media}, 82\penalty0 (1):\penalty0 123--139,
   2010.
+
+\bibitem[Neufeld et~al.(2010)Neufeld, Hesse, Riaz, Hallworth, Tchelepi, and
+  Huppert]{neufeld2010convective}
+J.~A. Neufeld, M.~A. Hesse, A.~Riaz, M.~A. Hallworth, H.~A. Tchelepi, and H.~E.
+  Huppert.
+\newblock Convective dissolution of carbon dioxide in saline aquifers.
+\newblock \emph{Geophysical research letters}, 37\penalty0 (22), 2010.
+
+\bibitem[Salibindla et~al.(2018)Salibindla, Subedi, Shen, Masuk, and
+  Ni]{salibindla2018dissolution}
+A.~K. Salibindla, R.~Subedi, V.~C. Shen, A.~U. Masuk, and R.~Ni.
+\newblock Dissolution-driven convection in a heterogeneous porous medium.
+\newblock \emph{Journal of Fluid Mechanics}, 857:\penalty0 61--79, 2018.
 
 \bibitem[Shahriar and Khanal(2023)]{shahriar2023effect}
 M.~F. Shahriar and A.~Khanal.
@@ -39,5 +90,19 @@ Y.~Teng, P.~Wang, Y.~Liu, Y.~Song, and Y.~Wei.
 \newblock Experimental and visual analysis of natural convection due to co2
   dissolution under reservoir conditions.
 \newblock 2019.
+
+\bibitem[Thomas et~al.(2018)Thomas, Dehaeck, and De~Wit]{thomas2018convective}
+C.~Thomas, S.~Dehaeck, and A.~De~Wit.
+\newblock Convective dissolution of co2 in water and salt solutions.
+\newblock \emph{International Journal of Greenhouse Gas Control}, 72:\penalty0
+  105--116, 2018.
+
+\bibitem[Wang et~al.(2025)Wang, Fern{\`a}ndez-Garcia, and
+  W.~Saaltink]{wang2025numerical}
+Y.~Wang, D.~Fern{\`a}ndez-Garcia, and M.~W.~Saaltink.
+\newblock Numerical analysis of the effect of heterogeneity on co2 dissolution
+  enhanced by gravity-driven convection.
+\newblock \emph{Hydrology and Earth System Sciences}, 29\penalty0
+  (11):\penalty0 2485--2503, 2025.
 
 \end{thebibliography}

@@ -1,0 +1,59 @@
+This is BibTeX, Version 0.99d (TeX Live 2019/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: 0000.aux
+The style file: abbrvnat.bst
+A level-1 auxiliary file: 00Agradecimientos.aux
+A level-1 auxiliary file: 00Abreviaturas.aux
+A level-1 auxiliary file: 00ResumenAbstract.aux
+A level-1 auxiliary file: 01Seccion01.aux
+A level-1 auxiliary file: 02Seccion02.aux
+A level-1 auxiliary file: 03Seccion03.aux
+A level-1 auxiliary file: 04Seccion04.aux
+A level-1 auxiliary file: 05Seccion05.aux
+A level-1 auxiliary file: 06Seccion06.aux
+A level-1 auxiliary file: 07Seccion07.aux
+A level-1 auxiliary file: 08Apendice01.aux
+Database file #1: Referencias.bib
+Warning--empty journal in teng2019experimental
+You've used 14 entries,
+            2773 wiz_defined-function locations,
+            704 strings with 7983 characters,
+and the built_in function-call counts, 7549 in all, are:
+= -- 643
+> -- 555
+< -- 3
++ -- 185
+- -- 171
+* -- 697
+:= -- 1193
+add.period$ -- 42
+call.type$ -- 14
+change.case$ -- 99
+chr.to.int$ -- 14
+cite$ -- 29
+duplicate$ -- 289
+empty$ -- 542
+format.name$ -- 191
+if$ -- 1530
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 14
+newline$ -- 78
+num.names$ -- 56
+pop$ -- 174
+preamble$ -- 1
+purify$ -- 85
+quote$ -- 0
+skip$ -- 233
+stack$ -- 0
+substring$ -- 293
+swap$ -- 13
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 154
+warning$ -- 1
+while$ -- 61
+width$ -- 0
+write$ -- 187
+(There was 1 warning)

@@ -26,7 +26,7 @@ Dado que las reacciones ácido base asociadas a la hidratación y disociación d
 mucho menores que aquellas características del transporte difusivo y convectivo, puede asumirse que el sistema alcanza 
 equilibrio químico local de manera prácticamente instantánea. En consecuencia, y dado que el interés del presente trabajo 
 se centra en los mecanismos de transporte y en las inestabilidades hidrodinámicas inducidas por variaciones de densidad, el 
-proceso de disolución puede describirse mediante una única concentración efectiva de CO2 disuelto en la fase acuosa.
+proceso de disolución puede describirse mediante una única concentración efectiva de CO2 disuelto en la fase acuosa (\(CO_2(aq)\)).
 
 Para estudiar experimentalmente este fenómeno y caracterizar la evolución de la interfaz gas líquido bajo condiciones controladas, 
 se emplean configuraciones físicas específicas, siendo la celda de Hele-Shaw una de las más utilizadas en este tipo de estudios. 
@@ -35,28 +35,22 @@ A continuación, se describe la configuración de referencia considerada en este
 \section{Configuración física de referencia: Celda de Hele-Shaw}
 \label{cap:Ddde}
 
-Habitualmente, los ensayos experimentales sobre flujos se realizan en dispositivos denominados celdas de Hele-Shaw. Una celda de Hele Shaw 
-consiste en una cámara formada por dos placas paralelas transparentes, separadas por un pequeño espesor \(e\) que se utiliza con el fin de 
-estudiar el flujo en un espacio aproximadamente bidimensional. Su principal ventaja es que permite un seguimiento óptico de la evolución del 
-flujo. 
+Habitualmente, los ensayos experimentales sobre flujos se realizan en dispositivos denominados celdas de Hele-Shaw. Este dispositivo 
+consiste en una cámara formada por dos placas paralelas transparentes, separadas por un pequeño espesor \(e\). En los 
+estudios experimentales reportados en la literatura se emplean celdas de espesor reducido (del orden del milímetro), configuradas 
+con una fase gaseosa sobre una fase líquida, bajo presiones controladas. El pequeño espesor de la celda permite, bajo determinadas 
+hipótesis, describir el flujo mediante un modelo bidimensional promedio en el espesor.  
 
-Particulamente, la celda de Hele-Shaw empleada en los estudios experimentales de referencia, está formada por dos placas circulares 
-de acrílico cuyo espacio entre sí es de 1mm (AGREGAR REFERENCIA). El diseño cerrado de la celda cuenta con una serie de válvulas que posibilita la entrada y salida 
-de \(CO_2\) y agua según se necesite. 
+La principal ventaja de estas celdas es que permiten un seguimiento óptico de la evolución del flujo. Para poder visualizar el proceso 
+de disolución del gas en la fase acuosa se puede utilizar un indicador de pH, dado que, como se mencionó anteriormente, la disociación del ácido 
+carbónico acidifica la solución, aunque también existen técnicas ópticas basadas en gradientes de índice de refracción (como schlieren o shadowgraph).
 
-Para contemplar los efectos gravitatorios, la celda se orienta en forma vertical, es decir, con las placas paralelas a la dirección 
-de \(g\). Por otro lado, para poder visualizar el proceso de disolución del gas en la fase acuosa se puede utilizar un indicador de 
-pH, dado que, como se mencionó anteriormente, la disociación del ácido carbónico acidifica la solución. En el caso de los ensayos de 
-referencia el indicador utilizado fue el verde de bromocresol. 
-
-Los estudios experimentales reportados en la literatura consistieron en la observación y análisis del proceso de disolución de \(CO_2\) 
-dentro de la celda. Con ese fin, se configuró cada ensayo de forma tal que, inicialmente, la celda contara con la mitad inferior llena 
-con agua y la mitado superior con \(CO_2\) a diferentes presiones de trabajo. En el estudio de referencia mencionado, las pruebas realizadas 
-estuvieron ubicadas entre las 2atm y las 4atm.
-
-Debido a que, experimentalmente, el parámetro de control lo constituye la presión del gas, y que el interés sobre este sistema está 
-vinculado a la disolución del \(CO_2\) en la fase acuosa, es necesario tener en cuenta una relación que contemple dicha presión y la 
-concentración de \(CO_2\) en la solución.
+Por otro lado, para contemplar los efectos gravitatorios, la celda se orienta en forma vertical, es decir, con las placas paralelas a la 
+dirección de \(g\).  Además, la celda debe contar con una serie de válvulas que posibilitan la entrada 
+y salida de \(CO_2\) y agua según se necesite. Debido a que, experimentalmente, el parámetro de control lo constituye la presión del gas, y 
+que el interés sobre este sistema está vinculado a la disolución del \(CO_2\) en la fase acuosa, es necesario tener en cuenta una relación que 
+contemple dicha presión y la concentración de \(CO_2\) en la solución. Esta relación se establece mediante la Ley de Henry, que vincula la 
+presión parcial del gas con su concentración de equilibrio en la fase líquida.
 
 \section{Ley de Henry}
 La ley de Henry es un enunciado que, a temperatura constante, establece una relación directamente proporcional entre la presión 
@@ -481,3 +475,14 @@ donde:
 \(D\) es la difusividad de masa del fluido 
 
 Valores pequeños de \(Ra\) implican efectos gravitatorios pequeños respecto a la difusión de masa, lo cual, habitualmente se asocia a una estabilidad en la transferencia de masa. Por el contrario, valores grandes de \(Ra\) pueden conducir al surgimiento de inestabilidades y de flujos convectivos. De esta manera, el número \(Ra\) consiste en un parámetro de control, que caracterizará las experiencias numéricas correspondientes. En el próximo capítulo se arribará a este número tras la adimensionalización del sistema de ecuaciones a resolver.
+
+
+Particulamente, la celda de Hele-Shaw empleada en los estudios experimentales de referencia, está formada por dos placas circulares 
+de acrílico cuyo espacio entre sí es de 1mm (AGREGAR REFERENCIA). El diseño cerrado de la celda cuenta con una serie de válvulas que 
+posibilita la entrada y salida de \(CO_2\) y agua según se necesite. 
+En el caso de los ensayos de referencia el indicador utilizado fue el verde de bromocresol. 
+
+Los estudios experimentales reportados en la literatura consistieron en la observación y análisis del proceso de disolución de \(CO_2\) 
+dentro de la celda. Con ese fin, se configuró cada ensayo de forma tal que, inicialmente, la celda contara con la mitad inferior llena 
+con agua y la mitado superior con \(CO_2\) a diferentes presiones de trabajo. En el estudio de referencia mencionado, las pruebas realizadas 
+estuvieron ubicadas entre las 2atm y las 4atm.

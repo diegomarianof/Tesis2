@@ -56,8 +56,9 @@ presión parcial del gas con su concentración de equilibrio en la fase líquida
 La ley de Henry es un enunciado que, a temperatura constante, establece una relación directamente proporcional entre la presión 
 parcial de un gas con su solubilidad en un líquido, con el cual se encuentra en contacto. 
 
-En este contexto, esta ley es útil para poder modelizar la disolución de \(CO_2\) en la celda de Hele-Shaw dado que, de esta manera, 
-se vincula la presión del gas dentro del dispositivo con la cantidad disuelta en la fase acuosa. 
+En este contexto, esta ley es importante dado que representa un vínculo entre la presión parcial de \(CO_2\) dentro de la celda de Hele-Shaw 
+y la cantidad de \(CO_2\) disuelto en la fase acuosa. Además, como se verá más adelante, esta relación se incorpora como condición de equilibrio 
+en la interfaz gas-líquido.
 
 Matemáticamente, la ley se expresa del siguiente modo:
 
@@ -68,23 +69,25 @@ C = k\:P
 
 Aquí, \(C\) representa la concentración de gas disuelto en el líquido (generalmente, expresada en mol/L o en unidades de masa/volumen, 
 como g/L);
-\(k\) es la constante de Henry, que depende del gas y del líquido específico a una temperatura determinada; y \(P\) es la presión 
+\(k\) es la constante de Henry, que depende del gas y del líquido específico a una temperatura determinada ; y \(P\) es la presión 
 parcial del gas sobre el líquido (en atmósferas, mmHg u otras unidades de presión).
 
 Cabe destacar que la aplicación de esta ley es pertinente para el caso de estudio debido a que, como se verá más adelante, se 
-trabajará sobre una sistema de baja concentración, y por lo tanto, dentro de los límites de validez de la ley. Por otro lado, esta 
+trabajará sobre un sistema de baja concentración, y por lo tanto, dentro de los límites de validez de la ley. Por otro lado, esta 
 relación ofrece un valor de concentración \(C\) útil para el planteo adimensional de las ecuaciones de transporte.
 
 Como puede observarse en la ecuación \ref{eqn:Henry}, una mayor presión \(P\) de \(CO_2\) implica mayor concentración \(C\) disuelta 
 en la fase líquida. A partir de este punto es donde entran en juego los procesos difusivos y advectivos, dado que la acumulación de 
-\(CO_2(aq)\) en la parte superior de la fase acuosa, puede provocar la transición de un regimen al otro, mediante el desarrollo de 
+\(CO_2(aq)\) en la parte superior de la fase acuosa, puede provocar la transición de un régimen al otro, mediante el desarrollo de 
 inestabilidades hidrodinámicas.
 
 
 \section{Inestabilidades hidrodinámicas}
 
-Cuando se habla de inestabilidades hidrodinámicas se hace referencia a un conjunto de fenómenos por el cual alguna magnitud 
-asociada a un fluido se amplifica, tras haber sido perturbada, lo que aleja al sistema del estado de equilibrio correspondiente a esa magnitud.
+Se denommina inestabilidades hidrodinámicas al conjunto de fenómenos en los que alguna magnitud 
+asociada a un fluido se amplifica, tras haber sido perturbada, lo que aleja al sistema del estado de equilibrio inicial
+correspondiente a esa magnitud. Surgen cuando un mecanismo desestabilizante supera a uno estabilizante. Por ejemplo, gravedad vs difusión,
+inercia vs viscosidad, gradiente de velocidad vs tensión superficial.
 
 Habitualmente, estas inestabilidades derivan en la formación de patrones y estructuras que involucran el desarrollo de vórtices, 
 ondas y otros fenómenos no lineales. 
@@ -92,15 +95,16 @@ ondas y otros fenómenos no lineales.
 Algunos ejemplos de inestabilidades hidrodinámicas pueden ser la inestabilidad de Kelvin-Helmholtz, que surge debido a una 
 diferencia en la velocidad entre dos capas de flujos próximas; la inestabilidad de Saffman-Taylor, cuyo origen se debe al 
 desplazamiento de un flujo de menor viscosidad sobre otro de mayor viscosidad; y la inestabilidad de Rayleigh-Taylor, que se 
-desarrolla a causa del desplazamiento que un flujo de mayor densidad realiza sobre otro de menor densidad.
+desarrolla a causa del desplazamiento que un flujo de mayor densidad realiza sobre otro de menor densidad. Esta última inestabilidad es
+particularmente relevante para los sistemas considerados en este trabajo.
 
 \section{Inestabilidades de Rayleigh-Taylor}
 
 La inestabilidad de Rayleigh-Taylor, como se mencionó anteriormente, es un fenómeno hidrodinámico que consiste en el avance de un 
 flujo de mayor densidad sobre otro de menor densidad, por ejemplo, debido a la aceleración causada por la acción de un campo gravitatorio. 
 
-Esta inestabilidad se caracteriza por la formación de estructuras similares a "dedos" que surgen a causa de la deformación de la 
-interfaz. Según el tipo de sistema, el desarrollo de estos dedos (digitación) puede extenderse sobre ambas fases. Por otro lado, 
+Esta inestabilidad se caracteriza por la formación de estructuras similares a "dedos" (digitación) que surgen a causa de la deformación de la 
+interfaz. Según el tipo de sistema, el desarrollo de estos patrones puede extenderse sobre ambas fases. Por otro lado, 
 un crecimiento y desarrollo pronunciado de la digitación provoca la fragmentación en estructuras similares más pequeñas cuya dinámica 
 favorece la mezcla de las especies involucradas.
 
@@ -117,9 +121,9 @@ la inestabilidad de Rayleigh-Taylor es evidente en la nebulosa del cangrejo, en 
 y en las formaciones geológicas conocidas como domos salinos. 
 
 Precisamente, es la inestabilidad de Rayleigh-Taylor la que se pone de manifiesto en la interfaz entre el \(CO_2\) y el agua. En este caso, 
-es el \(CO_2(aq)\) la especie que debido a la gravedad avanza sobre el medio desarrollándose la mencionada digitación.
+la fase acuosa enriquecida en \(CO_2(aq)\) adquiere mayor densidad y avanza sobre el medio subyacente lo cual causa el surgimiento de la digitación.
 
-Para describir cuantitativamente los mecanismos responsables de la evolución observada del sistema, resulta necesario introducir 
+Para describir cuantitativamente los mecanismos responsables de la evolución de esta inestabilidad, resulta necesario introducir 
 los fundamentos de los fenómenos de transporte.
 
 \section{Fenómenos de transporte}
@@ -146,12 +150,12 @@ a uno de los principales procesos de transporte de masa.
  
 La difusión, en esencia, es una manifestación estadística que surge de la distribución de partículas en la escala microscópica. 
 De esta manera, el movimiento de una sustancia A,  se vincula al gradiente de su concentración.  Esto conduce a que, desde la escala 
-macroscópica, se observe una clara tendencia por parte del soluto a llenar más uniformemente el recinto. 
+macroscópica, se observe una clara tendencia por parte del soluto a llenar más uniformemente el recinto que lo contiene. 
 
 Es decir, el soluto parece moverse suave y sistemáticamente desde las áreas de alta concentración a las áreas de baja concentración. 
 Este tipo de flujo es descrito por las leyes de Fick.
 
-Para estudiar este fenómeno es necesario definir previamente la magnitud densidad de flujo de masa \(\mathbf{j}\), como la variación 
+Antes de expresar cualquiera de las leyes de Fick es necesario definir previamente la magnitud densidad de flujo de masa \(\mathbf{j}\), como la variación 
 de masa en el tiempo a través de una unidad de superficie. Para una especie reactiva A, matemáticamente se define de la siguiente manera: 
 
 \begin {equation}
@@ -170,7 +174,7 @@ donde,
  \(\mathbf{V}\) : Velocidad media de masa para la mezcla de  \(n\) componentes respecto a ejes estacionarios\\
 
 Expresada de esta forma, \(\mathbf{j_{A}}\) contempla tanto el movimiento de la especie A como la velocidad media de masa de la mezcla completa, 
-ambas con respecto a ejes estacionarios. Cabe aclarar que aunque el sistema físico considerado involucra principalmente la disolución de CO₂, 
+ambas con respecto a ejes estacionarios. Cabe aclarar que aunque el sistema físico considerado involucra principalmente la disolución de \(CO_2(aq)\), 
 la formulación se presenta en un marco multicomponente general, dado que el método numérico desarrollado posteriormente está orientado 
 al estudio de sistemas reactivos con múltiples especies químicas.
 De esta manera, en forma equivalente, se pueden definir los \(\mathbf{j_{i}}\) de cada especie \(i\)  para los \(n\) componentes de una mezcla. 
@@ -198,7 +202,7 @@ En esencia, esta ley sostiene que el flujo difusivo para una especie es directam
 forma elegida, significa que la especie A difunde en la dirección decreciente de su fracción de masa.
 
 
-\section{Ecuación de continuidad}
+\section{Balance de masa y ecuación de advección-difusión-reacción}
 Si se realiza un análisis de balance de materia a un elemento estacionario de volumen, a través del cual circula fluido, se obtiene la 
 denominada ecuación de continuidad:
 

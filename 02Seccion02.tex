@@ -183,7 +183,7 @@ las ecuaciones que luego serán aplicadas a la construcción del modelo matemát
 
 Ya definida la magnitud \(\mathbf{j_{A}}\) puede recurrirse a la primera Ley de Fick. En la literatura es posible hallar diferentes maneras 
 de expresar matemáticamente esta ley, aunque todas ellas equivalentes entre sí. Para este desarrollo se apela a una forma en la que son 
-explícitas la densidad de la mezcla y la fracción de masa de la especie involucrada: 
+explícitas la densidad de la especie A: 
 
 \begin {equation}
 \label{eqn:Primera Ley de Fick} 
@@ -192,15 +192,12 @@ explícitas la densidad de la mezcla y la fracción de masa de la especie involu
 
 donde, 
  
- \( \rho\) :  Densidad de la mezcla
+ \(\rho_{A}\) :  Densidad de la especie A
  
- \( D_{A}\) : Difusividad de la especie A
+ \( D_{A}\) : Difusividad de la especie A\\
  
- \( \omega_{A}\) : fracción de masa de la especie A  (\(\omega_{A}=\frac{\rho_{A}}{\rho}\) )\\
- 
-En esencia, esta ley sostiene que el flujo difusivo para una especie es directamente proporcional a su gradiente de concentración. En la 
-forma elegida, significa que la especie A difunde en la dirección decreciente de su fracción de masa.
-
+En esencia, esta ley sostiene que el flujo difusivo para una especie es directamente proporcional al gradiente de densidad de la especie A. 
+En forma equivalente, esta expresión significa que la especie A difunde en la dirección decreciente a su concentración.
 
 \section{Balance de masa y ecuación de advección-difusión-reacción}
 Si se realiza un análisis de balance de materia a un elemento estacionario de volumen, a través del cual circula fluido, se obtiene la 
@@ -231,7 +228,7 @@ que corresponde a la ecuación de continuidad para la mezcla completa. Es fácil
 La ecuación de continuidad, expresada en \ref{eqn:Continuidad A}, no resulta un modo útil para obtener perfiles de concentración. Por esa razón, 
 y con el fin de hallar las ecuaciones generales utilizadas para describir la difusión binaria, se deben igualar la densidad de flujo de 
 masa \ref{eqn:densidad de flujo de masa} y la expresión para la primera Ley de Fick \ref{eqn:Primera Ley de Fick}. Posteriormente, puede 
-incorporarse esta igualdad en la forma de masa de la ecuación de continuidad \ref{eqn:Continuidad} de A para obtener:
+incorporarse esta igualdad en la forma de masa de la ecuación de continuidad \ref{eqn:Continuidad A} de A para obtener:
 
 \begin {equation}
 \partial_{t} \rho_{A} + \nabla \cdot(- \rho D_{A} \nabla \omega_{A} )+ \nabla \cdot( \rho_{A} \mathbf{V})=r_{A}
@@ -261,6 +258,8 @@ términos de \(C_{A}\) (concentración de la especie A), si simplemente se divid
 \label{eqn:Continuidad A concentración}
 \partial_{t} C_{A} +\mathbf{V} \cdot \nabla C_{A} =D_{A} \nabla^2 C_{A} +R_{A}
 \end{equation}
+Esta expresión se conoce con el nombre de ecuación de transporte advección-difusión-reacción debio a que cada uno de esos mecanismos se 
+encuentra represantado en la ecuación por un término, además de la derivada temporal.
 Debe notarse que el término reactivo \( R_{A}\), que representa la contribución de los procesos químicos o reacciones químicas a la 
 evolución de la especie transportada, ahora se encuentra expresada en unidades de velocidad molar de producción de A por unidad de volumen.
 
@@ -277,6 +276,10 @@ Por otro lado, puede mencionarse que la advección está representada en esta ec
 término corresponde al transporte de alguna propiedad física, en este caso una especie química (aunque podría ser calor, energía, etc.), 
 debido al movimiento del fluido en sí mismo. Es decir, en el contexto de interés, la advección describe el transporte de partículas que 
 son arrastradas por el flujo del fluido y, como consecuencia, el desplazamiento a lo largo del campo de velocidad.
+
+Si bien las ecuaciones obtenidas describen el transporte de especies en un campo de velocidad dado, en el sistema de interés, 
+dicho campo de velocidad no es prescripto. Por el contrario, el campo de velocidad resulta del acoplamiento entre la concentración local
+de la especie y las ecuaciones de cantidad de movimiento.
 
 \section{Aproximación de Boussinesq}
 

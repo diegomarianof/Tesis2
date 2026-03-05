@@ -286,7 +286,9 @@ de la especie y las ecuaciones de cantidad de movimiento.
 Si bien se mencionó que en el presente trabajo se considera la hipótesis de fluido incompresible, también es cierto que existen pequeñas 
 variaciones en las concentraciones, las cuales inciden en la densidad. Es decir, la densidad puede expresarse como \( \rho=\rho(C_{i})\). 
 Sin embargo, eso no invalida la hipótesis establecida, dado que en los sistemas de interés esas variaciones resultan pequeñas respecto a la 
-densidad promedio. Es decir, se considerarán sistemas líquidos diluidos. Por lo tanto, puede describirse matemáticamante a la densidad como 
+densidad promedio (\(|\rho-\rho_{0}|/\rho_{0}\ll 1\)). Es decir, se considerarán sistemas líquidos diluidos.
+
+Por lo tanto, puede describirse matemáticamante a la densidad como 
 una constante, excepto por un término asociado a una pequeña variación en las concentraciones:
 \begin{equation}
 \label{eqn:Boussinesq}
@@ -297,19 +299,22 @@ Esta expresión es la denominada aproximación de Boussinesq. Aquí, \( \rho_{0}
 y \( \alpha_{i}\) son los coeficientes de expansión de concentración de cada especie \( C_{i}\) involucrada en la mezcla, cuya expresión es:
 
 \begin{equation}
-\alpha_{i}=\frac{1}{\rho_0}\frac{\partial\rho}{\partial_{C_i}}
+\alpha_{i}=\frac{1}{\rho_0}\frac{\partial\rho}{\partial C_{i}}
 \end{equation}
 
 Resumidamente, la aproximación de Boussinesq expresa a la densidad \( \rho(C_{i})\) como una aproximación a primer orden en términos de 
-cada una de las concentraciones \(C_{i}\). El trabajo bajo esta condición simplifica el estudio, dado que limita los efectos de las variaciones 
-en la densidad al término gravitatorio presente en las ecuaciones de Navier-Stokes.
+cada una de las concentraciones \(C_{i}\). 
+El trabajo bajo esta condición simplifica el estudio, dado que esta aproximación supone constante la densidad en cualquier término, 
+excepto en aquellos en los que aparezca vinculada a la gravedad. En consecuencia, se verá que las ecuaciones de transporte de especies 
+quedan acopladas con las ecuaciones de cantidad de movimiento a través del término \( \rho \: \mathbf{g} \) donde la densidad depende de 
+la concentración local.
 
 \section{Ecuaciones de Navier-Stokes}
 
 A las consideraciones anteriores, acerca de las características y propiedades de los fluidos que constituyen los sistemas de estudio de este 
 trabajo, es necesario agregar que las viscosidades de los fluidos involucradas se toman constantes. Esto se debe a que se trabaja bajo la 
-hipótesis de fluido newtoniano. Como consecuencia, las ecuaciones de Navier-Stokes, que describen el movimiento de un elemento de fluido 
-para los problemas de interés, en forma vectorial, se expresan de la siguiente manera:
+hipótesis de fluido newtoniano. Como consecuencia, las ecuaciones de cantidad de movimiento para un fluido newtoniano, conocidas como 
+ecuaciones de Navier-Stokes, que describen el movimiento de un elemento de fluido, pueden escribirse en forma vectorial como:
 
 \begin{equation}
 \label{eqn:Navier-Stokes}
@@ -318,16 +323,12 @@ para los problemas de interés, en forma vectorial, se expresan de la siguiente 
 
 donde,
 
-\(P \): Es la presión
+donde \(\mathbf{V}\) es el campo de velocidad del fluido, \(P \) la presión, \(\mathbf{g} \) es la aceleración de la gravedad y
+\(\mu \) es la viscosidad dinámica. Vale recordar que a partir de \(\mu \) se define la viscosidad cinemática como \(\nu=\frac{\mu}{\rho} \) \\
 
-\(\mu \): Es la viscosidad dinámica. Vale recordar que a partir de \(\mu \) se define la viscosidad cinemática como \(\nu=\frac{\mu}{\rho} \)
-
-\(\mathbf{g} \): Es la aceleración de la gravedad\\
-
-Con las ecuaciones de Navier-Stokes se completaría la base que sustenta el modelo matemático más general que se desarrollará a lo largo de 
-este trabajo. Sin embargo, la expresión anterior debe simplificarse para que pueda aplicarse razonablemente a la geometría en la que se 
-manifiestan los fenómenos de interés.
-
+Junto con la ecuación de continuidad y las ecuaciones de transporte de especies presentadas previamente, las ecuaciones de Navier-Stokes 
+completan el conjunto de ecuaciones que describen, en su forma más general, la dinámica del sistema considerado en este trabajo. Sin embargo, 
+esta expresión debe simplificarse para poder aplicarse razonablemente a la geometría y a las escalas características del problema estudiado.
 
 \section{Modelado de celda de Hele-Shaw}
 Como se mencionó en la sección \ref{cap:Ddde}, el tipo de fenómenos que aquí se describe suele estudiarse experimentalmente en dispositivos 
@@ -387,14 +388,7 @@ Por otra parte, el operador aplicado sobre el término no lineal conduce a:
 ~\\~
 
 Mientras que sobre el término difusivo conduce a:
-~\\~
 
-\(\displaystyle < \nu \: \nabla^2 V_{x}>=\nu < \left(\nabla^2 +  \frac{\partial}{\partial z^2}\right) U_{x} f(z)> \) 
-~\\~
-
-\(\displaystyle= \nu \: \nabla^2 U_{x} + \nu \: U_{x} \int_{-d}^{+d} dz \: \frac{\partial f^2(z)}{\partial z^2} \) 
-
-\(\displaystyle= \nu \: \nabla^2 U_{x} - \frac{3 \nu}{d^2} U_{x} \) 
 
 \(\displaystyle< \nu \: \nabla^2 V_{x}>=\nu < \left(\nabla^2 +  \frac{\partial}{\partial z^2}\right) U_{x} f(z)> \) 
 
@@ -411,9 +405,13 @@ De esta manera, tras la aplicación del operador sobre las ecuaciones de Navier-
 
 Sin embargo, esta expresión todavía puede simplificarse si se realizan algunas consideraciones.
 
-En primer lugar, y en consonancia con el flujo de Poiseuille postulado, el número de Re bajo asociado al flujo en la celda permite despreciar el término  \(\frac{6}{5} \mathbf{U} \cdot \nabla \mathbf{U}\) frente a  \(\nu \nabla ^2 \mathbf{U} \) .
+En primer lugar, y en consonancia con el flujo de Poiseuille postulado, el número de Re bajo asociado al flujo en la celda permite despreciar 
+el término  \(\frac{6}{5} \mathbf{U} \cdot \nabla \mathbf{U}\) frente a  \(\nu \nabla ^2 \mathbf{U} \) .
 
-En segundo lugar, el término \(\frac{ 3 \nu}{d^2} \mathbf{U} \)  es lo suficientemente importante para ser despreciado, dado que escala como \(d^{-2}\), siendo \(d\) la mitad del espesor de la celda. Sin embargo, este término, al que puede atribuírsele efectos de fricción que estabilizan el sistema rápidamente (aproximación cuasiestática) junto al bajo número de Reynolds, sí permiten despreciar la derivada temporal \(\frac{\partial \mathbf{U}}{\partial\: t} \) 
+En segundo lugar, el término \(\frac{ 3 \nu}{d^2} \mathbf{U} \)  no se puede despreciar, dado que escala como \(d^{-2}\). Aquí, \(d\) representa 
+la mitad del espesor de la celda. Sin embargo, este término, al que puede atribuírsele efectos de fricción que estabilizan el sistema 
+rápidamente (aproximación cuasiestática) junto al bajo número de Reynolds, sí permiten despreciar la derivada 
+temporal \(\frac{\partial \mathbf{U}}{\partial\: t} \) 
 
 Por lo tanto, a partir de estas consideraciones la expresión \ref{eqn:Navier-Stokes 2D} se puede reducir a la siguiente forma:
 
@@ -493,3 +491,11 @@ Los estudios experimentales reportados en la literatura consistieron en la obser
 dentro de la celda. Con ese fin, se configuró cada ensayo de forma tal que, inicialmente, la celda contara con la mitad inferior llena 
 con agua y la mitado superior con \(CO_2\) a diferentes presiones de trabajo. En el estudio de referencia mencionado, las pruebas realizadas 
 estuvieron ubicadas entre las 2atm y las 4atm.
+
+\section{Discretización (diferencias finitas)}
+\section{Esquemas temporales}
+\section{ADI / semi-implícito}
+\section{Resolución presión-velocidad}
+\section{Paralelización (shared memory)}
+\section{Estabilidad y convergencia}
+\section{Validación numérica}

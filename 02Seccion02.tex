@@ -389,6 +389,7 @@ Comúnmente, se hace referencia a esta expresión como aproximación de Brinkman
 
 \section{Ecuación de Darcy}
 
+
 La aproximación de Brinkman aplicada a la dinámica en una celda de Hele-Shaw puede simplificarse aún más mediante un de escalas característico del sistema.
 
 Para empezar es necesario notar que mientras el término difusivo escala como \(L^{-2}\) , el término lineal lo hace como \(d^{-2}\). Aquí, \(L\) está vinculada directamente a la longitud característica referida al cambio de velocidad, en tanto que \(d\) corresponde, como ya se mencionó, a la mitad del espesor de la celda \(e=2d\).
@@ -432,11 +433,11 @@ para explicar ciertos comportamientos de las inestabilidades de Rayleigh-Taylor.
 
 \section{Número de Rayleigh}
 
-En los sistemas descritos por el modelo presentado anteriormente, la dinámica resulta del equilibrio entre la difusión de 
-masa y los efectos gravitatorios asociados a variaciones de densidad inducidas por gradientes de concentración. Para identificar 
-los parámetros que gobiernan este equilibrio es conveniente introducir una forma adimensional de las ecuaciones del modelo.
+La dinámica de los sistemas descritos por el modelo matemático presentado en la sección anterior resulta del equilibrio 
+entre los efectos gravitatorios, vinculados a las variaciones de densidad inducidas por los gradientes de concentración, y la difusión de masa
+Para identificar los parámetros que gobiernan este equilibrio es conveniente trabajar sobre la forma adimensional de las ecuaciones del modelo.
 
-Para ello se consideran escalas características del sistema. En particular, se toma como longitud característica la altura \(h\) de 
+En primer lugar, es necesario considerar las escalas características del sistema. En particular, se toma como longitud característica la altura \(h\) de 
 la celda y como escala de concentración la diferencia característica \(\Delta C\). El tiempo característico puede asociarse al tiempo difusivo
 
 \begin{equation}
@@ -456,30 +457,21 @@ Ra=\frac{g \: \alpha \: \Delta C \: h^3}{ \nu D}
 
 
 
-donde 
-𝑔
-g es la aceleración de la gravedad, 
-𝛼
-α el coeficiente de expansión de concentración, 
-Δ
-𝐶
-ΔC la diferencia característica de concentración, 
-ℎ
-h una longitud característica del sistema, 
-𝜈
-ν la viscosidad cinemática del fluido y 
-𝐷
-D la difusividad de masa.
+donde \(g\) es la aceleración de la gravedad, \(\alpha\) el coeficiente de expansión de concentración, \(\Delta C\) la diferencia 
+característica de concentración, \(h\) una longitud característica del sistema, \(\nu\) la viscosidad cinemática del fluido y \(D\)
+la difusividad de masa.
 
-Valores pequeños de 
-𝑅
-𝑎
-Ra corresponden a situaciones en las cuales la difusión domina la dinámica del sistema, dando lugar a un transporte de masa estable. Por el contrario, valores suficientemente grandes de 
-𝑅
-𝑎
-Ra indican que los efectos gravitatorios superan a la difusión, lo que puede conducir al desarrollo de movimientos convectivos e inestabilidades hidrodinámicas.
+Valores pequeños de \(Ra\) corresponden a situaciones en las cuales la difusión domina la dinámica del sistema, dando lugar a un 
+transporte de masa estable. Por el contrario, valores suficientemente grandes de \(Ra\) indican que los efectos gravitatorios 
+superan a la difusión, lo que puede conducir al desarrollo de movimientos convectivos e inestabilidades hidrodinámicas.
 
-En este trabajo el número de Rayleigh constituye el principal parámetro de control de las simulaciones numéricas. En el capítulo siguiente se obtendrá explícitamente este número al realizar la adimensionalización completa del sistema de ecuaciones.
+En este trabajo el número de Rayleigh constituye el principal parámetro de control de las simulaciones numéricas. En el capítulo 
+siguiente se obtendrá explícitamente este número al realizar la adimensionalización completa del sistema de ecuaciones.
+
+
+
+
+
 
 Bajo la acción de un campo gravitatorio, el equilibrio entre la fuerza de gravedad y la difusión de masa puede ser descripto por un 
 parámetro adimensional conocido como número de Rayleigh. Este parámetro compara la influencia de la gravedad y la expansión del soluto 

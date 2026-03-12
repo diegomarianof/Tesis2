@@ -333,18 +333,22 @@ esta expresión debe simplificarse para poder aplicarse razonablemente a la geom
 \section{Modelado de celda de Hele-Shaw}
 Como se mencionó en la sección \ref{cap:Ddde}, el tipo de fenómenos que aquí se describe suele estudiarse experimentalmente en dispositivos 
 denominados celdas de Hele Shaw. Una celda de esta clase puede describirse como una cámara formada por dos placas paralelas transparentes, de 
-largo  \( L_{x}\) y ancho \( L_{y}\), separadas por un pequeño espesor \(e=2d\), de modo que el flujo en el interior puede aproximarse a un 
-sistema bidimensional (ver figura \ref{fig:Celda de Hele-Shaw}).
+largo  \( L_{x}\) y ancho \( L_{y}\), separadas por un pequeño espesor \(e=2d\). El espesor de la celda es tan pequeño comparado con las otras 
+dimensiones laterales que el flujo en el interior puede aproximarse a un sistema bidimensional (ver figura \ref{fig:Celda de Hele-Shaw}).
 
 \begin{figure}[h]
 \centering
 %\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
 \includegraphics[width=0.7\textwidth]{00Figuras/Celda de Hele-Shaw.jpg}
 
-\caption{\label{fig:Celda de Hele-Shaw} Represetación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los efectos gravitatorios sobre el flujo.}
+\caption{\label{fig:Celda de Hele-Shaw} Representación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los 
+efectos gravitatorios sobre el flujo.}
 \end{figure}
 
-Esta aproximación es compatible con la suposición de flujo de Poiseuille dentro de la celda. Como consecuencia, las componentes \( V_{x}\) y \( V_{y}\) deben cumplir con la condición de no deslizamiento en \(z=\pm d\) y su distribución debe estar modelada por un función parabólica \( f(z)\):
+Esta aproximación es compatible con la suposición de flujo de Poiseuille dentro de la celda. Como consecuencia, las componentes \( V_{x}\) y 
+\( V_{y}\) deben cumplir con la condición de no deslizamiento en \(z=\pm d\) y su distribución debe estar modelada por una función parabólica 
+\( f(z)\):
+
 \begin{equation}
  V_{x}(x,y,z,t)=f(z) \: U_{x}(x,y,t) 
 \end{equation}
@@ -371,62 +375,23 @@ Para completar la aproximación es necesario reescribir la ecuación \ref{eqn:in
 \nabla \cdot \: \textbf{U}=0\ 
 \end{equation}
 
-Por otro lado, la aproximación de dominio bidimensional también requiere aplicar el operador \(<...>\) sobre cada término de las ecuaciones \ref{eqn:Navier-Stokes} (Ec. Navier-Stokes) que dependan de \(z\) para obtener las ecuaciones de movimiento correspondientes.
-
-El término de derivada temporal sobre \(V_{x}\), por ejemplo, queda expresado del siguiente modo:
-~\\~
-
-\(< \frac{\partial \: V_{x}}{\partial\: t}>=\frac{\partial \: U_{x}}{\partial\: t} \: \frac{1}{2d} \:\int_{-d}^{+d} dz \: f(z)=\frac{\partial \: U_{x}}{\partial\: t}\) 
-
-~\\~
-en forma equivalente resulta la operación sobre \( V_{y}\).
-
-Por otra parte, el operador aplicado sobre el término no lineal conduce a:
-~\\~
-
-\(< V_{x} \: \frac{\partial \: V_{x}}{\partial\: t}>=U_{x} \: \frac{\partial U_{x}}{\partial x} \: \frac{1}{2d} \:\int_{-d}^{+d} dz \: f(z)^2= \frac{6}{5} \: U_{x} \: \frac{\partial U_{x}}{\partial x}\) 
-~\\~
-
-Mientras que sobre el término difusivo conduce a:
-
-
-\(\displaystyle< \nu \: \nabla^2 V_{x}>=\nu < \left(\nabla^2 +  \frac{\partial}{\partial z^2}\right) U_{x} f(z)> \) 
-
-\(\displaystyle= \nu \: \nabla^2 U_{x} + \nu \: U_{x} \int_{-d}^{+d} dz \: \frac{\partial f^2(z)}{\partial z^2} \) 
-
-\(\displaystyle= \nu \: \nabla^2 U_{x} - \frac{3 \nu}{d^2} U_{x} \) 
-
-De esta manera, tras la aplicación del operador sobre las ecuaciones de Navier-Stokes estas quedan reescritas como:
-
-\begin{equation}
-\label{eqn:Navier-Stokes 2D}
-\frac{\partial \mathbf{U}}{\partial\: t} + \frac{6}{5} \mathbf{U} \cdot \nabla \mathbf{U}=- \frac{1}{\rho} \nabla P  + \nu \nabla ^2 \mathbf{U} -\frac{3 \nu}{d^2} \mathbf{U} + \mathbf{g} 
-\end{equation}
-
-Sin embargo, esta expresión todavía puede simplificarse si se realizan algunas consideraciones.
-
-En primer lugar, y en consonancia con el flujo de Poiseuille postulado, el número de Re bajo asociado al flujo en la celda permite despreciar 
-el término  \(\frac{6}{5} \mathbf{U} \cdot \nabla \mathbf{U}\) frente a  \(\nu \nabla ^2 \mathbf{U} \) .
-
-En segundo lugar, el término \(\frac{ 3 \nu}{d^2} \mathbf{U} \)  no se puede despreciar, dado que escala como \(d^{-2}\). Aquí, \(d\) representa 
-la mitad del espesor de la celda. Sin embargo, este término, al que puede atribuírsele efectos de fricción que estabilizan el sistema 
-rápidamente (aproximación cuasiestática) junto al bajo número de Reynolds, sí permiten despreciar la derivada 
-temporal \(\frac{\partial \mathbf{U}}{\partial\: t} \) 
-
-Por lo tanto, a partir de estas consideraciones la expresión \ref{eqn:Navier-Stokes 2D} se puede reducir a la siguiente forma:
+Por otro lado, la aproximación de dominio bidimensional también requiere aplicar el operador \(<...>\) sobre cada término de las 
+ecuaciones \ref{eqn:Navier-Stokes} (Ec. Navier-Stokes) que dependan de \(z\) para obtener las ecuaciones de movimiento correspondientes. El 
+detalle del cálculo de cada uno de los términos puede consultarse en el Apéndice X. Bajo las hipótesis de número de Reynolds bajo, régimen 
+cuasiestático y desprecio de los términos inerciales, las ecuaciones de movimiento se reducen a la siguiente expresión:
 
 \begin{equation}
 \label{eqn:Brinkman} 
 \nabla P \approx \mu \nabla^2 \mathbf{U}-\frac{3\mu}{d^2} \: \mathbf{U}+\rho \: \mathbf{g}
 \end{equation}
 
-Comúnmente, se hace referencia a esta ecuación como aproximación de Brinkman.
+Comúnmente, se hace referencia a esta expresión como aproximación de Brinkman. 
 
 \section{Ecuación de Darcy}
 
-La aproximación de Brinkman aplicada a la dinámica en una celda de Hele-Shaw puede simplificarse aún más mediante un pequeño análisis dimensional.
+La aproximación de Brinkman aplicada a la dinámica en una celda de Hele-Shaw puede simplificarse aún más mediante un de escalas característico del sistema.
 
-Para empezar es necesario notar que mientras el término difusivo escala como \(L\) , el término lineal lo hace como \(d\). Aquí, \(L\) está vinculada directamente a la longitud característica referida al cambio de velocidad, en tanto que \(d\) corresponde, como ya se mencionó, a la mitad del espesor de la celda \(e=2d\).
+Para empezar es necesario notar que mientras el término difusivo escala como \(L^{-2}\) , el término lineal lo hace como \(d^{-2}\). Aquí, \(L\) está vinculada directamente a la longitud característica referida al cambio de velocidad, en tanto que \(d\) corresponde, como ya se mencionó, a la mitad del espesor de la celda \(e=2d\).
 
 Como para los sistemas de interés en este trabajo sucede que \(L\gg d\), el término difusivo puede despreciarse frente al lineal. Por lo tanto, la aproximación de Brinkman \ref{eqn:Brinkman} se reduce a
 
@@ -440,7 +405,8 @@ En esta expresión \(K=\frac{4d^2}{12}\) corresponde a la permeabilidad de la ce
 
 
 \section{Modelo matemático}
-Hasta aquí, se han expuesto una serie de ecuaciones y consideraciones que constituyen la base para un modelo matemático general, que describe la dinámica de los sistemas de interés dentro de una celda de Hele-Shaw.
+Hasta aquí, se han expuesto una serie de ecuaciones y consideraciones que constituyen la base para un modelo matemático general, que describe 
+la dinámica de los sistemas de interés dentro de una celda de Hele-Shaw.
 
 El sistema de ecuaciones queda conformado de la siguiente manera:
 
@@ -454,13 +420,21 @@ El sistema de ecuaciones queda conformado de la siguiente manera:
 
 \(\partial_{t} C_{i} +\mathbf{U} \cdot \nabla C_{i} =D_{i} \nabla^2 C_{i} +R_{i}\)   \ref{eqn:Continuidad i concentración}
 
-Es necesario aclarar que este modelo, utilizado comúnmente en el campo de la hidrodinámica y la transferencia de masa, es un modelo general. El sistema de ecuaciones debe adaptarse, por ejemplo, contemplando la cantidad de especies involucradas y la posibilidad de reacción entre ellas. De hecho, para modelar el caso de disolución de \(CO_{2}\) en agua, basta con considerar la presencia de una única especie y obviar el término reactivo en la ecuación \ref{eqn:Continuidad i concentración}.
-Esto se debe a que las reacciones involucradas suceden en una región muy próxima a la interfaz del sistema y sus tiempos característicos son demasiados pequeños respectos a los del surgimiento y desarrollo de las inestabilidades observadas.
-Por otro lado, deben definirse las condiciones de borde, las cuales, como se verá en capítulos siguientes, serán importantes para explicar ciertos comportamientos de las inestabilidades de Rayleigh-Talor.
+Este sistema de ecuaciones constituye un modelo general ampliamente utilizado para describir fenómenos acoplados de flujo y 
+transferencia de masa en medios porosos o celdas de Hele-Shaw. El sistema de ecuaciones debe adaptarse, por ejemplo, 
+contemplando la cantidad de especies involucradas y la posibilidad de reacción entre ellas. 
+De hecho, para modelar el caso de disolución de \(CO_{2}\) en agua, basta con considerar 
+la presencia de una única especie y obviar el término reactivo en la ecuación \ref{eqn:Continuidad i concentración}.
+Esto se debe a que las reacciones involucradas suceden en una región muy próxima a la interfaz del sistema y sus tiempos 
+característicos son demasiados pequeños respectos a los del surgimiento y desarrollo de las inestabilidades observadas.
+Por otro lado, deben definirse las condiciones de borde, las cuales, como se verá en capítulos siguientes, serán importantes 
+para explicar ciertos comportamientos de las inestabilidades de Rayleigh-Taylor.
 
 \section{Número de Rayleigh}
 
-Bajo la acción de un campo gravitatorio, el equilibrio entre la fuerza de gravedad y la difusión de masa puede ser descripto por un parámetro adimensional conocido como número de Rayleigh. Este parámetro compara la influencia de la gravedad y la expansión del soluto con su respectiva difusión en un fluido. Matemáticamente, se define como:
+Bajo la acción de un campo gravitatorio, el equilibrio entre la fuerza de gravedad y la difusión de masa puede ser descripto por un 
+parámetro adimensional conocido como número de Rayleigh. Este parámetro compara la influencia de la gravedad y la expansión del soluto 
+con su respectiva difusión en un fluido. Matemáticamente, se define como:
 
 \begin {equation}
 Ra=\frac{g \: \alpha \: \Delta C \: h^3}{ \nu D}
@@ -479,7 +453,11 @@ donde:
 
 \(D\) es la difusividad de masa del fluido 
 
-Valores pequeños de \(Ra\) implican efectos gravitatorios pequeños respecto a la difusión de masa, lo cual, habitualmente se asocia a una estabilidad en la transferencia de masa. Por el contrario, valores grandes de \(Ra\) pueden conducir al surgimiento de inestabilidades y de flujos convectivos. De esta manera, el número \(Ra\) consiste en un parámetro de control, que caracterizará las experiencias numéricas correspondientes. En el próximo capítulo se arribará a este número tras la adimensionalización del sistema de ecuaciones a resolver.
+Valores pequeños de \(Ra\) implican efectos gravitatorios pequeños respecto a la difusión de masa, lo cual, habitualmente se 
+asocia a una estabilidad en la transferencia de masa. Por el contrario, valores grandes de \(Ra\) pueden conducir al surgimiento 
+de inestabilidades y de flujos convectivos. De esta manera, el número \(Ra\) consiste en un parámetro de control, que caracterizará 
+las experiencias numéricas correspondientes. En el próximo capítulo se arribará a este número tras la adimensionalización del sistema 
+de ecuaciones a resolver.
 
 
 Particulamente, la celda de Hele-Shaw empleada en los estudios experimentales de referencia, está formada por dos placas circulares 

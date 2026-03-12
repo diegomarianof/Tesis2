@@ -1,2 +1,114 @@
 \chapter{Apéndice 1}
 
+\section{Ecuaciones de Navier-Stokes}
+
+A las consideraciones anteriores, acerca de las características y propiedades de los fluidos que constituyen los sistemas de estudio de este 
+trabajo, es necesario agregar que las viscosidades de los fluidos involucradas se toman constantes. Esto se debe a que se trabaja bajo la 
+hipótesis de fluido newtoniano. Como consecuencia, las ecuaciones de cantidad de movimiento para un fluido newtoniano, conocidas como 
+ecuaciones de Navier-Stokes, que describen el movimiento de un elemento de fluido, pueden escribirse en forma vectorial como:
+
+\begin{equation}
+\label{eqn:Navier-Stokes}
+\rho [\: \partial_{t}\mathbf{V}+ \: (\mathbf{V}\cdot \nabla)\: \mathbf{V}]=-\nabla P+\mu \nabla^{2}\mathbf{V}+\rho \: \mathbf{g}
+\end{equation}
+
+donde,
+
+donde \(\mathbf{V}\) es el campo de velocidad del fluido, \(P \) la presión, \(\mathbf{g} \) es la aceleración de la gravedad y
+\(\mu \) es la viscosidad dinámica. Vale recordar que a partir de \(\mu \) se define la viscosidad cinemática como \(\nu=\frac{\mu}{\rho} \) \\
+
+Junto con la ecuación de continuidad y las ecuaciones de transporte de especies presentadas previamente, las ecuaciones de Navier-Stokes 
+completan el conjunto de ecuaciones que describen, en su forma más general, la dinámica del sistema considerado en este trabajo. Sin embargo, 
+esta expresión debe simplificarse para poder aplicarse razonablemente a la geometría y a las escalas características del problema estudiado.
+
+\section{Modelado de celda de Hele-Shaw}
+Como se mencionó en la sección \ref{cap:Ddde}, el tipo de fenómenos que aquí se describe suele estudiarse experimentalmente en dispositivos 
+denominados celdas de Hele Shaw. Una celda de esta clase puede describirse como una cámara formada por dos placas paralelas transparentes, de 
+largo  \( L_{x}\) y ancho \( L_{y}\), separadas por un pequeño espesor \(e=2d\). El espesor de la celda es tan pequeño comparado con las otras 
+dimensiones laterales que el flujo en el interior puede aproximarse a un sistema bidimensional (ver figura \ref{fig:Celda de Hele-Shaw}).
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.7\textwidth]{00Figuras/Celda de Hele-Shaw.jpg}
+
+\caption{\label{fig:Celda de Hele-Shaw} Represetación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los efectos gravitatorios sobre el flujo.}
+\end{figure}
+
+Esta aproximación es compatible con la suposición de flujo de Poiseuille dentro de la celda. Como consecuencia, las componentes \( V_{x}\) y \( V_{y}\) deben cumplir con la condición de no deslizamiento en \(z=\pm d\) y su distribución debe estar modelada por un función parabólica \( f(z)\):
+\begin{equation}
+ V_{x}(x,y,z,t)=f(z) \: U_{x}(x,y,t) 
+\end{equation}
+ \begin{equation}
+ V_{y}(x,y,z,t)=f(z) \: U_{y}(x,y,t) 
+ \end{equation}
+ \begin{equation}
+  V_{z}(x,y,z,t)=0 
+\end{equation}
+
+donde  \( U_{x}\) y \( U_{y}\) representan los valores medios de velocidad en X e Y. Por su parte, \(f(z)\) debe ser \(f(z)=\frac{3}{2}(1-\frac{z^{2}}{d^{2}})\)
+para asegurar que el valor medio, entre \(-d\leq z\leq d\), sea \(<f(z)> = 1\). Aquí, y en lo que sigue, el valor medio entre ambas placas en la dirección \(z\)
+está representado por el operador:
+
+\begin{equation}
+<...> = \frac{1}{2d}\int_{-d}^{+d} \: dz
+\end{equation}
+
+Este operador es el elemento que, efectivamente, conduce la aproximación de la celda de un espacio tridimensional a un dominio bidimensional. 
+Para completar la aproximación es necesario reescribir la ecuación \ref{eqn:incompresibilidad} (incompresibilidad) en términos de  \(U_{x}\) y \( U_{y}\). Si se realiza tal sustitución se obtiene:
+
+\begin{equation}
+\label{eqn:incompresibilidad 2D}
+\nabla \cdot \: \textbf{U}=0\ 
+\end{equation}
+
+Por otro lado, la aproximación de dominio bidimensional también requiere aplicar el operador \(<...>\) sobre cada término de las ecuaciones \ref{eqn:Navier-Stokes} (Ec. Navier-Stokes) que dependan de \(z\) para obtener las ecuaciones de movimiento correspondientes.
+
+El término de derivada temporal sobre \(V_{x}\), por ejemplo, queda expresado del siguiente modo:
+~\\~
+
+\(< \frac{\partial \: V_{x}}{\partial\: t}>=\frac{\partial \: U_{x}}{\partial\: t} \: \frac{1}{2d} \:\int_{-d}^{+d} dz \: f(z)=\frac{\partial \: U_{x}}{\partial\: t}\) 
+
+~\\~
+en forma equivalente resulta la operación sobre \( V_{y}\).
+
+Por otra parte, el operador aplicado sobre el término no lineal conduce a:
+~\\~
+
+\(< V_{x} \: \frac{\partial \: V_{x}}{\partial\: t}>=U_{x} \: \frac{\partial U_{x}}{\partial x} \: \frac{1}{2d} \:\int_{-d}^{+d} dz \: f(z)^2= \frac{6}{5} \: U_{x} \: \frac{\partial U_{x}}{\partial x}\) 
+~\\~
+
+Mientras que sobre el término difusivo conduce a:
+
+
+\(\displaystyle< \nu \: \nabla^2 V_{x}>=\nu < \left(\nabla^2 +  \frac{\partial}{\partial z^2}\right) U_{x} f(z)> \) 
+
+\(\displaystyle= \nu \: \nabla^2 U_{x} + \nu \: U_{x} \int_{-d}^{+d} dz \: \frac{\partial f^2(z)}{\partial z^2} \) 
+
+\(\displaystyle= \nu \: \nabla^2 U_{x} - \frac{3 \nu}{d^2} U_{x} \) 
+
+De esta manera, tras la aplicación del operador sobre las ecuaciones de Navier-Stokes estas quedan reescritas como:
+
+\begin{equation}
+\label{eqn:Navier-Stokes 2D}
+\frac{\partial \mathbf{U}}{\partial\: t} + \frac{6}{5} \mathbf{U} \cdot \nabla \mathbf{U}=- \frac{1}{\rho} \nabla P  + \nu \nabla ^2 \mathbf{U} -\frac{3 \nu}{d^2} \mathbf{U} + \mathbf{g} 
+\end{equation}
+
+Sin embargo, esta expresión todavía puede simplificarse si se realizan algunas consideraciones.
+
+En primer lugar, y en consonancia con el flujo de Poiseuille postulado, el número de Re bajo asociado al flujo en la celda permite despreciar 
+el término  \(\frac{6}{5} \mathbf{U} \cdot \nabla \mathbf{U}\) frente a  \(\nu \nabla ^2 \mathbf{U} \) .
+
+En segundo lugar, el término \(\frac{ 3 \nu}{d^2} \mathbf{U} \)  no se puede despreciar, dado que escala como \(d^{-2}\). Aquí, \(d\) representa 
+la mitad del espesor de la celda. Sin embargo, este término, al que puede atribuírsele efectos de fricción que estabilizan el sistema 
+rápidamente (aproximación cuasiestática) junto al bajo número de Reynolds, sí permiten despreciar la derivada 
+temporal \(\frac{\partial \mathbf{U}}{\partial\: t} \) 
+
+Por lo tanto, a partir de estas consideraciones la expresión \ref{eqn:Navier-Stokes 2D} se puede reducir a la siguiente forma:
+
+\begin{equation}
+\label{eqn:Brinkman} 
+\nabla P \approx \mu \nabla^2 \mathbf{U}-\frac{3\mu}{d^2} \: \mathbf{U}+\rho \: \mathbf{g}
+\end{equation}
+
+Comúnmente, se hace referencia a esta ecuación como aproximación de Brinkman.

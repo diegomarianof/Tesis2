@@ -431,14 +431,21 @@ característicos son demasiados pequeños respectos a los del surgimiento y desa
 Por otro lado, deben definirse las condiciones de borde, las cuales, como se verá en capítulos siguientes, serán importantes 
 para explicar ciertos comportamientos de las inestabilidades de Rayleigh-Taylor.
 
+\section{Formulación en términos de la Función corriente}
+
+Para simplificar la resolución del sistema se puede establecer una estrategia que conduce a una expresión del modelo que incorpora 
+la función corriente y elimina la presión como variable independiente. Esto se consigue al tomar el rotor a ambos lados de la ecuación de Darcy. 
+
+
 \section{Número de Rayleigh}
 
 La dinámica de los sistemas descritos por el modelo matemático presentado en la sección anterior resulta del equilibrio 
 entre los efectos gravitatorios, vinculados a las variaciones de densidad inducidas por los gradientes de concentración, y la difusión de masa
 Para identificar los parámetros que gobiernan este equilibrio es conveniente trabajar sobre la forma adimensional de las ecuaciones del modelo.
 
-En primer lugar, es necesario considerar las escalas características del sistema. En particular, se toma como longitud característica la altura \(h\) de 
-la celda y como escala de concentración la diferencia característica \(\Delta C\). El tiempo característico puede asociarse al tiempo difusivo
+En primer lugar, es necesario considerar las escalas características del sistema. En particular, se toma como longitud característica la 
+altura \(h\) de la celda y como escala de concentración la diferencia característica \(\Delta C\). El tiempo característico puede asociarse 
+al tiempo difusivo
 
 \begin{equation}
 \label{eqn:Escala_T} 
@@ -449,7 +456,7 @@ que corresponde al tiempo necesario para que la difusión actúe sobre la escala
 
 Al introducir variables adimensionales en el sistema de ecuaciones presentado en la sección anterior, el término asociado a la 
 flotabilidad queda multiplicado por un parámetro adimensional que compara los efectos gravitatorios con la difusión de masa. Este 
-parámetro es el número de Rayleigh, definido como
+parámetro es el número de Rayleigh (solutal) y se define como:
 
 \begin {equation}
 Ra=\frac{g \: \alpha \: \Delta C \: h^3}{ \nu D}

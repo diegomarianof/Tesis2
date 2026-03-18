@@ -434,7 +434,21 @@ para explicar ciertos comportamientos de las inestabilidades de Rayleigh-Taylor.
 \section{Formulación en términos de la Función corriente}
 
 Para simplificar la resolución del sistema se puede establecer una estrategia que conduce a una expresión del modelo que incorpora 
-la función corriente y elimina la presión como variable independiente. Esto se consigue al tomar el rotor a ambos lados de la ecuación de Darcy. 
+la función corriente y elimina la presión como variable independiente. Esto se consigue al tomar el rotor a ambos lados de la ecuación de Darcy
+y reordenando los términos:
+
+\begin{equation}
+\label{eqn:Rotor Darcy} 
+\nabla \times  U = \frac{k}{\mu}(\nabla \rho \times \: \mathbf{g})
+\end{equation}
+
+Por otra parte, dado que el flujo es bidimensional e incompresible, el campo de velocidades puede expresarse mediante una función corriente 
+\(\Psi\), definida como
+
+\begin{equation}
+\label{eqn:Flujo potencial} 
+U_{x}=\frac{\partial \Psi }{\partial y},\: U_{y}=-\frac{\partial \Psi }{\partial x}
+\end{equation}
 
 
 \section{Número de Rayleigh}

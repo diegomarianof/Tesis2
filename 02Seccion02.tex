@@ -442,16 +442,42 @@ y reordenando los términos:
 \nabla \times  U = \frac{k}{\mu}(\nabla \rho \times \: \mathbf{g})
 \end{equation}
 
-Por otra parte, dado que el flujo es bidimensional e incompresible, el campo de velocidades puede expresarse mediante una función corriente 
-\(\Psi\), definida como
+Por otra parte, dado que el flujo es bidimensional y además es incompresible, el campo de velocidades puede expresarse mediante una función corriente 
+\(\Psi\), definida a partir de las siguientes derivadas parciales:
 
 \begin{equation}
 \label{eqn:Flujo potencial} 
 U_{x}=\frac{\partial \Psi }{\partial y},\: U_{y}=-\frac{\partial \Psi }{\partial x}
 \end{equation}
 
+Por lo que la ecuación REF puede expresarse como:
+\begin{equation}
+\label{eqn:RDarcy} 
+\nabla^2\Psi=\frac{k}{\mu}(\nabla \rho \times \: \mathbf{g})_{z}
+\end{equation}
 
-\section{Número de Rayleigh}
+De esta manera el modelo matemático general queda expresado del siguiente modo:
+
+\(\rho(A,B,C,...)=\rho_{0} (1+\alpha_{A}\:A +\alpha_{B}\:B+\alpha_{C}\:C+...+\alpha_{i}\:C_{i})\)  \ref{eqn:Boussinesq}
+
+\(\nabla^2\Psi=\frac{k}{\mu}(\nabla \rho \times \: \mathbf{g})_{z}\) \ref{eqn:RDarcy}
+
+\(U_{x}=\frac{\partial \Psi }{\partial y},\: U_{y}=-\frac{\partial \Psi }{\partial x}\)  \ref{eqn:Flujo potencial}
+
+\(\partial_{t} C_{i} +\mathbf{U} \cdot \nabla C_{i} =D_{i} \nabla^2 C_{i} +R_{i}\)   \ref{eqn:Continuidad i concentración}
+
+De esta manera, el problema queda formulado en términos de la función corriente \(\Psi\) y de las concentraciones \(C_{i}\), 
+eliminando la presión como variable independiente. El acoplamiento entre el campo de velocidades y la distribución de especies 
+queda determinado por la dependencia de la densidad con la concentración, a través de la aproximación de Boussinesq.
+
+El sistema resultante describe la evolución conjunta del flujo y del transporte de masa, donde los gradientes de concentración 
+inducen variaciones de densidad que, bajo la acción de la gravedad, generan movimiento convectivo en el fluido.
+
+Con el objetivo de identificar los parámetros que gobiernan la dinámica del sistema, en la sección siguiente se introduce una 
+formulación adimensional de estas ecuaciones, a partir de la cual surge naturalmente el número de Rayleigh como parámetro de control 
+del problema.
+
+\section{Adimensionalización y Número de Rayleigh}
 
 La dinámica de los sistemas descritos por el modelo matemático presentado en la sección anterior resulta del equilibrio 
 entre los efectos gravitatorios, vinculados a las variaciones de densidad inducidas por los gradientes de concentración, y la difusión de masa
@@ -468,15 +494,18 @@ t_{d}=\frac{h^{2}}{D}
 
 que corresponde al tiempo necesario para que la difusión actúe sobre la escala \(h\).
 
-Al introducir variables adimensionales en el sistema de ecuaciones presentado en la sección anterior, el término asociado a la 
+Al introducir variables adimensionales de la forma 
+\mathbf{x}^*=\frac{\mathbf{x}}{h}, \quad
+t^*=\frac{t}{t_d}, \quad
+C^*=\frac{C}{\Delta C}
+
+en el sistema de ecuaciones presentado en la sección anterior, el término asociado a la 
 flotabilidad queda multiplicado por un parámetro adimensional que compara los efectos gravitatorios con la difusión de masa. Este 
 parámetro es el número de Rayleigh (solutal) y se define como:
 
 \begin {equation}
 Ra=\frac{g \: \alpha \: \Delta C \: h^3}{ \nu D}
 \end {equation}
-
-
 
 donde \(g\) es la aceleración de la gravedad, \(\alpha\) el coeficiente de expansión de concentración, \(\Delta C\) la diferencia 
 característica de concentración, \(h\) una longitud característica del sistema, \(\nu\) la viscosidad cinemática del fluido y \(D\)
@@ -486,10 +515,16 @@ Valores pequeños de \(Ra\) corresponden a situaciones en las cuales la difusió
 transporte de masa estable. Por el contrario, valores suficientemente grandes de \(Ra\) indican que los efectos gravitatorios 
 superan a la difusión, lo que puede conducir al desarrollo de movimientos convectivos e inestabilidades hidrodinámicas.
 
-En este trabajo el número de Rayleigh constituye el principal parámetro de control de las simulaciones numéricas. En el capítulo 
-siguiente se obtendrá explícitamente este número al realizar la adimensionalización completa del sistema de ecuaciones.
+De esta manera, la ecuación (de la función corriente) queda expresada de la siguiente manera en forma adimensional:
+
+\begin {equation}
+\nabla^2\psi=-Ra\frac{\partial a}{\partial y}\: 
+\end {equation}
+
+La adimensionalización del resto de las ecuaciones del modelo matemético conducen a las siguientes ecuaciones:
 
 
+\section{Metodología}
 
 
 

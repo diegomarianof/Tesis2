@@ -480,12 +480,13 @@ del problema.
 \section{Adimensionalización y Número de Rayleigh}
 
 La dinámica de los sistemas descritos por el modelo matemático presentado en la sección anterior resulta del equilibrio 
-entre los efectos gravitatorios, vinculados a las variaciones de densidad inducidas por los gradientes de concentración, y la difusión de masa
-Para identificar los parámetros que gobiernan este equilibrio es conveniente trabajar sobre la forma adimensional de las ecuaciones del modelo.
+entre los efectos gravitatorios, vinculados a las variaciones de densidad inducidas por los gradientes de concentración, 
+y la difusión de masa. Para identificar los parámetros que gobiernan este equilibrio, resulta conveniente trabajar sobre 
+la forma adimensional de las ecuaciones del modelo.
 
-En primer lugar, es necesario considerar las escalas características del sistema. En particular, se toma como longitud característica la 
-altura \(h\) de la celda y como escala de concentración la diferencia característica \(\Delta C\). El tiempo característico puede asociarse 
-al tiempo difusivo
+En primer lugar, se consideran las escalas características del sistema. En particular, se toma como longitud característica 
+la altura \(h\) de la celda y como escala de concentración la diferencia característica \(\Delta C\). El tiempo 
+característico puede asociarse al tiempo difusivo
 
 \begin{equation}
 \label{eqn:Escala_T} 
@@ -494,34 +495,69 @@ t_{d}=\frac{h^{2}}{D}
 
 que corresponde al tiempo necesario para que la difusión actúe sobre la escala \(h\).
 
-Al introducir variables adimensionales de la forma 
+A partir de estas escalas, se introducen las siguientes variables adimensionales:
+
+\[
 \mathbf{x}^*=\frac{\mathbf{x}}{h}, \quad
 t^*=\frac{t}{t_d}, \quad
-C^*=\frac{C}{\Delta C}
+C^*=\frac{C}{\Delta C}, \quad
+\Psi^*=\frac{\Psi}{D}
+\]
 
-en el sistema de ecuaciones presentado en la sección anterior, el término asociado a la 
-flotabilidad queda multiplicado por un parámetro adimensional que compara los efectos gravitatorios con la difusión de masa. Este 
-parámetro es el número de Rayleigh (solutal) y se define como:
+Al reescribir el sistema de ecuaciones en términos de estas variables, el término asociado a la flotabilidad en la ecuación 
+de la función corriente queda multiplicado por un parámetro adimensional que compara los efectos gravitatorios con la difusión 
+de masa. Este parámetro es el número de Rayleigh (solutal), definido como:
 
-\begin {equation}
+\begin{equation}
 Ra=\frac{g \: \alpha \: \Delta C \: h^3}{ \nu D}
-\end {equation}
+\end{equation}
 
-donde \(g\) es la aceleración de la gravedad, \(\alpha\) el coeficiente de expansión de concentración, \(\Delta C\) la diferencia 
-característica de concentración, \(h\) una longitud característica del sistema, \(\nu\) la viscosidad cinemática del fluido y \(D\)
-la difusividad de masa.
+donde \(g\) es la aceleración de la gravedad, \(\alpha\) el coeficiente de expansión de concentración, \(\Delta C\) la 
+diferencia característica de concentración, \(h\) una longitud característica del sistema, \(\nu\) la viscosidad cinemática 
+del fluido y \(D\) la difusividad de masa.
 
-Valores pequeños de \(Ra\) corresponden a situaciones en las cuales la difusión domina la dinámica del sistema, dando lugar a un 
-transporte de masa estable. Por el contrario, valores suficientemente grandes de \(Ra\) indican que los efectos gravitatorios 
-superan a la difusión, lo que puede conducir al desarrollo de movimientos convectivos e inestabilidades hidrodinámicas.
+En este contexto, el número de Rayleigh actúa como parámetro de control del sistema, determinando la competencia entre los 
+mecanismos difusivos y los efectos convectivos inducidos por la gravedad.
 
-De esta manera, la ecuación (de la función corriente) queda expresada de la siguiente manera en forma adimensional:
+Por ejemplo, la ecuación de la función corriente adopta la siguiente forma adimensional:
 
-\begin {equation}
-\nabla^2\psi=-Ra\frac{\partial a}{\partial y}\: 
-\end {equation}
+\begin{equation}
+\nabla^{*2}\Psi^* = -Ra \, \frac{\partial C^*}{\partial x^*}
+\end{equation}
 
-La adimensionalización del resto de las ecuaciones del modelo matemético conducen a las siguientes ecuaciones:
+donde se ha considerado que el campo gravitatorio actúa en la dirección vertical.
+
+De manera análoga, la ecuación de transporte de especies se expresa como:
+
+\begin{equation}
+\frac{\partial C^*}{\partial t^*} + \mathbf{U}^* \cdot \nabla^* C^* = \nabla^{*2} C^* + R_i^*
+\end{equation}
+
+donde el campo de velocidades adimensional se define en términos de la función corriente como:
+
+\begin{equation}
+U_x^*=\frac{\partial \Psi^*}{\partial y^*}, \qquad
+U_y^*=-\frac{\partial \Psi^*}{\partial x^*}
+\end{equation}
+
+y \(R_i^*\) representa el término reactivo adimensional, cuya forma dependerá del sistema considerado. En ausencia de 
+reacciones, como en el caso de la disolución de \(CO_2\), este término se anula.
+
+Finalmente, el sistema gobernante en forma adimensional puede expresarse de manera compacta como:
+
+\begin{equation}
+\begin{cases}
+\nabla^{*2}\Psi^* = -Ra \, \dfrac{\partial C^*}{\partial x^*} \\
+\\
+\dfrac{\partial C^*}{\partial t^*} + \mathbf{U}^* \cdot \nabla^* C^* = \nabla^{*2} C^* + R_i^* \\
+\\
+\mathbf{U}^* = \left( \dfrac{\partial \Psi^*}{\partial y^*},\; -\dfrac{\partial \Psi^*}{\partial x^*} \right)
+\end{cases}
+\end{equation}
+
+En esta formulación, la dinámica del sistema queda completamente caracterizada por el número de Rayleigh, el cual actúa 
+como parámetro de control y determina la transición entre regímenes dominados por difusión y aquellos en los que emergen 
+inestabilidades hidrodinámicas y transporte convectivo.
 
 
 \section{Metodología}

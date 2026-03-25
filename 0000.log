@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  20 MAR 2026 00:00
+This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  25 MAR 2026 19:01
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1912,58 +1912,58 @@ LaTeX Info: Redefining \% on input line 62.
 LaTeX Info: Redefining \. on input line 62.
 LaTeX Info: Redefining \% on input line 62.
  [10]
-LaTeX Info: Redefining \. on input line 100.
-LaTeX Info: Redefining \% on input line 100.
-LaTeX Info: Redefining \. on input line 100.
-LaTeX Info: Redefining \% on input line 100.
+LaTeX Info: Redefining \. on input line 103.
+LaTeX Info: Redefining \% on input line 103.
+LaTeX Info: Redefining \. on input line 103.
+LaTeX Info: Redefining \% on input line 103.
  [11]
 File: 00Figuras/Inestabilidad de RT.jpg Graphic file (type bmp)
 <00Figuras/Inestabilidad de RT.jpg>
-LaTeX Info: Redefining \. on input line 135.
-LaTeX Info: Redefining \% on input line 135.
-LaTeX Info: Redefining \. on input line 135.
-LaTeX Info: Redefining \% on input line 135.
+LaTeX Info: Redefining \. on input line 132.
+LaTeX Info: Redefining \% on input line 132.
+LaTeX Info: Redefining \. on input line 132.
+LaTeX Info: Redefining \% on input line 132.
  [12]
-LaTeX Info: Redefining \. on input line 161.
-LaTeX Info: Redefining \% on input line 161.
-LaTeX Info: Redefining \. on input line 161.
-LaTeX Info: Redefining \% on input line 161.
+LaTeX Info: Redefining \. on input line 163.
+LaTeX Info: Redefining \% on input line 163.
+LaTeX Info: Redefining \. on input line 163.
+LaTeX Info: Redefining \% on input line 163.
  [13]
-Underfull \hbox (badness 10000) in paragraph at lines 174--175
+Underfull \hbox (badness 10000) in paragraph at lines 177--178
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 197--198
+Underfull \hbox (badness 10000) in paragraph at lines 200--201
 
  []
 
-LaTeX Info: Redefining \. on input line 201.
-LaTeX Info: Redefining \% on input line 201.
-LaTeX Info: Redefining \. on input line 201.
-LaTeX Info: Redefining \% on input line 201.
+LaTeX Info: Redefining \. on input line 202.
+LaTeX Info: Redefining \% on input line 202.
+LaTeX Info: Redefining \. on input line 202.
+LaTeX Info: Redefining \% on input line 202.
 [14]
-LaTeX Info: Redefining \. on input line 244.
-LaTeX Info: Redefining \% on input line 244.
-LaTeX Info: Redefining \. on input line 244.
-LaTeX Info: Redefining \% on input line 244.
+LaTeX Info: Redefining \. on input line 242.
+LaTeX Info: Redefining \% on input line 242.
+LaTeX Info: Redefining \. on input line 242.
+LaTeX Info: Redefining \% on input line 242.
  [15]
-Overfull \hbox (1.20004pt too wide) in paragraph at lines 260--265
+Overfull \hbox (1.20004pt too wide) in paragraph at lines 264--269
 \TU/LatinModernRoman(0)/m/sc/12 Esta expresión se conoce con el nombre de ecuac
 ión de transporte advección-difusión-reacción
  []
 
-LaTeX Info: Redefining \. on input line 290.
-LaTeX Info: Redefining \% on input line 290.
-LaTeX Info: Redefining \. on input line 290.
-LaTeX Info: Redefining \% on input line 290.
+LaTeX Info: Redefining \. on input line 287.
+LaTeX Info: Redefining \% on input line 287.
+LaTeX Info: Redefining \. on input line 287.
+LaTeX Info: Redefining \% on input line 287.
 [16]
-LaTeX Info: Redefining \. on input line 326.
-LaTeX Info: Redefining \% on input line 326.
-LaTeX Info: Redefining \. on input line 326.
-LaTeX Info: Redefining \% on input line 326.
+LaTeX Info: Redefining \. on input line 322.
+LaTeX Info: Redefining \% on input line 322.
+LaTeX Info: Redefining \. on input line 322.
+LaTeX Info: Redefining \% on input line 322.
  [17]
-Underfull \hbox (badness 10000) in paragraph at lines 326--328
+Underfull \hbox (badness 10000) in paragraph at lines 330--332
 
  []
 
@@ -1972,66 +1972,427 @@ File: 00Figuras/Celda de Hele-Shaw.jpg Graphic file (type bmp)
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-LaTeX Info: Redefining \. on input line 372.
-LaTeX Info: Redefining \% on input line 372.
-LaTeX Info: Redefining \. on input line 372.
-LaTeX Info: Redefining \% on input line 372.
+LaTeX Info: Redefining \. on input line 369.
+LaTeX Info: Redefining \% on input line 369.
+LaTeX Info: Redefining \. on input line 369.
+LaTeX Info: Redefining \% on input line 369.
 [18]
-Underfull \vbox (badness 1028) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 395.
-LaTeX Info: Redefining \% on input line 395.
-LaTeX Info: Redefining \. on input line 395.
-LaTeX Info: Redefining \% on input line 395.
+LaTeX Info: Redefining \. on input line 390.
+LaTeX Info: Redefining \% on input line 390.
+LaTeX Info: Redefining \. on input line 390.
+LaTeX Info: Redefining \% on input line 390.
  [19]
-LaTeX Info: Redefining \. on input line 433.
-LaTeX Info: Redefining \% on input line 433.
-LaTeX Info: Redefining \. on input line 433.
-LaTeX Info: Redefining \% on input line 433.
-
-[20]
+LaTeX Info: Redefining \. on input line 428.
+LaTeX Info: Redefining \% on input line 428.
+LaTeX Info: Redefining \. on input line 428.
+LaTeX Info: Redefining \% on input line 428.
+ [20]
 LaTeX Info: Redefining \. on input line 469.
 LaTeX Info: Redefining \% on input line 469.
 LaTeX Info: Redefining \. on input line 469.
 LaTeX Info: Redefining \% on input line 469.
  [21]
-LaTeX Info: Redefining \. on input line 510.
-LaTeX Info: Redefining \% on input line 510.
-LaTeX Info: Redefining \. on input line 510.
-LaTeX Info: Redefining \% on input line 510.
+LaTeX Info: Redefining \. on input line 504.
+LaTeX Info: Redefining \% on input line 504.
+LaTeX Info: Redefining \. on input line 504.
+LaTeX Info: Redefining \% on input line 504.
  [22]
-LaTeX Info: Redefining \. on input line 556.
-LaTeX Info: Redefining \% on input line 556.
-LaTeX Info: Redefining \. on input line 556.
-LaTeX Info: Redefining \% on input line 556.
+LaTeX Info: Redefining \. on input line 550.
+LaTeX Info: Redefining \% on input line 550.
+LaTeX Info: Redefining \. on input line 550.
+LaTeX Info: Redefining \% on input line 550.
  [23]
-LaTeX Info: Redefining \. on input line 597.
-LaTeX Info: Redefining \% on input line 597.
-LaTeX Info: Redefining \. on input line 597.
-LaTeX Info: Redefining \% on input line 597.
- [24])
-LaTeX Info: Redefining \. on input line 344.
-LaTeX Info: Redefining \% on input line 344.
-LaTeX Info: Redefining \. on input line 344.
-LaTeX Info: Redefining \% on input line 344.
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑁 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑁 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+LaTeX Info: Redefining \. on input line 629.
+LaTeX Info: Redefining \% on input line 629.
+LaTeX Info: Redefining \. on input line 629.
+LaTeX Info: Redefining \% on input line 629.
+ [24]
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐶 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∇ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ≈ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∇ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ≈ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+LaTeX Info: Redefining \. on input line 779.
+LaTeX Info: Redefining \% on input line 779.
+LaTeX Info: Redefining \. on input line 779.
+LaTeX Info: Redefining \% on input line 779.
  [25]
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ≈ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ≈ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝜙 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑗 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ≈ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ≈ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑂 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∇ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑅 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑎 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐶 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∇ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐶 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑡 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑈 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ⋅ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∇ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐶 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝛿 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∇ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐶 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑅 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑎 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑏 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ⋅ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∇ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+LaTeX Info: Redefining \. on input line 995.
+LaTeX Info: Redefining \% on input line 995.
+LaTeX Info: Redefining \. on input line 995.
+LaTeX Info: Redefining \% on input line 995.
+ [26]
+Missing character: There is no δ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∇ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑈 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no   in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no   in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+LaTeX Info: Redefining \. on input line 1079.
+LaTeX Info: Redefining \% on input line 1079.
+LaTeX Info: Redefining \. on input line 1079.
+LaTeX Info: Redefining \% on input line 1079.
+ [27])
+LaTeX Info: Redefining \. on input line 344.
+LaTeX Info: Redefining \% on input line 344.
+LaTeX Info: Redefining \. on input line 344.
+LaTeX Info: Redefining \% on input line 344.
+ [28]
 \openout2 = `03Seccion03.aux'.
 
  (./03Seccion03.tex
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
- [26
-
-
-
-]
 \sffamilyFB Capítulo 3.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [27]
+ [29
+
+
+
+]
 File: 00Figuras/Efecto mov lateral.jpg Graphic file (type bmp)
 <00Figuras/Efecto mov lateral.jpg>
 LaTeX Info: Redefining \. on input line 36.
@@ -2039,7 +2400,7 @@ LaTeX Info: Redefining \% on input line 36.
 LaTeX Info: Redefining \. on input line 36.
 LaTeX Info: Redefining \% on input line 36.
 
-[28]
+[30]
 File: 00Figuras/HS para mov lat.jpg Graphic file (type bmp)
 <00Figuras/HS para mov lat.jpg>
 
@@ -2053,28 +2414,28 @@ LaTeX Info: Redefining \. on input line 66.
 LaTeX Info: Redefining \% on input line 66.
 LaTeX Info: Redefining \. on input line 66.
 LaTeX Info: Redefining \% on input line 66.
- [29]
+ [31]
 LaTeX Info: Redefining \. on input line 75.
 LaTeX Info: Redefining \% on input line 75.
 LaTeX Info: Redefining \. on input line 75.
 LaTeX Info: Redefining \% on input line 75.
 
-[30]
+[32]
 LaTeX Info: Redefining \. on input line 110.
 LaTeX Info: Redefining \% on input line 110.
 LaTeX Info: Redefining \. on input line 110.
 LaTeX Info: Redefining \% on input line 110.
- [31]
-LaTeX Info: Redefining \. on input line 156.
-LaTeX Info: Redefining \% on input line 156.
-LaTeX Info: Redefining \. on input line 156.
-LaTeX Info: Redefining \% on input line 156.
- [32]
-LaTeX Info: Redefining \. on input line 189.
-LaTeX Info: Redefining \% on input line 189.
-LaTeX Info: Redefining \. on input line 189.
-LaTeX Info: Redefining \% on input line 189.
  [33]
+LaTeX Info: Redefining \. on input line 156.
+LaTeX Info: Redefining \% on input line 156.
+LaTeX Info: Redefining \. on input line 156.
+LaTeX Info: Redefining \% on input line 156.
+ [34]
+LaTeX Info: Redefining \. on input line 189.
+LaTeX Info: Redefining \% on input line 189.
+LaTeX Info: Redefining \. on input line 189.
+LaTeX Info: Redefining \% on input line 189.
+ [35]
 File: 00Figuras/CO2_disolución.png Graphic file (type bmp)
 <00Figuras/CO2_disolución.png>
 
@@ -2085,7 +2446,7 @@ LaTeX Info: Redefining \. on input line 237.
 LaTeX Info: Redefining \% on input line 237.
 LaTeX Info: Redefining \. on input line 237.
 LaTeX Info: Redefining \% on input line 237.
-[34]
+[36]
 File: 00Figuras/Evolucion_sin_frontera.png Graphic file (type bmp)
 <00Figuras/Evolucion_sin_frontera.png>
 
@@ -2099,7 +2460,7 @@ LaTeX Info: Redefining \. on input line 270.
 LaTeX Info: Redefining \% on input line 270.
 LaTeX Info: Redefining \. on input line 270.
 LaTeX Info: Redefining \% on input line 270.
- [35]
+ [37]
 File: 00Figuras/construccion_espaciotemporal.png Graphic file (type bmp)
 <00Figuras/construccion_espaciotemporal.png>
 
@@ -2113,7 +2474,7 @@ LaTeX Info: Redefining \. on input line 310.
 LaTeX Info: Redefining \% on input line 310.
 LaTeX Info: Redefining \. on input line 310.
 LaTeX Info: Redefining \% on input line 310.
- [36]
+ [38]
 File: 00Figuras/espaciotemporales_con_frontera.png Graphic file (type bmp)
 <00Figuras/espaciotemporales_con_frontera.png>
 
@@ -2124,7 +2485,7 @@ LaTeX Info: Redefining \. on input line 337.
 LaTeX Info: Redefining \% on input line 337.
 LaTeX Info: Redefining \. on input line 337.
 LaTeX Info: Redefining \% on input line 337.
-[37]
+[39]
 File: 00Figuras/medicion_velocidad.png Graphic file (type bmp)
 <00Figuras/medicion_velocidad.png>
 
@@ -2138,7 +2499,7 @@ LaTeX Info: Redefining \. on input line 370.
 LaTeX Info: Redefining \% on input line 370.
 LaTeX Info: Redefining \. on input line 370.
 LaTeX Info: Redefining \% on input line 370.
- [38]
+ [40]
 File: 00Figuras/velocidad.png Graphic file (type bmp)
 <00Figuras/velocidad.png>
 
@@ -2157,14 +2518,14 @@ LaTeX Info: Redefining \. on input line 425.
 LaTeX Info: Redefining \% on input line 425.
 LaTeX Info: Redefining \. on input line 425.
 LaTeX Info: Redefining \% on input line 425.
- [39]
+ [41]
 Underfull \vbox (badness 3792) has occurred while \output is active []
 
 LaTeX Info: Redefining \. on input line 437.
 LaTeX Info: Redefining \% on input line 437.
 LaTeX Info: Redefining \. on input line 437.
 LaTeX Info: Redefining \% on input line 437.
- [40]
+ [42]
 File: 00Figuras/nro_de_onda.png Graphic file (type bmp)
 <00Figuras/nro_de_onda.png>
 
@@ -2178,7 +2539,7 @@ LaTeX Info: Redefining \. on input line 467.
 LaTeX Info: Redefining \% on input line 467.
 LaTeX Info: Redefining \. on input line 467.
 LaTeX Info: Redefining \% on input line 467.
- [41]
+ [43]
 File: 00Figuras/espaciotemporales_sin_frontera.png Graphic file (type bmp)
 <00Figuras/espaciotemporales_sin_frontera.png>
 
@@ -2192,7 +2553,7 @@ LaTeX Info: Redefining \. on input line 492.
 LaTeX Info: Redefining \% on input line 492.
 LaTeX Info: Redefining \. on input line 492.
 LaTeX Info: Redefining \% on input line 492.
- [42]
+ [44]
 File: 00Figuras/espaciotemporal_otra_interfaz.png Graphic file (type bmp)
 <00Figuras/espaciotemporal_otra_interfaz.png>
 
@@ -2211,18 +2572,18 @@ LaTeX Info: Redefining \. on input line 538.
 LaTeX Info: Redefining \% on input line 538.
 LaTeX Info: Redefining \. on input line 538.
 LaTeX Info: Redefining \% on input line 538.
- [43]
+ [45]
 LaTeX Info: Redefining \. on input line 563.
 LaTeX Info: Redefining \% on input line 563.
 LaTeX Info: Redefining \. on input line 563.
 LaTeX Info: Redefining \% on input line 563.
 
-[44])
+[46])
 LaTeX Info: Redefining \. on input line 345.
 LaTeX Info: Redefining \% on input line 345.
 LaTeX Info: Redefining \. on input line 345.
 LaTeX Info: Redefining \% on input line 345.
- [45]
+ [47]
 \openout2 = `04Seccion04.aux'.
 
  (./04Seccion04.tex
@@ -2230,7 +2591,7 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [46
+ [48
 
 
 
@@ -2239,7 +2600,7 @@ LaTeX Info: Redefining \% on input line 1.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [47]
+ [49]
 Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
@@ -2251,25 +2612,25 @@ LaTeX Info: Redefining \. on input line 56.
 LaTeX Info: Redefining \% on input line 56.
 LaTeX Info: Redefining \. on input line 56.
 LaTeX Info: Redefining \% on input line 56.
- [48]
-LaTeX Info: Redefining \. on input line 84.
-LaTeX Info: Redefining \% on input line 84.
-LaTeX Info: Redefining \. on input line 84.
-LaTeX Info: Redefining \% on input line 84.
-
-[49]
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 128.
-LaTeX Info: Redefining \% on input line 128.
-LaTeX Info: Redefining \. on input line 128.
-LaTeX Info: Redefining \% on input line 128.
  [50]
+LaTeX Info: Redefining \. on input line 84.
+LaTeX Info: Redefining \% on input line 84.
+LaTeX Info: Redefining \. on input line 84.
+LaTeX Info: Redefining \% on input line 84.
+
+[51]
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 128.
+LaTeX Info: Redefining \% on input line 128.
+LaTeX Info: Redefining \. on input line 128.
+LaTeX Info: Redefining \% on input line 128.
+ [52]
 File: 00Figuras/Pseudo VS DifF.png Graphic file (type bmp)
 <00Figuras/Pseudo VS DifF.png>
 LaTeX Info: Redefining \. on input line 161.
@@ -2277,7 +2638,7 @@ LaTeX Info: Redefining \% on input line 161.
 LaTeX Info: Redefining \. on input line 161.
 LaTeX Info: Redefining \% on input line 161.
 
-[51]
+[53]
 File: 00Figuras/Esquema ADI.png Graphic file (type bmp)
 <00Figuras/Esquema ADI.png>
 
@@ -2298,18 +2659,18 @@ LaTeX Info: Redefining \. on input line 220.
 LaTeX Info: Redefining \% on input line 220.
 LaTeX Info: Redefining \. on input line 220.
 LaTeX Info: Redefining \% on input line 220.
- [52]
+ [54]
 LaTeX Info: Redefining \. on input line 251.
 LaTeX Info: Redefining \% on input line 251.
 LaTeX Info: Redefining \. on input line 251.
 LaTeX Info: Redefining \% on input line 251.
 
-[53]
+[55]
 LaTeX Info: Redefining \. on input line 271.
 LaTeX Info: Redefining \% on input line 271.
 LaTeX Info: Redefining \. on input line 271.
 LaTeX Info: Redefining \% on input line 271.
- [54]
+ [56]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 287.
@@ -2332,7 +2693,7 @@ LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
 LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
-[55]
+[57]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 339.
@@ -2358,7 +2719,7 @@ LaTeX Info: Redefining \. on input line 394.
 LaTeX Info: Redefining \% on input line 394.
 LaTeX Info: Redefining \. on input line 394.
 LaTeX Info: Redefining \% on input line 394.
- [56]
+ [58]
 File: 00Figuras/dif_conc_ABC1.png Graphic file (type bmp)
 <00Figuras/dif_conc_ABC1.png>
 
@@ -2382,7 +2743,7 @@ LaTeX Info: Redefining \. on input line 449.
 LaTeX Info: Redefining \% on input line 449.
 LaTeX Info: Redefining \. on input line 449.
 LaTeX Info: Redefining \% on input line 449.
-[57]
+[59]
 File: 00Figuras/densidad_concentracion.png Graphic file (type bmp)
 <00Figuras/densidad_concentracion.png>
 
@@ -2398,39 +2759,25 @@ LaTeX Info: Redefining \. on input line 494.
 LaTeX Info: Redefining \% on input line 494.
 LaTeX Info: Redefining \. on input line 494.
 LaTeX Info: Redefining \% on input line 494.
-[58])
-LaTeX Info: Redefining \. on input line 346.
-LaTeX Info: Redefining \% on input line 346.
-LaTeX Info: Redefining \. on input line 346.
-LaTeX Info: Redefining \% on input line 346.
- [59]
-LaTeX Info: Redefining \. on input line 346.
-LaTeX Info: Redefining \% on input line 346.
-LaTeX Info: Redefining \. on input line 346.
-LaTeX Info: Redefining \% on input line 346.
- [60]
+[60])
 LaTeX Info: Redefining \. on input line 346.
 LaTeX Info: Redefining \% on input line 346.
 LaTeX Info: Redefining \. on input line 346.
 LaTeX Info: Redefining \% on input line 346.
  [61]
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
+ [62]
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
+ [63]
 \openout2 = `05Seccion05.aux'.
 
  (./05Seccion05.tex
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
- [62
-
-
-
-]
-\sffamilyFB Capítulo 5.
-) [63]
-\openout2 = `06Seccion06.aux'.
-
- (./06Seccion06.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 1.
@@ -2440,11 +2787,13 @@ LaTeX Info: Redefining \% on input line 1.
 
 
 ]
-\sffamilyFB Capítulo 6.
+\sffamilyFB Capítulo 5.
 ) [65]
-\openout2 = `07Seccion07.aux'.
+\openout2 = `06Seccion06.aux'.
 
- (./07Seccion07.tex
+ (./06Seccion06.tex
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
  [66
@@ -2452,14 +2801,26 @@ LaTeX Info: Redefining \% on input line 1.
 
 
 ]
-\sffamilyFB Capítulo 7.
+\sffamilyFB Capítulo 6.
 ) [67]
+\openout2 = `07Seccion07.aux'.
+
+ (./07Seccion07.tex
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+ [68
+
+
+
+]
+\sffamilyFB Capítulo 7.
+) [69]
 \openout2 = `08Apendice01.aux'.
 
  (./08Apendice01.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [68
+ [70
 
 
 
@@ -2473,7 +2834,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 17--19
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [69]
+ [71]
 File: 00Figuras/Celda de Hele-Shaw.jpg Graphic file (type bmp)
 <00Figuras/Celda de Hele-Shaw.jpg>
 LaTeX Info: Redefining \. on input line 55.
@@ -2481,7 +2842,7 @@ LaTeX Info: Redefining \% on input line 55.
 LaTeX Info: Redefining \. on input line 55.
 LaTeX Info: Redefining \% on input line 55.
 
-[70]
+[72]
 Underfull \hbox (badness 10000) in paragraph at lines 67--69
 
  []
@@ -2500,15 +2861,15 @@ LaTeX Info: Redefining \. on input line 91.
 LaTeX Info: Redefining \% on input line 91.
 LaTeX Info: Redefining \. on input line 91.
 LaTeX Info: Redefining \% on input line 91.
-[71])
+[73])
 LaTeX Info: Redefining \. on input line 353.
 LaTeX Info: Redefining \% on input line 353.
 LaTeX Info: Redefining \. on input line 353.
 LaTeX Info: Redefining \% on input line 353.
- [72] (./0000.bbl) [73
+ [74] (./0000.bbl) [75
 
 
-] [74
+] [76
 
 ]
 Package atveryend Info: Empty hook `BeforeClearDocument' on input line 369.
@@ -2523,7 +2884,7 @@ LaTeX Info: Redefining \% on input line 25.
 Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 369.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 369.
 Package rerunfilecheck Info: File `0000.out' has not changed.
-(rerunfilecheck)             Checksum: 5944F4E5698661A0ED6047566EF4DF4D;5745.
+(rerunfilecheck)             Checksum: 860B6853C1E16ABD8A587F508D9C0648;5757.
 
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
@@ -2534,12 +2895,12 @@ LaTeX Warning: There were multiply-defined labels.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 369.
  ) 
 Here is how much of TeX's memory you used:
- 30128 strings out of 479819
- 596971 string characters out of 5895831
- 1007026 words of memory out of 5000000
- 46541 multiletter control sequences out of 15000+600000
+ 30127 strings out of 479819
+ 596956 string characters out of 5895831
+ 1007044 words of memory out of 5000000
+ 46540 multiletter control sequences out of 15000+600000
  541224 words of font info for 96 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  60i,12n,71p,1149b,853s stack positions out of 5000i,500n,10000p,200000b,80000s
 
-Output written on 0000.xdv (95 pages, 1424724 bytes).
+Output written on 0000.xdv (97 pages, 1462856 bytes).

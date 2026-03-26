@@ -4,33 +4,33 @@
 \contentsline {figure}{\numberline {\textbf {2-1}}{\ignorespaces Patrón típico de "digitación" formado por la inestabilidad de Rayleigh-Taylor .}}{12}{figure.2.1}%
 \contentsline {figure}{\numberline {\textbf {2-2}}{\ignorespaces Representación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los efectos gravitatorios sobre el flujo.}}{19}{figure.2.2}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {\textbf {3-1}}{\ignorespaces Ejemplo de coalescencia asociada a las inestabilidades de Rayleigh-Taylor en ensayo de absorción de \(CO_{2}\) en agua.}}{30}{figure.3.1}%
-\contentsline {figure}{\numberline {\textbf {3-2}}{\ignorespaces Esquema del modelo de inestabilidad.}}{32}{figure.3.2}%
-\contentsline {figure}{\numberline {\textbf {3-3}}{\ignorespaces Inestabilidades de Rayleigh-Taylor durante la disolución de la especie A en ensayo numérico.}}{37}{figure.3.3}%
-\contentsline {figure}{\numberline {\textbf {3-4}}{\ignorespaces Inestabilidades de Rayleigh-Taylor durante la disolución de la especie A en ensayo numérico.}}{38}{figure.3.4}%
-\contentsline {figure}{\numberline {\textbf {3-5}}{\ignorespaces Construcción de diagrama espaciotemporal.}}{39}{figure.3.5}%
-\contentsline {figure}{\numberline {\textbf {3-6}}{\ignorespaces Ejemplos de diagramas espaciotemporales.}}{40}{figure.3.6}%
-\contentsline {figure}{\numberline {\textbf {3-7}}{\ignorespaces Medición de velocidad en movimientos laterales.}}{41}{figure.3.7}%
-\contentsline {figure}{\numberline {\textbf {3-8}}{\ignorespaces Velocidad transversal.}}{42}{figure.3.8}%
-\contentsline {figure}{\numberline {\textbf {3-9}}{\ignorespaces Amplitud de oscilación.}}{43}{figure.3.9}%
-\contentsline {figure}{\numberline {\textbf {3-10}}{\ignorespaces Número de onda.}}{44}{figure.3.10}%
-\contentsline {figure}{\numberline {\textbf {3-11}}{\ignorespaces Ejemplos de diagramas espaciotemporales.}}{45}{figure.3.11}%
-\contentsline {figure}{\numberline {\textbf {3-12}}{\ignorespaces Diagrama espaciotemporal próximo a la frontera.}}{46}{figure.3.12}%
-\contentsline {figure}{\numberline {\textbf {3-13}}{\ignorespaces Campo de velocidades en sistemas con y sin frontera.}}{47}{figure.3.13}%
+\contentsline {figure}{\numberline {\textbf {3-1}}{\ignorespaces Ejemplo de coalescencia asociada a las inestabilidades de Rayleigh-Taylor en ensayo de absorción de \(CO_{2}\) en agua.}}{32}{figure.3.1}%
+\contentsline {figure}{\numberline {\textbf {3-2}}{\ignorespaces Esquema del modelo de inestabilidad.}}{34}{figure.3.2}%
+\contentsline {figure}{\numberline {\textbf {3-3}}{\ignorespaces Inestabilidades de Rayleigh-Taylor durante la disolución de la especie A en ensayo numérico.}}{39}{figure.3.3}%
+\contentsline {figure}{\numberline {\textbf {3-4}}{\ignorespaces Inestabilidades de Rayleigh-Taylor durante la disolución de la especie A en ensayo numérico.}}{40}{figure.3.4}%
+\contentsline {figure}{\numberline {\textbf {3-5}}{\ignorespaces Construcción de diagrama espaciotemporal.}}{41}{figure.3.5}%
+\contentsline {figure}{\numberline {\textbf {3-6}}{\ignorespaces Ejemplos de diagramas espaciotemporales.}}{42}{figure.3.6}%
+\contentsline {figure}{\numberline {\textbf {3-7}}{\ignorespaces Medición de velocidad en movimientos laterales.}}{43}{figure.3.7}%
+\contentsline {figure}{\numberline {\textbf {3-8}}{\ignorespaces Velocidad transversal.}}{44}{figure.3.8}%
+\contentsline {figure}{\numberline {\textbf {3-9}}{\ignorespaces Amplitud de oscilación.}}{45}{figure.3.9}%
+\contentsline {figure}{\numberline {\textbf {3-10}}{\ignorespaces Número de onda.}}{46}{figure.3.10}%
+\contentsline {figure}{\numberline {\textbf {3-11}}{\ignorespaces Ejemplos de diagramas espaciotemporales.}}{47}{figure.3.11}%
+\contentsline {figure}{\numberline {\textbf {3-12}}{\ignorespaces Diagrama espaciotemporal próximo a la frontera.}}{48}{figure.3.12}%
+\contentsline {figure}{\numberline {\textbf {3-13}}{\ignorespaces Campo de velocidades en sistemas con y sin frontera.}}{49}{figure.3.13}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {\textbf {4-1}}{\ignorespaces Modelado de dos especies en celda de Hele-Shaw en presencia de gravedad.}}{53}{figure.4.1}%
-\contentsline {figure}{\numberline {\textbf {4-2}}{\ignorespaces Esquema ADI.}}{55}{figure.4.2}%
-\contentsline {figure}{\numberline {\textbf {4-3}}{\ignorespaces Diagrama de flujo para resolver el sistema Advectivo-Difusivo-Reactivo (ADR).}}{56}{figure.4.3}%
-\contentsline {figure}{\numberline {\textbf {4-4}}{\ignorespaces Disolución de A ejecutadas en CPU y GPU.}}{58}{figure.4.4}%
-\contentsline {figure}{\numberline {\textbf {4-5}}{\ignorespaces Comparación de concentraciones para CPU y GPU con igual y diferente ruido inicial.}}{59}{figure.4.5}%
-\contentsline {figure}{\numberline {\textbf {4-6}}{\ignorespaces Speed up entre versiones CPU y GPU.}}{60}{figure.4.6}%
-\contentsline {figure}{\numberline {\textbf {4-7}}{\ignorespaces CPU GPU.}}{61}{figure.4.7}%
-\contentsline {figure}{\numberline {\textbf {4-8}}{\ignorespaces CPU GPU.}}{62}{figure.4.8}%
-\contentsline {figure}{\numberline {\textbf {4-9}}{\ignorespaces CPU GPU.}}{62}{figure.4.9}%
-\contentsline {figure}{\numberline {\textbf {4-10}}{\ignorespaces Densidad y concentración.}}{63}{figure.4.10}%
-\contentsline {figure}{\numberline {\textbf {4-11}}{\ignorespaces Concetraciones.}}{63}{figure.4.11}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\textbf {4-1}}{\ignorespaces Modelado de dos especies en celda de Hele-Shaw en presencia de gravedad.}}{55}{figure.4.1}%
+\contentsline {figure}{\numberline {\textbf {4-2}}{\ignorespaces Esquema ADI.}}{57}{figure.4.2}%
+\contentsline {figure}{\numberline {\textbf {4-3}}{\ignorespaces Diagrama de flujo para resolver el sistema Advectivo-Difusivo-Reactivo (ADR).}}{58}{figure.4.3}%
+\contentsline {figure}{\numberline {\textbf {4-4}}{\ignorespaces Disolución de A ejecutadas en CPU y GPU.}}{60}{figure.4.4}%
+\contentsline {figure}{\numberline {\textbf {4-5}}{\ignorespaces Comparación de concentraciones para CPU y GPU con igual y diferente ruido inicial.}}{61}{figure.4.5}%
+\contentsline {figure}{\numberline {\textbf {4-6}}{\ignorespaces Speed up entre versiones CPU y GPU.}}{62}{figure.4.6}%
+\contentsline {figure}{\numberline {\textbf {4-7}}{\ignorespaces CPU GPU.}}{63}{figure.4.7}%
+\contentsline {figure}{\numberline {\textbf {4-8}}{\ignorespaces CPU GPU.}}{64}{figure.4.8}%
+\contentsline {figure}{\numberline {\textbf {4-9}}{\ignorespaces CPU GPU.}}{64}{figure.4.9}%
+\contentsline {figure}{\numberline {\textbf {4-10}}{\ignorespaces Densidad y concentración.}}{65}{figure.4.10}%
+\contentsline {figure}{\numberline {\textbf {4-11}}{\ignorespaces Concetraciones.}}{65}{figure.4.11}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {\textbf {A-1}}{\ignorespaces Represetación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los efectos gravitatorios sobre el flujo.}}{72}{figure.Alph1.1}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\textbf {A-1}}{\ignorespaces Represetación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los efectos gravitatorios sobre el flujo.}}{74}{figure.Alph1.1}%

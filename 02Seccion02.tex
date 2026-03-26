@@ -190,7 +190,7 @@ explícitas la densidad de la especie A:
 
 \begin {equation}
 \label{eqn:Primera Ley de Fick} 
-\mathbf{j_{A}}=-\rho \; D_{A}\; \mathbf{\nabla} \rho_{A}
+\mathbf{j_{A}}=- D_{A}\; \mathbf{\nabla} \rho_{A}
 \end {equation}
 
 donde, 
@@ -381,7 +381,21 @@ Para completar la aproximación es necesario reescribir la ecuación \ref{eqn:in
 
 Por otro lado, la aproximación de dominio bidimensional también requiere aplicar el operador \(<...>\) sobre cada término de las 
 ecuaciones \ref{eqn:Navier-Stokes} (Ec. Navier-Stokes) que dependan de \(z\) para obtener las ecuaciones de movimiento correspondientes. El 
-detalle del cálculo de cada uno de los términos puede consultarse en el Apéndice X. Bajo las hipótesis de número de Reynolds bajo, régimen 
+detalle del cálculo de cada uno de los términos puede consultarse en el Apéndice X. 
+En este contexto, el flujo en la celda se caracteriza por un número de Reynolds bajo, definido como
+
+\begin{equation}
+Re = \frac{\rho U h}{\mu}
+\end{equation}
+
+donde \(U\) es una velocidad característica del flujo y \(h\) una longitud característica del sistema.
+
+Para los sistemas considerados en este trabajo, el valor de \(Re\) resulta mucho menor que la unidad, 
+lo que indica que los efectos inerciales son despreciables frente a los viscosos. Esta condición justifica 
+la simplificación de las ecuaciones de Navier-Stokes y la adopción de un régimen de flujo dominado por la 
+viscosidad, consistente con la aproximación de Darcy.
+
+Bajo las hipótesis de número de Reynolds bajo, régimen 
 cuasiestático y desprecio de los términos inerciales, las ecuaciones de movimiento se reducen a la siguiente expresión:
 
 \begin{equation}
@@ -446,8 +460,8 @@ y reordenando los términos (ver apéndice REFERIR):
 \nabla \times  U = \frac{k}{\mu}(\nabla \rho \times \: \mathbf{g})
 \end{equation}
 
-Por otra parte, dado que el flujo es bidimensional y además es incompresible, el campo de velocidades puede expresarse mediante una función corriente 
-\(\Psi\), definida a partir de las siguientes derivadas parciales:
+Por otra parte, dado que el flujo es bidimensional y además es incompresible, el campo de velocidades puede expresarse mediante una 
+función corriente \(\Psi\), definida a partir de las siguientes derivadas parciales:
 
 \begin{equation}
 \label{eqn:Flujo potencial} 
@@ -504,8 +518,8 @@ A partir de estas escalas, se introducen las siguientes variables adimensionales
 \[
 \mathbf{x}^*=\frac{\mathbf{x}}{h}, \quad
 t^*=\frac{t}{t_d}, \quad
-C^*=\frac{C}{\Delta C}, \quad
-\Psi^*=\frac{\Psi}{D}
+c=\frac{C}{\Delta C}, \quad
+\psi=\frac{\Psi}{D}
 \]
 
 Al reescribir el sistema de ecuaciones en términos de estas variables, el término asociado a la flotabilidad en la ecuación 
@@ -526,7 +540,7 @@ mecanismos difusivos y los efectos convectivos inducidos por la gravedad.
 Por ejemplo, la ecuación de la función corriente adopta la siguiente forma adimensional:
 
 \begin{equation}
-\nabla^{*2}\Psi^* = -Ra \, \frac{\partial C^*}{\partial x^*}
+\nabla^{*2}\psi = -Ra \, \frac{\partial c}{\partial x^*}
 \end{equation}
 
 donde se ha considerado que el campo gravitatorio actúa en la dirección vertical.
@@ -534,30 +548,40 @@ donde se ha considerado que el campo gravitatorio actúa en la dirección vertic
 De manera análoga, la ecuación de transporte de especies se expresa como:
 
 \begin{equation}
-\frac{\partial C^*}{\partial t^*} + \mathbf{U}^* \cdot \nabla^* C^* = \nabla^{*2} C^* + R_i^*
+\frac{\partial c}{\partial t^*} + \mathbf{u} \cdot \nabla^* c = \nabla^{*2} c + \mathcal{R}_i
 \end{equation}
 
 donde el campo de velocidades adimensional se define en términos de la función corriente como:
 
 \begin{equation}
-U_x^*=\frac{\partial \Psi^*}{\partial y^*}, \qquad
-U_y^*=-\frac{\partial \Psi^*}{\partial x^*}
+u_x=\frac{\partial \psi}{\partial y^*}, \qquad
+u_y=-\frac{\partial \psi}{\partial x^*}
 \end{equation}
 
-y \(R_i^*\) representa el término reactivo adimensional, cuya forma dependerá del sistema considerado. En ausencia de 
+y \(\mathcal{R}_i\) representa el término reactivo adimensional, cuya forma dependerá del sistema considerado. En ausencia de 
 reacciones, como en el caso de la disolución de \(CO_2\), este término se anula.
 
 Finalmente, el sistema gobernante en forma adimensional puede expresarse de manera compacta como:
 
 \begin{equation}
 \begin{cases}
-\nabla^{*2}\Psi^* = -Ra_{i} \, \dfrac{\partial C^*_{i}}{\partial y^*} \\
+\nabla^{*2}\psi = -Ra_{i} \, \dfrac{\partial c_{i}}{\partial y^*} \\
 \\
-\dfrac{\partial C^*_{i}}{\partial t^*} + \mathbf{U}^* \cdot \nabla^* C^*_{i} =\delta \nabla^{*2} C^*_{i} \pm R(a,b)^* \\
+\dfrac{\partial c_{i}}{\partial t^*} + \mathbf{u} \cdot \nabla^* c_{i} =\delta \nabla^{*2} c_{i} \pm \mathcal{R(a,b)} \\
 \\
-\mathbf{U}^* = \left( \dfrac{\partial \Psi^*}{\partial y^*},\; -\dfrac{\partial \Psi^*}{\partial x^*} \right)
+\mathbf{u}^* = \left( \dfrac{\partial \psi}{\partial y^*},\; -\dfrac{\partial \psi}{\partial x^*} \right)
 \end{cases}
 \end{equation}
+
+Desde el punto de vista físico, la ecuación de transporte adimensional expresa la competencia entre mecanismos advectivos, difusivos y, 
+eventualmente, reactivos. Esta competencia puede caracterizarse mediante números adimensionales adicionales.
+
+En particular, el número de Péclet, definido como \(Pe=Uh/D\), cuantifica la relación entre el transporte advectivo y difusivo. 
+En la formulación adoptada, este número queda implícitamente incorporado en la definición del campo de velocidades adimensional.
+
+Por otro lado, en sistemas donde intervienen reacciones químicas, es posible definir el número de Damköhler, que compara la escala 
+temporal de transporte con la de reacción. En el caso de la disolución de \(CO_2\), este número resulta pequeño, lo que justifica 
+la omisión del término reactivo en el modelo simplificado considerado.
 
 En esta formulación, la dinámica del sistema queda completamente caracterizada por el número de Rayleigh, el cual actúa 
 como parámetro de control y determina la transición entre regímenes dominados por difusión y aquellos en los que emergen 

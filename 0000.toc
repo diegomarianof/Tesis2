@@ -16,7 +16,7 @@
 \contentsline {subsection}{\numberline {1.2.5}Brecha global abordada por la tesis}{6}{subsection.1.2.5}%
 \contentsline {section}{\numberline {1.3}Objetivos}{7}{section.1.3}%
 \contentsline {chapter}{\numberline {2}Marco teórico}{9}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Disolución de \(CO_2\)}{9}{section.2.1}%
+\contentsline {section}{\numberline {2.1}Disolución de \ce {CO2}}{9}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Configuración física de referencia: Celda de Hele-Shaw}{10}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Ley de Henry}{10}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Inestabilidades hidrodinámicas}{11}{section.2.4}%

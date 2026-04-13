@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  6 APR 2026 16:29
+This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  13 APR 2026 19:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1883,8 +1883,12 @@ Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by
 
  (./01Seccion01.tex
 \sffamilyFB Capítulo 1.
-Missing character: There is no ₂ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
+
+Overfull \hbox (15.69182pt too wide) in paragraph at lines 12--20
+\TU/LatinModernRoman(0)/m/sc/12 superan a las emisiones ligadas a la energía. h
+ttps://www.weforum.org/stories/2024/09/cement-
+ []
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -1893,58 +1897,68 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 ]
-LaTeX Info: Redefining \. on input line 75.
-LaTeX Info: Redefining \% on input line 75.
-LaTeX Info: Redefining \. on input line 75.
-LaTeX Info: Redefining \% on input line 75.
+LaTeX Info: Redefining \. on input line 80.
+LaTeX Info: Redefining \% on input line 80.
+LaTeX Info: Redefining \. on input line 80.
+LaTeX Info: Redefining \% on input line 80.
 
 [2]
-LaTeX Info: Redefining \. on input line 99.
-LaTeX Info: Redefining \% on input line 99.
-LaTeX Info: Redefining \. on input line 99.
-LaTeX Info: Redefining \% on input line 99.
+LaTeX Info: Redefining \. on input line 107.
+LaTeX Info: Redefining \% on input line 107.
+LaTeX Info: Redefining \. on input line 107.
+LaTeX Info: Redefining \% on input line 107.
  [3]
-Overfull \hbox (9.78456pt too wide) in paragraph at lines 99--103
+Overfull \hbox (9.78456pt too wide) in paragraph at lines 113--117
 []\TU/LatinModernRoman(0)/m/sc/12 https://link.springer.com/article/10.1007/s00
 348-020-03016-3. Varios estudios han cuan-
  []
 
 
-Overfull \hbox (15.844pt too wide) in paragraph at lines 104--116
+Overfull \hbox (15.844pt too wide) in paragraph at lines 118--130
 \TU/LatinModernRoman(0)/m/sc/12 proceedings.org/experimental-and-visual-analysi
 s-of-natural-convection-due-to-co2-dissolution-
  []
 
-LaTeX Info: Redefining \. on input line 137.
-LaTeX Info: Redefining \% on input line 137.
-LaTeX Info: Redefining \. on input line 137.
-LaTeX Info: Redefining \% on input line 137.
-[4]
-Overfull \hbox (204.74797pt too wide) in paragraph at lines 144--165
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 151.
+LaTeX Info: Redefining \% on input line 151.
+LaTeX Info: Redefining \. on input line 151.
+LaTeX Info: Redefining \% on input line 151.
+ [4]
+Overfull \hbox (204.74797pt too wide) in paragraph at lines 158--179
 \TU/LatinModernRoman(0)/m/sc/12 mechanics/article/abs/dissolutiondriven-convect
 ion-in-a-heterogeneous-porous-medium/3B6D8686CCA1C5E1DAA38603C6B58409
  []
 
-LaTeX Info: Redefining \. on input line 165.
-LaTeX Info: Redefining \% on input line 165.
-LaTeX Info: Redefining \. on input line 165.
-LaTeX Info: Redefining \% on input line 165.
-[5]
-LaTeX Info: Redefining \. on input line 184.
-LaTeX Info: Redefining \% on input line 184.
-LaTeX Info: Redefining \. on input line 184.
-LaTeX Info: Redefining \% on input line 184.
- [6]
-LaTeX Info: Redefining \. on input line 226.
-LaTeX Info: Redefining \% on input line 226.
-LaTeX Info: Redefining \. on input line 226.
-LaTeX Info: Redefining \% on input line 226.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 179.
+LaTeX Info: Redefining \% on input line 179.
+LaTeX Info: Redefining \. on input line 179.
+LaTeX Info: Redefining \% on input line 179.
+ [5]
+LaTeX Info: Redefining \. on input line 198.
+LaTeX Info: Redefining \% on input line 198.
+LaTeX Info: Redefining \. on input line 198.
+LaTeX Info: Redefining \% on input line 198.
+
+[6]
+Underfull \vbox (badness 1448) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 216.
+LaTeX Info: Redefining \% on input line 216.
+LaTeX Info: Redefining \. on input line 216.
+LaTeX Info: Redefining \% on input line 216.
  [7])
 LaTeX Info: Redefining \. on input line 344.
 LaTeX Info: Redefining \% on input line 344.
 LaTeX Info: Redefining \. on input line 344.
 LaTeX Info: Redefining \% on input line 344.
- [8]
+
+[8]
 \openout2 = `02Seccion02.aux'.
 
  (./02Seccion02.tex
@@ -2060,56 +2074,73 @@ LaTeX Info: Redefining \. on input line 586.
 LaTeX Info: Redefining \% on input line 586.
 LaTeX Info: Redefining \. on input line 586.
 LaTeX Info: Redefining \% on input line 586.
- [24]
-Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝑁 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝑁 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-LaTeX Info: Redefining \. on input line 679.
-LaTeX Info: Redefining \% on input line 679.
-LaTeX Info: Redefining \. on input line 679.
-LaTeX Info: Redefining \% on input line 679.
+ [24])
+LaTeX Info: Redefining \. on input line 345.
+LaTeX Info: Redefining \% on input line 345.
+LaTeX Info: Redefining \. on input line 345.
+LaTeX Info: Redefining \% on input line 345.
  [25]
+\openout2 = `03Seccion03.aux'.
+
+ (./03Seccion03.tex
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+ [26
+
+
+
+]
+\sffamilyFB Capítulo 3.
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑁 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑁 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑥 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝐿 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no 𝑦 in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [27]
 Missing character: There is no 𝐶 in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no 𝑖 in font Latin Modern Roman 12 Regular/OT:scrip
@@ -2272,20 +2303,20 @@ Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 289.
+LaTeX Info: Redefining \% on input line 289.
+LaTeX Info: Redefining \. on input line 289.
+LaTeX Info: Redefining \% on input line 289.
+ [28]
 Missing character: There is no ϕ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 884.
-LaTeX Info: Redefining \% on input line 884.
-LaTeX Info: Redefining \. on input line 884.
-LaTeX Info: Redefining \% on input line 884.
- [26]
 Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
@@ -2398,6 +2429,14 @@ Missing character: There is no ∇ in font Latin Modern Roman 12 Regular/OT:scri
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 442.
+LaTeX Info: Redefining \% on input line 442.
+LaTeX Info: Redefining \. on input line 442.
+LaTeX Info: Redefining \% on input line 442.
+ [29]
 Missing character: There is no 𝑈 in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
@@ -2422,236 +2461,192 @@ Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scri
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
-LaTeX Info: Redefining \. on input line 1063.
-LaTeX Info: Redefining \% on input line 1063.
-LaTeX Info: Redefining \. on input line 1063.
-LaTeX Info: Redefining \% on input line 1063.
-
-[27]
 Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ∂ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
-LaTeX Info: Redefining \. on input line 1110.
-LaTeX Info: Redefining \% on input line 1110.
-LaTeX Info: Redefining \. on input line 1110.
-LaTeX Info: Redefining \% on input line 1110.
- [28])
-LaTeX Info: Redefining \. on input line 345.
-LaTeX Info: Redefining \% on input line 345.
-LaTeX Info: Redefining \. on input line 345.
-LaTeX Info: Redefining \% on input line 345.
- [29]
-\openout2 = `03Seccion03.aux'.
+LaTeX Info: Redefining \. on input line 517.
+LaTeX Info: Redefining \% on input line 517.
+LaTeX Info: Redefining \. on input line 517.
+LaTeX Info: Redefining \% on input line 517.
 
- (./03Seccion03.tex
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
- [30
+[30]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 539.
+LaTeX Info: Redefining \% on input line 539.
+LaTeX Info: Redefining \. on input line 539.
+LaTeX Info: Redefining \% on input line 539.
+ [31]
+LaTeX Info: Redefining \. on input line 545.
+LaTeX Info: Redefining \% on input line 545.
+LaTeX Info: Redefining \. on input line 545.
+LaTeX Info: Redefining \% on input line 545.
+
+[32]
+File: 00Figuras/Efecto mov lateral.jpg Graphic file (type bmp)
+<00Figuras/Efecto mov lateral.jpg>
 
 
+LaTeX Warning: `h' float specifier changed to `ht'.
 
-]
-\sffamilyFB Capítulo 3.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [31]
-File: 00Figuras/Efecto mov lateral.jpg Graphic file (type bmp)
-<00Figuras/Efecto mov lateral.jpg>
-LaTeX Info: Redefining \. on input line 36.
-LaTeX Info: Redefining \% on input line 36.
-LaTeX Info: Redefining \. on input line 36.
-LaTeX Info: Redefining \% on input line 36.
-
-[32]
+LaTeX Info: Redefining \. on input line 576.
+LaTeX Info: Redefining \% on input line 576.
+LaTeX Info: Redefining \. on input line 576.
+LaTeX Info: Redefining \% on input line 576.
+ [33]
 File: 00Figuras/HS para mov lat.jpg Graphic file (type bmp)
 <00Figuras/HS para mov lat.jpg>
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-Underfull \vbox (badness 3417) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 66.
-LaTeX Info: Redefining \% on input line 66.
-LaTeX Info: Redefining \. on input line 66.
-LaTeX Info: Redefining \% on input line 66.
- [33]
-LaTeX Info: Redefining \. on input line 75.
-LaTeX Info: Redefining \% on input line 75.
-LaTeX Info: Redefining \. on input line 75.
-LaTeX Info: Redefining \% on input line 75.
-
+LaTeX Info: Redefining \. on input line 590.
+LaTeX Info: Redefining \% on input line 590.
+LaTeX Info: Redefining \. on input line 590.
+LaTeX Info: Redefining \% on input line 590.
 [34]
-LaTeX Info: Redefining \. on input line 110.
-LaTeX Info: Redefining \% on input line 110.
-LaTeX Info: Redefining \. on input line 110.
-LaTeX Info: Redefining \% on input line 110.
- [35]
-LaTeX Info: Redefining \. on input line 156.
-LaTeX Info: Redefining \% on input line 156.
-LaTeX Info: Redefining \. on input line 156.
-LaTeX Info: Redefining \% on input line 156.
- [36]
-LaTeX Info: Redefining \. on input line 189.
-LaTeX Info: Redefining \% on input line 189.
-LaTeX Info: Redefining \. on input line 189.
-LaTeX Info: Redefining \% on input line 189.
- [37]
-File: 00Figuras/CO2_disolución.png Graphic file (type bmp)
-<00Figuras/CO2_disolución.png>
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-LaTeX Info: Redefining \. on input line 237.
-LaTeX Info: Redefining \% on input line 237.
-LaTeX Info: Redefining \. on input line 237.
-LaTeX Info: Redefining \% on input line 237.
-[38]
-File: 00Figuras/Evolucion_sin_frontera.png Graphic file (type bmp)
-<00Figuras/Evolucion_sin_frontera.png>
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 270.
-LaTeX Info: Redefining \% on input line 270.
-LaTeX Info: Redefining \. on input line 270.
-LaTeX Info: Redefining \% on input line 270.
+LaTeX Info: Redefining \. on input line 605.
+LaTeX Info: Redefining \% on input line 605.
+LaTeX Info: Redefining \. on input line 605.
+LaTeX Info: Redefining \% on input line 605.
+ [35]
+LaTeX Info: Redefining \. on input line 632.
+LaTeX Info: Redefining \% on input line 632.
+LaTeX Info: Redefining \. on input line 632.
+LaTeX Info: Redefining \% on input line 632.
+
+[36]
+LaTeX Info: Redefining \. on input line 682.
+LaTeX Info: Redefining \% on input line 682.
+LaTeX Info: Redefining \. on input line 682.
+LaTeX Info: Redefining \% on input line 682.
+ [37]
+LaTeX Info: Redefining \. on input line 708.
+LaTeX Info: Redefining \% on input line 708.
+LaTeX Info: Redefining \. on input line 708.
+LaTeX Info: Redefining \% on input line 708.
+ [38]
+Underfull \vbox (badness 1430) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 741.
+LaTeX Info: Redefining \% on input line 741.
+LaTeX Info: Redefining \. on input line 741.
+LaTeX Info: Redefining \% on input line 741.
  [39]
+File: 00Figuras/CO2_disolución.png Graphic file (type bmp)
+<00Figuras/CO2_disolución.png>
+LaTeX Info: Redefining \. on input line 779.
+LaTeX Info: Redefining \% on input line 779.
+LaTeX Info: Redefining \. on input line 779.
+LaTeX Info: Redefining \% on input line 779.
+
+[40]
+File: 00Figuras/Evolucion_sin_frontera.png Graphic file (type bmp)
+<00Figuras/Evolucion_sin_frontera.png>
 File: 00Figuras/construccion_espaciotemporal.png Graphic file (type bmp)
 <00Figuras/construccion_espaciotemporal.png>
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
+LaTeX Info: Redefining \. on input line 832.
+LaTeX Info: Redefining \% on input line 832.
+LaTeX Info: Redefining \. on input line 832.
+LaTeX Info: Redefining \% on input line 832.
+[41]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 310.
-LaTeX Info: Redefining \% on input line 310.
-LaTeX Info: Redefining \. on input line 310.
-LaTeX Info: Redefining \% on input line 310.
- [40]
+LaTeX Info: Redefining \. on input line 843.
+LaTeX Info: Redefining \% on input line 843.
+LaTeX Info: Redefining \. on input line 843.
+LaTeX Info: Redefining \% on input line 843.
+ [42]
 File: 00Figuras/espaciotemporales_con_frontera.png Graphic file (type bmp)
 <00Figuras/espaciotemporales_con_frontera.png>
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-LaTeX Info: Redefining \. on input line 337.
-LaTeX Info: Redefining \% on input line 337.
-LaTeX Info: Redefining \. on input line 337.
-LaTeX Info: Redefining \% on input line 337.
-[41]
 File: 00Figuras/medicion_velocidad.png Graphic file (type bmp)
 <00Figuras/medicion_velocidad.png>
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
+LaTeX Info: Redefining \. on input line 892.
+LaTeX Info: Redefining \% on input line 892.
+LaTeX Info: Redefining \. on input line 892.
+LaTeX Info: Redefining \% on input line 892.
+[43]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 370.
-LaTeX Info: Redefining \% on input line 370.
-LaTeX Info: Redefining \. on input line 370.
-LaTeX Info: Redefining \% on input line 370.
- [42]
+LaTeX Info: Redefining \. on input line 910.
+LaTeX Info: Redefining \% on input line 910.
+LaTeX Info: Redefining \. on input line 910.
+LaTeX Info: Redefining \% on input line 910.
+ [44]
 File: 00Figuras/velocidad.png Graphic file (type bmp)
 <00Figuras/velocidad.png>
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
 File: 00Figuras/amplitud.png Graphic file (type bmp)
 <00Figuras/amplitud.png>
 
+
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
+LaTeX Info: Redefining \. on input line 958.
+LaTeX Info: Redefining \% on input line 958.
+LaTeX Info: Redefining \. on input line 958.
+LaTeX Info: Redefining \% on input line 958.
+[45]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 425.
-LaTeX Info: Redefining \% on input line 425.
-LaTeX Info: Redefining \. on input line 425.
-LaTeX Info: Redefining \% on input line 425.
- [43]
-Underfull \vbox (badness 3792) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 437.
-LaTeX Info: Redefining \% on input line 437.
-LaTeX Info: Redefining \. on input line 437.
-LaTeX Info: Redefining \% on input line 437.
- [44]
+LaTeX Info: Redefining \. on input line 974.
+LaTeX Info: Redefining \% on input line 974.
+LaTeX Info: Redefining \. on input line 974.
+LaTeX Info: Redefining \% on input line 974.
+ [46]
 File: 00Figuras/nro_de_onda.png Graphic file (type bmp)
 <00Figuras/nro_de_onda.png>
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 467.
-LaTeX Info: Redefining \% on input line 467.
-LaTeX Info: Redefining \. on input line 467.
-LaTeX Info: Redefining \% on input line 467.
- [45]
 File: 00Figuras/espaciotemporales_sin_frontera.png Graphic file (type bmp)
 <00Figuras/espaciotemporales_sin_frontera.png>
+LaTeX Info: Redefining \. on input line 1013.
+LaTeX Info: Redefining \% on input line 1013.
+LaTeX Info: Redefining \. on input line 1013.
+LaTeX Info: Redefining \% on input line 1013.
 
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 492.
-LaTeX Info: Redefining \% on input line 492.
-LaTeX Info: Redefining \. on input line 492.
-LaTeX Info: Redefining \% on input line 492.
- [46]
+[47]
 File: 00Figuras/espaciotemporal_otra_interfaz.png Graphic file (type bmp)
 <00Figuras/espaciotemporal_otra_interfaz.png>
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+LaTeX Info: Redefining \. on input line 1048.
+LaTeX Info: Redefining \% on input line 1048.
+LaTeX Info: Redefining \. on input line 1048.
+LaTeX Info: Redefining \% on input line 1048.
+[48]
 File: 00Figuras/zoom_rol_frontera.png Graphic file (type bmp)
 <00Figuras/zoom_rol_frontera.png>
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 538.
-LaTeX Info: Redefining \% on input line 538.
-LaTeX Info: Redefining \. on input line 538.
-LaTeX Info: Redefining \% on input line 538.
- [47]
-LaTeX Info: Redefining \. on input line 563.
-LaTeX Info: Redefining \% on input line 563.
-LaTeX Info: Redefining \. on input line 563.
-LaTeX Info: Redefining \% on input line 563.
-
-[48])
+LaTeX Info: Redefining \. on input line 1071.
+LaTeX Info: Redefining \% on input line 1071.
+LaTeX Info: Redefining \. on input line 1071.
+LaTeX Info: Redefining \% on input line 1071.
+ [49])
 LaTeX Info: Redefining \. on input line 346.
 LaTeX Info: Redefining \% on input line 346.
 LaTeX Info: Redefining \. on input line 346.
 LaTeX Info: Redefining \% on input line 346.
- [49]
+ [50]
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
+LaTeX Info: Redefining \. on input line 346.
+LaTeX Info: Redefining \% on input line 346.
+ [51]
 \openout2 = `04Seccion04.aux'.
 
  (./04Seccion04.tex
@@ -2659,7 +2654,7 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [50
+ [52
 
 
 
@@ -2668,7 +2663,7 @@ LaTeX Info: Redefining \% on input line 1.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [51]
+ [53]
 Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
@@ -2680,25 +2675,25 @@ LaTeX Info: Redefining \. on input line 56.
 LaTeX Info: Redefining \% on input line 56.
 LaTeX Info: Redefining \. on input line 56.
 LaTeX Info: Redefining \% on input line 56.
- [52]
-LaTeX Info: Redefining \. on input line 84.
-LaTeX Info: Redefining \% on input line 84.
-LaTeX Info: Redefining \. on input line 84.
-LaTeX Info: Redefining \% on input line 84.
-
-[53]
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
-t=latn;language=dflt;mapping=tex-text;!
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 128.
-LaTeX Info: Redefining \% on input line 128.
-LaTeX Info: Redefining \. on input line 128.
-LaTeX Info: Redefining \% on input line 128.
  [54]
+LaTeX Info: Redefining \. on input line 84.
+LaTeX Info: Redefining \% on input line 84.
+LaTeX Info: Redefining \. on input line 84.
+LaTeX Info: Redefining \% on input line 84.
+
+[55]
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+Missing character: There is no ​ in font Latin Modern Roman 12 Regular/OT:scrip
+t=latn;language=dflt;mapping=tex-text;!
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 128.
+LaTeX Info: Redefining \% on input line 128.
+LaTeX Info: Redefining \. on input line 128.
+LaTeX Info: Redefining \% on input line 128.
+ [56]
 File: 00Figuras/Pseudo VS DifF.png Graphic file (type bmp)
 <00Figuras/Pseudo VS DifF.png>
 LaTeX Info: Redefining \. on input line 161.
@@ -2706,7 +2701,7 @@ LaTeX Info: Redefining \% on input line 161.
 LaTeX Info: Redefining \. on input line 161.
 LaTeX Info: Redefining \% on input line 161.
 
-[55]
+[57]
 File: 00Figuras/Esquema ADI.png Graphic file (type bmp)
 <00Figuras/Esquema ADI.png>
 
@@ -2727,18 +2722,18 @@ LaTeX Info: Redefining \. on input line 220.
 LaTeX Info: Redefining \% on input line 220.
 LaTeX Info: Redefining \. on input line 220.
 LaTeX Info: Redefining \% on input line 220.
- [56]
+ [58]
 LaTeX Info: Redefining \. on input line 251.
 LaTeX Info: Redefining \% on input line 251.
 LaTeX Info: Redefining \. on input line 251.
 LaTeX Info: Redefining \% on input line 251.
 
-[57]
+[59]
 LaTeX Info: Redefining \. on input line 271.
 LaTeX Info: Redefining \% on input line 271.
 LaTeX Info: Redefining \. on input line 271.
 LaTeX Info: Redefining \% on input line 271.
- [58]
+ [60]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 287.
@@ -2761,7 +2756,7 @@ LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
 LaTeX Info: Redefining \. on input line 338.
 LaTeX Info: Redefining \% on input line 338.
-[59]
+[61]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 339.
@@ -2787,7 +2782,7 @@ LaTeX Info: Redefining \. on input line 394.
 LaTeX Info: Redefining \% on input line 394.
 LaTeX Info: Redefining \. on input line 394.
 LaTeX Info: Redefining \% on input line 394.
- [60]
+ [62]
 File: 00Figuras/dif_conc_ABC1.png Graphic file (type bmp)
 <00Figuras/dif_conc_ABC1.png>
 
@@ -2811,7 +2806,7 @@ LaTeX Info: Redefining \. on input line 449.
 LaTeX Info: Redefining \% on input line 449.
 LaTeX Info: Redefining \. on input line 449.
 LaTeX Info: Redefining \% on input line 449.
-[61]
+[63]
 File: 00Figuras/densidad_concentracion.png Graphic file (type bmp)
 <00Figuras/densidad_concentracion.png>
 
@@ -2827,39 +2822,25 @@ LaTeX Info: Redefining \. on input line 494.
 LaTeX Info: Redefining \% on input line 494.
 LaTeX Info: Redefining \. on input line 494.
 LaTeX Info: Redefining \% on input line 494.
-[62])
-LaTeX Info: Redefining \. on input line 347.
-LaTeX Info: Redefining \% on input line 347.
-LaTeX Info: Redefining \. on input line 347.
-LaTeX Info: Redefining \% on input line 347.
- [63]
-LaTeX Info: Redefining \. on input line 347.
-LaTeX Info: Redefining \% on input line 347.
-LaTeX Info: Redefining \. on input line 347.
-LaTeX Info: Redefining \% on input line 347.
- [64]
+[64])
 LaTeX Info: Redefining \. on input line 347.
 LaTeX Info: Redefining \% on input line 347.
 LaTeX Info: Redefining \. on input line 347.
 LaTeX Info: Redefining \% on input line 347.
  [65]
+LaTeX Info: Redefining \. on input line 347.
+LaTeX Info: Redefining \% on input line 347.
+LaTeX Info: Redefining \. on input line 347.
+LaTeX Info: Redefining \% on input line 347.
+ [66]
+LaTeX Info: Redefining \. on input line 347.
+LaTeX Info: Redefining \% on input line 347.
+LaTeX Info: Redefining \. on input line 347.
+LaTeX Info: Redefining \% on input line 347.
+ [67]
 \openout2 = `05Seccion05.aux'.
 
  (./05Seccion05.tex
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
- [66
-
-
-
-]
-\sffamilyFB Capítulo 5.
-) [67]
-\openout2 = `06Seccion06.aux'.
-
- (./06Seccion06.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 1.
@@ -2869,11 +2850,13 @@ LaTeX Info: Redefining \% on input line 1.
 
 
 ]
-\sffamilyFB Capítulo 6.
+\sffamilyFB Capítulo 5.
 ) [69]
-\openout2 = `07Seccion07.aux'.
+\openout2 = `06Seccion06.aux'.
 
- (./07Seccion07.tex
+ (./06Seccion06.tex
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
  [70
@@ -2881,14 +2864,26 @@ LaTeX Info: Redefining \% on input line 1.
 
 
 ]
-\sffamilyFB Capítulo 7.
+\sffamilyFB Capítulo 6.
 ) [71]
+\openout2 = `07Seccion07.aux'.
+
+ (./07Seccion07.tex
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+ [72
+
+
+
+]
+\sffamilyFB Capítulo 7.
+) [73]
 \openout2 = `08Apendice01.aux'.
 
  (./08Apendice01.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [72
+ [74
 
 
 
@@ -2902,7 +2897,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 17--19
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [73]
+ [75]
 File: 00Figuras/Celda de Hele-Shaw.jpg Graphic file (type bmp)
 <00Figuras/Celda de Hele-Shaw.jpg>
 LaTeX Info: Redefining \. on input line 55.
@@ -2910,7 +2905,7 @@ LaTeX Info: Redefining \% on input line 55.
 LaTeX Info: Redefining \. on input line 55.
 LaTeX Info: Redefining \% on input line 55.
 
-[74]
+[76]
 Underfull \hbox (badness 10000) in paragraph at lines 67--69
 
  []
@@ -2929,15 +2924,15 @@ LaTeX Info: Redefining \. on input line 91.
 LaTeX Info: Redefining \% on input line 91.
 LaTeX Info: Redefining \. on input line 91.
 LaTeX Info: Redefining \% on input line 91.
-[75])
+[77])
 LaTeX Info: Redefining \. on input line 354.
 LaTeX Info: Redefining \% on input line 354.
 LaTeX Info: Redefining \. on input line 354.
 LaTeX Info: Redefining \% on input line 354.
- [76] (./0000.bbl) [77
+ [78] (./0000.bbl) [79
 
 
-] [78
+] [80
 
 ]
 Package atveryend Info: Empty hook `BeforeClearDocument' on input line 370.
@@ -2952,7 +2947,7 @@ LaTeX Info: Redefining \% on input line 25.
 Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 370.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 370.
 Package rerunfilecheck Info: File `0000.out' has not changed.
-(rerunfilecheck)             Checksum: 860B6853C1E16ABD8A587F508D9C0648;5757.
+(rerunfilecheck)             Checksum: 21140F02D8B664958EB9533F5513A3F7;5752.
 
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
@@ -2963,12 +2958,12 @@ LaTeX Warning: There were multiply-defined labels.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 370.
  ) 
 Here is how much of TeX's memory you used:
- 31004 strings out of 479819
- 617093 string characters out of 5895831
- 1045785 words of memory out of 5000000
- 47406 multiletter control sequences out of 15000+600000
+ 31013 strings out of 479819
+ 617282 string characters out of 5895831
+ 1019980 words of memory out of 5000000
+ 47415 multiletter control sequences out of 15000+600000
  541224 words of font info for 96 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  60i,16n,71p,1149b,860s stack positions out of 5000i,500n,10000p,200000b,80000s
 
-Output written on 0000.xdv (99 pages, 1483280 bytes).
+Output written on 0000.xdv (101 pages, 1499368 bytes).

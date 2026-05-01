@@ -1,4 +1,4 @@
-\begin{thebibliography}{17}
+\begin{thebibliography}{28}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -28,6 +28,19 @@ W.~Amarasinghe, I.~Fjelde, and Y.~Guo.
 \newblock \emph{Journal of Natural Gas Science and Engineering}, 95:\penalty0
   104113, 2021.
 
+\bibitem[{Andrew, Robbie M.}(2018)]{Andrew2018CementCO2}
+{Andrew, Robbie M.}
+\newblock Global co2 emissions from cement production.
+\newblock \emph{Earth System Science Data}, 10\penalty0 (1):\penalty0 195--217,
+  2018.
+\newblock \doi{10.5194/essd-10-195-2018}.
+
+\bibitem[{Blunt, Martin J. and others}(2013)]{Blunt2013}
+{Blunt, Martin J. and others}.
+\newblock Pore-scale imaging and modelling.
+\newblock \emph{Advances in Water Resources}, 51:\penalty0 197--216, 2013.
+\newblock \doi{10.1016/j.advwatres.2012.03.003}.
+
 \bibitem[Bouzgarrou et~al.(2023)Bouzgarrou, Akermi, Nasr, Aouaini, Khan, Slimi,
   Khan, and Zahmatkesh]{bouzgarrou2023co2}
 S.~Bouzgarrou, M.~Akermi, S.~Nasr, F.~Aouaini, A.~H. Khan, K.~Slimi, N.~A.
@@ -36,6 +49,13 @@ S.~Bouzgarrou, M.~Akermi, S.~Nasr, F.~Aouaini, A.~H. Khan, K.~Slimi, N.~A.
   convection-application in deep saline aquifer reservoirs.
 \newblock \emph{International Journal of Greenhouse Gas Control}, 125:\penalty0
   103890, 2023.
+
+\bibitem[{Ecke, Robert E. and Backhaus, Scott N.}(2016)]{EckeBackhaus2016}
+{Ecke, Robert E. and Backhaus, Scott N.}
+\newblock Plume dynamics in hele-shaw porous media convection.
+\newblock \emph{Philosophical Transactions of the Royal Society A},
+  374:\penalty0 20150420, 2016.
+\newblock \doi{10.1098/rsta.2015.0420}.
 
 \bibitem[Emami-Meybodi et~al.(2015)Emami-Meybodi, Hassanzadeh, Green, and
   Ennis-King]{emami2015convective}
@@ -56,15 +76,45 @@ M.~H. Golestan and C.~F. Berg.
   volume-of-fluid method.
 \newblock \emph{Energies}, 17\penalty0 (3):\penalty0 629, 2024.
 
+\bibitem[{Hidalgo, Juan J. and Fe, J. and Cueto-Felgueroso, L. and Juanes,
+  Ruben}(2012)]{Hidalgo2012}
+{Hidalgo, Juan J. and Fe, J. and Cueto-Felgueroso, L. and Juanes, Ruben}.
+\newblock Scaling of convective mixing in porous media.
+\newblock \emph{Physical Review Letters}, 109:\penalty0 264503, 2012.
+\newblock \doi{10.1103/PhysRevLett.109.264503}.
+
 \bibitem[{Intergovernmental Panel on Climate Change}(2021)]{ipcc2021ar6}
 {Intergovernmental Panel on Climate Change}.
 \newblock Climate change 2021: The physical science basis. contribution of
   working group i to the sixth assessment report of the ipcc, 2021.
 
-\bibitem[{Intergovernmental Panel on Climate Change}(2022)]{ipcc2022mitigation}
+\bibitem[{Intergovernmental Panel on Climate
+  Change}(2022{\natexlab{a}})]{IPCC2022AR6WG3}
 {Intergovernmental Panel on Climate Change}.
 \newblock Climate change 2022: Mitigation of climate change. contribution of
-  working group iii to the sixth assessment report of the ipcc, 2022.
+  working group iii to the sixth assessment report, 2022{\natexlab{a}}.
+
+\bibitem[{Intergovernmental Panel on Climate
+  Change}(2022{\natexlab{b}})]{ipcc2022mitigation}
+{Intergovernmental Panel on Climate Change}.
+\newblock Climate change 2022: Mitigation of climate change. contribution of
+  working group iii to the sixth assessment report of the ipcc,
+  2022{\natexlab{b}}.
+
+\bibitem[{Juanes, Ruben and Spiteri, E. J. and Orr Jr., Franklin M. and Blunt,
+  Martin J.}(2006)]{Juanes2006}
+{Juanes, Ruben and Spiteri, E. J. and Orr Jr., Franklin M. and Blunt, Martin
+  J.}
+\newblock Impact of relative permeability hysteresis on geological co2 storage.
+\newblock \emph{Water Resources Research}, 42:\penalty0 W12418, 2006.
+\newblock \doi{10.1029/2005WR004806}.
+
+\bibitem[{Kim, Kyuhyun and others}(2023)]{Kim2023}
+{Kim, Kyuhyun and others}.
+\newblock A review of carbon mineralization mechanism during geological co2
+  storage.
+\newblock \emph{Heliyon}, 9\penalty0 (12), 2023.
+\newblock \doi{10.1016/j.heliyon.2023.e22602}.
 
 \bibitem[Kneafsey and Pruess(2010)]{kneafsey2010laboratory}
 T.~J. Kneafsey and K.~Pruess.
@@ -73,12 +123,33 @@ T.~J. Kneafsey and K.~Pruess.
 \newblock \emph{Transport in porous media}, 82\penalty0 (1):\penalty0 123--139,
   2010.
 
+\bibitem[{Mwakinpunda, Grant Charles and others}(2026)]{Mwakinpunda2026}
+{Mwakinpunda, Grant Charles and others}.
+\newblock Carbon dioxide (co2) storage in geological formations: Overview of
+  mechanisms, storage media, leakage risk, and monitoring techniques.
+\newblock \emph{Petroleum Research}, 2026.
+
 \bibitem[Neufeld et~al.(2010)Neufeld, Hesse, Riaz, Hallworth, Tchelepi, and
   Huppert]{neufeld2010convective}
 J.~A. Neufeld, M.~A. Hesse, A.~Riaz, M.~A. Hallworth, H.~A. Tchelepi, and H.~E.
   Huppert.
 \newblock Convective dissolution of carbon dioxide in saline aquifers.
 \newblock \emph{Geophysical research letters}, 37\penalty0 (22), 2010.
+
+\bibitem[{Rayleigh, Lord}(1883)]{Rayleigh1883}
+{Rayleigh, Lord}.
+\newblock Investigation of the character of the equilibrium of an
+  incompressible heavy fluid of variable density.
+\newblock \emph{Proceedings of the London Mathematical Society}, 14:\penalty0
+  170--177, 1883.
+
+\bibitem[{Saffman, P. G. and Taylor, G.}(1958)]{SaffmanTaylor1958}
+{Saffman, P. G. and Taylor, G.}
+\newblock The penetration of a fluid into a porous medium or hele-shaw cell
+  containing a more viscous fluid.
+\newblock \emph{Proceedings of the Royal Society of London A}, 245:\penalty0
+  312--329, 1958.
+\newblock \doi{10.1098/rspa.1958.0085}.
 
 \bibitem[Salibindla et~al.(2018)Salibindla, Subedi, Shen, Masuk, and
   Ni]{salibindla2018dissolution}
@@ -88,8 +159,8 @@ A.~K. Salibindla, R.~Subedi, V.~C. Shen, A.~U. Masuk, and R.~Ni.
 
 \bibitem[Shahriar and Khanal(2023)]{shahriar2023effect}
 M.~F. Shahriar and A.~Khanal.
-\newblock Effect of formation heterogeneity on co2 dissolution in subsurface
-  porous media.
+\newblock {Effect of formation heterogeneity on CO2 dissolution in subsurface
+  porous media}.
 \newblock \emph{ACS Earth and Space Chemistry}, 7\penalty0 (10):\penalty0
   2073--2090, 2023.
 
@@ -111,6 +182,14 @@ C.~Thomas, S.~Dehaeck, and A.~De~Wit.
 \newblock Convective dissolution of co2 in water and salt solutions.
 \newblock \emph{International Journal of Greenhouse Gas Control}, 72:\penalty0
   105--116, 2018.
+
+\bibitem[{Various authors}(2020)]{BTB2020}
+{Various authors}.
+\newblock Effects of permeability on co2 dissolution and convection at
+  reservoir temperature and pressure conditions: A visualization study.
+\newblock \emph{International Journal of Greenhouse Gas Control}, 99:\penalty0
+  103082, 2020.
+\newblock Open access.
 
 \bibitem[Wang et~al.(2025)Wang, Fern{\`a}ndez-Garcia, and
   W.~Saaltink]{wang2025numerical}

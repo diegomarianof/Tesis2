@@ -1,4 +1,4 @@
-\begin{thebibliography}{28}
+\begin{thebibliography}{34}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -49,6 +49,22 @@ S.~Bouzgarrou, M.~Akermi, S.~Nasr, F.~Aouaini, A.~H. Khan, K.~Slimi, N.~A.
   convection-application in deep saline aquifer reservoirs.
 \newblock \emph{International Journal of Greenhouse Gas Control}, 125:\penalty0
   103890, 2023.
+
+\bibitem[De et~al.(2022)De, Singh, Fulcrand, M{\'e}heust, Meunier, and
+  Nadal]{De2022}
+N.~De, N.~Singh, R.~Fulcrand, Y.~M{\'e}heust, P.~Meunier, and F.~Nadal.
+\newblock Two-dimensional micromodels for studying the convective dissolution
+  of carbon dioxide in 2d water-saturated porous media.
+\newblock \emph{Lab on a Chip}, 22\penalty0 (23):\penalty0 4645--4655, 2022.
+\newblock \doi{10.1039/D2LC00540A}.
+
+\bibitem[De~Paoli(2023)]{DePaoli2023}
+M.~De~Paoli.
+\newblock Convective mixing in porous media: a review of darcy, pore-scale and
+  hele-shaw studies.
+\newblock \emph{The European Physical Journal E}, 46\penalty0 (12):\penalty0
+  129, 2023.
+\newblock \doi{10.1140/epje/s10189-023-00390-8}.
 
 \bibitem[{Ecke, Robert E. and Backhaus, Scott N.}(2016)]{EckeBackhaus2016}
 {Ecke, Robert E. and Backhaus, Scott N.}
@@ -109,6 +125,13 @@ M.~H. Golestan and C.~F. Berg.
 \newblock \emph{Water Resources Research}, 42:\penalty0 W12418, 2006.
 \newblock \doi{10.1029/2005WR004806}.
 
+\bibitem[Kabbadj et~al.(2015)Kabbadj, Rongy, and De~Wit]{kabbadj2015}
+H.~Kabbadj, L.~Rongy, and A.~De~Wit.
+\newblock Density-driven convection in reactive dissolution of carbon dioxide
+  in a host phase.
+\newblock \emph{Physical Chemistry Chemical Physics}, 17:\penalty0 1160--1171,
+  2015.
+
 \bibitem[{Kim, Kyuhyun and others}(2023)]{Kim2023}
 {Kim, Kyuhyun and others}.
 \newblock A review of carbon mineralization mechanism during geological co2
@@ -122,6 +145,16 @@ T.~J. Kneafsey and K.~Pruess.
   density-driven brine convection.
 \newblock \emph{Transport in porous media}, 82\penalty0 (1):\penalty0 123--139,
   2010.
+
+\bibitem[Mahyapour et~al.(2022)Mahyapour, Mahmoodpour, Singh, and
+  Omrani]{Mahyapour2022}
+R.~Mahyapour, S.~Mahmoodpour, M.~Singh, and S.~Omrani.
+\newblock Effect of permeability heterogeneity on the dissolution process
+  during carbon dioxide sequestration in saline aquifers: two- and
+  three-dimensional structures.
+\newblock \emph{Geomechanics and Geophysics for Geo-Energy and Geo-Resources},
+  8\penalty0 (2):\penalty0 1--18, 2022.
+\newblock \doi{10.1007/s40948-022-00377-3}.
 
 \bibitem[{Mwakinpunda, Grant Charles and others}(2026)]{Mwakinpunda2026}
 {Mwakinpunda, Grant Charles and others}.
@@ -142,6 +175,12 @@ J.~A. Neufeld, M.~A. Hesse, A.~Riaz, M.~A. Hallworth, H.~A. Tchelepi, and H.~E.
   incompressible heavy fluid of variable density.
 \newblock \emph{Proceedings of the London Mathematical Society}, 14:\penalty0
   170--177, 1883.
+
+\bibitem[Rongy et~al.(2017)Rongy, Kabbadj, and De~Wit]{rongy2017}
+L.~Rongy, H.~Kabbadj, and A.~De~Wit.
+\newblock Influence of chemical reactions on convective dissolution in porous
+  media.
+\newblock \emph{Chaos}, 27\penalty0 (11), 2017.
 
 \bibitem[{Saffman, P. G. and Taylor, G.}(1958)]{SaffmanTaylor1958}
 {Saffman, P. G. and Taylor, G.}
@@ -175,7 +214,9 @@ Y.~Tang, Z.~Li, R.~Wang, M.~Cui, X.~Wang, Z.~Lun, and Y.~Lu.
 Y.~Teng, P.~Wang, Y.~Liu, Y.~Song, and Y.~Wei.
 \newblock Experimental and visual analysis of natural convection due to co2
   dissolution under reservoir conditions.
-\newblock 2019.
+\newblock In \emph{Proceedings of the 11th International Conference on Applied
+  Energy (ICAE 2019)}, V{\"a}ster{\aa}s, Sweden, Aug. 2019.
+\newblock Paper ID: 0236.
 
 \bibitem[Thomas et~al.(2018)Thomas, Dehaeck, and De~Wit]{thomas2018convective}
 C.~Thomas, S.~Dehaeck, and A.~De~Wit.
@@ -198,5 +239,12 @@ Y.~Wang, D.~Fern{\`a}ndez-Garcia, and M.~W.~Saaltink.
   enhanced by gravity-driven convection.
 \newblock \emph{Hydrology and Earth System Sciences}, 29\penalty0
   (11):\penalty0 2485--2503, 2025.
+
+\bibitem[Xu and Jin(2018)]{XuJin2018}
+T.~Xu and Y.-c. Jin.
+\newblock Simulation the convective mixing of co2 in geological formations with
+  a meshless model.
+\newblock \emph{Chemical Engineering Science}, 192:\penalty0 187--198, 2018.
+\newblock \doi{10.1016/j.ces.2018.07.016}.
 
 \end{thebibliography}

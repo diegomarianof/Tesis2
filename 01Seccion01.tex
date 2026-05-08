@@ -110,15 +110,14 @@ En lo que se refiere a estudios experimentales, la visualización del proceso de
 acelera acelera la mezcla y la transferencia de masa respecto al caso puramente difusivo. El registro de imágenes ha permitido analizar el 
 surgimiento y evolución de las estructuras digitadas asociadas a las inestabilidades hidrodinámicas en cuestión \citep{neufeld2010convective}.
 
-https://link.springer.com/article/10.1007/s00348-020-03016-3.
 Varios estudios han cuantificado geométricamente los patrones de digitación al medir la longitud de las estructuras, su tasa de crecimiento y 
 la extensión de la zona de mezcla. Algunos trabajos han podido reconstruir el campo de velocidades en celdas de Hele-Shaw a partir de mediciones
  de concentración \citep{alipour2020concentration}.
 
 Experimentos también han explorado la influencia de condiciones físico-químicas específicas sobre la dinámica observable: por ejemplo, 
 variaciones de presión y temperatura han mostrado que la convección se inicia más rápidamente y con estructuras más pronunciadas cuando 
-las condiciones se acercan a las de reservorios reales 
-https://www.energy-proceedings.org/experimental-and-visual-analysis-of-natural-convection-due-to-co2-dissolution-under-reservoir-conditions. 
+las condiciones se acercan a las de reservorios reales \citep{teng2019experimental}.
+%https://www.energy-proceedings.org/experimental-and-visual-analysis-of-natural-convection-due-to-co2-dissolution-under-reservoir-conditions. 
 Asimismo, como se mencionó anteriormente, la presencia de medios porosos con distinta permeabilidad impacta en la morfología de los dedos 
 convectivos y en la estructura de la zona de mezcla. Cambios de esta índole pueden identificarse directamente a partir de imágenes obtenidas 
 mediante técnicas de visualización. Es decir, que la heterogeneidad física del medio se manifiesta de forma observable en la configuración 
@@ -132,22 +131,23 @@ crea una brecha entre aquello que puede medirse y el interés por cuantificar di
 Además de los estudios experimentales, se han llevado a cabo numerosos estudios numéricos y explorado modelos teóricos con el objetivo de 
 describir la dinámica de disolución de \ce{CO2} y las inestabilidades hidrodinámicas asociadas en el proceso. Estos estudios suelen basarse en 
 formulaciones para modelos de flujos en medios porosos por lo que el conjunto de ecuaciones comúnmente contempla la Ley de Darcy acoplada con 
-ecuaciones de transporte para la concentración de especies disueltas. De hecho, mediante simulaciones numéricas se han explorado las condiciones 
+ecuaciones de transporte para la concentración de especies disueltas \citep{Juanes2006, DePaoli2023}. De hecho, mediante simulaciones numéricas se han explorado las condiciones 
 para la aparición de convección en una capa inestable de fluido saturado con \ce{CO2} y establecido los parámetros que inciden en la dinámica de la 
-inestabilidad. %https://ri.conicet.gov.ar/bitstream/handle/11336/38555/CONICET_Digital_Nro.7e8d4409-1ba5-4a76-ac07-ee4984e1afe1_A.pdf?isAllowed=y&sequence=2.
+inestabilidad \citep{Hidalgo2012, De2022}. %https://ri.conicet.gov.ar/bitstream/handle/11336/38555/CONICET_Digital_Nro.7e8d4409-1ba5-4a76-ac07-ee4984e1afe1_A.pdf?isAllowed=y&sequence=2.
 A su vez, otros estudios han incorporado diferentes elementos al sistema como la presencia de reacciones químicas entre las especies disueltas. 
-Dado que las reacciones inciden directamente en la densidad del medio, en consecuencia la dinámica hidrodinámica es afectada. 
-Por ejemplo, trabajos teóricos de Kabbadj, Rongy y de Wit han analizado el rol de una reacción bimolecular del tipo \ce{A + B -> C} 
-sobre la evolución de la disolución y de las inestabilidades. Además, han mostrado que la reacción puede estabilizar o desestabilizar el 
-sistema de acuerdo a los efectos sobre el perfil de densidad del sistema. %https://nlpc.ulb.be/pdf/25.Kabbadj_MATRIX.pdf?.
+Dado que las reacciones inciden directamente en la densidad del medio, en consecuencia la dinámica hidrodinámica es afectada \citep{kabbadj2015}. 
+Por ejemplo, trabajos teóricos de Kabbadj, Rongy y de Wit han analizado el rol de una reacción bimolecular del tipo \ce{A + B -> C} sobre la 
+evolución de la disolución y de las inestabilidades. Además, han mostrado que la reacción puede estabilizar o desestabilizar el sistema de 
+acuerdo a los efectos sobre el perfil de densidad del sistema \citep{kabbadj2015,rongy2017}. %https://nlpc.ulb.be/pdf/25.Kabbadj_MATRIX.pdf?.
 En forma paralela, diversos trabajos numéricos han explorado estrategias alternativas de discretización y modelos que permitan reproducir la 
 dinámica en dominios heterogéneos o con mayor fidelidad física. Por ejemplo, han sido utilizado métodos meshless para simular la mezcla convectiva 
-durante el secuestro de \ce{CO2} en formaciones geológicas homogéneas y estratificadas con resultados consistentes con otros métodos clásicos. https://www.sciencedirect.com/science/article/abs/pii/S0009250918304846
+durante el secuestro de \ce{CO2} en formaciones geológicas homogéneas y estratificadas con resultados consistentes con otros métodos clásicos \citep{XuJin2018}. 
+%https://www.sciencedirect.com/science/article/abs/pii/S0009250918304846
 En el ámbito más próximo a configuraciones de laboratorio tipo Hele-Shaw, diversos trabajos han realizado simulaciones numéricas para reproducir 
-la evolución de la estructura de dedos y analizar la sensibilidad de los patrones convectivos ante variaciones de parámetros de control. Estas 
+la evolución de la estructura de dedos y analizar la sensibilidad de los patrones convectivos ante variaciones de parámetros de control \citep{De2022}. Estas 
 simulaciones han puesto de manifiesto, por ejemplo, que la heterogeneidad del medio y la condición de frontera pueden afectar tanto la tasa de 
 crecimiento de la inestabilidad como la interacción entre estructuras, y han motivado la búsqueda de métodos numéricos eficaces para capturar 
-estos efectos sin un costo computacional prohibitivo https://arxiv.org/html/2503.05827v1
+estos efectos sin un costo computacional prohibitivo \citep{Mahyapour2022}.
 
 A pesar de los avances realizados por estos y otros trabajos, existen desafíos importantes asociados al costo computacional para ejecutar 
 modelos que contemplen mayores elementos para reproducir fielmente escenarios más reales. La incorporación de múltiples especies y reacciones, 
@@ -162,13 +162,13 @@ Una de las dificultades más comunes para los estudios numéricos resulta la pre
 dinámica de disolución dado que involucra los procesos de difusión, advección y eventualmente reacción entre especies disueltas. Esta 
 diferencia de escalas exige especial cuidado en la definición de la resolución para no ignorar efectos importantes ni introducir otros 
 espurios de orden numérico. La necesidad de pasos temporales pequeños o resoluciones espaciales finas exige un costo computacional elevado, 
-que a menudo conduce a limitaciones de dominio o de características del sistema.(Amooie et al., 2018) https://arxiv.org/abs/1809.02212.
+que a menudo conduce a limitaciones de dominio o de características del sistema \citep{DePaoli2023}.
 Si se desea contar con modelos que consideren otros tipos de efectos, menos elementales, la incorporación de estos elementos suelen producir 
 variaciones, en ocasiones sustanciales, que impactan en la estructura de las inestabilidades y la mezcla, lo cual exige esquemas de solución 
 más sofisticados y adecuados para mantener la estabilidad y fiabilidad de las simulaciones \citep{wang2025numerical}.
 En ocasiones, para explorar el espacio de parámetros relevantes o la presencia de componentes reactivos puede enfocarse en un conjunto 
 reducido de simulaciones que sean representativas. Sin embargo, esto dificulta la caracterización de regímenes y la correlación entre los 
-parámetros y las magnitudes de interés(Emami-Meybodi et al., 2015; Amooie et al., 2018). https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/dissolutiondriven-convection-in-a-heterogeneous-porous-medium/3B6D8686CCA1C5E1DAA38603C6B58409
+parámetros y las magnitudes de interés \citep{DePaoli2023,Salibindla2024}
 Por otro lado, es cierto que existen métodos alternativos, como aquellos basados en enfoques sin malla o técnicas avanzadas de CFD para 
 modelar interacciones complejas entre fases. Sin embargo, su aplicación en los casos de interés resulta todavía limitada, especialmente 
 cuando se pretende integrar múltiples procesos físicos y químicos \citep{golestan2024simulations}.

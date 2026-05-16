@@ -1,5 +1,419 @@
 \chapter{Movimientos laterales en inestabilidades de Rayleigh-Taylor.}
 
+\section{Introducción}
+
+El estudio de la dinámica asociada a procesos de disolución y reacción química en medios confinados requiere resolver de manera 
+simultánea distintos fenómenos de transporte fuertemente acoplados. En particular, la evolución temporal del sistema depende de
+la interacción entre mecanismos de advección, difusión y reacción química, junto con el acoplamiento hidrodinámico generado por
+variaciones locales de densidad. Estas variaciones inducen movimientos convectivos capaces de producir estructuras de digitación
+y patrones de inestabilidad cuya evolución resulta, en general, inaccesible mediante tratamientos analíticos.
+
+Con el objetivo de describir numéricamente estos procesos, se desarrolló un modelo bidimensional capaz de reproducir la evolución
+espacio-temporal de sistemas convectivos tanto reactivos como no reactivos. El código implementado permite estudiar escenarios 
+asociados a la disolución de dióxido de carbono, así como sistemas con múltiples especies químicas acopladas mediante reacciones
+de tipo advección–difusión–reacción.
+
+Para la resolución de las ecuaciones gobernantes se empleó un esquema de Finite Difference Method sobre una malla estructurada 
+bidimensional. La elección de este enfoque responde, en parte, a la simplicidad con la que pueden discretizarse las derivadas 
+espaciales y las condiciones de borde del sistema físico. Asimismo, este método permite representar de forma más consistente 
+las fronteras no periódicas presentes en configuraciones experimentales reales. En contraste, ciertos enfoques pseudoespectrales 
+requieren imponer condiciones de periodicidad sobre los bordes del dominio, lo que puede introducir comportamientos alejados de 
+la dinámica física observada experimentalmente.
+
+El esquema numérico desarrollado posee además una estructura modular que permite resolver diferentes configuraciones físicas 
+dentro de un mismo marco computacional. En particular, el código puede ejecutarse considerando una única especie química, 
+adecuada para modelar procesos de disolución de CO₂ sin reacción química, o extenderse a sistemas con múltiples especies 
+reactivas y productos de reacción, permitiendo estudiar dinámicas convectivas de mayor complejidad.
+
+
+\section{Esquema general del algoritmo}
+La estructura general del código numérico fue desarrollada de manera modular con el objetivo de resolver, en cada paso 
+temporal, el acoplamiento entre el transporte de especies y el flujo hidrodinámico inducido por gradientes de densidad. 
+La lógica general del algoritmo consiste en actualizar secuencialmente el campo hidrodinámico y las concentraciones de 
+las especies químicas presentes, repitiendo este procedimiento hasta alcanzar el tiempo máximo de simulación.
+
+Inicialmente, el programa recibe los parámetros físicos y numéricos del sistema, entre ellos las dimensiones del 
+dominio, condiciones iniciales, número de puntos de la malla, coeficientes de difusión, números de Rayleigh, paso 
+temporal y tiempo total de simulación. Antes de comenzar la integración temporal, el código realiza un chequeo preliminar 
+de las condiciones de estabilidad numérica asociadas al esquema implementado.
+
+Una vez verificados estos criterios, comienza el ciclo principal de simulación. En cada iteración temporal se resuelve, 
+en primer lugar, la ecuación correspondiente a la función corriente, obteniéndose el campo hidrodinámico asociado a la 
+distribución instantánea de concentración. A partir de la función corriente se calculan luego las componentes del campo 
+de velocidades mediante diferencias finitas centradas. Posteriormente, las velocidades obtenidas son utilizadas para 
+resolver las ecuaciones de transporte de las especies químicas mediante el esquema implícito de dirección alternante.
+
+Finalizada la actualización de las concentraciones, el sistema avanza al siguiente paso temporal y el procedimiento se 
+repite hasta completar el tiempo total de simulación. Finalmente, los resultados obtenidos son procesados para generar 
+mapas de concentración, campos de velocidad y diagramas espacio-temporales utilizados en el análisis de la dinámica 
+convectiva.
+
+AGREGAR: diagrama de flujo general del algoritmo mostrando:
+
+Inicio
+Entrada de parámetros
+Chequeo de estabilidad
+Resolución de función corriente
+Cálculo de velocidades
+Resolución de transporte
+Actualización temporal
+Verificación de tiempo máximo
+Postprocesado
+Fin
+
+AGREGAR: referencia al número de figura correspondiente al diagrama de flujo.
+
+AGREGAR: aclaración sobre si las rutinas de distintas especies se resuelven secuencialmente o simultáneamente dentro de 
+cada iteración temporal.
+
+AGREGAR: breve comentario sobre frecuencia de guardado de datos y generación de salidas gráficas, en caso de ser relevante 
+para el costo computacional.
+
+\section{Discretización espacial}
+
+El dominio de simulación utilizado en este trabajo corresponde a una geometría bidimensional discretizada mediante una 
+malla estructurada regular. Cada punto de la malla se identifica mediante dos índices espaciales i y j, asociados 
+respectivamente a las direcciones horizontal y vertical del sistema. Los espaciamientos de la malla en dichas direcciones 
+se definen como Δx y Δy.
+
+La discretización espacial de las ecuaciones gobernantes se realizó utilizando el método de Finite Difference Method. 
+En particular, las derivadas espaciales fueron aproximadas mediante esquemas de diferencias finitas centradas, debido a 
+su simplicidad de implementación y a su adecuado compromiso entre precisión y costo computacional.
+
+Las derivadas primeras de una variable genérica ϕ fueron aproximadas mediante las expresiones
+
+\begin{equation}
+\left.\frac{\partial \phi}{\partial x}\right|_{i,j}
+\approx
+\frac{\phi_{i+1,j}-\phi_{i-1,j}}{2\Delta x}
+\end{equation}
+
+\begin{equation}
+\left.\frac{\partial \phi}{\partial y}\right|_{i,j}
+\approx
+\frac{\phi_{i,j+1}-\phi_{i,j-1}}{2\Delta y}
+\end{equation}
+
+mientras que el operador Laplaciano bidimensional se discretizó como
+
+\begin{equation}
+\nabla^2 \phi
+\approx
+\frac{\phi_{i+1,j}-2\phi_{i,j}+\phi_{i-1,j}}{\Delta x^2}
++
+\frac{\phi_{i,j+1}-2\phi_{i,j}+\phi_{i,j-1}}{\Delta y^2}
+\end{equation}
+
+Estas aproximaciones poseen un error de truncamiento de segundo orden respecto de los espaciamientos espaciales, tanto para 
+las derivadas primeras como para las derivadas segundas, proporcionando una adecuada resolución de los gradientes involucrados 
+en la dinámica convectiva.
+
+En los casos considerados en este trabajo se utilizó una malla cuadrada, de modo que Δx=Δy, lo cual simplifica la 
+implementación numérica de las ecuaciones discretizadas y la resolución de los sistemas algebraicos asociados.
+
+AGREGAR: dimensiones físicas del dominio de simulación.
+
+AGREGAR: cantidad típica de puntos utilizados en las simulaciones (N
+x
+	​
+
+×N
+y
+	​
+
+).
+
+AGREGAR: esquema o figura representando la malla bidimensional y la convención de índices i,j.
+
+AGREGAR: aclaración sobre el tratamiento de nodos de borde y nodos internos.
+
+\section{Resolución del campo hidrodinámico}
+Con el objetivo de resolver el campo hidrodinámico asociado a la dinámica convectiva, se empleó una formulación basada en la 
+función corriente ψ. Esta representación permite obtener un campo de velocidades automáticamente compatible con la condición 
+de incompresibilidad del flujo bidimensional.
+
+La evolución del campo hidrodinámico queda determinada por una ecuación de Poisson cuya fuente depende de los gradientes 
+verticales de concentración de las especies químicas presentes en el sistema. En su forma general, la ecuación utilizada 
+puede escribirse como
+
+\begin{equation}
+\nabla^{2}\psi
+=
+-\sum_i Ra_i \frac{\partial c_i}{\partial y}
+\end{equation}
+
+donde Ra
+i
+	​
+
+ representa el número de Rayleigh asociado a cada especie y c
+i
+	​
+
+su concentración adimensional correspondiente. Esta formulación permite considerar tanto sistemas con una única especie 
+como configuraciones multiespecie con distintos aportes al campo de flotación.
+
+La discretización espacial de la ecuación anterior se realizó mediante diferencias finitas centradas. Para el caso general 
+de múltiples especies, la expresión discretizada adopta la forma
+
+
+\begin{equation}
+\frac{\psi_{i+1,j}-2\psi_{i,j}+\psi_{i-1,j}}{\Delta x^{2}}
++
+\frac{\psi_{i,j+1}-2\psi_{i,j}+\psi_{i,j-1}}{\Delta y^{2}}
+=
+-
+R_{A}\frac{a_{i,j+1}-a_{i,j-1}}{2\Delta y}
+-
+R_{B}\frac{b_{i,j+1}-b_{i,j-1}}{2\Delta y}
+-
+R_{C}\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}
+\end{equation}
+
+donde a, b y c representan las concentraciones adimensionales de las especies involucradas. En configuraciones con menor número 
+de especies, los términos correspondientes se eliminan naturalmente de la expresión.
+
+La ecuación discretizada fue resuelta iterativamente utilizando el método de Gauss–Seidel method, también conocido como método 
+de Liebmann. En cada iteración, los valores de la función corriente son actualizados utilizando los resultados más recientes 
+disponibles, permitiendo acelerar la convergencia hacia la solución estacionaria correspondiente al paso temporal considerado.
+
+El procedimiento iterativo se repite hasta satisfacer un criterio de convergencia previamente establecido. Para ello, se evalúa 
+la diferencia máxima entre dos iteraciones consecutivas de la función corriente, deteniendo el proceso cuando dicha diferencia 
+resulta inferior a una tolerancia numérica prefijada.
+
+Las condiciones de borde para la función corriente fueron impuestas de acuerdo con la geometría física del sistema y las 
+restricciones hidrodinámicas consideradas en las simulaciones.
+
+AGREGAR: ecuación explícita de actualización utilizada en el método de Liebmann/Gauss-Seidel.
+
+AGREGAR: valor típico de la tolerancia numérica utilizada para determinar convergencia.
+
+AGREGAR: cantidad máxima de iteraciones permitidas por paso temporal.
+
+AGREGAR: descripción explícita de las condiciones de borde empleadas para ψ.
+
+AGREGAR: aclaración sobre si el campo de función corriente se reinicializa o utiliza como condición inicial la solución 
+convergida del paso temporal anterior.
+
+\section{Cálculo del campo de velocidades}
+Una vez obtenida la función corriente ψ, el campo de velocidades del sistema se calcula a partir de las relaciones cinemáticas 
+correspondientes a un flujo bidimensional incompresible. En esta formulación, las componentes horizontal y vertical de la 
+velocidad quedan definidas respectivamente por
+
+\begin{equation}
+v_x=\frac{\partial \psi}{\partial y}
+\end{equation}
+
+\begin{equation}
+v_y=-\frac{\partial \psi}{\partial x}
+\end{equation}
+
+Estas expresiones garantizan automáticamente el cumplimiento de la condición de conservación de masa para un fluido incompresible.
+
+Las derivadas espaciales fueron aproximadas mediante diferencias finitas centradas de segundo orden. De este modo, las componentes 
+del campo de velocidades en cada nodo de la malla se calcularon utilizando las expresiones
+
+\begin{equation}
+v_{x\,i,j}
+=
+\frac{\psi_{i,j+1}-\psi_{i,j-1}}{2\Delta y}
+\end{equation}
+
+\begin{equation}
+v_{y\,i,j}
+=
+-\frac{\psi_{i+1,j}-\psi_{i-1,j}}{2\Delta x}
+\end{equation}
+
+El campo de velocidades se actualiza en cada paso temporal luego de resolver la ecuación de Poisson correspondiente 
+a la función corriente. Las velocidades obtenidas son posteriormente utilizadas en la resolución de las ecuaciones 
+de transporte de especies, particularmente en los términos advectivos del esquema numérico.
+
+Con el fin de preservar la estabilidad numérica de las simulaciones, el código realiza además un control sobre los 
+valores máximos del campo de velocidades calculado en cada iteración temporal. Este chequeo permite verificar el 
+cumplimiento de las restricciones asociadas al paso temporal utilizado y evitar la aparición de inestabilidades 
+numéricas vinculadas a la resolución de los términos advectivos.
+
+AGREGAR: expresión explícita del criterio de estabilidad asociado a velocidad utilizado en el código.
+
+AGREGAR: aclaración sobre si el chequeo se realiza utilizando la velocidad máxima instantánea del dominio.
+
+AGREGAR: descripción del comportamiento del programa en caso de violarse el criterio de estabilidad (detención, 
+reducción de Δt, advertencia, etc.).
+
+AGREGAR: aclaración sobre el tratamiento de velocidades en nodos de borde.
+
+\section{Resolución de las ecuaciones de transporte}
+
+La evolución temporal de las concentraciones de las especies químicas presentes en el sistema se obtuvo resolviendo 
+ecuaciones de advección–difusión–reacción acopladas al campo hidrodinámico calculado en cada paso temporal. Estas ecuaciones 
+describen simultáneamente el transporte convectivo inducido por el flujo, la difusión molecular y, en los casos correspondientes, 
+la interacción química entre especies reactivas.
+
+Para una especie reactiva genérica a, la ecuación adimensional considerada puede escribirse como
+
+\begin{equation}
+\partial_t a
++
+(\mathbf{v}\cdot\nabla)a
+=
+\nabla^2 a
+-
+ab
+\end{equation}
+
+De manera análoga, para una segunda especie reactiva b,
+
+\begin{equation}
+\partial_t b
++
+(\mathbf{v}\cdot\nabla)b
+=
+\nabla^2 b
+-
+ab
+\end{equation}
+
+mientras que para un producto de reacción c,
+
+\begin{equation}
+\partial_t c
++
+(\mathbf{v}\cdot\nabla)c
+=
+\nabla^2 c
++
+ab
+\end{equation}
+
+En configuraciones destinadas a modelar procesos de disolución de CO
+2
+	​
+
+ sin reacción química, el sistema se reduce naturalmente a una única ecuación de transporte, eliminándose los términos 
+ reactivos correspondientes.
+
+La resolución numérica de estas ecuaciones se realizó mediante un esquema implícito de dirección alternante, conocido 
+como esquema ADI (Alternating Direction Implicit). Este método permite resolver ecuaciones parabólicas bidimensionales 
+desacoplando alternadamente las direcciones espaciales implícitas en cada subpaso temporal, reduciendo significativamente 
+el costo computacional respecto de un tratamiento completamente implícito bidimensional.
+
+El procedimiento empleado divide cada incremento temporal en dos etapas sucesivas. Durante el primer subpaso, 
+correspondiente al avance desde t hasta t+
+2
+1
+	​
+
+Δt, las derivadas espaciales asociadas a una dirección son tratadas implícitamente, mientras que las restantes permanecen 
+explícitas. Para la especie a, la aproximación utilizada adopta la forma
+
+\begin{equation}
+\frac{a_{i,j}^{t+\frac{1}{2}}-a_{i,j}^{t}}{\Delta t/2}
++
+v_x^t
+\left(
+\frac{a_{i+1,j}^{t}-a_{i-1,j}^{t}}{2\Delta x}
+\right)
++
+v_y^t
+\left(
+\frac{a_{i,j+1}^{t+\frac{1}{2}}-a_{i,j-1}^{t+\frac{1}{2}}}{2\Delta y}
+\right)
+=
+\delta_A
+\left(
+\frac{a_{i-1,j}^{t}-2a_{i,j}^{t}+a_{i+1,j}^{t}}{\Delta x^2}
++
+\frac{a_{i,j-1}^{t+\frac{1}{2}}-2a_{i,j}^{t+\frac{1}{2}}+a_{i,j+1}^{t+\frac{1}{2}}}{\Delta y^2}
+\right)
+-
+a_{i,j}^{t}b_{i,j}^{t}
+\end{equation}
+
+Para el caso de una malla cuadrada (Δx=Δy), esta expresión puede reorganizarse en forma tridiagonal,
+
+\begin{equation}
+-\left(\alpha_y+\beta_y\right)a_{i,j-1}^{t+\frac{1}{2}}
++
+2\left(\frac{1}{\Delta t}+\alpha_y\right)a_{i,j}^{t+\frac{1}{2}}
+-
+\left(\alpha_y-\beta_y\right)a_{i,j+1}^{t+\frac{1}{2}}
+=
+\left(\alpha_x+\beta_x\right)a_{i-1,j}^{t}
++
+\left[
+2\left(\frac{1}{\Delta t}-\alpha_x\right)-b
+\right]
+a_{i,j}^{t}
++
+\left(\alpha_x-\beta_x\right)a_{i+1,j}^{t}
+\end{equation}
+
+donde
+
+\begin{equation}
+\alpha_x=\frac{\delta_A}{\Delta x^2},
+\qquad
+\alpha_y=\frac{\delta_A}{\Delta y^2},
+\qquad
+\beta_x=\frac{v_x^t}{2\Delta x},
+\qquad
+\beta_y=\frac{v_y^t}{2\Delta y}
+\end{equation}
+
+El segundo subpaso, correspondiente al avance desde t+
+2
+1
+	​
+
+Δt hasta t+Δt, invierte el tratamiento implícito y explícito de las direcciones espaciales, compensando parcialmente el sesgo 
+introducido en la etapa anterior. La ecuación correspondiente se escribe como
+
+\begin{equation}
+\frac{a_{i,j}^{t+1}-a_{i,j}^{t+\frac{1}{2}}}{\Delta t/2}
++
+v_x^t
+\left(
+\frac{a_{i+1,j}^{t+1}-a_{i-1,j}^{t+1}}{2\Delta x}
+\right)
++
+v_y^t
+\left(
+\frac{a_{i,j+1}^{t+\frac{1}{2}}-a_{i,j-1}^{t+\frac{1}{2}}}{2\Delta y}
+\right)
+=
+\delta_A
+\left(
+\frac{a_{i-1,j}^{t+1}-2a_{i,j}^{t+1}+a_{i+1,j}^{t+1}}{\Delta x^2}
++
+\frac{a_{i,j-1}^{t+\frac{1}{2}}-2a_{i,j}^{t+\frac{1}{2}}+a_{i,j+1}^{t+\frac{1}{2}}}{\Delta y^2}
+\right)
+-
+a_{i,j}^{t+\frac{1}{2}}b_{i,j}^{t+\frac{1}{2}}
+\end{equation}
+
+La discretización obtenida en ambos subpasos conduce a sistemas tridiagonales de ecuaciones lineales, cuya resolución 
+resulta computacionalmente eficiente.
+
+En el caso de especies producto, los términos reactivos modifican únicamente el signo asociado a la contribución química. 
+De este modo, mientras las especies reactivas presentan términos de consumo proporcionales a −ab, las especies producto 
+incorporan términos fuente proporcionales a +ab.
+
+AGREGAR: referencia bibliográfica formal utilizada para la implementación del esquema ADI.
+
+AGREGAR: aclaración sobre el método utilizado para resolver los sistemas tridiagonales.
+
+AGREGAR: descripción explícita de las condiciones de borde utilizadas para las concentraciones.
+
+AGREGAR: aclaración sobre el tratamiento temporal del término reactivo (explícito o semiimplícito).
+
+AGREGAR: aclaración sobre el orden temporal global del esquema numérico implementado.
+
+AGREGAR: ecuaciones correspondientes a una posible cuarta especie d, en caso de incluirse posteriormente en las simulaciones.
+
+
+
+
 \section{Discretización espacial}
 
 El sistema de ecuaciones adimensionales presentado al final del capítulo anterior se resuelve numéricamente mediante un 

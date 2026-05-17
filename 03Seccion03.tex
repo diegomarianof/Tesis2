@@ -411,539 +411,148 @@ AGREGAR: aclaración sobre el orden temporal global del esquema numérico implem
 
 AGREGAR: ecuaciones correspondientes a una posible cuarta especie d, en caso de incluirse posteriormente en las simulaciones.
 
+\section{Estabilidad numérica y convergencia}
 
+La estabilidad numérica del esquema implementado constituye un aspecto fundamental para garantizar la correcta resolución de la 
+dinámica convectiva y evitar la aparición de oscilaciones numéricas espurias durante la evolución temporal del sistema. Debido 
+al carácter acoplado de las ecuaciones de transporte e hidrodinámica, el paso temporal utilizado en las simulaciones debe 
+satisfacer simultáneamente restricciones asociadas a los procesos advectivos, difusivos y reactivos presentes en el sistema.
 
+En particular, el valor de Δt se seleccionó considerando criterios de estabilidad vinculados a la resolución de los términos 
+advectivos. Para ello, se controló el cumplimiento de una condición de tipo CFL (Courant–Friedrichs–Lewy), relacionada con la 
+velocidad máxima instantánea del dominio y los espaciamientos espaciales de la malla. Este criterio garantiza que la información 
+transportada por el flujo no atraviese más de una celda espacial durante un único incremento temporal.
 
-\section{Discretización espacial}
-
-El sistema de ecuaciones adimensionales presentado al final del capítulo anterior se resuelve numéricamente mediante un 
-esquema de diferencias finitas sobre una malla estructurada bidimensional. En esta sección se describe la discretización 
-espacial adoptada, así como el orden de precisión de los operadores diferenciales involucrados.
-
-3.2.1 Dominio computacional y malla
-
-El dominio físico se discretiza en una malla cartesiana uniforme de \(N_{x}xN_{y}\) nodos, definida en términos de las coordenadas 
-adimensionales \(x\) e \(y\). Los espaciamientos en cada dirección se denotan como:
-
-Δ
-𝑥
-∗
-=
-𝐿
-𝑥
-∗
-𝑁
-𝑥
-−
-1
-,
-Δ
-𝑦
-∗
-=
-𝐿
-𝑦
-∗
-𝑁
-𝑦
-−
-1
-Δx
-∗
-=
-N
-x
-	​
-
-−1
-L
-x
-∗
-	​
-
-	​
-
-,Δy
-∗
-=
-N
-y
-	​
-
-−1
-L
-y
-∗
-	​
-
-	​
-
-
-donde 
-𝐿
-𝑥
-∗
-L
-x
-∗
-	​
-
- y 
-𝐿
-𝑦
-∗
-L
-y
-∗
-	​
-
- representan las dimensiones adimensionales del dominio.
-
-Se adopta una malla estructurada uniforme, lo que permite simplificar la implementación numérica y optimizar el acceso a memoria, especialmente en vistas a la vectorización y posterior paralelización del código.
-
-Las variables del problema, en particular la función corriente 
-Ψ
-∗
-Ψ
-∗
- y la concentración 
-𝐶
-𝑖
-∗
-C
-i
-∗
-	​
-
-, se definen en los nodos de la malla (formulación tipo collocated grid).
-
-3.2.2 Aproximación de derivadas espaciales
-
-Las derivadas espaciales presentes en el sistema de ecuaciones se aproximan mediante esquemas de diferencias finitas centradas de segundo orden, tanto para los operadores de primer como de segundo orden.
-
-En particular, el operador Laplaciano bidimensional se discretiza como:
-
-∇
-∗
-2
-𝜙
-≈
-𝜙
-𝑖
-+
-1
-,
-𝑗
-−
-2
-𝜙
-𝑖
-,
-𝑗
-+
-𝜙
-𝑖
-−
-1
-,
-𝑗
-(
-Δ
-𝑥
-∗
-)
-2
-+
-𝜙
-𝑖
-,
-𝑗
-+
-1
-−
-2
-𝜙
-𝑖
-,
-𝑗
-+
-𝜙
-𝑖
-,
-𝑗
-−
-1
-(
-Δ
-𝑦
-∗
-)
-2
-∇
-∗2
-ϕ≈
-(Δx
-∗
-)
-2
-ϕ
-i+1,j
-	​
-
-−2ϕ
-i,j
-	​
-
-+ϕ
-i−1,j
-	​
-
-	​
-
-+
-(Δy
-∗
-)
-2
-ϕ
-i,j+1
-	​
-
-−2ϕ
-i,j
-	​
-
-+ϕ
-i,j−1
-	​
-
-	​
-
-
-donde 
-𝜙
-ϕ representa una variable escalar genérica.
-
-Las derivadas de primer orden se aproximan mediante diferencias centradas:
-
-(
-∂
-𝜙
-∂
-𝑥
-∗
-)
-𝑖
-,
-𝑗
-≈
-𝜙
-𝑖
-+
-1
-,
-𝑗
-−
-𝜙
-𝑖
-−
-1
-,
-𝑗
-2
-Δ
-𝑥
-∗
-,
-(
-∂
-𝜙
-∂
-𝑦
-∗
-)
-𝑖
-,
-𝑗
-≈
-𝜙
-𝑖
-,
-𝑗
-+
-1
-−
-𝜙
-𝑖
-,
-𝑗
-−
-1
-2
-Δ
-𝑦
-∗
-(
-∂x
-∗
-∂ϕ
-	​
-
-)
-i,j
-	​
-
-≈
-2Δx
-∗
-ϕ
-i+1,j
-	​
-
-−ϕ
-i−1,j
-	​
-
-	​
-
-,(
-∂y
-∗
-∂ϕ
-	​
-
-)
-i,j
-	​
-
-≈
-2Δy
-∗
-ϕ
-i,j+1
-	​
-
-−ϕ
-i,j−1
-	​
-
-	​
-
-
-Estas aproximaciones presentan un error de truncamiento de orden 
-𝑂
-(
-Δ
-𝑥
-∗
-2
-,
-Δ
-𝑦
-∗
-2
-)
-O(Δx
-∗2
-,Δy
-∗2
-), lo que garantiza una adecuada precisión espacial para la resolución de los gradientes involucrados en el problema.
-
-3.2.3 Discretización de las ecuaciones gobernantes
-
-Aplicando las aproximaciones anteriores, la ecuación de Poisson para la función corriente se discretiza como:
-
-∇
-∗
-2
-Ψ
-∗
-=
-−
-𝑅
-𝑎
-𝑖
-∂
-𝐶
-𝑖
-∗
-∂
-𝑦
-∗
-∇
-∗2
-Ψ
-∗
-=−Ra
-i
-	​
-
-∂y
-∗
-∂C
-i
-∗
-	​
-
-	​
-
-
-donde el término fuente se evalúa mediante diferencias centradas.
-
-Por su parte, la ecuación de transporte de la concentración:
-
-∂
-𝐶
-𝑖
-∗
-∂
-𝑡
-∗
-+
-𝑈
-∗
-⋅
-∇
-∗
-𝐶
-𝑖
-∗
-=
-𝛿
-∇
-∗
-2
-𝐶
-𝑖
-∗
-±
-𝑅
-(
-𝑎
-,
-𝑏
-)
-∗
-∂t
-∗
-∂C
-i
-∗
-	​
-
-	​
-
-+U
-∗
-⋅∇
-∗
-C
-i
-∗
-	​
-
-=δ∇
-∗2
-C
-i
-∗
-	​
-
-±R(a,b)
-∗
-
-incluye términos difusivos, discretizados mediante el operador Laplaciano, y términos advectivos, cuya discretización se detalla en la Sección 3.5.
-
-El campo de velocidades adimensional se obtiene a partir de la función corriente según:
-
-𝑈
-∗
-=
-(
-∂
-Ψ
-∗
-∂
-𝑦
-∗
-,
-  
-−
-∂
-Ψ
-∗
-∂
-𝑥
-∗
-)
-U
-∗
-=(
-∂y
-∗
-∂Ψ
-∗
-	​
-
-,−
-∂x
-∗
-∂Ψ
-∗
-	​
-
-)
-
-donde las derivadas se evalúan utilizando los mismos esquemas centrados de segundo orden.
-
-3.2.4 Orden de precisión
-
-El esquema de discretización espacial adoptado es globalmente de segundo orden en el espacio, lo cual representa un compromiso adecuado entre precisión y costo computacional. Este nivel de aproximación resulta suficiente para capturar los gradientes de concentración y las estructuras asociadas a las inestabilidades hidrodinámicas presentes en el sistema.
-
-
-
-
-Bajo la acción de un campo gravitatorio, el equilibrio entre la fuerza de gravedad y la difusión de masa puede ser descripto por un 
-parámetro adimensional conocido como número de Rayleigh. Este parámetro compara la influencia de la gravedad y la expansión del soluto 
-con su respectiva difusión en un fluido. Matemáticamente, se define como:
-
-donde:
-
-\(g\) es la aceleración debida a la gravedad,
-
-\(\alpha\) es el coeficiente de expansión de concentración,
-
-\(\Delta C\) es la diferencia de concentración entre las regiones del fluido,
-
-\(h\) es una longitud característica del sistema,
-
-\(\nu\) es la viscosidad cinemática del fluido, y
-
-\(D\) es la difusividad de masa del fluido 
-
-Valores pequeños de \(Ra\) implican efectos gravitatorios pequeños respecto a la difusión de masa, lo cual, habitualmente se 
-asocia a una estabilidad en la transferencia de masa. Por el contrario, valores grandes de \(Ra\) pueden conducir al surgimiento 
-de inestabilidades y de flujos convectivos. De esta manera, el número \(Ra\) consiste en un parámetro de control, que caracterizará 
-las experiencias numéricas correspondientes. En el próximo capítulo se arribará a este número tras la adimensionalización del sistema 
-de ecuaciones a resolver.
-
-
-Particulamente, la celda de Hele-Shaw empleada en los estudios experimentales de referencia, está formada por dos placas circulares 
-de acrílico cuyo espacio entre sí es de 1mm (AGREGAR REFERENCIA). El diseño cerrado de la celda cuenta con una serie de válvulas que 
-posibilita la entrada y salida de \(CO_2\) y agua según se necesite. 
-En el caso de los ensayos de referencia el indicador utilizado fue el verde de bromocresol. 
-
-Los estudios experimentales reportados en la literatura consistieron en la observación y análisis del proceso de disolución de \(CO_2\) 
-dentro de la celda. Con ese fin, se configuró cada ensayo de forma tal que, inicialmente, la celda contara con la mitad inferior llena 
-con agua y la mitado superior con \(CO_2\) a diferentes presiones de trabajo. En el estudio de referencia mencionado, las pruebas realizadas 
-estuvieron ubicadas entre las 2atm y las 4atm.
-
-\section{Discretización (diferencias finitas)}
-\section{Esquemas temporales}
-\section{ADI / semi-implícito}
-\section{Resolución presión-velocidad}
-\section{Paralelización (shared memory)}
-\section{Estabilidad y convergencia}
-\section{Validación numérica}
+Asimismo, el esquema debe satisfacer restricciones asociadas a la difusión numérica. En este sentido, los parámetros espaciales y 
+temporales fueron seleccionados de manera consistente con la estabilidad del tratamiento difusivo implementado mediante el 
+esquema ADI. Aunque los métodos implícitos de dirección alternante presentan mejores propiedades de estabilidad que los esquemas 
+explícitos tradicionales, la elección adecuada del paso temporal continúa siendo relevante para preservar precisión numérica y 
+evitar la amplificación de errores acumulativos.
+
+Otro parámetro de interés en la caracterización numérica del problema es el número de Peclet, el cual permite cuantificar la 
+relación relativa entre transporte advectivo y difusión molecular dentro del dominio. Valores elevados de este parámetro pueden 
+conducir a gradientes pronunciados de concentración y exigir una resolución espacial y temporal más estricta para evitar 
+inestabilidades numéricas o pérdida de precisión en la representación de las interfaces convectivas.
+
+La resolución iterativa de la ecuación de Poisson correspondiente a la función corriente se llevó a cabo mediante el método 
+de Gauss–Seidel method. El proceso iterativo se consideró convergente cuando la diferencia máxima entre dos iteraciones 
+sucesivas de la función corriente resultó inferior a una tolerancia numérica preestablecida. Este criterio permitió asegurar 
+la convergencia del campo hidrodinámico en cada paso temporal antes de proceder a la actualización de las concentraciones.
+
+La convergencia global del esquema ADI fue verificada mediante el monitoreo temporal de las variables del sistema y la 
+ausencia de divergencias numéricas durante simulaciones prolongadas. Adicionalmente, el código incorpora rutinas automáticas 
+de control destinadas a detectar posibles violaciones de estabilidad asociadas a velocidades excesivas, divergencias 
+iterativas o aparición de valores no físicos en los campos de concentración.
+
+AGREGAR: expresión explícita del criterio CFL utilizado en las simulaciones.
+
+AGREGAR: valores típicos de Δt, Δx y Δy utilizados.
+
+AGREGAR: rango típico del número de Peclet considerado en las simulaciones.
+
+AGREGAR: valor numérico de la tolerancia utilizada en el método de Liebmann/Gauss-Seidel.
+
+AGREGAR: aclaración sobre la cantidad máxima de iteraciones permitidas por paso temporal.
+
+AGREGAR: descripción explícita de los criterios automáticos utilizados para detectar inestabilidades numéricas.
+
+AGREGAR: aclaración sobre el comportamiento del programa ante fallas de convergencia o aparición de valores no físicos.
+
+\section{Implementación computacional}
+
+El código numérico desarrollado en este trabajo fue implementado en MATLAB debido a su versatilidad para el manejo matricial de 
+datos, facilidad de implementación de algoritmos numéricos y disponibilidad de herramientas orientadas a computación científica 
+y paralelización.
+
+La estructura general del programa se organizó utilizando arreglos bidimensionales que representan las variables físicas 
+discretizadas sobre la malla espacial. En particular, los campos de concentración, función corriente y velocidades fueron 
+almacenados mediante matrices correspondientes a cada variable y especie química considerada. Esta organización matricial 
+permite realizar operaciones vectorizadas sobre regiones completas del dominio, reduciendo significativamente el número de 
+operaciones explícitas y mejorando el rendimiento computacional.
+
+El código fue desarrollado siguiendo una arquitectura modular compuesta por rutinas independientes encargadas de resolver 
+cada etapa del algoritmo numérico. Entre ellas se incluyen la resolución de la función corriente, el cálculo del campo de 
+velocidades, la actualización de las concentraciones y las rutinas asociadas a estabilidad y almacenamiento de resultados. 
+Esta estructura facilita tanto la reutilización del código como la incorporación de nuevas funcionalidades o configuraciones 
+físicas.
+
+La resolución de las ecuaciones obtenidas mediante el esquema ADI conduce, en cada subpaso temporal, a sistemas tridiagonales 
+de ecuaciones lineales. La utilización de este tipo de sistemas reduce considerablemente el costo computacional respecto de métodos 
+completamente implícitos bidimensionales, permitiendo además aprovechar rutinas numéricas eficientes para su resolución.
+
+Con el objetivo de reducir los tiempos de ejecución, se implementaron estrategias de vectorización orientadas a minimizar el uso de 
+bucles explícitos y favorecer operaciones matriciales optimizadas internamente por el entorno de programación. Asimismo, parte del 
+código fue adaptado para ejecución paralela mediante técnicas de computación en CPU multinúcleo y procesamiento utilizando GPU.
+
+La incorporación de rutinas de paralelización permitió acelerar significativamente determinadas etapas del cálculo, particularmente 
+aquellas asociadas a la actualización de campos bidimensionales y resolución iterativa de las ecuaciones discretizadas. Estas 
+optimizaciones resultan especialmente relevantes en simulaciones de alta resolución espacial o tiempos prolongados de integración.
+
+El costo computacional total de las simulaciones depende principalmente de la resolución espacial utilizada, del número de 
+especies consideradas y del tiempo total de simulación. En particular, el incremento del número de puntos de malla produce un 
+aumento significativo en la cantidad de operaciones requeridas para resolver las ecuaciones de transporte e hidrodinámica en 
+cada paso temporal.
+
+AGREGAR: especificaciones del hardware utilizado en las simulaciones (CPU, GPU, memoria RAM).
+
+AGREGAR: descripción explícita de las herramientas de paralelización utilizadas en MATLAB.
+
+AGREGAR: aclaración sobre qué rutinas específicas fueron paralelizadas.
+
+AGREGAR: tiempos típicos de simulación para distintos tamaños de malla.
+
+AGREGAR: comparación cuantitativa de rendimiento entre CPU y GPU, si se incluirá posteriormente.
+
+AGREGAR: aclaración sobre el método específico utilizado para resolver los sistemas tridiagonales.
+
+AGREGAR: referencia al capítulo posterior de optimización computacional.
+
+section{Validación del modelo numérico}
+
+La validez del modelo numérico implementado fue evaluada mediante distintos procedimientos orientados a verificar la 
+estabilidad, consistencia y capacidad del esquema para reproducir las dinámicas convectivas observadas en sistemas de 
+advección–difusión–reacción.
+
+En primer lugar, se realizaron análisis de independencia de malla con el objetivo de determinar la sensibilidad de los 
+resultados frente a la resolución espacial utilizada. Para ello, se compararon simulaciones obtenidas utilizando diferentes 
+cantidades de nodos en el dominio bidimensional, verificando la estabilidad de magnitudes características del sistema, 
+tales como la morfología de las digitaciones, velocidades de crecimiento y evolución temporal de los patrones convectivos. 
+Estos análisis permitieron seleccionar resoluciones espaciales capaces de representar adecuadamente la dinámica del sistema 
+sin introducir variaciones significativas asociadas a discretización insuficiente.
+
+De manera complementaria, se evaluó la sensibilidad temporal del esquema mediante simulaciones realizadas con distintos 
+valores del paso temporal Δt. Este análisis permitió verificar la estabilidad del método implementado y garantizar que las 
+dinámicas observadas no dependieran artificialmente de la discretización temporal empleada.
+
+La capacidad del modelo para reproducir correctamente la física del sistema fue además contrastada mediante comparación 
+cualitativa y cuantitativa con resultados reportados previamente en la bibliografía. En particular, se verificó la aparición 
+de patrones convectivos y estructuras de digitación compatibles con las dinámicas características descriptas para sistemas de 
+disolución y reacción química acoplados hidrodinámicamente.
+
+Asimismo, el esquema numérico fue evaluado respecto de la conservación global de las especies químicas presentes en el 
+dominio. El monitoreo temporal de las concentraciones permitió verificar la consistencia global del método y detectar 
+posibles errores numéricos asociados a pérdidas artificiales de masa o generación espuria de concentración.
+
+El modelo implementado reproduce correctamente patrones convectivos conocidos, incluyendo la formación y evolución de 
+estructuras de digitación asociadas a inestabilidades gravitatorias inducidas por gradientes de densidad. La dinámica 
+obtenida resulta consistente con comportamientos reportados previamente tanto en trabajos numéricos como experimentales.
+
+A pesar de estas validaciones, el método utilizado presenta ciertas limitaciones inherentes a las aproximaciones 
+implementadas. Entre ellas pueden mencionarse la utilización de un modelo bidimensional, la discretización espacial 
+regular y las restricciones temporales asociadas a la estabilidad numérica del esquema. Asimismo, la resolución de 
+gradientes extremadamente abruptos puede requerir refinamientos espaciales adicionales para preservar precisión numérica en 
+determinadas configuraciones.
+
+AGREGAR: tablas o figuras correspondientes al análisis de independencia de malla.
+
+AGREGAR: comparación explícita entre distintos valores de Δt.
+
+AGREGAR: referencias bibliográficas específicas utilizadas para validar patrones convectivos y velocidades de crecimiento.
+
+AGREGAR: métrica cuantitativa utilizada para evaluar conservación global de masa o concentración.
+
+AGREGAR: aclaración sobre el error numérico estimado asociado a discretización espacial y temporal.
+
+AGREGAR: posibles efectos no considerados en el modelo (por ejemplo, tridimensionalidad, variaciones térmicas, etc.).
 
 

@@ -1,504 +1,568 @@
-\chapter{Optimización}
+\section{Movimientos laterales}
 
-La disolución de \(CO_2\) en agua es un proceso que ha merecido atención en el contexto del secuestro geológico de carbono. El gas se transfiere desde 
-la fase gaseosa a la fase líquida, dentro de la cual se transporta.  En el capítulo anterior se mostró que el proceso de disolución puede estar 
-acompañado de inestabilidades del tipo Rayleigh-Taylor, que favorecen la mezcla y, en consecuencia, la disolución. En estos fenómenos se hallan 
-involucrados una combinación de diferentes procesos. De hecho, para comprender y realizar predicciones acerca de este tipo de comportamiento, puede 
-modelarse el sistema como un problema advectivo-difusivo-reactivo, tal como se mostró anteriormente. Sin embargo, el sistema analizado sólo 
-constituye un caso particular de otros escenarios fisicoquímicos. Es decir, de forma similar al caso analizado, una modelización equivalente es 
-aplicable a una amplia variedad de situaciones naturales y de interés industrial. 
+El conjunto de ecuaciones al que se arribó al final del capítulo ANTERIOR consituye la base para modelar diferentes sistemas físicoquimicos. Para especificar el modelo es necesario determinar, por ejemplo, la cantidad de especies involucradas, su reactividad, las condiciones iniciales y las condiciones de borde del sistema para particularizar el escenario en el que se desarrollarán las inestabilidades que se analizarán.
 
-Esto ocurre dado que, la ecuación de Reacción-Advección-Difusión (ADR) forma parte de un modelo general ampliamente utilizado para describir 
-procesos de transporte reactivo en medios fluidos, como en medios porosos e interfaces entre fluidos, donde diferencias en la movilidad en la 
-proximidad de una interfaz puede provocar el surgimiento de inestabilidades hidrodinámicas. Además, la combinación con la ecuación de Darcy-Brinkman, 
-permite analizar estos fenómenos a diferentes escalas características. Por otro lado, los sistemas adquieren mayor complejidad al aumentar la 
-cantidad de especies químicas o al incluir distintos tipos de reacciones y condiciones de borde específicas. Todas estas variaciones, que modelan 
-el comportamiento de estos sistemas, exigen una resolución cuidadosa de las ecuaciones involucradas y un considerable poder computacional.
+ En los sistemas de interés de este trabajo se busca estudiar el desarrollo y comportamiento de inestabilidades de Rayleigh-Taylor. Como ya se mencionó anteriormente, estas inestabilidades se forman cuando un fluido más denso avanza sobre otro de menor densidad, por ejemplo, debido a la acción del campo gravitatorio. Su evolución se caracteriza por la formación de estructuras similares a "dedos", cuyo proceso se denomina digitación.
+ 
+ Este fenómeno ha merecido gran atención en campos tan amplios como la estabilidad de fluidos viscosos sumergidos en campos magnéticos, los problemas de ablación impulsados por láser, las simulaciones de inestabilidades magnetohidrodinámicas (MHD) en estrellas magnetizadas y el estudio de condensados de Bose-Einstein de dos componentes inmiscibles.
+ 
+Entre los estudios a los que se ha prestado especial atención se encuentran el caso de reacciones bimoleculares de la forma \(A+B\rightarrow C\) y la disolución de \(CO_{2} (g)\) en soluciones acuosas. Precisamente, las inestabilidades del tipo Rayleigh-Taylor, doble difusión (DD), y/o Convección de Capa Dinámica aparecen en estos sistemas. Por otro lado, las interfaces líquido-líquido también han sido estudiadas detalladamente, tanto desde el enfoque numérico como desde el experimental. Por ejemplo, se ha demostrado que, en general, en sistemas con condiciones a priori estables, la aparición de inestabilidades hidrodinámicas está regulada por la existencia de reacciones químicas. En situaciones que podrían dar lugar tanto a procesos de Rayleigh-Taylor como de Doble Difusión, la existencia de reacciones químicas provoca cambios importantes en el patrón de digitación.
 
-Para hacer frente a la necesidad de mayores recursos computacionales, se construyó para este trabajo una herramienta de resolución basada en un 
-esquema de Dirección Alternativa Implícita (ADI) que puede ejecutarse en arquitecturas de Unidad Central de Procesamiento (CPU) y Unidad de 
-Procesamiento Gráfico (GPU) en cualquier computadora portátil. La implementación se realiza utilizando la plataforma MATLAB para comparar ambas 
-versiones. En este capítulo se verá que el uso de la versión GPU ahorra fuertemente tanto recursos como tiempos de cálculo.
+Por su parte, la disolución de \(CO_{2}\) también ha sido ampliamente analizada en el contexto del secuestro geológico. Se han realizado tanto experimentos como simulaciones numéricas. Se ha observado que el soluto disuelto suele regular la convección en la interfaz gas-líquido. Además, la interacción del \(CO_{2}\) con otros solutos del medio puede alterar las propiedades que regulan los procesos de difusión y convección de una manera que puede desencadenar o suprimir la inestabilidad hidrodinámica.
 
-\section{Introducción}
-
-La modelización numérica de un fenómeno natural suele demandar un trabajo computacional exigente. Por ejemplo, la dinámica de la interacción entre 
-dos fluidos es un caso típico que requiere el uso de varias ecuaciones específicas como la ecuación de Reacción-Advección-Difusión (ADR) o la 
-ecuación de Darcy-Brinkman (DB). Este caso constituye un modelo general útil en varios fenómenos físicos, desde medios porosos hasta procesos 
-atmosféricos, donde pueden estar involucradas varias variables y las estrategias de resolución son generalmente muy exigentes en términos de costo 
-computacional. Aunque este capítulo se restringe a fenómenos naturales, existen otras disciplinas, como la economía en las ciencias sociales, que 
-pueden abordarse como sistemas complejos donde comportamientos altamente sensibles a perturbaciones pueden modelarse matemáticamente para describir 
-diversos procesos económicos [1]. Además, en ocasiones para describir adecuadamente un sistema o para tener una mejor resolución de los resultados 
-numéricos, el refinamiento de la malla aumenta los requerimientos computacionales.
-
-Para la resolución de la ecuación ADR, con el fin de simular el desplazamiento de fluidos miscibles, se han aplicado diversos métodos, entre ellos, 
-diferencias finitas, métodos pseudoespectrales y métodos modificados de características. También se han aplicado métodos de elementos finitos (véase [2] 
-y las referencias allí citadas).
-
-Por otro lado, en problemas de campo o situaciones con varias especies interactuando, la creciente complejidad del problema hace necesario apelar a 
-criterios de optimización que ahorren recursos computacionales y reduzcan el tiempo de las simulaciones. Claramente, las estrategias de 
-optimización son dependientes del hardware y del software. Habitualmente se utilizan códigos secuenciales, pero no son adecuados para la 
-paralelización. Sin embargo, la paralelización y los recursos computacionales de alto rendimiento se han convertido en estrategias fundamentales 
-para mejorar el rendimiento numérico (ver [3] y referencias allí). A pesar de este nuevo paradigma, el procedimiento no es sencillo. En 
-multiprocesadores basados ​​en bus de memoria compartida, cuando el número de procesadores crece, los procesadores pasan una cantidad cada vez
-mayor de tiempo esperando el acceso al bus (y a la memoria compartida). Esta afirmación reduce el rendimiento de los procesadores e impone una 
-limitación en el número de procesadores que pueden usarse eficientemente en sistemas basados en bus. Por ejemplo, en [4] se realiza un estudio 
-detallado sobre la relación entre el comportamiento de un sistema multiprocesador basado en bus de memoria compartida y su rendimiento temporal.
-
-En la literatura aparecen varios ejemplos en los que se aplica la ecuación ADR no solo para resolver procesos ambientales, sino también en 
-otros problemas de índole cotidiana [5]. Mientras tanto, el uso de la Unidad de Procesamiento Gráfico (GPU) para optimizar el rendimiento computacional 
-ha merecido atención últimamente. Por ejemplo, en [6], el tiempo de procesamiento podría mejorarse en un factor de 70 utilizando un código de Unidad 
-de Procesamiento Gráfico de Propósito General (GPGPU) considerando medios heterogéneos y anisotrópicos. En [7], se aplicó un algoritmo GPU a procesos 
-hidrogeológicos que mostraban diferentes puntos de referencia. Su et al. [8] presentó la paralelización de un código bien conocido (MIN3P-THCm) 
-ampliamente utilizado para la simulación de modelado de transporte reactivo para evaluar procesos geoquímicos a largo plazo. Li et al. [9] propuso 
-códigos de paralelización para estudiar problemas hidrológicos en ríos de cuenca. Otras aplicaciones de la GPU son posibles, por ejemplo, para acelerar 
-la Transformación Rápida de Fourier para el procesamiento de imágenes [10].
-
-Aquí, se utilizó un entorno de alto nivel como MATLAB [11] que cuenta con herramientas disponibles para el perfilado e incluye una batería de 
-recursos de GPU NVIDIA que permiten implementar criterios de paralelización. El objetivo principal es disponer de un código de bajo costo 
-dedicado a modelar fenómenos de digitación realizados experimentalmente en una celda Hele-Shaw para analizar varios procesos. Para validar el 
-los resultados y la precisión del algoritmo aplicado, lse comparó con trabajos experimentales y numéricos previos [12] [13] [14]. Además, 
-para verificar su eficiencia, se comparó el tiempo de cómputo de varias simulaciones.
-
-En la siguiente sección, se presenta el contexto físico. En la Sección 3, presenta el método ADI para resolver este tipo de problemas y las 
-características esenciales del algoritmo implementado y se discute acerca de estrategias de optimización y paralelización. En la Sección 4, 
-se realizan pruebas de calidad de renderizado y evaluación comparativa. Finalmente, se presentan las conclusiones.
-
-\section{Contexto físico y matemático}
-
-El fenómeno de deformación de una interfaz entre dos fluidos aparece en diversas ramas de la ciencia y la tecnología. Su dinámica se ha estudiado 
-ampliamente de forma experimental, teórica y numérica (véanse trabajos anteriores de Whitaker [15] [16], Turner et al. [17] y Homsy [18]). Dichas 
-deformaciones se manifiestan como dedos que invaden la fase de menor movilidad, provocando un fuerte aumento de la velocidad de avance de un fluido 
-sobre otro. Las inestabilidades pueden deberse a diferencias de densidad (Rayleigh-Taylor, un fluido más denso sobre uno menos denso [19]), diferencias 
-de viscosidad (Saffman-Taylor, un fluido menos viscoso desplazando a uno más viscoso), diferencias en los coeficientes de difusión o diferencias de 
-concentración del mismo soluto en ambos fluidos y en la doble difusión [20]. Por ejemplo, el caso de la inestabilidad de Turner se encuentra en los 
-océanos cuando dos masas de agua con diferentes concentraciones de sal y a diferentes temperaturas entran en contacto [21].
-
-En muchos trabajos se ha prestado especial atención al caso de las reacciones bimoleculares de la forma \( A+B \rightarrow C\) [22] [23] y a la disolución de \(CO_2\) (g) 
-en soluciones acuosas (véase también [24] y sus referencias). En todos estos sistemas aparecen inestabilidades de tipo Rayleigh-Taylor (RT), Doble 
-Difusión (DD) y/o Convección Dinámica de Capas. Por otro lado, el caso de las interfaces líquido-líquido ha merecido estudios detallados, tanto numéricos 
-como experimentales. Se ha demostrado que, generalmente, en sistemas a priori estables, el surgimiento y desarrollo de inestabilidades hidrodinámicas 
-está regulada por la existencia de reacciones químicas [25]. En situaciones que podrían dar lugar a procesos tanto de RT como de DD, la 
-existencia de reacciones químicas provoca cambios importantes en el patrón de digitación [22]. A su vez, la disolución de \(CO_2\) también se ha analizado 
-ampliamente en el contexto de su secuestro geológico.
-
-Debido a la dificultad de realizar ensayos in situ para analizar y caracterizar los mecanismos que originan estas inestabilidades, un 
-conjunto experimental típico de laboratorio es una celda de Hele-Shaw, como se muestra en la Figura 1, que consta de dos placas separadas por un 
-espacio delgado. La celda tiene un ancho \(L_y\), una altura \(L_x\) y un espesor \(e\), con \(e \ll L_y\), \(L_x\) (véanse más detalles en [23]).
-
-Para estudiar la variedad de procesos que podrían considerarse, se presenta aquí un ejemplo con una reacción bimolecular en una celda de Hele-Shaw. 
-De esta manera, se considera un flujo bidimensional estacionario, laminar, incompresible e isotérmico. Dado que el problema es bidimensional, 
-se puede expresar la velocidad de campo en términos de la función de corriente  
-\(\psi \hspace{0.5cm} (u_{x} = \partial_{y} \psi ,\hspace{0.5cm}  u_{y} = -\partial_{x} \psi\)).
-Particularmente, para el caso de un sistema reactivo como \( A+B \rightarrow C\), tras algunos pasos matemáticos, el conjunto de ecuaciones dinámicas que describe 
-el problema puede escribirse en su forma adimensional como [24]:
-
-AGREGAR ecuaciones
-
-\begin{equation}
-%\label{eqn:modelo optimizacion}
-\begin{aligned}
-\partial_t a + (\mathbf{u} \cdot \nabla)a &= \delta_a \nabla^2 a - ab \\
-\partial_t b + (\mathbf{u} \cdot \nabla)b &= \delta_b \nabla^2 b - ab \\
-\partial_t c + (\mathbf{u} \cdot \nabla)c &= \delta_c \nabla^2 c + ab
-\end{aligned}
-\end{equation}
-\begin{equation}
-%\label{eqn:velocidades}
-\omega-\nabla^2 \omega=-\partial_y \Gamma(a,b,c)
-\end{equation}
-\begin{equation}
-%\label{eqn:concentración}
-\Gamma(a,b,c)=R_a a+R_b b+R_c c
-\end{equation}
-
-
-
-Las primeras tres ecuaciones corresponden a las ecuaciones de transporte para dos reactivos (\(a\) y \(b\)) y el producto (\(c\)), la cuarta describe el 
-movimiento del fluido (ecuación de Brinkmann), en términos del rotor adimensional de la velocidad \(\omega=\nabla \times u=\nabla^2 \psi\) [24] y la última es la densidad (\(\Gamma\)) 
-del fluido. \(u\) es la velocidad y \(\delta\) es el coeficiente de dispersión, mientras que \(R\) es el número de Rayleigh correspondiente asociado con flujos 
-impulsados ​​por flotabilidad.
-
-
-\section{Estrategia numérica de implementación}
-
-Para resolver el tipo de problemas descritos por las ecuaciones mencionadas anteriormente, existen diferentes estrategias, 
-pero generalmente las más frecuentes son los códigos pseudoespectrales [25] que utilizan bibliotecas de Transformada Rápida 
-de Fourier (FFT) y esquemas de diferencias finitas semi-implícitas [26] [27].
-
-AGREGAR FIGURAS
-
-En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
-computacional, como se muestra en la Figura 2(A), y en los códigos pseudoespectrales, es necesario imponer condiciones de 
-contorno periódicas, lo que requiere duplicar el dominio computacional, como se muestra en la Figura 2(A), y aumentar los 
-recursos de memoria. Por otro lado, en los esquemas de diferencias finitas semi-implícitos, los dominios físicos y numéricos 
-son los mismos, y las condiciones de contorno se imponen de forma más directa (véase la Figura 2(B)). A continuación, 
-se utilizará el método semi-implícito y se aplicarán técnicas de optimización.
+En particular, bajo las circunstancias en las que la disolución de \(CO_{2}\) provoca la formación de inestabilidades de Rayleigh-Taylor, pueden identificarse varias etapas. Tras una primera etapa difusiva, el aumento de la densidad en la proximidad de la interfaz dispara la digitación. Posteriormente, los ``dedos'' comienzan a incrementar su tamaño, lo cual es compatible con su avance hacia el fondo de la celda. Durante la siguiente etapa ocurre una fusión entre dedos próximos (coalescencia) en la región cercana a la interfaz como consecuencia de una dinámica de movimiento lateral, es decir transversal al movimiento principal de los dedos. 
 
 \begin{figure}[h]
 \centering
 %\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.6\textwidth]{00Figuras/Pseudo VS DifF.png}
+\includegraphics[width=1.0\textwidth]{00Figuras/Efecto mov lateral.jpg}
 
-\caption{\label{fig:Comparación_esquemas} Modelado de dos especies en celda de Hele-Shaw en presencia de gravedad.}
+\caption{\label{fig:Efecto mov lateral} Ejemplo de coalescencia asociada a las inestabilidades de Rayleigh-Taylor en ensayo de absorción de \(CO_{2}\) en agua.}
 \medskip
 \begin{minipage}{1\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{a) Configuración incial para esquema FFT el cual necesita condiciones de borde periódicas (c.b.p). b) Configuración
-para esquema ADI con condiciones arbitrarias de borde (c.a.b). }
+\textit{La imagen muestra la evolución de la digitación y el efecto de coalescencia durante el desarrollo de inestabilidades de Rayleigh-Taylor en una celda de Hele-Shaw para ensayos de disolución de \(CO_{2}\). En a) puede percibirse la etapa en la que la difusión domina el proceso. En b) el aumento en la densidad debido a la disolución de \(CO_{2}\) disparó la inestabilidad. En c) y d) es evidente el incremento en el tamaño de las estructuras de la digitación, además, se destaca la fusión de dedos adyacentes que caracterizan la coalescencia.}
 \end{minipage}
 \end{figure}
 
-\subsection{Optimización}
+Aunque en estudios preliminares sobre la absorción de \(CO_{2}\), se menciona este fenómeno de coalescencia no se ha dado ninguna explicación acerca del motivo de esta fusión, ni se ha dado un análisis sistemático de lo que sucede en estas interfaces caracterizadas por una frontera física.  
+En este contexto, una frontera física corresponde a aquel límite que restringe el movimiento del fluido dentro de la celda de Hele-Shaw. Estas fronteras pueden ser sólidas,
+como las mismas paredes del contenedor o pueden estar determinadas por la interación entre diferentes fases dentro del sistema.
 
-En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
-computacional, como se muestra en la Figura 2(A), y aumentar los recursos de memoria. En general, para aplicaciones 
-científicas específicas, los códigos numéricos se escriben para resolver un problema específico. Esto significa que 
-probablemente no haya lugar para la eficiencia ni la aceleración en el primer paso para lograr este objetivo. En estos casos, 
-la paralelización es el camino a seguir. Sin embargo, antes de implementar un código paralelo, es fundamental asegurar una versión 
-serial óptima del mismo. Posteriormente, es necesario elegir la estrategia de paralelización adecuada.
+En este capítulo, mediante ensayos numéricos, se pretende echar luz sobre el fenómeno de coalescencia de la digitación en la región inmediatamente próxima a la interfaz durante la absorción de \(CO_{2}\). Además de aportar a la comprensión de los mecanismos subyacentes que conducen a la coalescencia, se pretende realizar un análisis sistemático de las interfaces con una frontera física, abordando las lagunas identificadas en el análisis previo. Por lo tanto, en este capítulo se propone explorar las razones detrás de la coalescencia y examinar exhaustivamente el comportamiento de estas interfaces para mejorar la comprensión general del proceso de absorción de \(CO_{2}\)
 
-\subsection{Vectorización}
+\subsection{Intervalo de presiones-Nro de Rayleigh}
 
-En esquemas pseudoespectrales, para reducir el número de cálculos, MATLAB permite fácilmente optimizar mediante la 
-vectorización del conjunto de variables el sistema de ecuaciones (1)-(5). Algunas ventajas de implementar esta estrategia 
-son la programación concisa y sencilla, y la reducción del tiempo de procesamiento.
 
-\subsection{Memoria compartida y distribuida}
+\subsection{Sistema de ecuaciones}
 
-En una arquitectura de memoria compartida, varios procesadores independientes comparten una única memoria y pueden acceder 
-directamente a cualquier ubicación de datos. En la memoria distribuida, se utilizan mensajes para coordinar la transmisión 
-de datos entre procesadores. El tiempo necesario para intercambiar datos entre procesadores favorece a los ordenadores con 
-memoria compartida, que se comunican más rápido que los ordenadores con memoria distribuida. Los paradigmas de CPU y GPU 
-combinan inteligentemente las mejores características de ambos para lograr aún mayores ganancias computacionales. Ambos se 
-consideran cada vez más como coprocesadores indispensables, en lugar de sustitutos mutuos. VER ESTA FRASE: Aprovechamos 
-los paralelismos en la computación mediante el modelo de programación NVIDIA CUDA.
-
-\subsection{Esquema ADI}
-
-Los códigos semi-implícitos son condicionalmente estables y su estabilidad es fácil de gestionar numéricamente. Aquí, se 
-utilizó el método de Dirección Alternada Implícita (ADI), que calcula los vecinos más cercanos en direcciones alternadas 
-en un solo paso intermedio (véase el esquema de plantilla en la Figura 3). Para más detalles, véase [27] y sus referencias. 
-El uso de este esquema presenta las siguientes ventajas: las condiciones de contorno son más realistas y permiten utilizar 
-aproximadamente el 90\% del dominio de integración, como se muestra en la Figura 2(B).
+A pesar de que la dinámica de desplazamiento transversal, tema principal de este capítulo, podría ocurrir en situaciones de inestabilidad de Rayleigh-Taylor o de Doble Difusión, para simplificar el análisis de la incidencia de una frontera, este trabajo restringe el estudio a inestabilidades Rayleigh-Taylor puras. Por lo general, se puede considerar que el proceso de desarrollo de estas inestabilidades tiene lugar en una región 2D tal como se muestra en la figura \ref{fig:HS para mov lat}. La celda de Hele-Shaw alberga un fluido en la parte superior que contiene a la especie A y otro en la parte inferior que contiene a la especie B. Para tener en cuenta la presencia de una frontera física entre ambos fluidos, no se permite que el fluido inferior entre en la celda superior ni por difusión ni por flotabilidad. La incidencia (presencia) del fluido superior en la celda inferior se modelará como una condición de contorno (fija) en la celda inferior (condición de Dirichlet), por lo tanto todos los procesos de interés se desarrollarán en la parte inferior de la celda.
 
 \begin{figure}[h]
 \centering
 %\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.6\textwidth]{00Figuras/Esquema ADI.png}
+\includegraphics[width=0.7\textwidth]{00Figuras/HS para mov lat.jpg}
 
-\caption{\label{fig:ADI} Esquema ADI.}
+\caption{\label{fig:HS para mov lat} Esquema del modelo de inestabilidad.}
+\end{figure}
+
+
+Por otro lado, se considerará que no existe reacción entre la especie \(A\) y la especie \(B\) o cualquier otra especie en la solución inferior. De esta manera, la dinámica de la especie \(A\), cuando se encuentre en la parte inferior, estará regida solamente por un modelo de transporte convectivo difusivo (CD). El recinto de integración será una cuadrícula 2D la cual corresponde solamente a la parte inferior de la FIGURA \ref{fig:HS para mov lat}. 
+
+
+En este dominio, las ecuaciones que gobiernan el sistema son la aproximación de Boussinesq, la ecuación de Darcy, la hipótesis de incompresibilidad y la ecuación de transporte para la especie \(A\), respectivamente:
+
+\(\rho(A)=\rho_{0} (1+\alpha_{A}\:A)\)  \ref{eqn:Boussinesq}
+
+\(\nabla P = -\frac{\mu}{k} \: \mathbf{U}+\rho \: \mathbf{g}\) \ref{eqn:Darcy}
+
+\(\nabla \cdot \: \textbf{U}=0\)  \ref{eqn:incompresibilidad 2D}
+
+\(\partial_{t} A +\mathbf{U} \cdot \nabla A =D \nabla^2 A \)   \ref{eqn:Continuidad i concentración}
+
+donde \(A\) es la concentración de las especies involucradas, \(D\) es
+el coeficiente de difusión, \(\mathbf{U}\) es la velocidad del flujo, \(P\) es la presión, \(\rho\) es la densidad, \(\mu\) es la viscosidad dinámica y \(k\) es la permeabilidad de la solución en la celda. Aunque el fluido se considera incompresible, se utiliza en este trabajo la aproximación de Boussinesq para tener en cuenta cómo las variaciones de densidad afectan el movimiento del fluido. 
+
+\subsection{Adimensionalización}
+
+Como es sabido, para abordar la complejidad del problema y obtener resultados más generales y significativos, debe adimensionalizarse el sistema de ecuaciones. La adimensionalización, no solo logra simplificar las ecuaciones, sino que también permite obtener parámetros que revelan la naturaleza intrínseca del sistema, lo cual facilita su comprensión y comparación con otros casos y escenarios. En este caso, se verá que el parámetro de control que surgirá debido a la adimensionalización es precisamente el número de Rayleigh \(Ra\), número que ya fue presentado al final del capítulo XXXXX
+
+Para adimensionalizar el sistema se elige expresar las variables físicas involucradas (en letras mayúsculas) de la siguiente manera:
+ \(a=A/a_{0}\) , \((x,y)=(X,Y)/L_{0}\), \(t=T/t_{0}\), \(u=U/u_{0}\) y \(p=P/p_{0}\), donde \(a_{0}\) es la concentración inicial de la especie \(A\) y \(L_{0}\), \(u_{0}\), \(t_{0}\) y \(p_{0}\) son la longitud, velocidad, tiempo y presión características del sistema, siendo por coherencia \(u_{0}=L_{0}/t_{0}\). De esta forma, las variables en minúsculas no tienen dimensiones. Por lo tanto, tras unificar las expresiones \ref{eqn:Boussinesq} y \ref{eqn:Darcy}, el sistema de ecuaciones adimensionalizado queda expresado de la siguiente manera:
+
+\(\nabla p = -\frac{\mu}{k} \: \mathbf{u}+ (Ra_{0}+Ra_{A} \: a) \: \mathbf{i}\) \ref{eqn:Darcy}
+
+\(\nabla \cdot \: \textbf{u}=0\)  \ref{eqn:incompresibilidad 2D}
+
+\(\partial_{t} a +\mathbf{u} \cdot \nabla a = \nabla^2 a \)   \ref{eqn:Continuidad i concentración}
+
+donde  \(Ra_{0}=\frac{k \: L_{0} \: g}{D \: \nu}\) y \(Ra_{A}=\frac{k \: L_{0} \: g \: a_{0} \: \alpha}{D \: \nu}\) son los números de Rayleigh \(Ra_{i}\).
+
+Para arribar a la expresión XXXX, se tomó \(L_{0}=4D_{A} t_{0}\), desde lo cual se sigue que el tiempo característico está determinado por el proceso de difusión. También se considera \(p_{0}=\frac{\mu \: L_{0}^{2}}{k \: t_{0}}\) y \(e\), el espesor de la celda, como la longitud característica. Como para caracterizar el sistema solo se utilizará el número de Rayleigh correspondiente a la especie A (\(Ra_{A}\)), en adelante se lo denominará simplemente \(Ra\).
+
+Con el objetivo de simplificar el manejo del sistema arriba expuesto es posible aplicar el operador rotor a la ley de Darcy (\ref{eqn:Darcy}). Como consecuencia, se elimina de la expresión el término asociado a la presión:
+
+\begin{equation}
+\label{eqn:rotor Darcy}
+\nabla \times \nabla p = -\nabla \times \left[ \frac{\mu}{k} \: \mathbf{u}+\rho \: \mathbf{g}\right]\
+\end{equation}
+
+\begin{equation}
+\label{eqn:rotor Darcy1}
+\frac{\mu}{k} \:\nabla \times \: \mathbf{u}=\nabla \times (\rho \: \mathbf{g})\
+\end{equation}
+
+La ventaja de esta operación es que, como la presión puede estar relacionada con el gradiente de velocidad, al anular del sistema su término asociado se podrían estar eliminando términos que no son esenciales para el problema en cuestión o que no tienen un efecto significativo. De esta manera, la Ley de Darcy se convierte en la siguiente expresión:
+
+\begin{equation}
+\label{eqn:rotor Darcy2}
+\omega = \frac{g\:k}{\mu} \: \partial_{y} \rho \
+\end{equation}
+
+Como puede observarse, la aplicación del operador rotor sobre \(\mathbf{u}\) implica también que la ecuación quede reescrita en términos de la vorticidad \(\omega\). Por otro lado, el dominio bidimensional del sistema junto con la dirección de  \(\mathbf{g} \) restringen el rotor a una única derivada parcial sobre la densidad \(\rho \). Además, incoporando la aproximación de Boussinesq a esta expresión conduce a:
+
+\begin{equation}
+\label{eqn:rotor Darcy3}
+\omega = \frac{g \: k \:\rho_{0}}{\mu} \: \partial_{y} (\alpha_{A}\:a) \
+\end{equation}
+
+Por su parte, la ecuación \ref{eqn:incompresibilidad 2D} permite definir una función corriente \(\Psi (x,y)\), de forma tal que:
+
+\begin{equation}
+\label{eqn:velocidades}
+u_{x} = \partial_{y} \psi ,\hspace{1cm}  u_{y} = -\partial_{x} \psi
+\end{equation}
+
+Por lo tanto, la vorticidad \(\Omega\) puede ser reescrita como:
+
+\begin{equation}
+\label{eqn:Vorticidad}
+\omega = -\nabla^{2} \psi
+\end{equation}
+
+Es posible, combinar esta expresión con la ecuación (2.23) para omitir la vorticidad:
+
+\begin{equation}
+\label{eqn:rotor Darcy2a}
+\nabla^{2} \psi = -\frac{g \: k \:\rho_{0}}{\mu} \: \partial_{y} (\alpha_{A}\:a) \
+\end{equation}
+
+La ecuación de transporte completa el modelo final formado por las siguientes ecuaciones:
+
+\begin{equation}
+\label{eqn:Rotor Darcy adimensional}
+\nabla^{2} \psi = -Ra \: \partial_{y} (a) \
+\end{equation}
+\begin{equation}
+%\label{eqn:velocidades}
+u_{x} = \partial_{y} \psi ,\hspace{1cm}  u_{y} = -\partial_{x} \psi
+\end{equation}
+\begin{equation}
+\label{eqn:concentración}
+\partial_{t} a +\mathbf{u} \cdot \nabla a =\nabla^2 a \
+\end{equation}
+
+Puede observarse que siendo \(Ra\) proporcional a la concentración adimensional \(a\), puede establecerse una dependencia entre la concentración inicial de la especie \(A\) y este parámetro \(Ra\). Es decir, la concentración inicial \(a_{0}\) corresponde a la magnitud que se varía en el test numérico para analizar el comportamiento del sistema. 
+
+\subsection{Estrategia de resolución}
+
+El sistema de ecuaciones mencionado anteriormente se resuelve mediante un programa desarrollado utilizando MATLAB e implementando un método de diferencias finitas. 
+
+La ecuación (\ref{eqn:Rotor Darcy adimensional}) corresponde a la ecuación de Poisson. El método utilizado para su resolución es el de Gauss-Seidel, dado que es una técnica comúnmente aplicada a rejillas con un gran número de elementos. 
+
+Para la ecuación de concentración (\ref{eqn:concentración}), se aplica un método implícito de dirección alterna (ADI). Esencialmente, este método consiste en componer la integración que se hace en cada paso temporal con pasos parciales alternativos en diferentes direcciones. Dado que el sistema de interés corresponde a un dominio bidimensional, se resuelve la ecuación en una dirección, por ejemplo < < x > >, para luego completar el paso temporal resolviendo la ecuación en la dirección perpendicular, en este caso < < y > >, y posteriormente repetir el ciclo. 
+
+En cuanto a la dimensión del dominio de integración se tomó una grilla de 250 x 750 nodos. Se verificó una resolución espacial y un paso temporal de \(\Delta x=\Delta y<0.2\) y \(\Delta t<0.001\). Por otro lado, para asegurar la estabilidad de las soluciones numéricas se verificó la siguiente desigualdad:
+
+\(\left ( \frac{V \: . \: \Delta t}{\Delta x} \right )^2<2 \frac{D \: .\: \Delta t}{\Delta x^2}<1\). 
+
+Bajo estas condiciones todas las simulaciones numéricas condujeron a resultados similares.
+
+\subsection{Condiciones de borde}
+
+
+Teniendo en cuenta la presencia de la frontera, las condiciones de contorno corresponden a las de una concentración constante en la interfaz (\(x=0\)) y de ausencia de flujo en los otros tres bordes (\(y=0; y=L_{y}; \: \text{y} \: x=L_{x}\)). Por ejemplo, para el caso particular de la absorción de \(CO_{2}\), Farajzadeh et al (REF?) utilizaron condiciones similares:
+
+\begin{equation}
+\label{eqn:Condicion de borde con frontera}
+\psi=0, \;\; a=1 \;\;\;\ \textrm{en} \;\;x=0
+\end{equation}
+\begin{equation}
+\psi=0, \;\; \partial _{x}a=0 \;\;\;\ \textrm{en} \;\;x=L_{x}
+\end{equation}
+\begin{equation}
+\psi=0, \;\; \partial _{y}a=0 \;\;\;\ \textrm{en} \;\;y=0
+\end{equation}
+\begin{equation}
+\psi=0, \;\; \partial _{y}a=0 \;\;\;\ \textrm{en} \;\;y=L_{y}
+\end{equation}
+
+junto con las siguientes condiciones iniciales dentro del recinto:
+
+\(\psi=0, \;\; a=0 \;\; \text{a} \;\; t=0 \)
+
+A modo de comparación, también se analizó un caso en el que no existe ninguna frontera. Es decir, un problema puro de inestabilidad de Rayleigh-Taylor. Esto con el fin de poner en evidencia el rol de una frontera física en el fenómeno de la coalescencia.
+Para ello, cumplir con esta situación se reemplazó la ecuación (\ref{eqn:Condicion de borde con frontera}) por la siguiente condición de borde:
+
+\begin{equation}
+\psi=0, \;\; \partial _{y}a=0 \;\;\;\ \textrm{en} \;\;x=-L_{x}
+\end{equation}
+
+Para este caso, el dominio de integración ahora es \(-L_{x} \leq x \leq L_{x} \:\:\: \text{y}  \:\:\: 0 \leq y \leq L_{y} \).
+
+
+\subsection{Parámetros}
+
+
+Tal como se señaló al principio de este capítulo, su objetivo consiste en estudiar el movimiento transversal de la digitación, en la región próxima a la interfaz (\(x=0\)), que sucede durante el desarrollo de la inestabilidad de Rayleigh-Taylor para una especie en disolución. Para eso se analizó la dependencia de estos movimientos laterales de la digitación con respecto al número \(Ra\) en ambos tipos de sistemas. 
+
+Hay que recordar que la ley de Henry (\ref{eqn:Henry}) establece una relación entre la concentración de gas disuelto en un líquido y la presión parcial de dicho gas, y por otro lado que el número \(Ra\) incluye en su definición una concentración. Luego, modificar la presión de trabajo en la celda equivale a variar \(a_{0}\), y por lo tanto el número \(Ra\). Dicho de otro modo, se dirige un cambio en la diferencia de densidad de las solución manteniendo constantes el resto de las variables: \(K=8,3 \cdot 10^{-8} \: m^{2} \: ; \: L_{0}=1 \cdot 10^{-3} \:m \: ; \: g=9,8 \:m/s^{2} \: ; \: \alpha = 4,4 \cdot 10^{-5} \: m^{3}/mol \: ; \: D=2,15 \cdot 10^{-9} \: m^{2}/s \;\; \text{y} \;\; \nu=1,0037 \cdot 10^{-6}\: m^{2}/s\). Con estos valores es posible comparar las simulaciones presentadas aquí con los resultados experimentales reportados en el estudio de Binda et al.1 (REF.)
+
+
+\section{Resultados}
+
+Antes de comenzar con el análisis principal es importante presentar las similitudes cualitativas entre las imágenes obtenidas numéricamente y las presentadas en REF de los ensayos experimentales.
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=1.0\textwidth]{00Figuras/CO2_disolución.png}
+
+\caption{\label{fig:disolucion_numerica} Inestabilidades de Rayleigh-Taylor durante la disolución de la especie A en ensayo numérico.}
 \medskip
 \begin{minipage}{1\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{Esquema ADI en tres medios pasos \(t_n\): se muestra cómo se usan los nodos \(i-1, i , i+1 \:\: \text{y}\:\: j-1, j, j+1\)
-para avanzar la solución alternando direcciones, lo cual mejora la estabilidad y eficiencia.}
+\textit{La imagen muestra la evolución de la digitación y el efecto de coalescencia durante el desarrollo de inestabilidades de Rayleigh-Taylor, 
+en un experimento numérico de disolución de una especie A, dentro de un dominio bidimensional. Notar las similitudes con la figura
+ \ref{fig:Efecto mov lateral}. En la etapa inicial, ilustrada en a), la difusión domina el proceso. Posteriormente, en b),
+  la disolución de la especie A incrementa la densidad del fluido, lo que desencadena la inestabilidad. En las imágenes c) y d), 
+  se observa cómo las estructuras de digitación crecen en tamaño y, además, cómo la fusión de dedos adyacentes da lugar al fenómeno de 
+  coalescencia característico.}
 \end{minipage}
 \end{figure}
+
+
+Como se puede observar en la figura \ref{fig:disolucion_numerica}, la evolución de la inestabilidad resulta
+similar a la presentada en la figura (AGREGAR referencia). Las etapas descriptas referidas al surgimiento, desarrollo y
+coalescencia de la digitación son visibles tanto en los ensayos numéricos como en los experimentales. 
+
+Nuevamente, una primera etapa difusiva domina el proceso. Seguidamente, el aumento de la densidad en las proximidades de la 
+interfaz dispara la inestabilidad. Así, las estructuras caracterísiticas similares a dedos surgen y, tras su desarrollo, se 
+observa la coalescencia. Estas similitudes proporcionan una base sólida para la comparación y comprensión de los fenómenos
+asociados a los patrones de movimiento lateral.
+
+Además del desarrollo y movimiento lateral que puede observarse en La Fig. 2 (a), se puede percibir también un engrosamiento 
+de los dedos. Como es sabido, este fenómeno a menudo se asocia con efectos difusivos y reacciones químicas. El avance del
+frente químico se produce alrededor de toda la superficie del dedo. Sin embargo, dado que aquí no hay reacción el engrosamiento 
+de los dedos se debe únicamente a efectos de difusión. 
+
+Por otro lado, como ya se adelantó, también se realizaron ensayos en los que la interfaz original está lejos de la frontera
+para exponer las diferencias entre ambas situaciones. La figura \ref{fig:Ejemplo_sin_frontera} 
+representa esta situación.
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=1.0\textwidth]{00Figuras/Evolucion_sin_frontera.png}
+
+\caption{\label{fig:Ejemplo_sin_frontera} Inestabilidades de Rayleigh-Taylor durante la disolución de la especie A en ensayo numérico.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{La imagen muestra la evolución de la digitación en un sistema con inestabilidades de RT puras. Desde las imágenes se puede observar el crecimiento continuo de las estructuras. Sin embargo, no es tan evidente identificar un movimiento lateral como el observado en el caso en el que la frontera se encuentra próximo a la interfaz.}
+\end{minipage}
+\end{figure}
+
+Lo primero que puede distinguirse en la imagen es la simetría de la digitación presente en las inestabilidades de Rayleigh-Taylor
+puras (ver, por ejemplo, Lemaigre 5 y sus referencias). Es decir, la forma de las estructuras es equivalente hacia cada lado de
+la separación inicial de los fluidos. En cuanto al movimiento lateral, en este caso no se observan desplazamientos transversales
+evidentes en la proximidad de la interfaz original. Por lo que esta diferencia resulta útil para el análisis.
+
+Para interpretar más sencillamente la dinámica de los movimientos laterales se han realizado mapas espacio-temporales. Estos 
+diagramas son representaciones que se obtienen a partir de las imágenes de la disolución tomando una delgada franja paralela y 
+próxima a la interfaz inicial. Es decir, el gráfico representa el movimiento lateral de la ``raíz'' de los dedos formados. La 
+figura \ref{fig:ejemplo_espaciotemporal} muestra cómo se construye la representación espacio-temporal.
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=1.0\textwidth]{00Figuras/construccion_espaciotemporal.png}
+
+\caption{\label{fig:ejemplo_espaciotemporal} Construcción de diagrama espaciotemporal.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{A la izquierda se presenta la evolución de la inestabilidad para tres instantes distintos de la disolución de A. Para analizar la dinámica, se selecciona una región testigo, ubicada próxima y paralela a la interfaz, con una altura equivalente a unos pocos píxeles. Esta región permite registrar la posición de cada raíz de los 'dedos' en diferentes momentos. Al conectar cronológicamente estas impresiones, se genera una nueva imagen que ilustra la evolución espaciotemporal de dichas raíces.}
+\end{minipage}
+\end{figure}
+
+Particularmente, estos diagramas se realizaron a partir de una secuencia de imágenes de 0,15 de espesor (1 píxel), tomadas a una 
+distancia determinada (\(l=1.5\) en unidades adimensionales) de la interfaz. De esta manera, se consigue registrar la evolución 
+temporal de un dedo en estos puntos específicos del espacio de manera similar a la que se realiza al graficar el movimiento de un 
+punto fijo en una cuerda oscilante. 
+
+Para el estudio acerca del comportamiento del sistema se analizó la relación entre la digitación y el número de Rayleigh \(Ra\), 
+cuyo aumento está vinculado a una mayor concentración inicial de la especie \(A\) y por ende de la presión de trabajo.
+
+La figura \ref{fig:ET_con_frontera} muestra los mapas espacio-temporales para el caso con frontera para diferentes \(Ra\). En estos
+sistemas, es posible identificar movimientos laterales que eventualmente producen colapsos entre dedos vecinos. Se puede ver que a
+medida que \(Ra\) aumenta, hay más dedos en la interfaz y los colapsos de los dedos se producen en tiempos más cortos. Estos 
+colapsos provocan una disminución en el número de onda \(k\) de la inestabilidad junto a la interfaz. Por el contrario, si los 
+movimientos no alcanzan a producir colapsos, los dedos inician un movimiento oscilatorio similar a un oscilador amortiguado. 
+Estas observaciones están de acuerdo con los resultados experimentales informados por Binda et al.
+
+
+\section{Análisis}
+
+\subsubsection{Sistemas con frontera}
+
+A partir de las diferencias observadas entre los sistemas con y sin frontera, se ha llevado a cabo una serie de mediciones para 
+poder caracterizar el movimiento lateral en los sistemas con frontera física. En primer lugar, se determinará la velocidad 
+transversal de la raíz de los dedos. Es decir, la velocidad lateral en la región próxima a la interfaz. En  segundo lugar, se 
+medirá la amplitud de estas oscilaciones. Finalmente, se determinará la variación del número de onda para inestabilidades RT 
+en función de \(Ra\). 
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.8\textwidth]{00Figuras/espaciotemporales_con_frontera.png}
+
+\caption{\label{fig:ET_con_frontera} Ejemplos de diagramas espaciotemporales.}
+\medskip
+\begin{minipage}{0.8\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{La imagen presenta diagramas espaciotemporales para diferentes \(Ra\).}
+\end{minipage}
+\end{figure}
+
+
+Se define la velocidad transversal de un dedo como la distancia de desplazamiento lateral del dedo en el mapa espacio-temporal 
+dividida por el tiempo que tarda en hacerlo:
+\begin{equation}
+\label{eqn:Definicion_velocidad}
+v=\frac{\Delta y}{\Delta t}\
+\end{equation}
+
+Tanto el desplazamiento \(\Delta y\) como el intervalo de tiempo \(\Delta t\) se determinan para cada dedo desde los diagramas 
+espacio temporales. La figura \ref{fig:ejemplo_medicion_velocidad} muestra gráficamente cómo se realiza este proceso. La 
+velocidad media transversal, para cada \(Ra\), se obtiene promediando los valores de velocidad de cada dedo identificado, 
+medidos desde el diagrama espacio temporal correspondiente. 
+
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=1.0\textwidth]{00Figuras/medicion_velocidad.png}
+
+\caption{\label{fig:ejemplo_medicion_velocidad} Medición de velocidad en movimientos laterales.}
+\medskip
+\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+\textit{Medición de la velocidad media de los movimientos laterales a partir del desplazamiento espacial (eje horizontal) y un intervalo de tiempo (eje vertical) observados durante una experiencia de referencia. Asimismo, desde estos diagramas es posible determinar la amplitud de la oscilación.}
+\end{minipage}
+\end{figure}
+
+
+Los resultados asociados a la variación de la velocidad transversal se muestran en la Fig. \ref{fig:grafico_velocidad} 
+(puntos azules). Se puede observar que a medida que \(Ra\) aumenta, también lo hace la velocidad de desplazamiento 
+transversal. Como \(Ra\) está directamente relacionado con la variación de la diferencia de densidad entre las soluciones 
+intervinientes en la inestabilidad, que se modifica al incrementar la concentración inicial \(a_{0}\), el aumento de la 
+velocidad transversal explicaría la mayor cantidad de colapsos observados en los mapas espacio-temporales mostrados en la 
+Fig. (ESPACIOTEMPORALES). 
+
+Nótese que en la figura \ref{fig:grafico_velocidad} se han incorporado datos experimentales: cuadrados rojos para el sistema 
+Gas-Líquido (G-L) y diamantes negros para el sistema Líquido-Líquido (L-L), obtenidos por Binda et al. (TENGO QUE ACLARAR QUÉ 
+ES G-L Y L-L? O YA LO HICE?). La incorporación de estos datos permite apreciar la misma tendencia tanto para los resultados 
+experimentales como numéricos.
+
+De hecho, el ajuste lineal de los resultados numéricos presentados en la figura \ref{fig:grafico_velocidad} arroja que la 
+relación entre la velocidad transversal \(v\) y el \(Ra\) está dada por 
+
+\(v=(7,9 \; \pm \; 0,3) \; \cdot \; 10^{-4}\) \(Ra-(2,7 \; \pm \; 0,5) \; \cdot \; 10^{-1}\)
+
+Por su parte, el ajuste lineal de los datos experimentales reportados por BINDA ET. AL son compatibles con la siguiente relación:
+
+ECUACIÓN
+
+Puede observarse el buen acuerdo entre los resultados experimentales y numéricos. De hecho, la diferencia entre ambas pendientes 
+es inferior al 2,5\% [\((8,1 \; \pm \; 0,2) \; \cdot \; 10^{-4} \; \text{y} \; (7,9 \; \pm \; 0,3) \; \cdot \; 10^{-4}\), 
+respectivamente], y la coincidencia promedio entre la velocidad transversal numérica y experimental es superior al 19\%. 
 
 
 \begin{figure}[h]
 \centering
 %\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.9\textwidth]{00Figuras/Diagrama_flujo.png}
+\includegraphics[width=0.9\textwidth]{00Figuras/velocidad.png}
 
-\caption{\label{fig:Diag-flujo} Diagrama de flujo para resolver el sistema Advectivo-Difusivo-Reactivo (ADR).}
+\caption{\label{fig:grafico_velocidad} Velocidad transversal.}
 \medskip
 \begin{minipage}{1\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{Representación de funcionamiento programa.}
+\textit{Velocidad transversal adimensional en función de \(Ra\) con una frontera física. G–L y L–L corresponden a los datos experimentales obtenidos por
+Binda et al. (CORREGIR)}
 \end{minipage}
 \end{figure}
-\subsection{Algoritmo}
 
-Para este trabajo se implementó el modelo, ecuaciones (1)-(5), en un entorno MATLAB cuyas condiciones de contorno son:
-\(\mathbf{u}\cdot \mathbf{\check{n}}=0\) (sin condición de flujo).
-Y las condiciones de Wood para la vorticidad [28]:
-
-\begin{equation}
-%\label{eqn:velocidades}
-\omega \Big|_x=\frac{-3\psi\Big|_{x+\Delta x}}{(\Delta x)^2}-\frac{1}{2}\omega\Big|_{x+\Delta x}  \text{en} \;  x=0
-\end{equation}
-\begin{equation}
-%\label{eqn:velocidades}
-\omega \Big|_x=\frac{-3\psi\Big|_{x-\Delta x}}{(\Delta x)^2}-\frac{1}{2}\omega\Big|_{L_x-\Delta x} \text{en} \; x=L_x
-\end{equation}
-\begin{equation}
-%\label{eqn:velocidades}
-\omega \Big|_y=\frac{-3\psi\Big|_{y+\Delta y}}{(\Delta y)^2}-\frac{1}{2}\omega\Big|_{y+\Delta y} \text{en} \; y=0
-\end{equation}
-\begin{equation}
-%\label{eqn:velocidades}
-\omega \Big|_y=\frac{-3\psi\Big|_{L_y-\Delta y}}{(\Delta y)^2}-\frac{1}{2}\omega\Big|_{L_y-\Delta y} \text{en} \; y=L_y
-\end{equation}
-
-
-En este caso, el algoritmo sigue el diagrama de flujo mostrado en la Figura 4 que cuenta con los siguientes módulos:
-
-\begin{itemize}
-    \item Inicialización: Inicializa todas las variables y campos.
-    
-    \begin{equation}
-    %\label{eqn:velocidades}
-    \left (\frac{u_x\: \Delta t}{\Delta x}\right)^2<2\frac{\delta_i\Delta t}{\Delta x^2}<1
-    \end{equation}
-    \begin{equation}
-    %\label{eqn:velocidades}
-    \left (\frac{u_y\: \Delta t}{\Delta y}\right)^2<2\frac{\delta_i\Delta t}{\Delta y^2}<1
-    \end{equation}
-
-    \item Entradas: Introducimos los valores de entrada del experimento numérico, que incluyen valores
-    de concentración, difusividades, tipos de reacciones, números de Rayleigh y velocidades iniciales.
-    \item Comprobación de la condición de estabilidad: en cada iteración, es necesario un
-    paso para garantizar que la velocidad de la información numérica sea menor que la velocidad
-    de la información física.
-    \item Sentencia if de la base de datos: el punto clave del algoritmo es determinar si se trata de un 
-problema de Darcy-Brinkman.
-\end{itemize}
-En caso afirmativo, el código activa:
-\begin{itemize}
-    \item Módulo de vorticidad: El código calcula la vorticidad, incluyendo el término de difusión. En caso 
-negativo, pasa directamente al siguiente módulo:
-    \item Módulo de línea de corriente. Este módulo calcula las funciones de línea de corriente y sus 
-condiciones de contorno. Posteriormente, inicia el bucle en el tiempo final deseado.
-    \item Velocidad: En cada paso, se calcula el campo de velocidad mediante iteración directa hacia adelante 
-    y se vuelve a comprobar la estabilidad.
-    \item Módulo ADR (ADI): Calcula la evolución química de la difusión reactiva y la advección. Aquí, 
-    se implementa el esquema ADI y se resuelve el sistema tridiagonal que aparece en este tipo de resolución [26].
-    \item Salidas: Finalmente, se guardan las salidas.
-\end{itemize}
- En esencia, aunque este diagrama de flujo representa la ejecución de la versión en serie, la versión en paralelo reproduce la 
-    misma lógica.
-
-
-
-\section{Experimentos numéricos}
-
-En las secciones anteriores, se expusieron las ideas principales para desarrollar dos versiones de un 
-código que simula el surgimiento de inestabilidades en ciertas situaciones físicas: una versión vectorizada 
-secuencialmente por CPU y una versión paralelizada por GPU-CUDA. A continuación, se comprueba su eficacia 
-para reproducir los resultados experimentales. Por otro lado, se verá que los códigos son lo 
-suficientemente versátiles como para gestionar un número creciente de variables y finalmente que la versión 
-GPU es más eficiente en el procesamiento de la información.
-
-\subsection{Caso \( A \rightarrow A\)}
-
-El primer ejemplo a estudiar corresponde a un experimento numérico que considera una sola especie. Esto  
-es equivalente a la absorción de \(CO_2\) gaseoso en un medio líquido (\( A \rightarrow A\)), como es el caso del secuestro de \(CO_2\). 
-La Figura 5 muestra la comparación del mapa de concentración en la misma simulación de tiempo final para las 
-versiones de CPU y GPU, lo cual es consistente con los experimentos reales y numéricos realizados en [12] y 
-[13]. La similitud entre los resultados previos y actuales es notable. En la Figura 6, se compara cada punto 
-de la cuadrícula para los resultados de ambas versiones del código, con las mismas y diferentes semillas 
-iniciales, para verificar la consistencia de las salidas del sistema. Para diferentes semillas iniciales, 
-las soluciones son cualitativamente idénticas en un rango del 10\% con respecto a la concentración total. 
-Con base en estos resultados, podemos concluir que ambos códigos reproducen correctamente los experimentos.
+Por otro lado, como se adelantó previamente, también se determinó la amplitud media de las oscilaciones. Esta amplitud 
+corresponde a la distancia máxima de desplazamiento lateral del dedo en el mapa espacio-temporal (EN QUÉ UNIDADES?). 
+Precisamene, la figura \ref{fig:grafico_amplitud} muestra la variación de la amplitud de estos desplazamientos transversales 
+en función de \(Ra\). Como en el caso anterior se han incorporado datos experimentales correspondientes a los mismos ensayos 
+ya referidos (BINDA ET AL). Desde el gráfico, puede observarse que no existe una variación apreciable de amplitud con \(Ra\) 
+oscilando entre 1000 y 2500. De hecho, un comportamiento similar se percibe en los resultados experimentales. Específicamente, 
+mientras la amplitud promedio es \(1,4 \pm \; 0,2\) (EN EL GRÁFICO NO HAY BARRAS DE ERROR) cuando se calcula numéricamente la 
+informada experimentalmente es de \(1,1 \pm \; 0,1\). Con base en estos resultados y los mostrados en la 
+figura \ref{fig:grafico_velocidad}, al aumentar la velocidad transversal, puede suponerse que existe un aumento en la 
+frecuencia de oscilación de los dedos, favoreciendo su colapso cuando aumenta \(Ra\).
 
 \begin{figure}[h]
 \centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.9\textwidth]{00Figuras/A_A.png}
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.9\textwidth]{00Figuras/amplitud.png}
 
-\caption{\label{fig:Disolución_A} Disolución de A ejecutadas en CPU y GPU.}
+\caption{\label{fig:grafico_amplitud} Amplitud de oscilación.}
 \medskip
 \begin{minipage}{1\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{
-Mapa de concentración de un sistema \(A (gaseoso) \rightarrow A(acuoso)\) en \(t = 150 (u.a)\), resolución espacial 128 × 256, \(\Delta x = 0,5 , \Delta y = 0,5 , \Delta t = 0,75\).
-Izquierda: versión de CPU. Derecha: versión de GPU.}
+\textit{Amplitud adimensional de las oscilaciones de los dedos vs Ra con una frontera física}
 \end{minipage}
 \end{figure}
 
+
+Dado que el aumento en el número de \(Ra\) sugiere una mayor cantidad de colapsos entre dedos, se realizó una medición para 
+caracterizar este efecto. La medición consistió en determinar los números de onda cerca de la frontera, al inicio del 
+desarrollo de las inestabilidades (número de onda inicial \(k_{0}\)) y, en el mismo lugar, después del colapso 
+(número de onda después del colapso \(k_{f}\)), para diferentes \(Ra\) valores FIGURA DE EJEMPLO. Del mismo modo que para los 
+análisis previos, se incorporaron los datos experimentales reportados por Binda et.al (REF).
+
+Desde el gráfico, correspondiente a la figura \ref{fig:grafico_k}, lo primero que puede observarse es un crecimiento de 
+\(k_{0}\) (indicado por rombos azules) a medida que aumenta \(Ra\), cuya tendencia es compatible con los resultados 
+reportados por Hassanzadeh et al.28. En segundo lugar, se observa una disminución de \(k_{f}\) (círculos celestes) con el 
+incremento de \(Ra\). Si se comparan estos resultados con los reportados experimentalmente (rombos negros y círculos grises, 
+respectivamente), se percibe la misma tendencia en ambos casos. 
+
+Según lo observado, el aumento del número de onda inicial con una diferencia de densidad creciente, es decir con un mayor 
+\(Ra\), favorece el colapso de los dedos vecinos por encontrarse más próximos, lo cual provoca una disminución de \(k_{f}\) a 
+medida que el sistema evoluciona. Para \(Ra\) inferior a 803, los números de onda \(k_{0}\) y \(k_{f}\) permanecen iguales, lo 
+que indica que aún no se ha producido el colapso de dedos. Esto sucede porque la intensidad en la dinámica del sistema disminuye
+ y, en consecuencia, los movimientos laterales no son tan significativos. 
+
+De acuerdo con lo anterior y la correspondencia con los datos experimentales, y dado que la amplitud de las oscilaciones no 
+muestra una variación significativa con el aumento de \(Ra\), se infiere que la amplitud del movimiento lateral no es la causa 
+del mayor colapso de los dedos.
 
 \begin{figure}[h]
 \centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.9\textwidth]{00Figuras/comparacioni_ruido_inicial.png}
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.9\textwidth]{00Figuras/nro_de_onda.png}
 
-\caption{\label{fig:Comp_ruido_inicial} Comparación de concentraciones para CPU y GPU con igual y diferente ruido inicial.}
+\caption{\label{fig:grafico_k} Número de onda.}
 \medskip
 \begin{minipage}{1\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{Izquierda: Semilla de CPU = 500, semilla de GPU = 500. Derecha: Semilla de CPU = 500, semilla de GPU = 400. 
-Escala horizontal desde los puntos de la cuadrícula 0 hasta 32767. La escala vertical representa la diferencia absoluta 
-en el valor de concentración entre simulaciones.}
+\textit{Número de onda incial \(k_{0}\) y número de anda después del colapso \(k_{f}\) en la sistema con frontera vs \(Ra\)}
 \end{minipage}
 \end{figure}
 
-\subsection{Benchmarking}
+ La compatibilidad entre datos experimentales y numéricos valida las ecuaciones y supuestos utilizados para estimar \(Ra\) en 
+ la parte experimental y muestra que el modelo numérico utilizado es adecuado. Cabe señalar que en las simulaciones numéricas 
+ realizadas para los sistemas con frontera, no se especificó el tipo de frontera. Por lo tanto, los resultados obtenidos son 
+ independientes del sistema considerado, ya sea gas-líquido, líquido-líquido o sólido-líquido.
 
-También se consideró el factor de speed-up de la versión de GPU en comparación con la de CPU. La Figura 7 
-muestra que una GPU de muy baja resolución no es conveniente debido a que el tiempo necesario para la 
-inicialización de las variables es de aproximadamente 40 s. Para resoluciones más altas, la versión 
-optimizada es claramente más rápida que la de CPU.
+\subsubsection{Sistemas sin frontera}
 
-\section{\(A+B \rightarrow C\)}
-
-Aquí, se aplicaron ambos códigos a una situación más compleja: una reacción bimolecular, es decir, dos especies 
-\(A\) y \(B\) que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 
-un momento dado de las versiones de CPU (izquierda) y GPU (derecha). Ambos resultados numéricos son bastante 
-similares a los experimentos reales [29].
+Hasta el momento se presentaron análisis sobre sistemas con frontera. En lo que sigue, se prestará atención a la diferencia 
+observada en sistemas equivalentes, en este caso, sin frontera. Para empezar, se presenta en la figura xxx los diagramas 
+espaciotemporales de los ensayos mostrados en la figura xxxx aunque en este caso ha sido retirada la frontera. Esto, con el 
+fin de comparar el comportamiento de la digitación en cada caso.
 
 \begin{figure}[h]
 \centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/Cocientes_CPU_GPU.png}
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=1\textwidth]{00Figuras/espaciotemporales_sin_frontera.png}
 
-\caption{\label{fig:CPU_GPU} Speed up entre versiones CPU y GPU.}
+\caption{\label{fig:ET_sin_frontera} Ejemplos de diagramas espaciotemporales.}
 \medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+\begin{minipage}{0.8\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{Izquierda: (a) Tiempo de comparación entre las versiones de GPU y CPU en función del número de puntos de la cuadrícula; 
-(b) Cociente de tiempo relativo entre las versiones de GPU y CPU.}
+\textit{La imagen presenta diagramas espaciotemporales para diferentes \(Ra\).}
 \end{minipage}
 \end{figure}
+AGREGAR COMENTARIOS SOBRE LA IMAGEN.
 
+En el caso de sistemas sin frontera, solo cuando los dedos llegan al límite dado por el dominio de integración 
+(\(x=L_{x} \; \text{o} \; x=-L_{x} \)), se perceptibles oscilaciones similares a las descriptas para el caso anterior. 
+Esto ocurre porque las paredes del receptor actúan como una frontera sólida. Habitualmente, los sistemas se analizan lejos 
+de los extremos sólidos del contenedor para minimizar influencias no deseadas. No obstante, en este trabajo, la dinámica 
+cerca de estos límites resulta de interés para caracterizar su papel en los movimientos laterales de los dedos. 
+
+
+En el mapa espacio-temporal, correspondiente a un ensayo sin frontera, que se muestra en la Fig. 7, se observa el colapso de 
+los dedos vecinos en la proximidad del límite superior del dominio de integración. 
 
 \begin{figure}[h]
 \centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/ABC.png}
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=1\textwidth]{00Figuras/espaciotemporal_otra_interfaz.png}
 
-\caption{\label{fig:A+B_C} CPU GPU.}
+\caption{\label{fig:ET_otra_frontera} Diagrama espaciotemporal próximo a la frontera.}
 \medskip
 \begin{minipage}{1\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{Concentraciones A, B y C para \(t = 75 (u.a.)\), \(\Delta t = 0,5\) y resolución 128 × 256. 
-Versión de CPU (izquierda) y versión de GPU (derecha) utilizando la misma semilla de ruido.}
+\textit{Space-time maps without a frontier near the upper boundary of the
+integration domain (x=4,75). The total time is equal to 5, and \(Ra=1069\). Full lines show collapses. }
 \end{minipage}
 \end{figure}
 
 
-Para verificar la precisión entre versiones se calcularon, para las simulaciones correspondientes a la Figura 8, 
-la diferencia para cada punto de la cuadrícula comparando las concentraciones A, B y C en ambas versiones. 
-En la Figura 9(A), muestra que si se utiliza la misma semilla de ruido inicial para generar la evolución, 
-se obtiene el mismo resultado. En las Figuras 9(B)-(D), se utilizó diferentes semillas de ruido inicial en las 
-versiones de CPU y GPU. Como se observa en las figuras, la diferencia de concentración para cada caso es del 
-orden del 1\% al 5\% con respecto a los valores absolutos de concentración para cada especie reactiva. La 
-diferencia para la concentración C en esta escala no es apreciable.
 
-\subsection{Benchmarking}
-
-Para tener una idea del rendimiento comparativo de ambas versiones del código, se realizaron varios experimentos 
-con una cuadrícula de 50 × 50 a 900 × 900 puntos para el mismo tiempo final. Los resultados se muestran en la 
-Figura 10(A). Se observa claramente, a escala logarítmica, que la estrategia de GPU se ejecuta más de un orden 
-de magnitud más rápido que la de CPU. En la Figura 10(B), se muestra la relación de tiempo computacional entre 
-CPU y GPU. Como se observa, la versión de GPU es más rápida que la de CPU después de aproximadamente 40 000 
-puntos. Con 900 000 puntos, la relación de tiempo computacional es de aproximadamente 18.
+Con base en estos resultados, puede sugerirse que el comportamiento de los dedos cerca de las paredes será similar a 
+los desplazamientos laterales descriptos en este trabajo. Además, en el mapa espacio-temporal sin frontera que se muestra 
+en la Fig. 7, se observa el colapso de los dedos vecinos cerca del límite superior del dominio de integración. Para demostrar 
+que la presencia de la frontera es responsable de los movimientos laterales, se construyó el campo de velocidades del fluido 
+cerca de la frontera para \(Ra=1618\) en \(t=2\) (ver Fig. 8). 
 
 \begin{figure}[h]
 \centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/dif_conc_ABC1.png}
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=1.0\textwidth]{00Figuras/zoom_rol_frontera.png}
 
-\caption{\label{fig:diferencia entre concentraciones ABC} CPU GPU.}
+\caption{\label{fig:grafico_zoom} Campo de velocidades en sistemas con y sin frontera.}
 \medskip
 \begin{minipage}{1\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{Diferencia de concentración entre las salidas de CPU y GPU para cada especie. Concentración \(A\): rojo, 
-Concentración \(B\): azul y Concentración \(C\): verde. Escala horizontal de 0 a 32767 puntos de cuadrícula (A), 
-de 32768 a 65535 (B) y de 65536 a 98303 (C). La escala vertical representa la diferencia absoluta entre 
-simulaciones en el rango de −0,008 a 0,008. (A) Semilla de CPU = 100, Semilla de GPU = 100; (B) Semilla de CPU = 4, 
-Semilla de GPU = 100; (C) Semilla de CPU = 99, Semilla de GPU = 100; (D) Semilla de CPU = 999, Semilla de GPU = 100.}
+\textit{Campo de velocidades en: (a) sin frontera y (b) con frontera. Las líneas rojas indican la posición que se utilizaría para construir los mapas espacio-temporales mientras que las líneas negras indican la posición original de la interfaz (Ra=1618 en t= 2).}
 \end{minipage}
 \end{figure}
 
 
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/Cocientes-CPU_GPU_2.png}
-
-\caption{\label{fig:CPU_GPU2} CPU GPU.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{(a) Tiempo de comparación entre las versiones de GPU y CPU en función del número de cuadrícula; 
-(B) Cociente de tiempo relativo entre las versiones de GPU y CPU.}
-\end{minipage}
-\end{figure}
-
-Ambas figuras muestran que la configuración e inicialización del código requieren tiempo adicional para la 
-versión de GPU. Este tiempo es relevante para cuadrículas más pequeñas, pero para dominios numéricos del orden 
-de 100 × 100 puntos, el coste computacional es similar. Por lo tanto, para mallas más grandes, el tiempo de 
-simulación aumenta considerablemente en la versión con CPU en comparación con la versión con GPU. Esto 
-significa que, para experimentos de baja resolución, no es estrictamente necesario usar paralelización, pero sí 
-es obligatorio cuando los requisitos de resolución implican muchos puntos de malla.
-
-\section{\( A+B \rightarrow C+D\)}
-
-Los códigos presentados aquí se pueden adaptar fácilmente a problemas con un número creciente de variables. 
-Por ejemplo, el análisis de una reacción bimolecular a veces se realiza utilizando indicadores de color para 
-visualizar cómo procede la reacción.
-De hecho, se sabe que si bien los indicadores de color no son especies pasiva y juegan un papel en el 
-desarrollo de las inestabilidades. De esta manera, se debe aumentar el número de especies involucradas. Para 
-comparar el rendimiento de ambos códigos cuando el número de variables aumenta, se estudió una reacción 
-bimolecular que incluye un indicador de color (\( A+B \rightarrow C+D\)) [29]. Además, en este caso, los resultados de 
-las simulaciones numéricas utilizando versiones de CPU y GPU del código son compatibles con los experimentos reales. 
-En la Figura 11, se presenta el mapa de la densidad y la concentración total. Nótese que 
-numéricamente, se puede estudiar cada especie por separado para comprender mejor los procesos físicos subyacentes .
-La Figura 12 muestra cómo cada reactivo y producto contribuye al comportamiento de todo el sistema.
-
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/densidad_concentracion.png}
-
-\caption{\label{fig:den_con} Densidad y concentración.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{Sistema \(A + B \rightarrow C + D\) en el tiempo \(t = 210\) en unidades de tiempo arbitrarias, \(\Delta t = 0,001\) para una 
-cuadrícula de resolución de 175 × 50. 
-Contraste inicial \(a/b = 12\) [14]. Izquierda: Mapa de densidad. Derecha: Concentración total.}
-\end{minipage}
-\end{figure}
-
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/ABCD.png}
-
-\caption{\label{fig:ABCD_concentraciones} Concetraciones.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{Concentración de cada especie para el mismo ensayo numérico.}
-\end{minipage}
-\end{figure}
+De esta manera, se ve claramente que sin frontera, el fluido se mueve en línea recta siguiendo el gradiente de densidad a 
+través del segmento que marca la interfaz inicial [línea negra en la figura \ref{fig:grafico_zoom} a)]. Sin embargo, cuando 
+hay una frontera, como en la figura \ref{fig:grafico_zoom} b), el fluido no puede continuar su camino original y los vectores 
+deben tomar otra orientación. Particularmente, sucede que el fluido gira y comienza a moverse en la dirección opuesta. Por 
+estas razones, puede afirmarse que la mera existencia de la frontera, cualquiera sea, es la causa del comportamiento que 
+deriva en el movimiento lateral y, eventualmente, en los colapsos. Este comportamiento ha sido reportado tanto experimental 
+como numéricamente en varios artículos de la literatura11,22,29 pero sin explicación hasta el momento.
 
 
-\subsection{Benchmarking}
 \section{Discusión}
 
-Aquí se presenta un solucionador optimizado para problemas relacionados con la ecuación de reacción de 
-advección-difusión. Se desarrollaron dos versiones utilizando un esquema semi-implícito. Los códigos se implementan 
-en MATLAB utilizando arquitecturas vectorizadas para CPU y GPU-CUDA. Con estas herramientas, se puede analizar el
- estudio de cómo resolver fenómenos de digitación utilizando modelos ADR. Para resumir las ideas principales 
- presentadas, se puede decir que:
+En este capítulo se ha puesto a prueba un modelo de sistema DC en el que se desarrollan inestabilidades de Rayleigh-Taylor. 
+Particularmente, mediante ensayos numéricos, se han explorado los movimientos laterales que la raíz de los dedos realizan 
+cuando cerca de la interfaz original se coloca una frontera física. Para poner en evidencia el papel que desempeña la 
+frontera en estos movimientos también se realizaron simulaciones equivalentes desde el punto de vista del número de Ra, pero 
+en los que la frontera se encuentra muy lejos de la interfaz original.
 
-\begin{enumerate}
-    \item El problema de digitación se resuelve explícitamente utilizando las versiones del código vectorizadas 
-    secuencialmente y para GPU.
-    
-    \item Los resultados numéricos de los casos presentados concuerdan con los resultados experimentales y otros 
-    resultados numéricos mostrados en trabajos previos.
-    
-    \item Para simulaciones de baja resolución, el rendimiento de ambos códigos es similar, pero para mallas con un 
-    mayor número de puntos, el uso de GPU es más adecuado. Se observa que a medida que aumenta el número de puntos 
-    de la malla, la versión para GPU se vuelve más eficiente.
-    
-    \item Este solucionador podría implementarse en un número arbitrario de variables; esto nos permitirá estudiar 
-    fenómenos como la temperatura, por ejemplo. En resumen, obtenemos un código que puede ser útil incluso en un 
-    entorno donde no hay mucha potencia de hardware disponible.
-\end{enumerate}
+Para sistemas con frontera, se observó que la dinámica vinculada al surgimiento y desarrollo de las inestabilidades observada 
+en los ensayos numéricos de este trabajo es compatible con la dinámica conocida en ensayos experimentales, lo cual sienta una 
+base para los análisis realizados sobre las simulaciones. Específicamente, se cuantificó la velocidad de los dedos al 
+desplazarse y oscilar lateralmente, la amplitud de esas oscilaciones y la variación en el número de onda referido a la inestabilidad.
+Se halló que el incremento de Ra está correlacionado con un aumento en la velocidad transversal de la raíz de los dedos y con 
+la disminución en el número de onda debido a los colapsos, lo cual es compatible con el hecho de que mayores presiones de trabajo 
+favorecen la aparición de colapsos entre dedos vecinos.
+
+Respecto de la amplitud, se encontró que en las oscilaciones de los dedos esta magnitud se mantuvo relativamente constante, a pesar 
+del aumento de Ra. Esto sugiere que, aunque la velocidad de desplazamiento aumenta, la amplitud no se ve igualmente afectada, lo que 
+podría estar relacionado a la frecuencia de oscilación y la dinámica del sistema.
+
+Además, el análisis del número de onda inicial y final reveló que el aumento en Ra no solo incrementa la velocidad lateral de los 
+dedos, sino que también facilita el colapso entre ellos dado que también se incrementa la cantidad de dedos inicial y, por lo tanto, 
+su proximidad.
+
+Por otra parte, en sistemas sin fronteras, se identificó que los dedos continúan el movimiento establecido por el gradiente de 
+densidad sin importantes desviaciones, excepto cuando alcanzan los límites impuestos por el dominio de integración. De hecho, en 
+las proximidades de estos límites, se observan oscilaciones similares a las descriptas en los sistemas con frontera. 
+Por lo tanto, la comparación entre sistemas con y sin frontera mostró que la sola presencia de una frontera impone restricciones 
+geométricas que modifican la trayectoria del fluido. Esto sugiere que cuando existe una frontera, el fluido no puede continuar su 
+trayectoria original y debe cambiar de dirección, lo que provoca movimientos laterales y, eventualmente, colapsos entre dedos 
+vecinos. 

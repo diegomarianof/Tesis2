@@ -66,21 +66,26 @@ AGREGAR: referencia al número de figura correspondiente al diagrama de flujo.
 AGREGAR: aclaración sobre si las rutinas de distintas especies se resuelven secuencialmente o simultáneamente dentro de 
 cada iteración temporal.
 
-AGREGAR: breve comentario sobre frecuencia de guardado de datos y generación de salidas gráficas, en caso de ser relevante 
-para el costo computacional.
+Las distintas rutinas que conforman el algoritmo numérico se ejecutan de manera secuencial dentro de cada paso 
+temporal. En particular, el cálculo de la función corriente precede a la actualización del campo de velocidades y, 
+posteriormente, a la resolución de las ecuaciones de transporte. De esta manera, cada módulo utiliza la información 
+actualizada obtenida en la etapa inmediatamente anterior.
+
+%AGREGAR: breve comentario sobre frecuencia de guardado de datos y generación de salidas gráficas, en caso de ser relevante 
+%para el costo computacional.
 
 \section{Discretización espacial}
 
 El dominio de simulación utilizado en este trabajo corresponde a una geometría bidimensional discretizada mediante una 
 malla estructurada regular. Cada punto de la malla se identifica mediante dos índices espaciales i y j, asociados 
 respectivamente a las direcciones horizontal y vertical del sistema. Los espaciamientos de la malla en dichas direcciones 
-se definen como Δx y Δy.
+se definen como \(\Delta x\) y \(\Delta y\).
 
 La discretización espacial de las ecuaciones gobernantes se realizó utilizando el método de Finite Difference Method. 
 En particular, las derivadas espaciales fueron aproximadas mediante esquemas de diferencias finitas centradas, debido a 
 su simplicidad de implementación y a su adecuado compromiso entre precisión y costo computacional.
 
-Las derivadas primeras de una variable genérica ϕ fueron aproximadas mediante las expresiones
+Las derivadas primeras de una variable genérica \(\phi\) fueron aproximadas mediante las expresiones
 
 \begin{equation}
 \left.\frac{\partial \phi}{\partial x}\right|_{i,j}
@@ -108,7 +113,7 @@ Estas aproximaciones poseen un error de truncamiento de segundo orden respecto d
 las derivadas primeras como para las derivadas segundas, proporcionando una adecuada resolución de los gradientes involucrados 
 en la dinámica convectiva.
 
-En los casos considerados en este trabajo se utilizó una malla cuadrada, de modo que Δx=Δy, lo cual simplifica la 
+En los casos considerados en este trabajo se utilizó una malla cuadrada, de modo que \(\Delta x=\Delta y\), lo cual simplifica la 
 implementación numérica de las ecuaciones discretizadas y la resolución de los sistemas algebraicos asociados.
 
 AGREGAR: dimensiones físicas del dominio de simulación.
@@ -129,7 +134,7 @@ AGREGAR: aclaración sobre el tratamiento de nodos de borde y nodos internos.
 
 \section{Resolución del campo hidrodinámico}
 Con el objetivo de resolver el campo hidrodinámico asociado a la dinámica convectiva, se empleó una formulación basada en la 
-función corriente ψ. Esta representación permite obtener un campo de velocidades automáticamente compatible con la condición 
+función corriente \(\psi\). Esta representación permite obtener un campo de velocidades automáticamente compatible con la condición 
 de incompresibilidad del flujo bidimensional.
 
 La evolución del campo hidrodinámico queda determinada por una ecuación de Poisson cuya fuente depende de los gradientes 
@@ -142,15 +147,8 @@ puede escribirse como
 -\sum_i Ra_i \frac{\partial c_i}{\partial y}
 \end{equation}
 
-donde Ra
-i
-	​
-
- representa el número de Rayleigh asociado a cada especie y c
-i
-	​
-
-su concentración adimensional correspondiente. Esta formulación permite considerar tanto sistemas con una única especie 
+donde \(Ra_i\) representa el número de Rayleigh asociado a cada especie y \(c_i\) su concentración adimensional 
+correspondiente. Esta formulación permite considerar tanto sistemas con una única especie 
 como configuraciones multiespecie con distintos aportes al campo de flotación.
 
 La discretización espacial de la ecuación anterior se realizó mediante diferencias finitas centradas. Para el caso general 
@@ -170,7 +168,7 @@ R_{B}\frac{b_{i,j+1}-b_{i,j-1}}{2\Delta y}
 R_{C}\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}
 \end{equation}
 
-donde a, b y c representan las concentraciones adimensionales de las especies involucradas. En configuraciones con menor número 
+donde \(a\), \(b\) y \(c\) representan las concentraciones adimensionales de las especies involucradas. En configuraciones con menor número 
 de especies, los términos correspondientes se eliminan naturalmente de la expresión.
 
 La ecuación discretizada fue resuelta iterativamente utilizando el método de Gauss–Seidel method, también conocido como método 
@@ -292,7 +290,7 @@ De manera análoga, para una segunda especie reactiva b,
 ab
 \end{equation}
 
-mientras que para un producto de reacción c,
+mientras que para un producto de reacción \(c\),
 
 \begin{equation}
 \partial_t c
@@ -421,6 +419,21 @@ AGREGAR: referencia bibliográfica formal utilizada para la implementación del 
 
 AGREGAR: aclaración sobre el método utilizado para resolver los sistemas tridiagonales.
 
+Opción 1: En cada subpaso del esquema ADI, la discretización espacial conduce a sistemas lineales tridiagonales. La resolución 
+de dichos sistemas se realizó utilizando los algoritmos internos de álgebra lineal provistos por MATLAB mediante el 
+operador de división matricial izquierda (\texttt{\textbackslash}), el cual selecciona automáticamente métodos optimizados 
+según la estructura de la matriz involucrada.
+
+Opción 2: La implementación del esquema ADI conduce, en cada dirección espacial, a sistemas tridiagonales de ecuaciones lineales. 
+Estos sistemas fueron resueltos utilizando el operador \texttt{\textbackslash} de MATLAB, que emplea rutinas optimizadas de 
+álgebra lineal para matrices dispersas y estructuradas.
+
+Opción 3: En cada subpaso del esquema ADI, la discretización conduce a sistemas lineales con estructura tridiagonal. Para su resolución, 
+se construyeron matrices cuadradas cuyos elementos no nulos se restringen a las tres diagonales principales del sistema. 
+Posteriormente, los sistemas lineales fueron resueltos utilizando el operador de división matricial 
+izquierda (\texttt{\textbackslash}) de MATLAB, el cual emplea rutinas internas optimizadas de álgebra lineal para 
+obtener la solución del sistema.
+
 AGREGAR: descripción explícita de las condiciones de borde utilizadas para las concentraciones.
 
 AGREGAR: aclaración sobre el tratamiento temporal del término reactivo (explícito o semiimplícito).
@@ -436,7 +449,7 @@ dinámica convectiva y evitar la aparición de oscilaciones numéricas espurias 
 al carácter acoplado de las ecuaciones de transporte e hidrodinámica, el paso temporal utilizado en las simulaciones debe 
 satisfacer simultáneamente restricciones asociadas a los procesos advectivos, difusivos y reactivos presentes en el sistema.
 
-En particular, el valor de Δt se seleccionó considerando criterios de estabilidad vinculados a la resolución de los términos 
+En particular, el valor de \(\Delta t\) se seleccionó considerando criterios de estabilidad vinculados a la resolución de los términos 
 advectivos. Para ello, se controló el cumplimiento de una condición de tipo CFL (Courant–Friedrichs–Lewy), relacionada con la 
 velocidad máxima instantánea del dominio y los espaciamientos espaciales de la malla. Este criterio garantiza que la información 
 transportada por el flujo no atraviese más de una celda espacial durante un único incremento temporal.

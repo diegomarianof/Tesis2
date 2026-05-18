@@ -234,14 +234,32 @@ valores máximos del campo de velocidades calculado en cada iteración temporal.
 cumplimiento de las restricciones asociadas al paso temporal utilizado y evitar la aparición de inestabilidades 
 numéricas vinculadas a la resolución de los términos advectivos.
 
-AGREGAR: expresión explícita del criterio de estabilidad asociado a velocidad utilizado en el código.
+Durante las etapas iniciales de validación del algoritmo se implementó un chequeo de estabilidad numérica basado en 
+la velocidad máxima del dominio,
 
-AGREGAR: aclaración sobre si el chequeo se realiza utilizando la velocidad máxima instantánea del dominio.
+\[
+\left(
+\frac{v_{\max}\,\Delta t}{\Delta x}
+\right)^2
+<
+\frac{2D\,\Delta t}{\Delta x^2}
+\]
 
-AGREGAR: descripción del comportamiento del programa en caso de violarse el criterio de estabilidad (detención, 
-reducción de Δt, advertencia, etc.).
+Este criterio permitió identificar rangos de parámetros estables para las simulaciones. Una vez verificada la 
+estabilidad para determinadas combinaciones de resolución espacial y temporal, los cálculos posteriores se realizaron 
+utilizando dichos parámetros previamente validados, evitando efectuar el chequeo en cada iteración temporal debido 
+al incremento del costo computacional asociado.
 
-AGREGAR: aclaración sobre el tratamiento de velocidades en nodos de borde.
+En los nodos correspondientes a los bordes del dominio se impusieron condiciones de no flujo, de modo que la componente 
+normal de la velocidad se anuló sobre las paredes del recinto. Esto garantiza que no exista transporte convectivo de 
+materia a través de los límites físicos de la celda.
+
+En las paredes del dominio se aplicaron condiciones de no flujo,
+\[
+\mathbf{u}\cdot\mathbf{n}=0,
+\]
+donde \(\mathbf{n}\) es el versor normal a la superficie. De esta manera, la componente normal de la velocidad se anuló 
+en los nodos de borde, evitando transferencia de masa a través de las fronteras físicas del sistema.
 
 \section{Resolución de las ecuaciones de transporte}
 
@@ -286,12 +304,8 @@ mientras que para un producto de reacción c,
 ab
 \end{equation}
 
-En configuraciones destinadas a modelar procesos de disolución de CO
-2
-	​
-
- sin reacción química, el sistema se reduce naturalmente a una única ecuación de transporte, eliminándose los términos 
- reactivos correspondientes.
+En configuraciones destinadas a modelar procesos de disolución de \ce{CO2} sin reacción química, el sistema se reduce 
+naturalmente a una única ecuación de transporte, eliminándose los términos reactivos correspondientes.
 
 La resolución numérica de estas ecuaciones se realizó mediante un esquema implícito de dirección alternante, conocido 
 como esquema ADI (Alternating Direction Implicit). Este método permite resolver ecuaciones parabólicas bidimensionales 
@@ -299,17 +313,14 @@ desacoplando alternadamente las direcciones espaciales implícitas en cada subpa
 el costo computacional respecto de un tratamiento completamente implícito bidimensional.
 
 El procedimiento empleado divide cada incremento temporal en dos etapas sucesivas. Durante el primer subpaso, 
-correspondiente al avance desde t hasta t+
-2
-1
-	​
-
-Δt, las derivadas espaciales asociadas a una dirección son tratadas implícitamente, mientras que las restantes permanecen 
-explícitas. Para la especie a, la aproximación utilizada adopta la forma
+correspondiente al avance desde \(t\) hasta \(t+\frac{1}{2} \Delta t\), las derivadas espaciales asociadas a una 
+dirección son tratadas implícitamente, mientras que las restantes permanecen explícitas. Para la especie a, la 
+aproximación utilizada adopta la forma
 
 \begin{equation}
+\begin{aligned}
 \frac{a_{i,j}^{t+\frac{1}{2}}-a_{i,j}^{t}}{\Delta t/2}
-+
+&+
 v_x^t
 \left(
 \frac{a_{i+1,j}^{t}-a_{i-1,j}^{t}}{2\Delta x}
@@ -319,26 +330,32 @@ v_y^t
 \left(
 \frac{a_{i,j+1}^{t+\frac{1}{2}}-a_{i,j-1}^{t+\frac{1}{2}}}{2\Delta y}
 \right)
-=
+\\
+&=
 \delta_A
 \left(
 \frac{a_{i-1,j}^{t}-2a_{i,j}^{t}+a_{i+1,j}^{t}}{\Delta x^2}
 +
 \frac{a_{i,j-1}^{t+\frac{1}{2}}-2a_{i,j}^{t+\frac{1}{2}}+a_{i,j+1}^{t+\frac{1}{2}}}{\Delta y^2}
 \right)
--
+\\
+&-
 a_{i,j}^{t}b_{i,j}^{t}
+\end{aligned}
 \end{equation}
 
-Para el caso de una malla cuadrada (Δx=Δy), esta expresión puede reorganizarse en forma tridiagonal,
+Para el caso de una malla cuadrada (\(\Delta x=\Delta t\)), esta expresión puede reorganizarse en forma tridiagonal,
 
 \begin{equation}
+\begin{aligned}
+&
 -\left(\alpha_y+\beta_y\right)a_{i,j-1}^{t+\frac{1}{2}}
 +
 2\left(\frac{1}{\Delta t}+\alpha_y\right)a_{i,j}^{t+\frac{1}{2}}
 -
 \left(\alpha_y-\beta_y\right)a_{i,j+1}^{t+\frac{1}{2}}
-=
+\\
+&=
 \left(\alpha_x+\beta_x\right)a_{i-1,j}^{t}
 +
 \left[
@@ -347,6 +364,7 @@ Para el caso de una malla cuadrada (Δx=Δy), esta expresión puede reorganizars
 a_{i,j}^{t}
 +
 \left(\alpha_x-\beta_x\right)a_{i+1,j}^{t}
+\end{aligned}
 \end{equation}
 
 donde
@@ -361,17 +379,14 @@ donde
 \beta_y=\frac{v_y^t}{2\Delta y}
 \end{equation}
 
-El segundo subpaso, correspondiente al avance desde t+
-2
-1
-	​
-
-Δt hasta t+Δt, invierte el tratamiento implícito y explícito de las direcciones espaciales, compensando parcialmente el sesgo 
+El segundo subpaso, correspondiente al avance desde \(t+\frac{1}{2} \Delta t\) hasta \(t+ \Delta t\), invierte 
+el tratamiento implícito y explícito de las direcciones espaciales, compensando parcialmente el sesgo 
 introducido en la etapa anterior. La ecuación correspondiente se escribe como
 
 \begin{equation}
+\begin{aligned}
 \frac{a_{i,j}^{t+1}-a_{i,j}^{t+\frac{1}{2}}}{\Delta t/2}
-+
+&+
 v_x^t
 \left(
 \frac{a_{i+1,j}^{t+1}-a_{i-1,j}^{t+1}}{2\Delta x}
@@ -381,23 +396,26 @@ v_y^t
 \left(
 \frac{a_{i,j+1}^{t+\frac{1}{2}}-a_{i,j-1}^{t+\frac{1}{2}}}{2\Delta y}
 \right)
-=
+\\
+&=
 \delta_A
 \left(
 \frac{a_{i-1,j}^{t+1}-2a_{i,j}^{t+1}+a_{i+1,j}^{t+1}}{\Delta x^2}
 +
 \frac{a_{i,j-1}^{t+\frac{1}{2}}-2a_{i,j}^{t+\frac{1}{2}}+a_{i,j+1}^{t+\frac{1}{2}}}{\Delta y^2}
 \right)
--
+\\
+&-
 a_{i,j}^{t+\frac{1}{2}}b_{i,j}^{t+\frac{1}{2}}
+\end{aligned}
 \end{equation}
 
 La discretización obtenida en ambos subpasos conduce a sistemas tridiagonales de ecuaciones lineales, cuya resolución 
 resulta computacionalmente eficiente.
 
 En el caso de especies producto, los términos reactivos modifican únicamente el signo asociado a la contribución química. 
-De este modo, mientras las especies reactivas presentan términos de consumo proporcionales a −ab, las especies producto 
-incorporan términos fuente proporcionales a +ab.
+De este modo, mientras las especies reactivas presentan términos de consumo proporcionales \(a-ab\), las especies producto 
+incorporan términos fuente proporcionales \(a+ab\).
 
 AGREGAR: referencia bibliográfica formal utilizada para la implementación del esquema ADI.
 

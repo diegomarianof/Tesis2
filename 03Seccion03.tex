@@ -436,9 +436,45 @@ obtener la solución del sistema.
 
 AGREGAR: descripción explícita de las condiciones de borde utilizadas para las concentraciones.
 
+Para las simulaciones correspondientes a la disolución de \ce{CO2}, se impuso una condición de concentración fija sobre el borde 
+superior del dominio,
+\[
+a=a_0,
+\]
+representando la interfaz líquido-gas en contacto permanente con la fase rica en \ce{CO2}.
+
+En los restantes bordes del dominio se utilizaron condiciones de no flujo,
+\[
+\frac{\partial a}{\partial n}=0,
+\]
+donde \(n\) representa la dirección normal a la pared. Estas condiciones modelan paredes rígidas impermeables, evitando transferencia 
+difusiva de materia a través de los límites laterales e inferior del sistema.
+
+En los casos correspondientes a sistemas reactivos o configuraciones sin aporte externo de materia, las condiciones de no flujo fueron 
+aplicadas en todos los bordes del dominio.
+
 AGREGAR: aclaración sobre el tratamiento temporal del término reactivo (explícito o semiimplícito).
 
+Los términos reactivos fueron tratados explícitamente en el tiempo. En cada subpaso del esquema ADI, las contribuciones de reacción 
+se calcularon utilizando las concentraciones conocidas del paso temporal previo. En particular, para sistemas reactivos del tipo
+\[
+A+B \rightarrow C,
+\]
+los términos de consumo para las especies reactivas fueron modelados mediante \(-ab\), mientras que los términos de producción 
+correspondientes a los productos fueron representados mediante \(+ab\).
+
+De esta manera, los términos reactivos se incorporaron como términos fuente conocidos durante la resolución de los sistemas lineales 
+asociados al esquema ADI.
+
 AGREGAR: aclaración sobre el orden temporal global del esquema numérico implementado.
+
+Opción 1:
+El esquema implementado corresponde a un método semiimplícito basado en splitting temporal mediante ADI. La integración temporal 
+combina términos tratados implícitamente con contribuciones evaluadas explícitamente utilizando información del paso temporal previo.
+
+Opción 2:
+Dado que el objetivo principal del trabajo se centra en la reproducción física de los patrones hidrodinámicos y no en el análisis 
+formal del error numérico, no se realizó un estudio específico del orden temporal global del esquema.
 
 AGREGAR: ecuaciones correspondientes a una posible cuarta especie d, en caso de incluirse posteriormente en las simulaciones.
 

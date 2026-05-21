@@ -266,6 +266,97 @@ ecuaciones de advección–difusión–reacción acopladas al campo hidrodinámi
 describen simultáneamente el transporte convectivo inducido por el flujo, la difusión molecular y, en los casos correspondientes, 
 la interacción química entre especies reactivas.
 
+El esquema numérico implementado fue desarrollado con suficiente generalidad como para resolver diferentes configuraciones 
+físico-químicas. En particular, el código permite modelar:
+
+\begin{itemize}
+    \item sistemas no reactivos con una única especie transportada,
+    \item sistemas reactivos bimoleculares del tipo \(A+B\rightarrow C\),
+    \item y configuraciones extendidas con múltiples productos, por ejemplo \(A+B\rightarrow C+D\).
+\end{itemize}
+
+En el presente trabajo, el modelo con una única especie sin reacción química se utilizó para estudiar la disolución de \(CO_2\) 
+y los movimientos laterales asociados a las inestabilidades de Rayleigh-Taylor. Por otro lado, las configuraciones multiespecie y 
+reactivas fueron empleadas en el capítulo dedicado a optimización computacional, con el objetivo de evaluar el desempeño del 
+algoritmo bajo distintos niveles de complejidad numérica.
+
+En el caso general, el esquema puede extenderse naturalmente a especies adicionales incorporando ecuaciones de transporte equivalentes 
+para cada nuevo producto o reactivo. Por ejemplo, para una cuarta especie \(d\), la ecuación de transporte correspondiente puede 
+escribirse como
+
+\begin{equation}
+\partial_t d
++
+(\mathbf{v}\cdot\nabla)d
+=
+\nabla^2 d
++
+ab
+\end{equation}
+
+siendo el término reactivo positivo en caso de tratarse de un producto de reacción.
+-----
+```latex id="rws274"
+La evolución temporal de las concentraciones de las especies químicas presentes en el sistema se obtuvo resolviendo ecuaciones de advección–difusión–reacción acopladas al campo hidrodinámico calculado en cada paso temporal. Estas ecuaciones describen simultáneamente el transporte convectivo inducido por el flujo, la difusión molecular y, en los casos correspondientes, la interacción química entre especies reactivas.
+
+Para sistemas reactivos del tipo
+
+\[
+A+B\rightarrow C
+\]
+
+las ecuaciones adimensionales de transporte correspondientes a las especies reactivas \(a\) y \(b\) pueden escribirse como
+
+\begin{equation}
+\partial_t a
++
+(\mathbf{v}\cdot\nabla)a
+=
+\nabla^2 a
+-
+ab
+\end{equation}
+
+\begin{equation}
+\partial_t b
++
+(\mathbf{v}\cdot\nabla)b
+=
+\nabla^2 b
+-
+ab
+\end{equation}
+
+mientras que para un producto de reacción \(c\),
+
+\begin{equation}
+\partial_t c
++
+(\mathbf{v}\cdot\nabla)c
+=
+\nabla^2 c
++
+ab
+\end{equation}
+
+El esquema implementado permite además extender el sistema a configuraciones con múltiples productos de reacción. Por ejemplo, para una segunda especie producto \(d\), la ecuación correspondiente adopta una forma análoga:
+
+\begin{equation}
+\partial_t d
++
+(\mathbf{v}\cdot\nabla)d
+=
+\nabla^2 d
++
+ab
+\end{equation}
+
+En configuraciones destinadas a modelar procesos de disolución de \(CO_2\) sin reacción química, el sistema se reduce naturalmente a una única ecuación de transporte, eliminándose los términos reactivos correspondientes.
+```
+
+
+-----
+
 Para una especie reactiva genérica a, la ecuación adimensional considerada puede escribirse como
 
 \begin{equation}

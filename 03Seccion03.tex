@@ -118,6 +118,12 @@ implementación numérica de las ecuaciones discretizadas y la resolución de lo
 
 AGREGAR: dimensiones físicas del dominio de simulación.
 
+El modelo numérico resuelve las ecuaciones en un dominio bidimensional rectangular discretizado mediante una malla estructurada 
+uniforme. Las dimensiones del dominio se representan mediante \(L_{x}\) y \(L_{y}\), mientras que la longitud característica empleada 
+para la adimensionalización corresponde al espesor \(e\) de la celda de Hele-Shaw. Dependiendo del problema físico considerado, el dominio 
+puede representar la totalidad de la celda o únicamente una región de interés, 
+manteniendo siempre la misma formulación numérica.
+
 AGREGAR: cantidad típica de puntos utilizados en las simulaciones (N
 x
 	​
@@ -607,6 +613,11 @@ AGREGAR: expresión explícita del criterio CFL utilizado en las simulaciones.
 AGREGAR: valores típicos de Δt, Δx y Δy utilizados.
 
 AGREGAR: rango típico del número de Peclet considerado en las simulaciones.
+
+Debido a la elección de escalas utilizada en la adimensionalización, el número de Péclet queda incorporado implícitamente 
+en las ecuaciones y resulta unitario. No obstante, el balance efectivo entre advección y difusión depende del campo de 
+velocidades generado por la flotabilidad, el cual varía con el número de Rayleigh. En consecuencia, el régimen de transporte 
+puede caracterizarse mediante un número de Péclet efectivo asociado a la velocidad máxima desarrollada durante la simulación.
 
 AGREGAR: valor numérico de la tolerancia utilizada en el método de Liebmann/Gauss-Seidel.
 

@@ -124,15 +124,13 @@ para la adimensionalización corresponde al espesor \(e\) de la celda de Hele-Sh
 puede representar la totalidad de la celda o únicamente una región de interés, 
 manteniendo siempre la misma formulación numérica.
 
-AGREGAR: cantidad típica de puntos utilizados en las simulaciones (N
-x
-	​
+AGREGAR: cantidad típica de puntos utilizados en las simulaciones 
 
-×N
-y
-	​
-
-).
+El dominio de integración se discretizó mediante una malla estructurada uniforme de \(N_x \times N_y\) nodos. El código fue desarrollado 
+de forma general, permitiendo trabajar con diferentes resoluciones espaciales sin modificar la formulación numérica ni el esquema de 
+resolución. De este modo, el tamaño de la malla puede ajustarse en función de los requerimientos de precisión, estabilidad y costo 
+computacional de cada estudio. Los valores específicos de \(N_x\) y \(N_y\) utilizados en las simulaciones presentadas se indican 
+oportunamente en los capítulos correspondientes.
 
 AGREGAR: esquema o figura representando la malla bidimensional y la convención de índices i,j.
 
@@ -609,8 +607,47 @@ de control destinadas a detectar posibles violaciones de estabilidad asociadas a
 iterativas o aparición de valores no físicos en los campos de concentración.
 
 AGREGAR: expresión explícita del criterio CFL utilizado en las simulaciones.
+Con el fin de garantizar la estabilidad de la integración temporal, se verificó el cumplimiento de una condición de tipo CFL 
+combinada con la restricción difusiva. En su forma general, dicha condición puede expresarse como
+
+\begin{equation}
+\left(
+\frac{v_x\,\Delta t}{\Delta x}
+\right)^2
+<
+\frac{2\delta_i\,\Delta t}{\Delta x^2}
+<
+1
+\end{equation}
+
+\begin{equation}
+\left(
+\frac{v_y\,\Delta t}{\Delta y}
+\right)^2
+<
+\frac{2\delta_i\,\Delta t}{\Delta y^2}
+<
+1
+\end{equation}
+
+donde \(v_x\) y \(v_y\) son las componentes de la velocidad, \(\delta_i\) es el coeficiente de difusión de la especie 
+considerada y \(\Delta t\), \(\Delta x\) y \(\Delta y\) representan los incrementos temporal y espaciales utilizados en la discretización.
+
+En la implementación desarrollada para este trabajo, la verificación se realizó utilizando la velocidad máxima instantánea 
+calculada en el dominio y considerando la dirección \(x\), criterio que resultó suficiente para los conjuntos de parámetros analizados.
 
 AGREGAR: valores típicos de Δt, Δx y Δy utilizados.
+Los espaciamientos espaciales \(\Delta x\) y \(\Delta y\), así como el paso temporal \(\Delta t\), se seleccionaron en función de los 
+requerimientos de estabilidad, precisión y costo computacional de cada conjunto de simulaciones. La implementación permite modificar 
+estos parámetros sin alterar la formulación numérica del método.
+
+Los valores específicos utilizados en cada caso de estudio se presentan oportunamente en los capítulos correspondientes, junto con los 
+análisis de convergencia y estabilidad asociados.
+
+%AGREGAR EN CADA CAPÍTULO:
+%- Valores de \(\Delta x\), \(\Delta y\) y \(\Delta t\) utilizados.
+%- Justificación de su elección.
+%- Referencia al criterio de estabilidad presentado en la metodología.
 
 AGREGAR: rango típico del número de Peclet considerado en las simulaciones.
 
@@ -662,13 +699,27 @@ especies consideradas y del tiempo total de simulación. En particular, el incre
 aumento significativo en la cantidad de operaciones requeridas para resolver las ecuaciones de transporte e hidrodinámica en 
 cada paso temporal.
 
+
+%SUGERENCIA CHAT AGREGAR EN LGUN LUGAR:Los parámetros espaciales y temporales fueron seleccionados de forma tal que satisfacieran 
+%las restricciones de estabilidad 
+%presentadas en las ecuaciones (XX) y (YY)."
+
 AGREGAR: especificaciones del hardware utilizado en las simulaciones (CPU, GPU, memoria RAM).
+%AGREGAR: especificaciones del equipo utilizado para ejecutar las simulaciones
+%(CPU, memoria RAM, sistema operativo y, cuando corresponda, GPU).
+opción 1
+Las simulaciones fueron ejecutadas en una computadora equipada con un procesador XXXXX, XX GB de memoria RAM y sistema operativo XXXXX. 
+Los ensayos de paralelización mediante GPU se realizaron utilizando una placa gráfica XXXXX compatible con NVIDIA CUDA.
+opción 2
+El código fue desarrollado en MATLAB y diseñado para ejecutarse tanto en arquitecturas CPU como GPU. La implementación GPU aprovecha 
+las herramientas de paralelización provistas por NVIDIA CUDA a través de las bibliotecas disponibles en MATLAB.
 
 AGREGAR: descripción explícita de las herramientas de paralelización utilizadas en MATLAB.
 
 AGREGAR: aclaración sobre qué rutinas específicas fueron paralelizadas.
 
 AGREGAR: tiempos típicos de simulación para distintos tamaños de malla.
+
 
 AGREGAR: comparación cuantitativa de rendimiento entre CPU y GPU, si se incluirá posteriormente.
 

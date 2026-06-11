@@ -714,14 +714,49 @@ opción 2
 El código fue desarrollado en MATLAB y diseñado para ejecutarse tanto en arquitecturas CPU como GPU. La implementación GPU aprovecha 
 las herramientas de paralelización provistas por NVIDIA CUDA a través de las bibliotecas disponibles en MATLAB.
 
-AGREGAR: descripción explícita de las herramientas de paralelización utilizadas en MATLAB.
+AGREGAR: Descripción explícita de las herramientas de paralelización utilizadas en MATLAB.
+La implementación numérica fue desarrollada en MATLAB siguiendo una estructura modular basada en diferencias finitas. Las primeras 
+versiones del código fueron ejecutadas de forma secuencial sobre CPU, mientras que desarrollos posteriores incorporaron técnicas de 
+vectorización y versiones paralelas compatibles con GPU NVIDIA mediante las herramientas provistas por MATLAB y el modelo CUDA.
+
+La organización modular del programa permitió mantener inalterada la lógica física y numérica del algoritmo, independientemente de 
+la arquitectura de ejecución utilizada. De este modo, el mismo esquema de resolución pudo emplearse tanto en implementaciones 
+secuenciales como en versiones optimizadas orientadas a reducir los tiempos de cálculo.
+
+Los detalles específicos de las estrategias de vectorización, paralelización y evaluación de rendimiento computacional se presentan 
+en el capítulo dedicado a optimización.
 
 AGREGAR: aclaración sobre qué rutinas específicas fueron paralelizadas.
+Las primeras versiones del código fueron ejecutadas de forma secuencial sobre CPU y no incorporaban estrategias explícitas de 
+paralelización. Posteriormente se desarrolló una versión orientada a arquitecturas GPU mediante las herramientas provistas por 
+MATLAB para dispositivos NVIDIA compatibles con CUDA.
+
+La paralelización se aplicó principalmente a las operaciones matriciales involucradas en la resolución de las ecuaciones de 
+transporte mediante el esquema ADI y al tratamiento de los sistemas lineales que aparecen en cada subpaso temporal. En esta 
+implementación no se desarrollaron rutinas CUDA específicas, sino que se aprovechó la ejecución paralela provista por las 
+bibliotecas internas de MATLAB sobre arreglos almacenados en memoria GPU.
+
+La lógica general del algoritmo, incluyendo los módulos hidrodinámicos, de transporte y de postprocesado, permaneció inalterada 
+respecto de la versión secuencial.
 
 AGREGAR: tiempos típicos de simulación para distintos tamaños de malla.
+Los tiempos de ejecución dependen principalmente del tamaño de la malla, del número de especies consideradas, de la complejidad 
+del modelo físico implementado y de la arquitectura de hardware utilizada. En general, el costo computacional aumenta 
+significativamente al incrementar la resolución espacial debido al mayor número de nodos y operaciones requeridas en cada paso temporal.
 
+Las simulaciones de mayor resolución pueden demandar tiempos de ejecución del orden de varias horas en implementaciones secuenciales 
+sobre CPU. Por este motivo, se desarrollaron posteriormente versiones optimizadas mediante vectorización y ejecución sobre GPU, 
+obteniéndose reducciones sustanciales en los tiempos de cálculo.
+
+%AGREGAR: tabla o figura con tiempos de ejecución para distintos tamaños de malla obtenidos en el capítulo de optimización.
 
 AGREGAR: comparación cuantitativa de rendimiento entre CPU y GPU, si se incluirá posteriormente.
+La implementación desarrollada permite ejecutar las simulaciones tanto sobre CPU como sobre GPU. Las diferencias de rendimiento 
+entre ambas arquitecturas no forman parte de la metodología de resolución propiamente dicha, sino de la evaluación computacional del algoritmo.
+%AGREGAR: comparación cuantitativa CPU–GPU obtenida en el capítulo de optimización, incluyendo factor de aceleración (speedup) y dependencia con el tamaño de la malla.
+Las pruebas realizadas muestran que las ventajas de la ejecución sobre GPU se vuelven significativas para mallas de alta resolución, 
+donde se observan reducciones importantes en los tiempos de cálculo respecto de las implementaciones sobre CPU. El análisis cuantitativo 
+de estas diferencias se presenta en el capítulo de optimización computacional.
 
 AGREGAR: aclaración sobre el método específico utilizado para resolver los sistemas tridiagonales.
 

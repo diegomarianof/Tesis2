@@ -2,24 +2,31 @@
 
 \section{Movimientos laterales}
 
-El conjunto de ecuaciones al que se arribó al final del capítulo ANTERIOR consituye la base para modelar diferentes sistemas físicoquimicos. Para especificar el modelo es necesario determinar, por ejemplo, la cantidad de especies involucradas, su reactividad, las condiciones iniciales y las condiciones de borde del sistema para particularizar el escenario en el que se desarrollarán las inestabilidades que se analizarán.
+El conjunto de ecuaciones al que se arribó al final del capítulo ANTERIOR constituye la base para modelar diferentes sistemas físicoquimicos. 
+Para especificar el modelo es necesario determinar, por ejemplo, la cantidad de especies involucradas, su reactividad, las condiciones 
+iniciales y las condiciones de borde del sistema para particularizar el escenario en el que se desarrollarán las inestabilidades que se 
+analizarán.
 
- En los sistemas de interés de este trabajo se busca estudiar el desarrollo y comportamiento de inestabilidades de Rayleigh-Taylor. Como ya se mencionó anteriormente, estas inestabilidades se forman cuando un fluido más denso avanza sobre otro de menor densidad, por ejemplo, debido a la acción del campo gravitatorio. Su evolución se caracteriza por la formación de estructuras similares a "dedos", cuyo proceso se denomina digitación.
- 
- Este fenómeno ha merecido gran atención en campos tan amplios como la estabilidad de fluidos viscosos sumergidos en campos magnéticos, los problemas de ablación impulsados por láser, las simulaciones de inestabilidades magnetohidrodinámicas (MHD) en estrellas magnetizadas y el estudio de condensados de Bose-Einstein de dos componentes inmiscibles.
- 
-Entre los estudios a los que se ha prestado especial atención se encuentran el caso de reacciones bimoleculares de la forma \(A+B\rightarrow C\) y la disolución de \(CO_{2} (g)\) en soluciones acuosas. Precisamente, las inestabilidades del tipo Rayleigh-Taylor, doble difusión (DD), y/o Convección de Capa Dinámica aparecen en estos sistemas. Por otro lado, las interfaces líquido-líquido también han sido estudiadas detalladamente, tanto desde el enfoque numérico como desde el experimental. Por ejemplo, se ha demostrado que, en general, en sistemas con condiciones a priori estables, la aparición de inestabilidades hidrodinámicas está regulada por la existencia de reacciones químicas. En situaciones que podrían dar lugar tanto a procesos de Rayleigh-Taylor como de Doble Difusión, la existencia de reacciones químicas provoca cambios importantes en el patrón de digitación.
+En este capítulo se estudian sistemas en los cuales la disolución de una especie provoca el desarrollo de inestabilidades del tipo 
+Rayleigh-Taylor. En particular, la absorción de \ce{CO2} en una solución acuosa. Este tipo de escenarios ha recibido una gran atención 
+debido a su relevancia en el contexto del secuestro geológico de carbono. Diversos estudios experimentales y numéricos han mostrado que, 
+bajo determinadas condiciones, el incremento de densidad asociado a la disolución del gas desencadena procesos convectivos caracterizados 
+por la formación de estructuras digitadas.
 
-Por su parte, la disolución de \(CO_{2}\) también ha sido ampliamente analizada en el contexto del secuestro geológico. Se han realizado tanto experimentos como simulaciones numéricas. Se ha observado que el soluto disuelto suele regular la convección en la interfaz gas-líquido. Además, la interacción del \(CO_{2}\) con otros solutos del medio puede alterar las propiedades que regulan los procesos de difusión y convección de una manera que puede desencadenar o suprimir la inestabilidad hidrodinámica.
+Durante la evolución de estas inestabilidades pueden identificarse diferentes etapas. Tras una primera fase difusiva, el aumento de la 
+densidad en la proximidad de la interfaz dispara la digitación. Posteriormente, las estructuras formadas incrementan su tamaño, lo cual es 
+compatible con su avance hacia el fondo del fluido. Durante la siguiente etapa ocurre una fusión entre dedos próximos, fenómeno habitualmente 
+denominado coalescencia. Esta unión sucede en la región cercana a la interfaz como consecuencia de una dinámica de movimiento lateral, es decir 
+transversal al movimiento principal de los dedos.
 
-En particular, bajo las circunstancias en las que la disolución de \(CO_{2}\) provoca la formación de inestabilidades de Rayleigh-Taylor, pueden identificarse varias etapas. Tras una primera etapa difusiva, el aumento de la densidad en la proximidad de la interfaz dispara la digitación. Posteriormente, los ``dedos'' comienzan a incrementar su tamaño, lo cual es compatible con su avance hacia el fondo de la celda. Durante la siguiente etapa ocurre una fusión entre dedos próximos (coalescencia) en la región cercana a la interfaz como consecuencia de una dinámica de movimiento lateral, es decir transversal al movimiento principal de los dedos. 
 
 \begin{figure}[h]
 \centering
 %\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
 \includegraphics[width=1.0\textwidth]{00Figuras/Efecto mov lateral.jpg}
 
-\caption{\label{fig:Efecto mov lateral} Ejemplo de coalescencia asociada a las inestabilidades de Rayleigh-Taylor en ensayo de absorción de \(CO_{2}\) en agua.}
+
+\caption{\label{fig:Efecto mov lateral} Ejemplo de coalescencia asociada a las inestabilidades de Rayleigh-Taylor en ensayo de absorción de \ce{CO2} en agua.}
 \medskip
 \begin{minipage}{1\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
@@ -28,178 +35,266 @@ En particular, bajo las circunstancias en las que la disolución de \(CO_{2}\) p
 \end{minipage}
 \end{figure}
 
-Aunque en estudios preliminares sobre la absorción de \(CO_{2}\), se menciona este fenómeno de coalescencia no se ha dado ninguna explicación acerca del motivo de esta fusión, ni se ha dado un análisis sistemático de lo que sucede en estas interfaces caracterizadas por una frontera física.  
-En este contexto, una frontera física corresponde a aquel límite que restringe el movimiento del fluido dentro de la celda de Hele-Shaw. Estas fronteras pueden ser sólidas,
-como las mismas paredes del contenedor o pueden estar determinadas por la interación entre diferentes fases dentro del sistema.
+\subsection{Estado de la cuestión}
 
-En este capítulo, mediante ensayos numéricos, se pretende echar luz sobre el fenómeno de coalescencia de la digitación en la región inmediatamente próxima a la interfaz durante la absorción de \(CO_{2}\). Además de aportar a la comprensión de los mecanismos subyacentes que conducen a la coalescencia, se pretende realizar un análisis sistemático de las interfaces con una frontera física, abordando las lagunas identificadas en el análisis previo. Por lo tanto, en este capítulo se propone explorar las razones detrás de la coalescencia y examinar exhaustivamente el comportamiento de estas interfaces para mejorar la comprensión general del proceso de absorción de \(CO_{2}\)
+Las inestabilidades de Rayleigh-Taylor han sido ampliamente estudiadas en contextos tan diversos como la magnetohidrodinámica, los 
+procesos de ablación impulsados por láser, los condensados de Bose-Einstein y los sistemas reactivos. Asimismo, numerosos trabajos 
+han abordado experimental y numéricamente la absorción de \ce{CO2} en medios porosos y celdas de Hele-Shaw, identificando la aparición 
+de procesos convectivos, fenómenos de digitación y mecanismos de mezcla asociados.
 
-\subsection{Intervalo de presiones-Nro de Rayleigh}
+En particular, diversos estudios sobre la absorción de \ce{CO2} reportan la aparición de procesos de coalescencia durante etapas 
+avanzadas de la digitación. Sin embargo, estos trabajos se limitan principalmente a describir el fenómeno, sin proporcionar una 
+explicación detallada acerca de los mecanismos físicos responsables de la fusión entre dedos adyacentes. Del mismo modo, no se ha realizado 
+un análisis sistemático del papel desempeñado por la presencia de una frontera física sobre la dinámica lateral observada en la proximidad 
+de la interfaz.
+
+En este contexto, se entiende por frontera física a cualquier límite que restringe el movimiento del fluido dentro de la celda de Hele-Shaw, 
+ya sea una pared sólida o una interfaz entre distintas fases del sistema. La influencia de este tipo de fronteras sobre la evolución de la 
+digitación y, particularmente, sobre los procesos de coalescencia, constituye un problema que permanece abierto.
+
+\subsection{Objetivos del capítulo}
+
+El objetivo principal de este capítulo es estudiar, mediante simulaciones numéricas, la dinámica de los movimientos laterales asociados al 
+desarrollo de inestabilidades de Rayleigh-Taylor en presencia de una frontera física. En particular, se busca esclarecer los mecanismos 
+responsables de la coalescencia observada en la región próxima a la interfaz durante procesos de absorción de \ce{CO2}.
+
+Para ello, se realizará un análisis sistemático de la influencia de la frontera física sobre la evolución de la digitación, estudiando la 
+dependencia de los movimientos laterales con el número de Rayleigh y comparando los resultados obtenidos con aquellos correspondientes a 
+sistemas equivalentes en ausencia de frontera. De esta manera, se pretende contribuir a la comprensión de los mecanismos físicos que 
+gobiernan la coalescencia y del papel que desempeñan las condiciones de contorno en el desarrollo de estas inestabilidades.
+
+\subsection{Organización del capítulo}
+
+En primer lugar, se presenta el modelo físico y matemático utilizado para describir el desarrollo de inestabilidades de Rayleigh-Taylor 
+en presencia de una frontera física. Luego, se describen las condiciones de contorno, los parámetros de simulación y la metodología 
+numérica empleada. Finalmente, se analizan los resultados obtenidos para distintos números de Rayleigh y se discute la influencia de 
+la frontera física sobre la dinámica lateral de la digitación y los procesos de coalescencia asociados.
 
 
-\subsection{Sistema de ecuaciones}
+\section{Modelo físico}
 
-A pesar de que la dinámica de desplazamiento transversal, tema principal de este capítulo, podría ocurrir en situaciones de inestabilidad de Rayleigh-Taylor o de Doble Difusión, para simplificar el análisis de la incidencia de una frontera, este trabajo restringe el estudio a inestabilidades Rayleigh-Taylor puras. Por lo general, se puede considerar que el proceso de desarrollo de estas inestabilidades tiene lugar en una región 2D tal como se muestra en la figura \ref{fig:HS para mov lat}. La celda de Hele-Shaw alberga un fluido en la parte superior que contiene a la especie A y otro en la parte inferior que contiene a la especie B. Para tener en cuenta la presencia de una frontera física entre ambos fluidos, no se permite que el fluido inferior entre en la celda superior ni por difusión ni por flotabilidad. La incidencia (presencia) del fluido superior en la celda inferior se modelará como una condición de contorno (fija) en la celda inferior (condición de Dirichlet), por lo tanto todos los procesos de interés se desarrollarán en la parte inferior de la celda.
+\subsection{Geometría del problema}
+
+Aunque la dinámica de desplazamiento transversal puede presentarse tanto en inestabilidades de Rayleigh-Taylor como de doble difusión, 
+con el objetivo de aislar el efecto de la frontera física este trabajo restringe el análisis a inestabilidades de Rayleigh-Taylor puras. 
+El sistema considerado corresponde a una geometría bidimensional representativa de una celda de Hele-Shaw, tal como se muestra en 
+la figura \ref{fig:HS para mov lat}. La región superior contiene la especie \(A\), mientras que la región inferior contiene la 
+especie \(B\). La presencia de una frontera física impide el transporte de masa y el movimiento convectivo desde la región inferior 
+hacia la superior. En consecuencia, la influencia del fluido superior se modela mediante una condición de contorno de concentración 
+fija sobre la región inferior, donde se desarrollan todos los procesos de interés.
+
 
 \begin{figure}[h]
 \centering
-%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. 
+Yo conocía la de abajo:
 \includegraphics[width=0.7\textwidth]{00Figuras/HS para mov lat.jpg}
 
 \caption{\label{fig:HS para mov lat} Esquema del modelo de inestabilidad.}
 \end{figure}
 
 
-Por otro lado, se considerará que no existe reacción entre la especie \(A\) y la especie \(B\) o cualquier otra especie en la solución inferior. De esta manera, la dinámica de la especie \(A\), cuando se encuentre en la parte inferior, estará regida solamente por un modelo de transporte convectivo difusivo (CD). El recinto de integración será una cuadrícula 2D la cual corresponde solamente a la parte inferior de la FIGURA \ref{fig:HS para mov lat}. 
+Se supone además que no existen reacciones químicas entre las especies presentes, de modo que la dinámica de la especie \(A\) queda 
+gobernada únicamente por un proceso de transporte convectivo-difusivo.
 
+\subsection{Sistema de ecuaciones}
 
-En este dominio, las ecuaciones que gobiernan el sistema son la aproximación de Boussinesq, la ecuación de Darcy, la hipótesis de incompresibilidad y la ecuación de transporte para la especie \(A\), respectivamente:
+Particularizando el modelo general desarrollado en el Capítulo 3 para una única especie no reactiva, el sistema queda gobernado por 
+la formulación vorticidad-función corriente dada por
 
-\(\rho(A)=\rho_{0} (1+\alpha_{A}\:A)\)  \ref{eqn:Boussinesq}
+\begin{equation}
+\nabla^{2}\psi=-Ra\,\partial_y a
+\label{eqn:Rotor Darcy adimensional}
+\end{equation}
 
-\(\nabla P = -\frac{\mu}{k} \: \mathbf{U}+\rho \: \mathbf{g}\) \ref{eqn:Darcy}
+\begin{equation}
+u_x=\partial_y\psi,
+\qquad
+u_y=-\partial_x\psi
+\end{equation}
 
-\(\nabla \cdot \: \textbf{U}=0\)  \ref{eqn:incompresibilidad 2D}
+\begin{equation}
+\partial_t a+\mathbf{u}\cdot\nabla a=\nabla^{2}a
+\label{eqn:concentracion}
+\end{equation}
 
-\(\partial_{t} A +\mathbf{U} \cdot \nabla A =D \nabla^2 A \)   \ref{eqn:Continuidad i concentración}
+donde \(a\) representa la concentración adimensional de la especie disuelta, \(\mathbf{u}\) es el campo de velocidades y \(\psi\) la 
+función corriente.
 
-donde \(A\) es la concentración de las especies involucradas, \(D\) es
-el coeficiente de difusión, \(\mathbf{U}\) es la velocidad del flujo, \(P\) es la presión, \(\rho\) es la densidad, \(\mu\) es la viscosidad dinámica y \(k\) es la permeabilidad de la solución en la celda. Aunque el fluido se considera incompresible, se utiliza en este trabajo la aproximación de Boussinesq para tener en cuenta cómo las variaciones de densidad afectan el movimiento del fluido. 
 
 \subsection{Adimensionalización}
 
-Como es sabido, para abordar la complejidad del problema y obtener resultados más generales y significativos, debe adimensionalizarse el sistema de ecuaciones. La adimensionalización, no solo logra simplificar las ecuaciones, sino que también permite obtener parámetros que revelan la naturaleza intrínseca del sistema, lo cual facilita su comprensión y comparación con otros casos y escenarios. En este caso, se verá que el parámetro de control que surgirá debido a la adimensionalización es precisamente el número de Rayleigh \(Ra\), número que ya fue presentado al final del capítulo XXXXX
+La adimensionalización del sistema se realizó siguiendo el procedimiento desarrollado en el Capítulo 3, utilizando como escalas 
+características la concentración inicial \(a_0\), el espesor de la celda \(L_0\), el tiempo difusivo \(t_0\) y la velocidad 
+característica \(u_0=L_0/t_0\).
 
-Para adimensionalizar el sistema se elige expresar las variables físicas involucradas (en letras mayúsculas) de la siguiente manera:
- \(a=A/a_{0}\) , \((x,y)=(X,Y)/L_{0}\), \(t=T/t_{0}\), \(u=U/u_{0}\) y \(p=P/p_{0}\), donde \(a_{0}\) es la concentración inicial de la especie \(A\) y \(L_{0}\), \(u_{0}\), \(t_{0}\) y \(p_{0}\) son la longitud, velocidad, tiempo y presión características del sistema, siendo por coherencia \(u_{0}=L_{0}/t_{0}\). De esta forma, las variables en minúsculas no tienen dimensiones. Por lo tanto, tras unificar las expresiones \ref{eqn:Boussinesq} y \ref{eqn:Darcy}, el sistema de ecuaciones adimensionalizado queda expresado de la siguiente manera:
-
-\(\nabla p = -\frac{\mu}{k} \: \mathbf{u}+ (Ra_{0}+Ra_{A} \: a) \: \mathbf{i}\) \ref{eqn:Darcy}
-
-\(\nabla \cdot \: \textbf{u}=0\)  \ref{eqn:incompresibilidad 2D}
-
-\(\partial_{t} a +\mathbf{u} \cdot \nabla a = \nabla^2 a \)   \ref{eqn:Continuidad i concentración}
-
-donde  \(Ra_{0}=\frac{k \: L_{0} \: g}{D \: \nu}\) y \(Ra_{A}=\frac{k \: L_{0} \: g \: a_{0} \: \alpha}{D \: \nu}\) son los números de Rayleigh \(Ra_{i}\).
-
-Para arribar a la expresión XXXX, se tomó \(L_{0}=4D_{A} t_{0}\), desde lo cual se sigue que el tiempo característico está determinado por el proceso de difusión. También se considera \(p_{0}=\frac{\mu \: L_{0}^{2}}{k \: t_{0}}\) y \(e\), el espesor de la celda, como la longitud característica. Como para caracterizar el sistema solo se utilizará el número de Rayleigh correspondiente a la especie A (\(Ra_{A}\)), en adelante se lo denominará simplemente \(Ra\).
-
-Con el objetivo de simplificar el manejo del sistema arriba expuesto es posible aplicar el operador rotor a la ley de Darcy (\ref{eqn:Darcy}). Como consecuencia, se elimina de la expresión el término asociado a la presión:
+El parámetro de control que surge de este procedimiento es el número de Rayleigh,
 
 \begin{equation}
-\label{eqn:rotor Darcy}
-\nabla \times \nabla p = -\nabla \times \left[ \frac{\mu}{k} \: \mathbf{u}+\rho \: \mathbf{g}\right]\
+Ra=\frac{k\,L_0\,g\,a_0\,\alpha}{D\,\nu},
+\end{equation}
+
+el cual cuantifica la relación entre los efectos de flotabilidad y difusión. En este trabajo, el número de Rayleigh constituye el 
+principal parámetro de control y se modifica variando la concentración inicial de la especie disuelta.
+
+\section{Implementación numérica}
+\subsection{Método de resolución}
+
+El sistema de ecuaciones presentado en la sección anterior fue resuelto mediante un programa desarrollado en MATLAB utilizando un 
+esquema de diferencias finitas sobre una malla bidimensional regular.
+
+La ecuación de Poisson asociada a la función corriente,
+
+\begin{equation}
+\nabla^2\psi=-Ra\,\partial_y a,
+\end{equation}
+
+se resolvió mediante el método iterativo de Gauss-Seidel, ampliamente utilizado en problemas definidos sobre mallas de gran tamaño.
+
+Por su parte, la ecuación de transporte convectivo-difusivo fue integrada mediante un esquema implícito de dirección alterna (Alternating 
+Direction Implicit, ADI). Este método consiste en descomponer cada paso temporal en dos subpasos consecutivos, resolviendo alternativamente 
+las direcciones espaciales del dominio. Debido a la geometría bidimensional considerada, cada paso temporal se obtuvo mediante una 
+integración sucesiva en las direcciones \(x\) e \(y\).
+
+El dominio de integración utilizado estuvo compuesto por una malla uniforme de \(N_x \times N_y\) nodos.
+
+\subsection{Verificación numérica}
+
+Con el objetivo de verificar la independencia de los resultados respecto de la discretización espacial y temporal, se realizaron estudios 
+de convergencia variando el tamaño de malla y el paso temporal.
+
+Las simulaciones presentadas en este trabajo se realizaron utilizando una malla de \(250\times750\) nodos, verificándose la convergencia 
+espacial para resoluciones \(\Delta x=\Delta y<0.2\). Asimismo, se comprobó la convergencia temporal para valores de \(\Delta t<0.001\).
+
+Adicionalmente, para garantizar la estabilidad numérica de las soluciones obtenidas, se verificó el cumplimiento de la condición
+
+\begin{equation}
+\left(
+\frac{V\,\Delta t}{\Delta x}
+\right)^2
+<
+2\frac{D\,\Delta t}{\Delta x^2}
+<
+1.
+\end{equation}
+
+Bajo estas condiciones, todas las simulaciones condujeron a resultados cualitativa y cuantitativamente equivalentes.
+
+\subsection{Caso con frontera}
+
+Para representar la presencia de una frontera física entre ambos fluidos, se consideró una condición de concentración 
+constante en la interfaz (\(x=0\)) y condiciones de ausencia de flujo en los restantes bordes del dominio. Este tipo de 
+condiciones de contorno ha sido utilizado previamente en estudios numéricos sobre absorción de \ce{CO2} en medios porosos 
+(Farajzadeh et al., REF).
+
+Las condiciones de contorno adoptadas fueron
+
+\begin{equation}
+\psi=0,
+\qquad
+a=1,
+\qquad x=0
+\label{eqn:Condicion_de_borde_con_frontera}
 \end{equation}
 
 \begin{equation}
-\label{eqn:rotor Darcy1}
-\frac{\mu}{k} \:\nabla \times \: \mathbf{u}=\nabla \times (\rho \: \mathbf{g})\
+\psi=0,
+\qquad
+\partial_x a=0,
+\qquad x=L_x
 \end{equation}
-
-La ventaja de esta operación es que, como la presión puede estar relacionada con el gradiente de velocidad, al anular del sistema su término asociado se podrían estar eliminando términos que no son esenciales para el problema en cuestión o que no tienen un efecto significativo. De esta manera, la Ley de Darcy se convierte en la siguiente expresión:
 
 \begin{equation}
-\label{eqn:rotor Darcy2}
-\omega = \frac{g\:k}{\mu} \: \partial_{y} \rho \
+\psi=0,
+\qquad
+\partial_y a=0,
+\qquad y=0
 \end{equation}
-
-Como puede observarse, la aplicación del operador rotor sobre \(\mathbf{u}\) implica también que la ecuación quede reescrita en términos de la vorticidad \(\omega\). Por otro lado, el dominio bidimensional del sistema junto con la dirección de  \(\mathbf{g} \) restringen el rotor a una única derivada parcial sobre la densidad \(\rho \). Además, incoporando la aproximación de Boussinesq a esta expresión conduce a:
 
 \begin{equation}
-\label{eqn:rotor Darcy3}
-\omega = \frac{g \: k \:\rho_{0}}{\mu} \: \partial_{y} (\alpha_{A}\:a) \
+\psi=0,
+\qquad
+\partial_y a=0,
+\qquad y=L_y
 \end{equation}
 
-Por su parte, la ecuación \ref{eqn:incompresibilidad 2D} permite definir una función corriente \(\Psi (x,y)\), de forma tal que:
+mientras que las condiciones iniciales en el dominio fueron
 
 \begin{equation}
-\label{eqn:velocidades}
-u_{x} = \partial_{y} \psi ,\hspace{1cm}  u_{y} = -\partial_{x} \psi
+\psi=0,
+\qquad
+a=0,
+\qquad t=0.
 \end{equation}
 
-Por lo tanto, la vorticidad \(\Omega\) puede ser reescrita como:
+\subsection{Caso sin frontera}
+
+Con el objetivo de poner en evidencia el papel desempeñado por la frontera física sobre la dinámica lateral y los procesos de 
+coalescencia, se analizó adicionalmente un sistema equivalente sin frontera física.
+
+Para ello, la condición de concentración fija en la interfaz fue reemplazada por una condición de ausencia de flujo:
 
 \begin{equation}
-\label{eqn:Vorticidad}
-\omega = -\nabla^{2} \psi
+\psi=0,
+\qquad
+\partial_y a=0,
+\qquad x=-L_x.
 \end{equation}
 
-Es posible, combinar esta expresión con la ecuación (2.23) para omitir la vorticidad:
+En este caso, el dominio de integración quedó definido por
 
 \begin{equation}
-\label{eqn:rotor Darcy2a}
-\nabla^{2} \psi = -\frac{g \: k \:\rho_{0}}{\mu} \: \partial_{y} (\alpha_{A}\:a) \
+-L_x\le x\le L_x,
+\qquad
+0\le y\le L_y.
 \end{equation}
 
-La ecuación de transporte completa el modelo final formado por las siguientes ecuaciones:
+\subsection{Intervalo de números de Rayleigh}
+
+El objetivo principal de este capítulo consiste en estudiar la dinámica de los movimientos laterales de la digitación en la 
+región próxima a la interfaz y su dependencia con el número de Rayleigh.
+
+De acuerdo con la definición del número de Rayleigh obtenida en la sección anterior,
 
 \begin{equation}
-\label{eqn:Rotor Darcy adimensional}
-\nabla^{2} \psi = -Ra \: \partial_{y} (a) \
-\end{equation}
-\begin{equation}
-%\label{eqn:velocidades}
-u_{x} = \partial_{y} \psi ,\hspace{1cm}  u_{y} = -\partial_{x} \psi
-\end{equation}
-\begin{equation}
-\label{eqn:concentración}
-\partial_{t} a +\mathbf{u} \cdot \nabla a =\nabla^2 a \
+Ra=
+\frac{kL_0g\,a_0\alpha}
+{D\nu},
 \end{equation}
 
-Puede observarse que siendo \(Ra\) proporcional a la concentración adimensional \(a\), puede establecerse una dependencia entre la concentración inicial de la especie \(A\) y este parámetro \(Ra\). Es decir, la concentración inicial \(a_{0}\) corresponde a la magnitud que se varía en el test numérico para analizar el comportamiento del sistema. 
+puede observarse que este parámetro depende linealmente de la concentración inicial de la especie disuelta. Por otra parte, la 
+ley de Henry establece una relación directa entre la concentración de equilibrio y la presión parcial del gas. En consecuencia, 
+la variación de la presión experimental permite modificar indirectamente el número de Rayleigh manteniendo constantes los restantes 
+parámetros del sistema.
 
-\subsection{Estrategia de resolución}
+En las simulaciones presentadas en este capítulo se mantuvieron constantes los parámetros
 
-El sistema de ecuaciones mencionado anteriormente se resuelve mediante un programa desarrollado utilizando MATLAB e implementando un método de diferencias finitas. 
+\[
+k=8.3\times10^{-8}\;m^2,
+\]
 
-La ecuación (\ref{eqn:Rotor Darcy adimensional}) corresponde a la ecuación de Poisson. El método utilizado para su resolución es el de Gauss-Seidel, dado que es una técnica comúnmente aplicada a rejillas con un gran número de elementos. 
+\[
+L_0=1\times10^{-3}\;m,
+\]
 
-Para la ecuación de concentración (\ref{eqn:concentración}), se aplica un método implícito de dirección alterna (ADI). Esencialmente, este método consiste en componer la integración que se hace en cada paso temporal con pasos parciales alternativos en diferentes direcciones. Dado que el sistema de interés corresponde a un dominio bidimensional, se resuelve la ecuación en una dirección, por ejemplo < < x > >, para luego completar el paso temporal resolviendo la ecuación en la dirección perpendicular, en este caso < < y > >, y posteriormente repetir el ciclo. 
+\[
+g=9.8\;m/s^2,
+\]
 
-En cuanto a la dimensión del dominio de integración se tomó una grilla de 250 x 750 nodos. Se verificó una resolución espacial y un paso temporal de \(\Delta x=\Delta y<0.2\) y \(\Delta t<0.001\). Por otro lado, para asegurar la estabilidad de las soluciones numéricas se verificó la siguiente desigualdad:
+\[
+\alpha=4.4\times10^{-5}\;m^3/mol,
+\]
 
-\(\left ( \frac{V \: . \: \Delta t}{\Delta x} \right )^2<2 \frac{D \: .\: \Delta t}{\Delta x^2}<1\). 
+\[
+D=2.15\times10^{-9}\;m^2/s,
+\]
 
-Bajo estas condiciones todas las simulaciones numéricas condujeron a resultados similares.
+\[
+\nu=1.0037\times10^{-6}\;m^2/s.
+\]
 
-\subsection{Condiciones de borde}
-
-
-Teniendo en cuenta la presencia de la frontera, las condiciones de contorno corresponden a las de una concentración constante en la interfaz (\(x=0\)) y de ausencia de flujo en los otros tres bordes (\(y=0; y=L_{y}; \: \text{y} \: x=L_{x}\)). Por ejemplo, para el caso particular de la absorción de \(CO_{2}\), Farajzadeh et al (REF?) utilizaron condiciones similares:
-
-\begin{equation}
-\label{eqn:Condicion de borde con frontera}
-\psi=0, \;\; a=1 \;\;\;\ \textrm{en} \;\;x=0
-\end{equation}
-\begin{equation}
-\psi=0, \;\; \partial _{x}a=0 \;\;\;\ \textrm{en} \;\;x=L_{x}
-\end{equation}
-\begin{equation}
-\psi=0, \;\; \partial _{y}a=0 \;\;\;\ \textrm{en} \;\;y=0
-\end{equation}
-\begin{equation}
-\psi=0, \;\; \partial _{y}a=0 \;\;\;\ \textrm{en} \;\;y=L_{y}
-\end{equation}
-
-junto con las siguientes condiciones iniciales dentro del recinto:
-
-\(\psi=0, \;\; a=0 \;\; \text{a} \;\; t=0 \)
-
-A modo de comparación, también se analizó un caso en el que no existe ninguna frontera. Es decir, un problema puro de inestabilidad de Rayleigh-Taylor. Esto con el fin de poner en evidencia el rol de una frontera física en el fenómeno de la coalescencia.
-Para ello, cumplir con esta situación se reemplazó la ecuación (\ref{eqn:Condicion de borde con frontera}) por la siguiente condición de borde:
-
-\begin{equation}
-\psi=0, \;\; \partial _{y}a=0 \;\;\;\ \textrm{en} \;\;x=-L_{x}
-\end{equation}
-
-Para este caso, el dominio de integración ahora es \(-L_{x} \leq x \leq L_{x} \:\:\: \text{y}  \:\:\: 0 \leq y \leq L_{y} \).
-
-
-\subsection{Parámetros}
-
-
-Tal como se señaló al principio de este capítulo, su objetivo consiste en estudiar el movimiento transversal de la digitación, en la región próxima a la interfaz (\(x=0\)), que sucede durante el desarrollo de la inestabilidad de Rayleigh-Taylor para una especie en disolución. Para eso se analizó la dependencia de estos movimientos laterales de la digitación con respecto al número \(Ra\) en ambos tipos de sistemas. 
-
-Hay que recordar que la ley de Henry (\ref{eqn:Henry}) establece una relación entre la concentración de gas disuelto en un líquido y la presión parcial de dicho gas, y por otro lado que el número \(Ra\) incluye en su definición una concentración. Luego, modificar la presión de trabajo en la celda equivale a variar \(a_{0}\), y por lo tanto el número \(Ra\). Dicho de otro modo, se dirige un cambio en la diferencia de densidad de las solución manteniendo constantes el resto de las variables: \(K=8,3 \cdot 10^{-8} \: m^{2} \: ; \: L_{0}=1 \cdot 10^{-3} \:m \: ; \: g=9,8 \:m/s^{2} \: ; \: \alpha = 4,4 \cdot 10^{-5} \: m^{3}/mol \: ; \: D=2,15 \cdot 10^{-9} \: m^{2}/s \;\; \text{y} \;\; \nu=1,0037 \cdot 10^{-6}\: m^{2}/s\). Con estos valores es posible comparar las simulaciones presentadas aquí con los resultados experimentales reportados en el estudio de Binda et al.1 (REF.)
+Estos valores corresponden a las condiciones experimentales reportadas por Binda et al. (REF), permitiendo establecer una comparación 
+directa entre los resultados experimentales y numéricos.
 
 
 \section{Resultados}

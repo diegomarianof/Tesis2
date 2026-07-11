@@ -22,7 +22,7 @@ la dinámica física observada experimentalmente.
 
 El esquema numérico desarrollado posee además una estructura modular que permite resolver diferentes configuraciones físicas 
 dentro de un mismo marco computacional. En particular, el código puede ejecutarse considerando una única especie química, 
-adecuada para modelar procesos de disolución de CO₂ sin reacción química, o extenderse a sistemas con múltiples especies 
+adecuada para modelar procesos de disolución de \ce{CO2} sin reacción química, o extenderse a sistemas con múltiples especies 
 reactivas y productos de reacción, permitiendo estudiar dinámicas convectivas de mayor complejidad.
 
 
@@ -48,23 +48,21 @@ repite hasta completar el tiempo total de simulación. Finalmente, los resultado
 mapas de concentración, campos de velocidad y diagramas espacio-temporales utilizados en el análisis de la dinámica 
 convectiva.
 
-AGREGAR: diagrama de flujo general del algoritmo mostrando:
+%AGREGAR: diagrama de flujo general del algoritmo mostrando:
 
-Inicio
-Entrada de parámetros
-Chequeo de estabilidad
-Resolución de función corriente
-Cálculo de velocidades
-Resolución de transporte
-Actualización temporal
-Verificación de tiempo máximo
-Postprocesado
-Fin
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.7\textwidth]{00Figuras/Diagrama_de_flujo_2026.png}
+
+\caption{\label{fig:DiagramaFlujo2026} Diagrama de flujo general del algoritmo.}
+\end{figure}
+
 
 AGREGAR: referencia al número de figura correspondiente al diagrama de flujo.
 
-AGREGAR: aclaración sobre si las rutinas de distintas especies se resuelven secuencialmente o simultáneamente dentro de 
-cada iteración temporal.
+%AGREGAR: aclaración sobre si las rutinas de distintas especies se resuelven secuencialmente o simultáneamente dentro de 
+%cada iteración temporal.
 
 Las distintas rutinas que conforman el algoritmo numérico se ejecutan de manera secuencial dentro de cada paso 
 temporal. En particular, el cálculo de la función corriente precede a la actualización del campo de velocidades y, 

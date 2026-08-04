@@ -406,6 +406,187 @@ las ecuaciones de movimiento se reducen a la siguiente expresión:
 
 Comúnmente, se hace referencia a esta expresión como aproximación de Brinkman. 
 
+\section{Modelo hidrodinámico de Brinkman}
+\label{sec:modelo_brinkman}
+
+La ecuación \eqref{eqn:Brinkman} constituye la formulación dimensional del modelo hidrodinámico de Brinkman para el campo 
+de velocidad promedio en el plano de la celda de Hele-Shaw. Esta expresión incorpora dos contribuciones viscosas de 
+distinta naturaleza. El término
+
+\begin{equation}
+\mu \nabla^2 \mathbf{U}
+\end{equation}
+
+representa la difusión viscosa asociada a las variaciones espaciales del campo de velocidad en el plano de la celda. 
+Por otra parte, el término
+
+\begin{equation}
+-\frac{3\mu}{d^2}\mathbf{U}
+\end{equation}
+
+representa la resistencia viscosa producida por el confinamiento entre las placas.
+
+La importancia relativa de ambas contribuciones depende de la relación entre la separación de las placas y las escalas 
+características del flujo. Cuando la separación entre las placas es suficientemente pequeña respecto de la longitud 
+característica del fenómeno, la contribución asociada a la difusión viscosa en el plano puede resultar despreciable 
+frente al término de resistencia. En este límite se recupera la aproximación de Darcy. Sin embargo, cuando dicha 
+condición no se cumple, el término laplaciano debe conservarse y el modelo de Brinkman proporciona una descripción más general del flujo.
+
+\subsection{Ecuación de vorticidad}
+\label{subsec:vorticidad_brinkman}
+
+La presencia del gradiente de presión en la ecuación \eqref{eqn:Brinkman} dificulta la obtención de una formulación 
+directa del campo de velocidad. Con el propósito de eliminar esta variable, se aplica el operador rotor a ambos miembros 
+de dicha ecuación. Debido a que el rotor de un gradiente es nulo,
+
+\begin{equation}
+\nabla \times \nabla P = \mathbf{0},
+\end{equation}
+
+se obtiene
+
+\begin{equation}
+\mu \nabla^2 \left( \nabla \times \mathbf{U} \right)
+-\frac{3\mu}{d^2}
+\left( \nabla \times \mathbf{U} \right)
++\nabla \times \left( \rho \mathbf{g} \right)
+=
+\mathbf{0}.
+\end{equation}
+
+Considerando que el flujo se desarrolla en el plano \(X-Y\), la vorticidad posee únicamente una componente 
+perpendicular a dicho plano. De acuerdo con la convención adoptada, se define
+
+\begin{equation}
+\omega =
+\frac{\partial U_x}{\partial Y}
+-
+\frac{\partial U_y}{\partial X}.
+\label{eq:definicion_vorticidad}
+\end{equation}
+
+Asimismo, dado que la aceleración gravitatoria se encuentra orientada en la dirección positiva del eje \(X\),
+
+\begin{equation}
+\mathbf{g} = g \hat{\mathbf{x}},
+\end{equation}
+
+el término asociado a la fuerza gravitatoria queda expresado como
+
+\begin{equation}
+\nabla \times \left( \rho \mathbf{g} \right)
+=
+-g\frac{\partial \rho}{\partial Y}
+\hat{\mathbf{z}}.
+\end{equation}
+
+Por lo tanto, la ecuación de vorticidad correspondiente al modelo de Brinkman puede escribirse como
+
+\begin{equation}
+\nabla^2 \omega
+-
+\frac{3}{d^2}\omega
+=
+-\frac{g}{\mu}
+\frac{\partial \rho}{\partial Y}.
+\label{eq:vorticidad_dimensional}
+\end{equation}
+
+La ecuación \eqref{eq:vorticidad_dimensional} representa el balance entre la difusión viscosa en 
+el plano de la celda, la resistencia inducida por el confinamiento y el efecto de las variaciones 
+transversales de densidad bajo la acción de la gravedad. Esta expresión elimina explícitamente el 
+campo de presión y constituye el punto de partida para introducir, en la sección siguiente, la 
+formulación del campo de velocidad mediante la función corriente.
+
+
+\section{Formulación en términos de la función corriente}
+\label{sec:funcion_corriente}
+
+La condición de incompresibilidad obtenida para el campo de velocidad promedio en el plano de la celda, dada por la ecuación \eqref{eqn:incompresibilidad 2D},
+
+\begin{equation}
+\nabla \cdot \mathbf{U}=0,
+\end{equation}
+
+permite introducir una función corriente (\Psi) para representar el campo de velocidad. Para un flujo bidimensional en el plano (X-Y), las componentes de la velocidad pueden expresarse como
+
+\begin{equation}
+U_x=
+\frac{\partial\Psi}{\partial Y},
+\label{eq:velocidad_x_funcion_corriente}
+\end{equation}
+
+\begin{equation}
+U_y=
+-\frac{\partial\Psi}{\partial X}.
+\label{eq:velocidad_y_funcion_corriente}
+\end{equation}
+
+Esta definición satisface automáticamente la condición de incompresibilidad, ya que
+
+\begin{equation}
+\nabla\cdot\mathbf{U}
+=====================
+
+\frac{\partial U_x}{\partial X}
++
+\frac{\partial U_y}{\partial Y}
+===============================
+
+## \frac{\partial^2\Psi}{\partial X\partial Y}
+
+# \frac{\partial^2\Psi}{\partial Y\partial X}
+
+0.
+
+\end{equation}
+
+Por otra parte, utilizando la definición de vorticidad dada por la ecuación \eqref{eq:definicion_vorticidad},
+
+\begin{equation}
+\omega=
+\frac{\partial U_x}{\partial Y}
+-------------------------------
+
+\frac{\partial U_y}{\partial X},
+\end{equation}
+
+y sustituyendo las expresiones \eqref{eq:velocidad_x_funcion_corriente} y \eqref{eq:velocidad_y_funcion_corriente}, se obtiene
+
+\begin{equation}
+\omega
+======
+
+\frac{\partial^2\Psi}{\partial Y^2}
++
+\frac{\partial^2\Psi}{\partial X^2}.
+\end{equation}
+
+Por lo tanto, la relación entre la vorticidad y la función corriente puede escribirse como
+
+\begin{equation}
+\boxed{
+\nabla^2\Psi=\omega.
+}
+\label{eq:poisson_funcion_corriente}
+\end{equation}
+
+La ecuación \eqref{eq:poisson_funcion_corriente} constituye una ecuación de Poisson para la función corriente. Una vez determinado el campo de vorticidad, esta ecuación permite obtener la función corriente y, a partir de ella, las componentes del campo de velocidad mediante las ecuaciones \eqref{eq:velocidad_x_funcion_corriente} y \eqref{eq:velocidad_y_funcion_corriente}.
+
+La formulación en términos de la función corriente permite satisfacer automáticamente la condición de incompresibilidad y evita la necesidad de calcular explícitamente el campo de presión. En conjunto con la ecuación de vorticidad \eqref{eq:vorticidad_dimensional}, proporciona una representación alternativa del modelo hidrodinámico de Brinkman que resulta conveniente para su posterior formulación matemática y adimensionalización.
+
+
+
+
+
+
+
+
+
+
+
+
+
 \section{Ecuación de Darcy}
 
 

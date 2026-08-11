@@ -631,7 +631,127 @@ densidad.
 
 
 
+\section{Modelo matemático}
+\label{sec:modelo_matematico}
 
+
+A partir de las consideraciones desarrolladas en las secciones anteriores, es posible establecer el modelo matemático que describe el
+transporte de \ce{CO2} disuelto y su acoplamiento con el campo de velocidad en la celda de Hele-Shaw. El modelo se construye a partir
+de la ecuación de transporte de masa y de la ecuación de movimiento obtenida mediante la aproximación de Brinkman.
+
+
+En particular, el acoplamiento entre ambos fenómenos surge debido a la dependencia de la densidad con la concentración de \ce{CO2}.
+De esta manera, las variaciones espaciales de concentración modifican la densidad del fluido y, bajo la acción de la gravedad, generan
+el movimiento convectivo que caracteriza el desarrollo de la inestabilidad de Rayleigh-Taylor.
+
+\subsection{Modelo de Brinkman}
+\label{subsec:modelo_brinkman}
+
+
+El transporte de \ce{CO2} disuelto en la fase acuosa se describe mediante la ecuación de advección-difusión. Considerando una
+difusividad constante y ausencia de reacciones químicas en el modelo, la ecuación de transporte puede escribirse como
+
+
+\begin{equation}
+\label{eqn:transporte CO2}
+\partial_t C+\mathbf{U}\cdot\nabla C=D\nabla^2 C
+\end{equation}
+
+
+
+donde \(C\) representa la concentración de \ce{CO2} disuelto, \(D\) es el coeficiente de difusión molecular y \(\mathbf{U}\) es
+el campo de velocidad promedio en el plano de la celda.
+
+
+El campo de velocidad se encuentra acoplado con la concentración mediante la dependencia de la densidad. Bajo la aproximación de
+Boussinesq, la densidad puede expresarse como
+
+
+\begin{equation}
+\label{eqn:densidad CO2}
+\rho=\rho_0(1+\alpha C)
+\end{equation}
+
+
+donde \(\rho_0\) es la densidad de referencia y \(\alpha\) es el coeficiente de expansión de concentración.
+
+La ecuación de vorticidad obtenida a partir del modelo de Brinkman es
+
+
+\begin{equation}
+\label{eqn:modelo vorticidad Brinkman}
+\nabla^2\omega-\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y\rho
+\end{equation}
+
+donde \(\omega\) representa la componente de la vorticidad perpendicular al plano de la celda.
+
+Para completar la descripción del campo de velocidad se introduce la función corriente, mediante la cual las componentes de velocidad se
+expresan como
+
+
+\begin{equation}
+U_x=\partial_y\psi
+\end{equation}
+
+
+y
+
+
+\begin{equation}
+U_y=-\partial_x\psi
+\end{equation}
+
+
+mientras que la relación entre la función corriente y la vorticidad está dada por
+
+
+\begin{equation}
+\omega=-\nabla^2\psi
+\end{equation}
+
+De esta manera, el modelo de Brinkman queda constituido por la ecuación de transporte de concentración, la ecuación de vorticidad
+y las relaciones que permiten obtener el campo de velocidad a partir de la función corriente. El acoplamiento entre las ecuaciones
+se produce mediante la dependencia de la densidad con la concentración.
+
+
+En forma explícita, el sistema puede resumirse mediante las siguientes ecuaciones:
+
+
+\begin{equation}
+\partial_t C+\mathbf{U}\cdot\nabla C=D\nabla^2 C
+\end{equation}
+
+
+\begin{equation}
+\nabla^2\omega-\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y\rho
+\end{equation}
+
+
+\begin{equation}
+\omega=-\nabla^2\psi
+\end{equation}
+
+
+\begin{equation}
+U_x=\partial_y\psi
+\end{equation}
+
+
+\begin{equation}
+U_y=-\partial_x\psi
+\end{equation}
+
+junto con la relación de densidad
+
+
+\begin{equation}
+\rho=\rho_0(1+\alpha C).
+\end{equation}
+
+
+Este conjunto de ecuaciones permite describir de manera acoplada la evolución temporal de la concentración y la respuesta
+hidrodinámica del sistema. La ecuación de transporte determina la distribución de \ce{CO2}, mientras que las variaciones de
+concentración modifican la densidad y, a través del término gravitatorio de la ecuación de vorticidad, generan el campo de velocidad.
 
 
 
@@ -657,7 +777,7 @@ cuya expresión es equivalente a la Ley de Darcy que describe el flujo en un med
 En esta expresión \(k=\frac{4d^2}{12}\) corresponde a la permeabilidad de la celda de Hele Shaw. 
 
 
-\section{Modelo matemático}
+\section{Modelo matemáticos}
 Hasta aquí, se han expuesto una serie de ecuaciones y consideraciones que constituyen la base para un modelo matemático general, que describe 
 la dinámica de los sistemas de interés dentro de una celda de Hele-Shaw.
 

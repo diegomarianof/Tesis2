@@ -407,6 +407,249 @@ las ecuaciones de movimiento se reducen a la siguiente expresión:
 
 Comúnmente, se hace referencia a esta expresión como aproximación de Brinkman. 
 
+\section{Modelo hidrodinámico de Brinkman}
+\label{sec:modelo_hidrodinamico}
+
+La ecuación \ref{eqn:Brinkman} constituye la descripción hidrodinámica del flujo promedio en el plano de la celda de Hele-Shaw. 
+Esta expresión surge de promediar las ecuaciones de movimiento en la dirección perpendicular a las placas y considerar las 
+hipótesis de flujo de bajo número de Reynolds y régimen cuasiestacionario. A diferencia de la aproximación clásica de Darcy, 
+la ecuación conserva el término asociado a las variaciones espaciales de la velocidad en el plano de la celda.
+
+La ecuación puede escribirse como
+
+\begin{equation}
+\label{eqn:Brinkman dimensional}
+\nabla P = \mu \nabla^2 \mathbf{U}
+-\frac{3\mu}{d^2}\mathbf{U}
++\rho \mathbf{g}
+\end{equation}
+
+En esta expresión, \(\mathbf{U}=(U_x,U_y)\) representa el campo de velocidad promedio en el plano de la celda, \(P\) es la presión, \(\mu\) 
+es la viscosidad dinámica, \(\rho\) es la densidad del fluido y \(\mathbf{g}\) es la aceleración de la gravedad.
+
+El primer término del segundo miembro,
+
+\begin{equation}
+\mu \nabla^2 \mathbf{U}
+\end{equation}
+
+representa la contribución asociada a la difusión viscosa de la cantidad de movimiento en el plano de la celda. Esta contribución 
+permite considerar las variaciones laterales del campo de velocidad y, por lo tanto, contiene información sobre la estructura espacial del flujo.
+
+El segundo término,
+
+\begin{equation}
+-\frac{3\mu}{d^2}\mathbf{U}
+\end{equation}
+
+representa la resistencia viscosa ejercida por las placas sobre el flujo promedio. Esta contribución es consecuencia del perfil 
+parabólico de velocidad adoptado en la dirección \(z\) y constituye el efecto dominante del confinamiento cuando la separación 
+entre las placas es pequeña.
+
+Finalmente, el término
+
+\begin{equation}
+\rho \mathbf{g}
+\end{equation}
+
+corresponde a la fuerza de cuerpo asociada a la gravedad. Debido a que la densidad del fluido depende de la concentración de las 
+especies disueltas, este término constituye el mecanismo mediante el cual las variaciones de concentración pueden modificar el 
+campo de velocidad. En particular, la acumulación de \ce{CO2} disuelto produce variaciones de densidad que, bajo la acción de la 
+gravedad, pueden generar el flujo convectivo responsable de la inestabilidad de Rayleigh-Taylor.
+
+\subsection{Formulación en términos de vorticidad}
+\label{subsec:vorticidad}
+
+La ecuación de Brinkman contiene el gradiente de presión, una magnitud que no resulta de interés directo para el análisis del 
+movimiento inducido por las variaciones de densidad. Para eliminar explícitamente el campo de presión puede aplicarse el operador 
+rotor a la ecuación \ref{eqn:Brinkman dimensional}.
+
+Aplicando el operador rotor a ambos miembros se obtiene
+
+\begin{equation}
+\nabla \times \nabla P =
+\mu \nabla \times \left(\nabla^2 \mathbf{U}\right)
+-\frac{3\mu}{d^2}\nabla \times \mathbf{U}
++\nabla \times \left(\rho \mathbf{g}\right)
+\end{equation}
+
+Como el rotor de un gradiente escalar es nulo,
+
+\begin{equation}
+\nabla \times \nabla P = 0
+\end{equation}
+
+por lo que el campo de presión desaparece de la ecuación resultante.
+
+En el sistema bidimensional considerado, la velocidad promedio puede expresarse como
+
+\begin{equation}
+\mathbf{U}=(U_x,U_y,0)
+\end{equation}
+
+mientras que la gravedad está orientada en la dirección \(x\), de modo que
+
+\begin{equation}
+\mathbf{g}=(g,0,0)
+\end{equation}
+
+La única componente no nula del rotor de la velocidad corresponde entonces a la dirección perpendicular al plano de la 
+celda. Se define la vorticidad como
+
+\begin{equation}
+\omega = \left(\nabla \times \mathbf{U}\right)_z
+\end{equation}
+
+o, de manera explícita,
+
+\begin{equation}
+\omega = \partial_x U_y-\partial_y U_x
+\end{equation}
+
+Aplicando el operador rotor a la ecuación de Brinkman y utilizando la definición anterior, se obtiene
+
+\begin{equation}
+\label{eqn:vorticidad Brinkman}
+\nabla^2 \omega
+-\frac{3}{d^2}\omega
+=
+\frac{1}{\mu}
+\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z
+\end{equation}
+
+Dado que la gravedad es constante y está orientada en la dirección \(x\), el término gravitatorio puede desarrollarse como
+
+\begin{equation}
+\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z
+=
+-g \partial_y \rho
+\end{equation}
+
+Por lo tanto, la ecuación de vorticidad queda finalmente expresada como
+
+\begin{equation}
+\label{eqn:vorticidad Brinkman final}
+\nabla^2 \omega
+-\frac{3}{d^2}\omega
+=
+-\frac{g}{\mu}\partial_y \rho
+\end{equation}
+
+Esta expresión muestra de manera explícita el mecanismo mediante el cual las variaciones laterales de densidad generan 
+vorticidad en el fluido. En particular, si la densidad fuese uniforme en la dirección \(y\), el término de generación 
+asociado a la gravedad sería nulo. Por el contrario, los gradientes laterales de densidad producen vorticidad y, en 
+consecuencia, modifican el campo de velocidad.
+
+La ecuación \ref{eqn:vorticidad Brinkman final} constituye una forma conveniente de la ecuación hidrodinámica para el problema 
+considerado, ya que permite eliminar el campo de presión y expresar directamente la dinámica del flujo en función de la 
+vorticidad y de la distribución de densidad. En la sección siguiente se introducirá una función corriente, a partir de 
+la cual será posible satisfacer automáticamente la condición de incompresibilidad y expresar las componentes de velocidad 
+en términos de una única variable escalar.
+
+
+\section{Formulación en términos de la función corriente}
+\label{sec}
+
+La condición de incompresibilidad establecida en la ecuación \ref{eqn 2D} impone que el campo de velocidad promedio
+satisfaga
+
+\begin{equation}
+\nabla \cdot \mathbf{U}=0
+\end{equation}
+
+En un sistema bidimensional, esta condición puede satisfacerse automáticamente mediante la introducción de una función corriente
+\(\psi\). De esta manera, las componentes de la velocidad pueden expresarse como
+
+\begin{equation}
+U_x=\partial_y\psi
+\end{equation}
+
+y
+
+\begin{equation}
+U_y=-\partial_x\psi
+\end{equation}
+
+Con esta definición, la condición de incompresibilidad se satisface de manera idéntica, ya que
+
+\begin{equation}
+\nabla \cdot \mathbf{U}=\partial_x U_x+\partial_y U_y=\partial_x\partial_y\psi-\partial_y\partial_x\psi=0
+\end{equation}
+
+Por lo tanto, la función corriente permite describir el campo de velocidad mediante una única variable escalar, evitando la necesidad de imponer
+explícitamente la condición de incompresibilidad durante la resolución del sistema de ecuaciones.
+
+Además, la definición de la función corriente puede relacionarse directamente con la vorticidad introducida anteriormente. Sustituyendo las
+expresiones de las componentes de velocidad en la definición de vorticidad,
+
+\begin{equation}
+\omega=\partial_x U_y-\partial_y U_x
+\end{equation}
+
+se obtiene
+
+\begin{equation}
+\omega=\partial_x\left(-\partial_x\psi\right)-\partial_y\left(\partial_y\psi\right)
+\end{equation}
+
+y, por lo tanto,
+
+\begin{equation}
+\label{eqn funcion corriente}
+\omega=-\nabla^2\psi
+\end{equation}
+
+De esta manera, la vorticidad y la función corriente se encuentran vinculadas mediante una ecuación de Poisson. Esta relación permite
+obtener el campo de velocidad a partir de la función corriente una vez conocida la distribución de vorticidad.
+
+Sustituyendo la ecuación \ref{eqn:vorticidad funcion corriente} en la ecuación de vorticidad de Brinkman \ref{eqn:vorticidad Brinkman final}, se obtiene
+
+\begin{equation}
+-\nabla^2\left(\nabla^2\psi\right)
++\frac{3}{d^2}\nabla^2\psi
+=
+-\frac{g}{\mu}\partial_y\rho
+\end{equation}
+
+o, equivalentemente,
+
+\begin{equation}
+\label{eqn:funcion corriente Brinkman}
+\nabla^4\psi
+-\frac{3}{d^2}\nabla^2\psi
+=
+\frac{g}{\mu}\partial_y\rho
+\end{equation}
+
+Esta formulación permite expresar el problema hidrodinámico en términos de la función corriente y de la distribución de densidad.
+En particular, la ecuación \ref{eqn corriente Brinkman} muestra que la función corriente está determinada por los gradientes
+laterales de densidad, mientras que el término proporcional a \(3/d^2\) representa el efecto del confinamiento entre las placas.
+
+Una vez determinada la función corriente, las componentes del campo de velocidad pueden recuperarse mediante
+
+\begin{equation}
+U_x=\partial_y\psi
+\end{equation}
+
+y
+
+\begin{equation}
+U_y=-\partial_x\psi
+\end{equation}
+
+Por lo tanto, la introducción de la función corriente permite reducir la descripción hidrodinámica del sistema a una variable escalar,
+manteniendo simultáneamente la condición de incompresibilidad y el acoplamiento entre el campo de velocidad y las variaciones de
+densidad.
+
+
+
+
+
+
+
+
+
+
 \section{Ecuación de Darcy}
 
 

@@ -753,6 +753,89 @@ Este conjunto de ecuaciones permite describir de manera acoplada la evolución t
 hidrodinámica del sistema. La ecuación de transporte determina la distribución de \ce{CO2}, mientras que las variaciones de
 concentración modifican la densidad y, a través del término gravitatorio de la ecuación de vorticidad, generan el campo de velocidad.
 
+\subsection{Aproximación de Darcy}
+\label{subsec:aproximacion_darcy}
+
+
+La aproximación de Darcy se obtiene a partir de la ecuación de Brinkman cuando la contribución asociada a las variaciones
+espaciales de la velocidad en el plano de la celda resulta despreciable frente a la resistencia producida por el confinamiento.
+
+
+En estas condiciones, se desprecia el término
+
+
+\begin{equation}
+\mu\nabla^2\mathbf{U}
+\end{equation}
+
+
+de la ecuación de Brinkman, obteniéndose
+
+\begin{equation}
+\nabla P=-\frac{3\mu}{d^2}\mathbf{U}+\rho\mathbf{g}.
+\end{equation}
+
+
+Introduciendo la permeabilidad efectiva de la celda,
+
+
+\begin{equation}
+k=\frac{d^2}{3},
+\end{equation}
+
+la expresión anterior adopta la forma de la ley de Darcy,
+
+
+\begin{equation}
+\nabla P=-\frac{\mu}{k}\mathbf{U}+\rho\mathbf{g}.
+\end{equation}
+
+Al aplicar el operador rotor a esta ecuación, el término asociado al gradiente de presión desaparece. De esta manera, se obtiene
+
+
+\begin{equation}
+-\frac{\mu}{k}\nabla\times\mathbf{U}+\nabla\times(\rho\mathbf{g})=0.
+\end{equation}
+
+Utilizando la definición de vorticidad y considerando que la gravedad está orientada en la dirección \(x\), resulta
+
+
+\begin{equation}
+-\frac{\mu}{k}\omega-g\partial_y\rho=0.
+\end{equation}
+
+Por lo tanto, la vorticidad puede expresarse directamente en función del gradiente lateral de densidad como
+
+
+\begin{equation}
+\label{eqn:vorticidad Darcy}
+\omega=-\frac{kg}{\mu}\partial_y\rho.
+\end{equation}
+
+Finalmente, utilizando la relación entre la vorticidad y la función corriente,
+
+
+\begin{equation}
+\omega=-\nabla^2\psi,
+\end{equation}
+
+la ecuación hidrodinámica puede escribirse como
+
+
+\begin{equation}
+\label{eqn:funcion corriente Darcy}
+\nabla^2\psi=\frac{kg}{\mu}\partial_y\rho.
+\end{equation}
+
+De esta manera, la aproximación de Darcy conduce a una formulación hidrodinámica de menor complejidad que la correspondiente al
+modelo de Brinkman. Mientras que en este último aparece una contribución asociada a las variaciones espaciales de la velocidad,
+la aproximación de Darcy establece una relación directa entre la velocidad y las fuerzas que actúan sobre el fluido.
+
+
+En el presente trabajo, esta aproximación constituye la formulación hidrodinámica utilizada para describir la evolución del flujo
+durante la disolución de \ce{CO2}. El modelo de Brinkman se conserva como una formulación más general, que permite analizar la
+influencia de la contribución viscosa en el plano de la celda y establecer las condiciones bajo las cuales la aproximación de Darcy
+resulta adecuada.
 
 
 

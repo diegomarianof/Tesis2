@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  11 AUG 2026 18:49
+This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  11 AUG 2026 19:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2043,14 +2043,21 @@ LaTeX Info: Redefining \% on input line 527.
 LaTeX Info: Redefining \. on input line 527.
 LaTeX Info: Redefining \% on input line 527.
  [22]
+
+LaTeX Warning: Reference `eqn 2D' on page 23 undefined on input line 544.
+
 LaTeX Info: Redefining \. on input line 569.
 LaTeX Info: Redefining \% on input line 569.
 LaTeX Info: Redefining \. on input line 569.
 LaTeX Info: Redefining \% on input line 569.
- [23]
+[23]
 
 LaTeX Warning: Reference `eqn:vorticidad funcion corriente' on page 24 undefine
 d on input line 597.
+
+
+LaTeX Warning: Reference `eqn corriente Brinkman' on page 24 undefined on input
+ line 612.
 
 LaTeX Info: Redefining \. on input line 617.
 LaTeX Info: Redefining \% on input line 617.
@@ -2748,12 +2755,12 @@ LaTeX Warning: There were multiply-defined labels.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 370.
  ) 
 Here is how much of TeX's memory you used:
- 31097 strings out of 479819
- 619108 string characters out of 5895831
+ 31099 strings out of 479819
+ 619140 string characters out of 5895831
  1024577 words of memory out of 5000000
- 47495 multiletter control sequences out of 15000+600000
+ 47497 multiletter control sequences out of 15000+600000
  541232 words of font info for 97 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 60i,16n,71p,648b,1055s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,16n,71p,648b,1057s stack positions out of 5000i,500n,10000p,200000b,80000s
 
-Output written on 0000.xdv (121 pages, 1982480 bytes).
+Output written on 0000.xdv (121 pages, 1982544 bytes).

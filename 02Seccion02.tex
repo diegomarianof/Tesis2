@@ -510,29 +510,20 @@ Aplicando el operador rotor a la ecuación de Brinkman y utilizando la definici�
 
 \begin{equation}
 \label{eqn:vorticidad Brinkman}
-\nabla^2 \omega
--\frac{3}{d^2}\omega
-=
-\frac{1}{\mu}
-\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z
+\nabla^2 \omega-\frac{3}{d^2}\omega=\frac{1}{\mu}\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z
 \end{equation}
 
 Dado que la gravedad es constante y está orientada en la dirección \(x\), el término gravitatorio puede desarrollarse como
 
 \begin{equation}
-\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z
-=
--g \partial_y \rho
+\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z=-g \partial_y \rho
 \end{equation}
 
 Por lo tanto, la ecuación de vorticidad queda finalmente expresada como
 
 \begin{equation}
 \label{eqn:vorticidad Brinkman final}
-\nabla^2 \omega
--\frac{3}{d^2}\omega
-=
--\frac{g}{\mu}\partial_y \rho
+\nabla^2 \omega-\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y \rho
 \end{equation}
 
 Esta expresión muestra de manera explícita el mecanismo mediante el cual las variaciones laterales de densidad generan 
@@ -550,7 +541,8 @@ en términos de una única variable escalar.
 \section{Formulación en términos de la función corriente}
 \label{sec}
 
-La condición de incompresibilidad establecida en la ecuación \ref{eqn 2D} impone que el campo de velocidad promedio
+La condición de incompresibilidad establecida en la ecuación % \ref{eqn 2D} 
+impone que el campo de velocidad promedio
 satisfaga
 
 \begin{equation}
@@ -602,27 +594,23 @@ y, por lo tanto,
 De esta manera, la vorticidad y la función corriente se encuentran vinculadas mediante una ecuación de Poisson. Esta relación permite
 obtener el campo de velocidad a partir de la función corriente una vez conocida la distribución de vorticidad.
 
-Sustituyendo la ecuación \ref{eqn:vorticidad funcion corriente} en la ecuación de vorticidad de Brinkman \ref{eqn:vorticidad Brinkman final}, se obtiene
+Sustituyendo la ecuación \ref{eqn:vorticidad funcion corriente} en la ecuación de vorticidad de Brinkman \ref{eqn:vorticidad Brinkman final}, 
+se obtiene
 
 \begin{equation}
--\nabla^2\left(\nabla^2\psi\right)
-+\frac{3}{d^2}\nabla^2\psi
-=
--\frac{g}{\mu}\partial_y\rho
+-\nabla^2\left(\nabla^2\psi\right)+\frac{3}{d^2}\nabla^2\psi=-\frac{g}{\mu}\partial_y\rho
 \end{equation}
 
 o, equivalentemente,
 
 \begin{equation}
 \label{eqn:funcion corriente Brinkman}
-\nabla^4\psi
--\frac{3}{d^2}\nabla^2\psi
-=
-\frac{g}{\mu}\partial_y\rho
+\nabla^4\psi-\frac{3}{d^2}\nabla^2\psi=\frac{g}{\mu}\partial_y\rho
 \end{equation}
 
 Esta formulación permite expresar el problema hidrodinámico en términos de la función corriente y de la distribución de densidad.
-En particular, la ecuación \ref{eqn corriente Brinkman} muestra que la función corriente está determinada por los gradientes
+En particular, la ecuación %\ref{eqn corriente Brinkman} 
+muestra que la función corriente está determinada por los gradientes
 laterales de densidad, mientras que el término proporcional a \(3/d^2\) representa el efecto del confinamiento entre las placas.
 
 Una vez determinada la función corriente, las componentes del campo de velocidad pueden recuperarse mediante
@@ -640,6 +628,7 @@ U_y=-\partial_x\psi
 Por lo tanto, la introducción de la función corriente permite reducir la descripción hidrodinámica del sistema a una variable escalar,
 manteniendo simultáneamente la condición de incompresibilidad y el acoplamiento entre el campo de velocidad y las variaciones de
 densidad.
+
 
 
 

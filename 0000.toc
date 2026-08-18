@@ -32,12 +32,11 @@
 \contentsline {section}{\numberline {2.13}Formulación en términos de la función corriente}{23}{section.2.13}%
 \contentsline {section}{\numberline {2.14}Modelo matemático}{25}{section.2.14}%
 \contentsline {subsection}{\numberline {2.14.1}Modelo de Brinkman}{26}{subsection.2.14.1}%
-\contentsline {subsection}{\numberline {2.14.2}Aproximación de Darcy}{28}{subsection.2.14.2}%
-\contentsline {section}{\numberline {2.15}Formulación adimensional y parámetros de control}{30}{section.2.15}%
-\contentsline {subsection}{\numberline {2.15.1}Número de Rayleigh}{31}{subsection.2.15.1}%
+\contentsline {subsection}{\numberline {2.14.2}Aproximación de Darcy}{27}{subsection.2.14.2}%
+\contentsline {section}{\numberline {2.15}Formulación adimensional y parámetros de control}{29}{section.2.15}%
+\contentsline {subsection}{\numberline {2.15.1}Número de Rayleigh solutal}{31}{subsection.2.15.1}%
 \contentsline {subsection}{\numberline {2.15.2}Parámetro de Brinkman}{33}{subsection.2.15.2}%
-\contentsline {subsection}{\numberline {2.15.3}Lo que sigue estaba en la versión previa}{34}{subsection.2.15.3}%
-\contentsline {section}{\numberline {2.16}Adimensionalización y número de Rayleigh}{35}{section.2.16}%
+\contentsline {subsection}{\numberline {2.15.3}Sistemas adimensionales empleados en el modelo}{36}{subsection.2.15.3}%
 \contentsline {chapter}{\numberline {3}Metodología numérica.}{39}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Introducción}{39}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Esquema general del algoritmo}{40}{section.3.2}%

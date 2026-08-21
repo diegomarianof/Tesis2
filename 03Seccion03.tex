@@ -134,6 +134,226 @@ AGREGAR: esquema o figura representando la malla bidimensional y la convención 
 
 AGREGAR: aclaración sobre el tratamiento de nodos de borde y nodos internos.
 
+\section{Resolución del campo hidrodinámico versión 1}
+\label{sec:campo_hidrodinamico}
+
+El campo hidrodinámico asociado a la dinámica convectiva se obtiene a partir de
+la formulación de Darcy--Brinkman presentada en el capítulo anterior. Esta
+formulación permite describir el movimiento del fluido teniendo en cuenta tanto
+los efectos de flotabilidad asociados a las variaciones de densidad como la
+resistencia característica de la geometría confinada.
+
+Para un flujo bidimensional, incompresible y expresado en variables
+adimensionales, la ecuación de Darcy--Brinkman puede escribirse en términos de
+la vorticidad como
+
+\begin{equation}
+-Br\nabla^2\omega+\omega
+=
+-Ra\frac{\partial c}{\partial y},
+\label{eq:brinkman_vorticidad}
+\end{equation}
+
+donde \(Br\) es el número de Brinkman, \(Ra\) es el número de Rayleigh asociado
+a la especie considerada, \(c\) representa su concentración adimensional y
+\(\omega\) es la vorticidad del campo de velocidades.
+
+Para expresar el campo de velocidades mediante una única variable escalar,
+se introduce la función corriente \(\psi\), definida de manera que
+
+\begin{equation}
+v_x=\frac{\partial\psi}{\partial y},
+\qquad
+v_y=-\frac{\partial\psi}{\partial x}.
+\label{eq:velocidad_funcion_corriente_34}
+\end{equation}
+
+Esta definición garantiza automáticamente el cumplimiento de la condición de
+incompresibilidad,
+
+\begin{equation}
+\nabla\cdot\mathbf{v}=0.
+\end{equation}
+
+La vorticidad se relaciona con la función corriente mediante
+
+\begin{equation}
+\omega=-\nabla^2\psi.
+\label{eq:vorticidad_funcion_corriente}
+\end{equation}
+
+La ecuación de Darcy--Brinkman, ecuación
+\eqref{eq:brinkman_vorticidad}, se discretiza espacialmente mediante
+diferencias finitas centradas. Para una especie de concentración \(c\), se
+obtiene
+
+\begin{equation}
+\begin{aligned}
+-Br\Bigg[
+&
+\frac{\omega_{i+1,j}-2\omega_{i,j}+\omega_{i-1,j}}{\Delta x^2}
++
+\frac{\omega_{i,j+1}-2\omega_{i,j}+\omega_{i,j-1}}{\Delta y^2}
+\Bigg]
++\omega_{i,j}
+\\
+&=
+-Ra
+\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}.
+\end{aligned}
+\label{eq:brinkman_discreta}
+\end{equation}
+
+De manera análoga, la relación entre la vorticidad y la función corriente se
+discretiza como
+
+\begin{equation}
+\omega_{i,j}
+=
+-
+\left[
+\frac{\psi_{i+1,j}-2\psi_{i,j}+\psi_{i-1,j}}{\Delta x^2}
++
+\frac{\psi_{i,j+1}-2\psi_{i,j}+\psi_{i,j-1}}{\Delta y^2}
+\right].
+\label{eq:vorticidad_discreta}
+\end{equation}
+
+Las ecuaciones anteriores constituyen la formulación general de
+Darcy--Brinkman utilizada como punto de partida para describir el campo
+hidrodinámico. Sin embargo, en las simulaciones numéricas desarrolladas en
+este trabajo se emplea la aproximación de Darcy. En este límite, el término
+asociado a la difusión de la vorticidad puede despreciarse y la ecuación
+\eqref{eq:brinkman_vorticidad} se reduce a
+
+\begin{equation}
+\omega
+=
+-Ra\frac{\partial c}{\partial y}.
+\label{eq:darcy_vorticidad}
+\end{equation}
+
+Combinando esta expresión con la relación
+\eqref{eq:vorticidad_funcion_corriente}, se obtiene la ecuación de Poisson
+para la función corriente,
+
+\begin{equation}
+\nabla^2\psi
+=
+Ra\frac{\partial c}{\partial y}.
+\label{eq:poisson_funcion_corriente}
+\end{equation}
+
+La formulación anterior puede extenderse directamente al caso de múltiples
+especies químicas. Si cada especie contribuye a la densidad del fluido, la
+ecuación de Poisson puede expresarse de forma general como
+
+\begin{equation}
+\nabla^2\psi
+=
+\sum_k Ra_k\frac{\partial c_k}{\partial y},
+\label{eq:poisson_multiespecie}
+\end{equation}
+
+donde \(c_k\) representa la concentración adimensional de la especie \(k\) y
+\(Ra_k\) su correspondiente número de Rayleigh.
+
+Para las configuraciones consideradas en este trabajo, esta expresión puede
+particularizarse según el número de especies presentes. En el caso de
+disolución de \ce{CO2} sin reacción química, solamente se considera una
+especie en solución. Para los sistemas reactivos estudiados en el capítulo de
+optimización pueden considerarse las configuraciones \(A\rightarrow A\),
+\(A+B\rightarrow C\) y \(A+B\rightarrow C+D\), incorporando en cada caso las
+contribuciones correspondientes al campo de densidad.
+
+Para el caso de cuatro especies, por ejemplo, la ecuación discretizada adopta
+la forma
+
+\begin{equation}
+\begin{aligned}
+&
+\frac{\psi_{i+1,j}-2\psi_{i,j}+\psi_{i-1,j}}{\Delta x^2}
++
+\frac{\psi_{i,j+1}-2\psi_{i,j}+\psi_{i,j-1}}{\Delta y^2}
+\\
+&=
+R_A
+\frac{a_{i,j+1}-a_{i,j-1}}{2\Delta y}
++
+R_B
+\frac{b_{i,j+1}-b_{i,j-1}}{2\Delta y}
++
+R_C
+\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}
++
+R_D
+\frac{d_{i,j+1}-d_{i,j-1}}{2\Delta y}.
+\end{aligned}
+\label{eq:poisson_discreta}
+\end{equation}
+
+Los términos correspondientes a las especies que no forman parte de una
+determinada configuración se eliminan de esta expresión. De esta manera, la
+misma formulación numérica puede emplearse tanto para sistemas de una única
+especie como para sistemas reactivos multiespecie.
+
+La ecuación de Poisson para la función corriente fue resuelta iterativamente
+mediante el método de Gauss--Seidel, también denominado método de Liebmann.
+En cada iteración, los valores de \(\psi\) se actualizan utilizando los valores
+más recientes disponibles en los nodos vecinos. Para una malla general, la
+ecuación de actualización correspondiente puede escribirse como
+
+\begin{equation}
+\begin{aligned}
+\psi_{i,j}
+=
+\frac{1}{2\left(\Delta x^{-2}+\Delta y^{-2}\right)}
+\Bigg[
+&
+\frac{\psi_{i+1,j}+\psi_{i-1,j}}{\Delta x^2}
++
+\frac{\psi_{i,j+1}+\psi_{i,j-1}}{\Delta y^2}
+\\
+&+
+\sum_k Ra_k
+\frac{c_{k,i,j+1}-c_{k,i,j-1}}{2\Delta y}
+\Bigg].
+\end{aligned}
+\label{eq:liebmann_actualizacion}
+\end{equation}
+
+El proceso iterativo se repite hasta satisfacer un criterio de convergencia
+previamente establecido. Para ello, se evalúa la diferencia máxima entre dos
+iteraciones consecutivas de la función corriente y se detiene el proceso
+cuando dicha diferencia resulta inferior a una tolerancia numérica prefijada.
+
+El campo de función corriente obtenido en un paso temporal se utiliza como
+punto de partida para el paso temporal siguiente, evitando reinicializar la
+solución y reduciendo de esta manera el número de iteraciones requerido para
+alcanzar la convergencia.
+
+Las condiciones de borde para la función corriente se imponen de acuerdo con
+las restricciones hidrodinámicas de la configuración considerada. En
+particular, se emplea una condición de no flujo en las paredes del dominio,
+consistente con la condición
+
+\begin{equation}
+\mathbf{v}\cdot\mathbf{n}=0,
+\label{eq:no_flujo_psi}
+\end{equation}
+
+donde \(\mathbf{n}\) es el vector normal a la pared. Las condiciones específicas
+para la vorticidad en los bordes se incorporan mediante las condiciones de
+Wood, utilizadas para establecer la relación entre la función corriente y la
+vorticidad en los nodos próximos a las paredes.
+
+Una vez obtenida la solución convergida para \(\psi\), se calculan las
+componentes del campo de velocidades mediante la ecuación
+\eqref{eq:velocidad_funcion_corriente_34}. El campo de velocidades obtenido
+constituye entonces la entrada hidrodinámica utilizada en la resolución de las
+ecuaciones de transporte de las especies químicas, desarrollada en la sección
+siguiente.
+
 \section{Resolución del campo hidrodinámico}
 Con el objetivo de resolver el campo hidrodinámico asociado a la dinámica convectiva, se empleó una formulación basada en la 
 función corriente \(\psi\). Esta representación permite obtener un campo de velocidades automáticamente compatible con la condición 

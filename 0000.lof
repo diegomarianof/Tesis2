@@ -1,0 +1,37 @@
+\babel@toc {spanish}{}
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\textbf {2-1}}{\ignorespaces Evolución del patrón de la inestabilidad de Rayleigh-Taylor. La interfaz horizontal inicial se deforma para formar las estructuras de típicas de ``digitación'' }}{12}{figure.2.1}%
+\contentsline {figure}{\numberline {\textbf {2-2}}{\ignorespaces Representación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los efectos gravitatorios sobre el flujo.}}{19}{figure.2.2}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\textbf {3-1}}{\ignorespaces Diagrama de flujo general del algoritmo.}}{41}{figure.3.1}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\textbf {4-1}}{\ignorespaces Ejemplo de coalescencia asociada a las inestabilidades de Rayleigh-Taylor en ensayo de absorción de \ce {CO2} en agua.}}{62}{figure.4.1}%
+\contentsline {figure}{\numberline {\textbf {4-2}}{\ignorespaces Esquema del modelo de inestabilidad.}}{64}{figure.4.2}%
+\contentsline {figure}{\numberline {\textbf {4-3}}{\ignorespaces Inestabilidades de Rayleigh-Taylor durante la disolución de la especie A en ensayo numérico.}}{69}{figure.4.3}%
+\contentsline {figure}{\numberline {\textbf {4-4}}{\ignorespaces Inestabilidades de Rayleigh-Taylor durante la disolución de la especie A en ensayo numérico.}}{70}{figure.4.4}%
+\contentsline {figure}{\numberline {\textbf {4-5}}{\ignorespaces Construcción de diagrama espaciotemporal.}}{71}{figure.4.5}%
+\contentsline {figure}{\numberline {\textbf {4-6}}{\ignorespaces Ejemplos de diagramas espaciotemporales.}}{72}{figure.4.6}%
+\contentsline {figure}{\numberline {\textbf {4-7}}{\ignorespaces Medición de velocidad en movimientos laterales.}}{73}{figure.4.7}%
+\contentsline {figure}{\numberline {\textbf {4-8}}{\ignorespaces Velocidad transversal.}}{74}{figure.4.8}%
+\contentsline {figure}{\numberline {\textbf {4-9}}{\ignorespaces Amplitud de oscilación.}}{75}{figure.4.9}%
+\contentsline {figure}{\numberline {\textbf {4-10}}{\ignorespaces Número de onda.}}{76}{figure.4.10}%
+\contentsline {figure}{\numberline {\textbf {4-11}}{\ignorespaces Ejemplos de diagramas espaciotemporales.}}{77}{figure.4.11}%
+\contentsline {figure}{\numberline {\textbf {4-12}}{\ignorespaces Diagrama espaciotemporal próximo a la frontera.}}{78}{figure.4.12}%
+\contentsline {figure}{\numberline {\textbf {4-13}}{\ignorespaces Campo de velocidades en sistemas con y sin frontera.}}{79}{figure.4.13}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\textbf {5-1}}{\ignorespaces Modelado de dos especies en celda de Hele-Shaw en presencia de gravedad.}}{85}{figure.5.1}%
+\contentsline {figure}{\numberline {\textbf {5-2}}{\ignorespaces Esquema ADI.}}{87}{figure.5.2}%
+\contentsline {figure}{\numberline {\textbf {5-3}}{\ignorespaces Diagrama de flujo para resolver el sistema Advectivo-Difusivo-Reactivo (ADR).}}{88}{figure.5.3}%
+\contentsline {figure}{\numberline {\textbf {5-4}}{\ignorespaces Disolución de A ejecutadas en CPU y GPU.}}{90}{figure.5.4}%
+\contentsline {figure}{\numberline {\textbf {5-5}}{\ignorespaces Comparación de concentraciones para CPU y GPU con igual y diferente ruido inicial.}}{91}{figure.5.5}%
+\contentsline {figure}{\numberline {\textbf {5-6}}{\ignorespaces Speed up entre versiones CPU y GPU.}}{92}{figure.5.6}%
+\contentsline {figure}{\numberline {\textbf {5-7}}{\ignorespaces CPU GPU.}}{93}{figure.5.7}%
+\contentsline {figure}{\numberline {\textbf {5-8}}{\ignorespaces CPU GPU.}}{94}{figure.5.8}%
+\contentsline {figure}{\numberline {\textbf {5-9}}{\ignorespaces CPU GPU.}}{94}{figure.5.9}%
+\contentsline {figure}{\numberline {\textbf {5-10}}{\ignorespaces Densidad y concentración.}}{95}{figure.5.10}%
+\contentsline {figure}{\numberline {\textbf {5-11}}{\ignorespaces Concetraciones.}}{95}{figure.5.11}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {\textbf {A-1}}{\ignorespaces Represetación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los efectos gravitatorios sobre el flujo.}}{102}{figure.Alph1.1}%

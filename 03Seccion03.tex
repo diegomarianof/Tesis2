@@ -10,7 +10,7 @@ y patrones de inestabilidad cuya evolución resulta, en general, inaccesible med
 
 Con el objetivo de describir numéricamente estos procesos, se desarrolló un modelo bidimensional capaz de reproducir la evolución
 espacio-temporal de sistemas convectivos tanto reactivos como no reactivos. El código implementado permite estudiar escenarios 
-asociados a la disolución de dióxido de carbono, así como sistemas con múltiples especies químicas acopladas mediante reacciones
+asociados a la disolución de \ce{CO2}, así como sistemas con múltiples especies químicas acopladas mediante reacciones
 de tipo advección–difusión–reacción.
 
 Para la resolución de las ecuaciones gobernantes se empleó un esquema de Finite Difference Method sobre una malla estructurada 
@@ -37,16 +37,22 @@ dominio, condiciones iniciales, número de puntos de la malla, coeficientes de d
 temporal y tiempo total de simulación. Antes de comenzar la integración temporal, el código realiza un chequeo preliminar 
 de las condiciones de estabilidad numérica asociadas al esquema implementado (ver figura \ref{fig:DiagramaFlujo2026}).
 
-Una vez verificados estos criterios, comienza el ciclo principal de simulación. En cada iteración temporal se resuelve, 
-en primer lugar, la ecuación correspondiente a la función corriente, obteniéndose el campo hidrodinámico asociado a la 
-distribución instantánea de concentración. A partir de la función corriente se calculan luego las componentes del campo 
-de velocidades mediante diferencias finitas centradas. Posteriormente, las velocidades obtenidas son utilizadas para 
-resolver las ecuaciones de transporte de las especies químicas mediante el esquema implícito de dirección alternante.
+Una vez verificados estos criterios, comienza el ciclo principal de simulación. Existen dos posibilidades: que el ciclo 
+esté basado en el modelo hidrodinámico de Brinkman o esté basado en la aproximación de Darcy. 
+
+En el primer caso, cada iteración comienza con la resolución de la ecuación \ref{eqn:Brinkman adimensional} para 
+obtener el campo de vorticidad. Posteriormente, a partir de este campo y de la ecuación \ref{eqn:Laplaciano de psi-vorticidad adimensional} 
+se obtiene la función corriente. Esta magnitud permite conocer las componentes del campo de velocidades mediante diferencias 
+finitas centradas. Posteriormente, las velocidades obtenidas son utilizadas para resolver las ecuaciones de transporte 
+de las especies químicas mediante el esquema implícito de dirección alternante (ADI, siglas en inglés).
 
 Finalizada la actualización de las concentraciones, el sistema avanza al siguiente paso temporal y el procedimiento se 
-repite hasta completar el tiempo total de simulación. Finalmente, los resultados obtenidos son procesados para generar 
-mapas de concentración, campos de velocidad y diagramas espacio-temporales utilizados en el análisis de la dinámica 
-convectiva.
+repite hasta completar el tiempo de simulación. Por su parte, el ciclo principal basado en la aproximación de Darcy, no 
+precisa del cálculo de la vorticidad dado que, por estar basado en la ecuación (NRO) ,inicia directamente en la obtención 
+de la función corriente y omite en todo momento el módulo de vorticidad.
+
+Por último, los resultados son procesados para generar mapas de concentración, campos de velocidad y 
+diagramas espacio-temporales utilizados en el análisis de la dinámica convectiva.
 
 %AGREGAR: diagrama de flujo general del algoritmo mostrando:
 
@@ -59,7 +65,7 @@ convectiva.
 \end{figure}
 
 
-AGREGAR: referencia al número de figura correspondiente al diagrama de flujo.
+%AGREGAR: referencia al número de figura correspondiente al diagrama de flujo.
 
 %AGREGAR: aclaración sobre si las rutinas de distintas especies se resuelven secuencialmente o simultáneamente dentro de 
 %cada iteración temporal.
@@ -114,7 +120,7 @@ en la dinámica convectiva.
 En los casos considerados en este trabajo se utilizó una malla cuadrada, de modo que \(\Delta x=\Delta y\), lo cual simplifica la 
 implementación numérica de las ecuaciones discretizadas y la resolución de los sistemas algebraicos asociados.
 
-AGREGAR: dimensiones físicas del dominio de simulación.
+%AGREGAR: dimensiones físicas del dominio de simulación.
 
 El modelo numérico resuelve las ecuaciones en un dominio bidimensional rectangular discretizado mediante una malla estructurada 
 uniforme. Las dimensiones del dominio se representan mediante \(L_{x}\) y \(L_{y}\), mientras que la longitud característica empleada 
@@ -122,7 +128,7 @@ para la adimensionalización corresponde al espesor \(e\) de la celda de Hele-Sh
 puede representar la totalidad de la celda o únicamente una región de interés, 
 manteniendo siempre la misma formulación numérica.
 
-AGREGAR: cantidad típica de puntos utilizados en las simulaciones 
+%AGREGAR: cantidad típica de puntos utilizados en las simulaciones 
 
 El dominio de integración se discretizó mediante una malla estructurada uniforme de \(N_x \times N_y\) nodos. El código fue desarrollado 
 de forma general, permitiendo trabajar con diferentes resoluciones espaciales sin modificar la formulación numérica ni el esquema de 
@@ -733,24 +739,25 @@ incorporan términos fuente proporcionales \(a+ab\).
 
 AGREGAR: referencia bibliográfica formal utilizada para la implementación del esquema ADI.
 
-AGREGAR: aclaración sobre el método utilizado para resolver los sistemas tridiagonales.
+%AGREGAR: aclaración sobre el método utilizado para resolver los sistemas tridiagonales.
 
-Opción 1: En cada subpaso del esquema ADI, la discretización espacial conduce a sistemas lineales tridiagonales. La resolución 
-de dichos sistemas se realizó utilizando los algoritmos internos de álgebra lineal provistos por MATLAB mediante el 
-operador de división matricial izquierda (\texttt{\textbackslash}), el cual selecciona automáticamente métodos optimizados 
-según la estructura de la matriz involucrada.
+%Opción 1: En cada subpaso del esquema ADI, la discretización espacial conduce a sistemas lineales tridiagonales. La resolución 
+%de dichos sistemas se realizó utilizando los algoritmos internos de álgebra lineal provistos por MATLAB mediante el 
+%operador de división matricial izquierda (\texttt{\textbackslash}), el cual selecciona automáticamente métodos optimizados 
+%según la estructura de la matriz involucrada.
 
-Opción 2: La implementación del esquema ADI conduce, en cada dirección espacial, a sistemas tridiagonales de ecuaciones lineales. 
-Estos sistemas fueron resueltos utilizando el operador \texttt{\textbackslash} de MATLAB, que emplea rutinas optimizadas de 
-álgebra lineal para matrices dispersas y estructuradas.
+%Opción 2: La implementación del esquema ADI conduce, en cada dirección espacial, a sistemas tridiagonales de ecuaciones lineales. 
+%Estos sistemas fueron resueltos utilizando el operador \texttt{\textbackslash} de MATLAB, que emplea rutinas optimizadas de 
+%álgebra lineal para matrices dispersas y estructuradas.
 
-Opción 3: En cada subpaso del esquema ADI, la discretización conduce a sistemas lineales con estructura tridiagonal. Para su resolución, 
+%Opción 3: 
+En cada subpaso del esquema ADI, la discretización conduce a sistemas lineales con estructura tridiagonal. Para su resolución, 
 se construyeron matrices cuadradas cuyos elementos no nulos se restringen a las tres diagonales principales del sistema. 
 Posteriormente, los sistemas lineales fueron resueltos utilizando el operador de división matricial 
 izquierda (\texttt{\textbackslash}) de MATLAB, el cual emplea rutinas internas optimizadas de álgebra lineal para 
 obtener la solución del sistema.
 
-AGREGAR: descripción explícita de las condiciones de borde utilizadas para las concentraciones.
+%AGREGAR: descripción explícita de las condiciones de borde utilizadas para las concentraciones.
 
 Para las simulaciones correspondientes a la disolución de \ce{CO2}, se impuso una condición de concentración fija sobre el borde 
 superior del dominio,
@@ -769,7 +776,7 @@ difusiva de materia a través de los límites laterales e inferior del sistema.
 En los casos correspondientes a sistemas reactivos o configuraciones sin aporte externo de materia, las condiciones de no flujo fueron 
 aplicadas en todos los bordes del dominio.
 
-AGREGAR: aclaración sobre el tratamiento temporal del término reactivo (explícito o semiimplícito).
+%AGREGAR: aclaración sobre el tratamiento temporal del término reactivo (explícito o semiimplícito).
 
 Los términos reactivos fueron tratados explícitamente en el tiempo. En cada subpaso del esquema ADI, las contribuciones de reacción 
 se calcularon utilizando las concentraciones conocidas del paso temporal previo. En particular, para sistemas reactivos del tipo
@@ -782,13 +789,13 @@ correspondientes a los productos fueron representados mediante \(+ab\).
 De esta manera, los términos reactivos se incorporaron como términos fuente conocidos durante la resolución de los sistemas lineales 
 asociados al esquema ADI.
 
-AGREGAR: aclaración sobre el orden temporal global del esquema numérico implementado.
+%AGREGAR: aclaración sobre el orden temporal global del esquema numérico implementado.
 
-Opción 1:
-El esquema implementado corresponde a un método semiimplícito basado en splitting temporal mediante ADI. La integración temporal 
-combina términos tratados implícitamente con contribuciones evaluadas explícitamente utilizando información del paso temporal previo.
+%Opción 1:
+%El esquema implementado corresponde a un método semiimplícito basado en splitting temporal mediante ADI. La integración temporal 
+%combina términos tratados implícitamente con contribuciones evaluadas explícitamente utilizando información del paso temporal previo.
 
-Opción 2:
+%Opción 2:
 Dado que el objetivo principal del trabajo se centra en la reproducción física de los patrones hidrodinámicos y no en el análisis 
 formal del error numérico, no se realizó un estudio específico del orden temporal global del esquema.
 
@@ -827,7 +834,7 @@ ausencia de divergencias numéricas durante simulaciones prolongadas. Adicionalm
 de control destinadas a detectar posibles violaciones de estabilidad asociadas a velocidades excesivas, divergencias 
 iterativas o aparición de valores no físicos en los campos de concentración.
 
-AGREGAR: expresión explícita del criterio CFL utilizado en las simulaciones.
+%AGREGAR: expresión explícita del criterio CFL utilizado en las simulaciones.
 Con el fin de garantizar la estabilidad de la integración temporal, se verificó el cumplimiento de una condición de tipo CFL 
 combinada con la restricción difusiva. En su forma general, dicha condición puede expresarse como
 
@@ -857,7 +864,7 @@ considerada y \(\Delta t\), \(\Delta x\) y \(\Delta y\) representan los incremen
 En la implementación desarrollada para este trabajo, la verificación se realizó utilizando la velocidad máxima instantánea 
 calculada en el dominio y considerando la dirección \(x\), criterio que resultó suficiente para los conjuntos de parámetros analizados.
 
-AGREGAR: valores típicos de Δt, Δx y Δy utilizados.
+%AGREGAR: valores típicos de Δt, Δx y Δy utilizados.
 Los espaciamientos espaciales \(\Delta x\) y \(\Delta y\), así como el paso temporal \(\Delta t\), se seleccionaron en función de los 
 requerimientos de estabilidad, precisión y costo computacional de cada conjunto de simulaciones. La implementación permite modificar 
 estos parámetros sin alterar la formulación numérica del método.

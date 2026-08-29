@@ -400,7 +400,7 @@ Considerando la hipótesis de número de Reynolds bajo, régimen cuasiestático 
 las ecuaciones de movimiento se reducen a la siguiente expresión:
 
 \begin{equation}
-\label{eqn:Brinkman} 
+\label{eqn:Descripción_hidrodinámica} 
 \nabla P \approx \mu \nabla^2 \mathbf{U}-\frac{3\mu}{d^2} \: \mathbf{U}+\rho \: \mathbf{g}
 \end{equation}
 
@@ -410,10 +410,10 @@ Comúnmente, se hace referencia a esta expresión como aproximación de Brinkman
 \section{Modelo hidrodinámico de Brinkman}
 \label{sec:modelo_hidrodinamico}
 
-La ecuación \ref{eqn:Brinkman} constituye la descripción hidrodinámica del flujo promedio en el plano de la celda de Hele-Shaw. 
+La ecuación \ref{eqn:Descripción_hidrodinámica} constituye la descripción hidrodinámica del flujo promedio en el plano de la celda de Hele-Shaw. 
 Esta expresión surge de promediar las ecuaciones de movimiento en la dirección perpendicular a las placas y considerar las 
-hipótesis de flujo de bajo número de Reynolds y régimen cuasiestacionario. A diferencia de la aproximación clásica de Darcy, 
-la ecuación conserva el término asociado a las variaciones espaciales de la velocidad en el plano de la celda.
+hipótesis de flujo de bajo número de Reynolds y régimen cuasiestacionario.% A diferencia de la aproximación clásica de Darcy, 
+%la ecuación conserva el término asociado a las variaciones espaciales de la velocidad en el plano de la celda.
 
 La ecuación puede escribirse como
 
@@ -462,56 +462,65 @@ gravedad, pueden generar el flujo convectivo responsable de la inestabilidad de 
 
 La ecuación de Brinkman contiene el gradiente de presión, una magnitud que no resulta de interés directo para el análisis del 
 movimiento inducido por las variaciones de densidad. Para eliminar explícitamente el campo de presión puede aplicarse el operador 
-rotor a la ecuación \ref{eqn:Brinkman dimensional}.
+rotor a la ecuación \ref{eqn:Brinkman dimensional}. Hay que recordar que \(\mathbf{U}=(U_x,U_y,0)\) y que \(\mathbf{g}=(g,0,0)\).
 
 Aplicando el operador rotor a ambos miembros se obtiene
 
-\begin{equation}
-\nabla \times \nabla P =
-\mu \nabla \times \left(\nabla^2 \mathbf{U}\right)
--\frac{3\mu}{d^2}\nabla \times \mathbf{U}
-+\nabla \times \left(\rho \mathbf{g}\right)
-\end{equation}
+%\begin{equation}
+%\nabla \times \nabla P =
+%\mu \nabla \times \left(\nabla^2 \mathbf{U}\right)
+%-\frac{3\mu}{d^2}\nabla \times \mathbf{U}
+%+\nabla \times \left(\rho \mathbf{g}\right)
+%\end{equation}
 
-Como el rotor de un gradiente escalar es nulo,
+%Como el rotor de un gradiente escalar es nulo,
 
-\begin{equation}
-\nabla \times \nabla P = 0
-\end{equation}
+%\begin{equation}
+%\nabla \times \nabla P = 0
+%\end{equation}
 
-por lo que el campo de presión desaparece de la ecuación resultante.
+%por lo que el campo de presión desaparece de la ecuación resultante.
 
-En el sistema bidimensional considerado, la velocidad promedio puede expresarse como
+%En el sistema bidimensional considerado, la velocidad promedio puede expresarse como
 
-\begin{equation}
-\mathbf{U}=(U_x,U_y,0)
-\end{equation}
+%\begin{equation}
+%\mathbf{U}=(U_x,U_y,0)
+%\end{equation}
 
-mientras que la gravedad está orientada en la dirección \(x\), de modo que
+%mientras que la gravedad está orientada en la dirección \(x\), de modo que
 
-\begin{equation}
-\mathbf{g}=(g,0,0)
-\end{equation}
+%\begin{equation}
+%\mathbf{g}=(g,0,0)
+%\end{equation}
 
-La única componente no nula del rotor de la velocidad corresponde entonces a la dirección perpendicular al plano de la 
-celda. Se define la vorticidad como
+%La única componente no nula del rotor de la velocidad corresponde entonces a la dirección perpendicular al plano de la 
+%celda. Se define la vorticidad como
 
-\begin{equation}
-\omega = \left(\nabla \times \mathbf{U}\right)_z
-\end{equation}
+%\begin{equation}
+%\omega = \left(\nabla \times \mathbf{U}\right)_z
+%\end{equation}
 
-o, de manera explícita,
+%o, de manera explícita,
 
-\begin{equation}
-\omega = \partial_x U_y-\partial_y U_x
-\end{equation}
+%\begin{equation}
+%\omega = \partial_x U_y-\partial_y U_x
+%\end{equation}
 
-Aplicando el operador rotor a la ecuación de Brinkman y utilizando la definición anterior, se obtiene
+%Aplicando el operador rotor a la ecuación de Brinkman y utilizando la definición anterior, se obtiene
 
 \begin{equation}
 \label{eqn:vorticidad Brinkman}
 -\nabla^2 \omega+\frac{3}{d^2}\omega=\frac{1}{\mu}\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z
 \end{equation}
+
+Donde
+
+\begin{equation}
+\omega = \left(\nabla \times \mathbf{U}\right)_z
+\end{equation}
+
+Notar que la única componente no nula del rotor de la velocidad corresponde a la dirección perpendicular al plano de la 
+celda. 
 
 Dado que la gravedad es constante y está orientada en la dirección \(x\), el término gravitatorio puede desarrollarse como
 
@@ -542,7 +551,7 @@ en términos de una única variable escalar.
 \label{sec:funcion_corriente}
 
 
-La condición de incompresibilidad establecida en la ecuación \ref{eqn 2D} impone que el campo de velocidad promedio satisfaga
+La condición de incompresibilidad establecida en la ecuación \ref{eqn:incompresibilidad 2D} impone que el campo de velocidad promedio satisfaga
 
 
 \begin{equation}
@@ -555,6 +564,7 @@ En un sistema bidimensional, esta condición puede satisfacerse automáticamente
 
 
 \begin{equation}
+\label{eqn:Ux}
 U_x=\partial_y\psi
 \end{equation}
 
@@ -563,6 +573,7 @@ y
 
 
 \begin{equation}
+\label{eqn:Uy}
 U_y=-\partial_x\psi
 \end{equation}
 
@@ -619,53 +630,53 @@ obtener la función corriente a partir de la distribución de vorticidad y, post
 de velocidad.
 
 
-La relación anterior se complementa con la ecuación de vorticidad de Brinkman \ref{eqn:vorticidad Brinkman final}, que puede 
-escribirse como
+%La relación anterior se complementa con la ecuación de vorticidad de Brinkman \ref{eqn:vorticidad Brinkman final}, que puede 
+%escribirse como
 
 
-\begin{equation}
--\nabla^2\omega+\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y\rho
-\end{equation}
+%\begin{equation}
+%-\nabla^2\omega+\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y\rho
+%\end{equation}
 
 
-De esta manera, el problema hidrodinámico queda formulado mediante un sistema de dos ecuaciones acopladas: la ecuación de Poisson
+%De esta manera, el problema hidrodinámico queda formulado mediante un sistema de dos ecuaciones acopladas: la ecuación de Poisson
 
 
-\begin{equation}
-\omega=-\nabla^2\psi
-\end{equation}
+%\begin{equation}
+%\omega=-\nabla^2\psi
+%\end{equation}
 
 
-que relaciona la función corriente con la vorticidad, y la ecuación de Brinkman
+%que relaciona la función corriente con la vorticidad, y la ecuación de Brinkman
 
 
-\begin{equation}
--\nabla^2\omega+\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y\rho
-\end{equation}
+%\begin{equation}
+%-\nabla^2\omega+\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y\rho
+%\end{equation}
 
 
-que relaciona la vorticidad con los gradientes de densidad.
+%que relaciona la vorticidad con los gradientes de densidad.
 
 
-Esta formulación resulta particularmente conveniente para la resolución numérica del problema, ya que permite mantener la función 
-corriente y la vorticidad como variables independientes, evitando introducir una ecuación diferencial de cuarto orden para la 
-función corriente.
+%Esta formulación resulta particularmente conveniente para la resolución numérica del problema, ya que permite mantener la función 
+%corriente y la vorticidad como variables independientes, evitando introducir una ecuación diferencial de cuarto orden para la 
+%función corriente.
 
 
-Una vez determinada la función corriente, las componentes del campo de velocidad pueden recuperarse mediante
+Una vez determinada la función corriente, las componentes del campo de velocidad pueden recuperarse mediante \ref{eqn:Ux} y \ref{eqn:Uy}
 
 
-\begin{equation}
-U_x=\partial_y\psi
-\end{equation}
+%\begin{equation}
+%U_x=\partial_y\psi
+%\end{equation}
 
 
-y
+%y
 
 
-\begin{equation}
-U_y=-\partial_x\psi
-\end{equation}
+%\begin{equation}
+%U_y=-\partial_x\psi
+%\end{equation}
 
 
 Por lo tanto, la introducción de la función corriente permite satisfacer automáticamente la condición de incompresibilidad y 
@@ -678,12 +689,14 @@ densidad.
 
 A partir de las consideraciones desarrolladas en las secciones anteriores, es posible establecer el modelo matemático que describe el 
 transporte de especies y su acoplamiento con el campo de velocidad en la celda de Hele-Shaw. El modelo se construye a partir de la 
-ecuación de transporte de masa y de la descripción hidrodinámica obtenida mediante la aproximación de Brinkman.
+ecuación de transporte de masa y de la descripción hidrodinámica obtenida mediante la aproximación de Brinkman. Sin embargo, se verá 
+que un modelo más sencillo podrá ser obtenido bajo ciertas hipótesis y que será aplicado para el estudio de la disolución de \ce{CO_2}.
 
 
-El acoplamiento entre ambos fenómenos surge debido a la dependencia de la densidad con la concentración de las especies disueltas. 
-De esta manera, las variaciones espaciales de concentración modifican la densidad del fluido y, bajo la acción de la gravedad, 
-generan el movimiento convectivo que caracteriza el desarrollo de las inestabilidades de densidad.
+En cualquier caso, el acoplamiento entre la ecuación de transporte y la descripción hidrodinámica surge debido a la dependencia 
+de la densidad con la concentración de las especies disueltas. De esta manera, las variaciones espaciales de concentración modifican 
+la densidad del fluido y, bajo la acción de la gravedad, generan el movimiento convectivo que caracteriza el desarrollo de las 
+inestabilidades de densidad.
 
 
 \subsection{Modelo de Brinkman}
@@ -773,6 +786,9 @@ hidrodinámica general.
 En el presente trabajo, la formulación de Brinkman se utiliza como modelo hidrodinámico general para el estudio de sistemas de 
 transporte y reacción, incluyendo los casos de reacciones \(A+B\rightarrow C\) y \(A+B\rightarrow C+D\), desarrollados 
 posteriormente en el capítulo de optimización.
+
+Se verá a continuación que ponderando los efectos de los términos en la ecuación de Brinkman \ref{eqn:Descripción_hidrodinámica} 
+se obtiene una ecuación, conocida como aproximación de Darcy, y que será la base para el modelo de disolución de \ce{CO_2}.
 
 \subsection{Aproximación de Darcy}
 \label{subsec:aproximacion_darcy}

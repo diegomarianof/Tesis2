@@ -376,7 +376,7 @@ Este operador es el elemento que, efectivamente, conduce la aproximación de la 
 Para completar la aproximación es necesario reescribir la ecuación \ref{eqn:incompresibilidad} (incompresibilidad) en términos de  \(U_{x}\) y \( U_{y}\). Si se realiza tal sustitución se obtiene:
 
 \begin{equation}
-\label{eqn:incompresibilidad 2D}
+\label{eqn:incompresibilidad_2D}
 \nabla \cdot \: \textbf{U}=0\ 
 \end{equation}
 
@@ -407,12 +407,12 @@ las ecuaciones de movimiento se reducen a la siguiente expresión:
 
 Comúnmente, se hace referencia a esta expresión como aproximación de Brinkman. 
 
-\section{Modelo hidrodinámico de Brinkman}
+\section{Modelo hidrodinámico}
 \label{sec:modelo_hidrodinamico}
 
 La ecuación \ref{eqn:Descripción_hidrodinámica} constituye la descripción hidrodinámica del flujo promedio en el plano de la celda de Hele-Shaw. 
-Esta expresión surge de promediar las ecuaciones de movimiento en la dirección perpendicular a las placas y considerar las 
-hipótesis de flujo de bajo número de Reynolds y régimen cuasiestacionario.% A diferencia de la aproximación clásica de Darcy, 
+%Esta expresión surge de promediar las ecuaciones de movimiento en la dirección perpendicular a las placas y considerar las 
+%hipótesis de flujo de bajo número de Reynolds y régimen cuasiestacionario.% A diferencia de la aproximación clásica de Darcy, 
 %la ecuación conserva el término asociado a las variaciones espaciales de la velocidad en el plano de la celda.
 
 La ecuación puede escribirse como
@@ -444,7 +444,7 @@ El segundo término,
 
 representa la resistencia viscosa ejercida por las placas sobre el flujo promedio. Esta contribución es consecuencia del perfil 
 parabólico de velocidad adoptado en la dirección \(z\) y constituye el efecto dominante del confinamiento cuando la separación 
-entre las placas es pequeña.
+entre las placas es pequeña (ver subsección \ref{subsec:aproximacion_darcy}, Aproximación de Darcy).
 
 Finalmente, el término
 
@@ -452,7 +452,7 @@ Finalmente, el término
 \rho \mathbf{g}
 \end{equation}
 
-corresponde a la fuerza de cuerpo asociada a la gravedad. Debido a que la densidad del fluido depende de la concentración de las 
+corresponde a la fuerza sobre el fluido asociada a la gravedad. Debido a que la densidad depende de la concentración de las 
 especies disueltas, este término constituye el mecanismo mediante el cual las variaciones de concentración pueden modificar el 
 campo de velocidad. En particular, la acumulación de \ce{CO2} disuelto produce variaciones de densidad que, bajo la acción de la 
 gravedad, pueden generar el flujo convectivo responsable de la inestabilidad de Rayleigh-Taylor.
@@ -460,9 +460,9 @@ gravedad, pueden generar el flujo convectivo responsable de la inestabilidad de 
 \subsection{Formulación en términos de vorticidad}
 \label{subsec:vorticidad}
 
-La ecuación de Brinkman contiene el gradiente de presión, una magnitud que no resulta de interés directo para el análisis del 
+La aproximación de Brinkman contiene el gradiente de presión, una magnitud que no resulta de interés directo para el análisis del 
 movimiento inducido por las variaciones de densidad. Para eliminar explícitamente el campo de presión puede aplicarse el operador 
-rotor a la ecuación \ref{eqn:Brinkman dimensional}. Hay que recordar que \(\mathbf{U}=(U_x,U_y,0)\) y que \(\mathbf{g}=(g,0,0)\).
+rotor a la ecuación \ref{eqn:Brinkman dimensional}. Hay que recordar que \(\mathbf{g}=(g,0,0)\).
 
 Aplicando el operador rotor a ambos miembros se obtiene
 
@@ -551,7 +551,7 @@ en términos de una única variable escalar.
 \label{sec:funcion_corriente}
 
 
-La condición de incompresibilidad establecida en la ecuación \ref{eqn:incompresibilidad 2D} impone que el campo de velocidad promedio satisfaga
+La condición de incompresibilidad establecida en la ecuación \ref{eqn:incompresibilidad_2D} impone que el campo de velocidad promedio satisfaga
 
 
 \begin{equation}
@@ -627,7 +627,7 @@ y, por lo tanto,
 
 De esta manera, la función corriente y la vorticidad quedan vinculadas mediante una ecuación de Poisson. Esta relación permite 
 obtener la función corriente a partir de la distribución de vorticidad y, posteriormente, recuperar las componentes del campo 
-de velocidad.
+de velocidad mediante \ref{eqn:Ux} y \ref{eqn:Uy}.
 
 
 %La relación anterior se complementa con la ecuación de vorticidad de Brinkman \ref{eqn:vorticidad Brinkman final}, que puede 
@@ -663,7 +663,7 @@ de velocidad.
 %función corriente.
 
 
-Una vez determinada la función corriente, las componentes del campo de velocidad pueden recuperarse mediante \ref{eqn:Ux} y \ref{eqn:Uy}
+%Una vez determinada la función corriente, las componentes del campo de velocidad pueden recuperarse mediante \ref{eqn:Ux} y \ref{eqn:Uy}
 
 
 %\begin{equation}
@@ -680,7 +680,7 @@ Una vez determinada la función corriente, las componentes del campo de velocida
 
 
 Por lo tanto, la introducción de la función corriente permite satisfacer automáticamente la condición de incompresibilidad y 
-formular el problema hidrodinámico mediante el acoplamiento entre la función corriente, la vorticidad y la distribución de 
+formular el problema hidrodinámico a través del acoplamiento entre la función corriente, la vorticidad y la distribución de 
 densidad.
 
 \section{Modelo matemático}
@@ -690,7 +690,7 @@ densidad.
 A partir de las consideraciones desarrolladas en las secciones anteriores, es posible establecer el modelo matemático que describe el 
 transporte de especies y su acoplamiento con el campo de velocidad en la celda de Hele-Shaw. El modelo se construye a partir de la 
 ecuación de transporte de masa y de la descripción hidrodinámica obtenida mediante la aproximación de Brinkman. Sin embargo, se verá 
-que un modelo más sencillo podrá ser obtenido bajo ciertas hipótesis y que será aplicado para el estudio de la disolución de \ce{CO_2}.
+que bajo ciertas hipótesis podrá ser obtenido un modelo más sencillo y que será aplicado para el estudio de la disolución de \ce{CO_2}.
 
 
 En cualquier caso, el acoplamiento entre la ecuación de transporte y la descripción hidrodinámica surge debido a la dependencia 
@@ -718,8 +718,8 @@ En ausencia de reacciones químicas, el término \(R\) se anula y la ecuación a
 advección-difusión. Esta formulación permite describir tanto sistemas en los que una especie se disuelve y transporta sin reaccionar 
 como aquellos en los que pueden producirse reacciones químicas entre las especies presentes.
 
-El campo de velocidad se encuentra acoplado con las concentraciones mediante la dependencia de la densidad. Bajo la aproximación de 
-Boussinesq, la densidad puede expresarse como
+Por otro lado, el campo de velocidad se encuentra acoplado con las concentraciones mediante la dependencia de la densidad. 
+Bajo la aproximación de Boussinesq, la densidad puede expresarse como
 
 \begin{equation}
 \label{eqn:densidad modelo Brinkman}
@@ -727,7 +727,8 @@ Boussinesq, la densidad puede expresarse como
 \end{equation}
 
 para el caso de una única especie cuya concentración presenta variaciones respecto del estado de referencia. En sistemas con 
-múltiples especies, esta relación puede extenderse de acuerdo con la expresión de Boussinesq presentada anteriormente.
+múltiples especies, esta relación puede extenderse de acuerdo con la expresión de Boussinesq presentada anteriormente 
+(ver \ref{eqn:Boussinesq}, Aproximación de Bousinesq).
 
 La ecuación de vorticidad obtenida a partir del modelo de Brinkman es
 
@@ -817,16 +818,16 @@ mientras que el término de resistencia producido por las placas escala como
 
 Por lo tanto, cuando la longitud característica del movimiento es mucho mayor que la separación característica asociada al 
 confinamiento, es decir, cuando \(L\gg d\), la contribución asociada a las variaciones espaciales de la velocidad resulta pequeña 
-frente al término de resistencia ejercido por las placas. En estas condiciones, el término
+frente al término de resistencia ejercido por las placas y puede despreciarse.% En estas condiciones, el término
 
 
-\begin{equation}
-\mu\nabla^2\mathbf{U}
-\end{equation}
+%\begin{equation}
+%\mu\nabla^2\mathbf{U}
+%\end{equation}
 
 
-puede despreciarse de la ecuación de Brinkman, obteniéndose
-
+%puede despreciarse de la ecuación de Brinkman, obteniéndose
+La aproximación de Brinkman puede entonces reducirse a la siguiente expresión:
 
 \begin{equation}
 \nabla P=-\frac{3\mu}{d^2}\mathbf{U}+\rho\mathbf{g}
@@ -857,15 +858,16 @@ Al aplicar el operador rotor a esta ecuación, el término asociado al gradiente
 \end{equation}
 
 
-Utilizando la definición de vorticidad y considerando que la gravedad está orientada en la dirección \(x\), resulta
+Utilizando la definición de vorticidad y considerando que la gravedad está orientada en la dirección \(x\), %resulta
 
 
-\begin{equation}
--\frac{\mu}{k}\omega-g\partial_y\rho=0
-\end{equation}
+%\begin{equation}
+%-\frac{\mu}{k}\omega-g\partial_y\rho=0
+%\end{equation}
 
 
-Por lo tanto, la vorticidad puede expresarse directamente en función del gradiente lateral de densidad como
+%Por lo tanto, 
+la vorticidad puede expresarse directamente en función del gradiente lateral de densidad como
 
 
 \begin{equation}
@@ -899,9 +901,9 @@ sobre el fluido.
 
 En el presente trabajo, la aproximación de Darcy constituye la formulación hidrodinámica utilizada para describir la evolución del 
 flujo durante la disolución de \ce{CO2} y, en particular, para el análisis de los movimientos laterales asociados al desarrollo de 
-la inestabilidad de Rayleigh-Taylor. La formulación de Brinkman se conserva como un modelo más general y se utiliza posteriormente 
-para el estudio de sistemas de transporte y reacción, incluyendo los casos de reacciones \(A+B\rightarrow C\) y 
-\(A+B\rightarrow C+D\).
+la inestabilidad de Rayleigh-Taylor. %La formulación de Brinkman se conserva como un modelo más general y se utiliza posteriormente 
+%para el estudio de sistemas de transporte y reacción, incluyendo los casos de reacciones \(A+B\rightarrow C\) y 
+%\(A+B\rightarrow C+D\).
 
 \section{Formulación adimensional y parámetros de control}
 \label{sec:formulacion_adimensional}
@@ -1291,12 +1293,9 @@ Por lo tanto, para el caso de una especie sin reacción, el modelo adimensional 
 \nabla^{*2}C^*,
 \\[6pt]
 \displaystyle
-\omega^*
+\nabla^{*2}\psi^*
 =
 -Ra\,\partial_{y^*}C^*,
-\\[6pt]
-\displaystyle
-\omega^*=-\nabla^{*2}\psi^*,
 \\[6pt]
 \displaystyle
 U_x^*=\partial_{y^*}\psi^*,

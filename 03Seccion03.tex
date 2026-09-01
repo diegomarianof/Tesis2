@@ -879,10 +879,23 @@ análisis de convergencia y estabilidad asociados.
 
 AGREGAR: rango típico del número de Peclet considerado en las simulaciones.
 
-Debido a la elección de escalas utilizada en la adimensionalización, el número de Péclet queda incorporado implícitamente 
-en las ecuaciones y resulta unitario. No obstante, el balance efectivo entre advección y difusión depende del campo de 
-velocidades generado por la flotabilidad, el cual varía con el número de Rayleigh. En consecuencia, el régimen de transporte 
-puede caracterizarse mediante un número de Péclet efectivo asociado a la velocidad máxima desarrollada durante la simulación.
+Debido a la elección de escalas utilizada en la adimensionalización, el número de Péclet asociado a las escalas de referencia queda incorporado implícitamente en las ecuaciones, por lo que no aparece como un parámetro independiente en los términos de transporte. En particular, al emplear como escala de velocidad la velocidad característica inducida por la flotabilidad, se obtiene (Pe=Ra). Por lo tanto, el número de Rayleigh establece la relación característica entre los efectos advectivos y difusivos del sistema.
+
+No obstante, durante la simulación el campo de velocidades varía espacial y temporalmente. Por este motivo, puede definirse adicionalmente un número de Péclet efectivo a partir de la velocidad máxima desarrollada en el dominio,
+
+\begin{equation}
+Pe_{\mathrm{ef}}=
+\frac{v_{\max}L}{D},
+\end{equation}
+
+el cual permite caracterizar el balance efectivo entre advección y difusión durante la evolución del sistema.
+
+
+%Debido a la elección de escalas utilizada en la adimensionalización, el número de Péclet queda incorporado implícitamente 
+%en las ecuaciones y resulta unitario. No obstante, el balance efectivo entre advección y difusión depende del campo de 
+%velocidades generado por la flotabilidad, el cual varía con el número de Rayleigh. En consecuencia, el régimen de transporte 
+%puede caracterizarse mediante un número de Péclet efectivo asociado a la velocidad máxima desarrollada durante la simulación.
+
 
 AGREGAR: valor numérico de la tolerancia utilizada en el método de Liebmann/Gauss-Seidel.
 

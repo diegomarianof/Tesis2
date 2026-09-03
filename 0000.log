@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  31 AUG 2026 23:40
+This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  3 SEP 2026 00:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1753,36 +1753,40 @@ Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 
-Overfull \hbox (0.43198pt too wide) detected at line 18
+Overfull \hbox (0.43198pt too wide) detected at line 19
 \TU/LatinModernRoman(0)/b/n/12 4-10\TU/LatinModernRoman(0)/m/sc/12 . 
  []
 
 
-Overfull \hbox (0.43198pt too wide) detected at line 19
+Overfull \hbox (0.43198pt too wide) detected at line 20
 \TU/LatinModernRoman(0)/b/n/12 4-11\TU/LatinModernRoman(0)/m/sc/12 . 
  []
 
 
-Overfull \hbox (0.43198pt too wide) detected at line 20
+Overfull \hbox (0.43198pt too wide) detected at line 21
 \TU/LatinModernRoman(0)/b/n/12 4-12\TU/LatinModernRoman(0)/m/sc/12 . 
  []
 
 
-Overfull \hbox (0.43198pt too wide) detected at line 21
+Overfull \hbox (0.43198pt too wide) detected at line 22
 \TU/LatinModernRoman(0)/b/n/12 4-13\TU/LatinModernRoman(0)/m/sc/12 . 
  []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 
 
 Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
 (spanish)                faked small caps on input line 29.
 
 [11]
-Overfull \hbox (0.43198pt too wide) detected at line 32
+Overfull \hbox (0.43198pt too wide) detected at line 33
 \TU/LatinModernRoman(0)/b/n/12 5-10\TU/LatinModernRoman(0)/m/sc/12 . 
  []
 
 
-Overfull \hbox (0.43198pt too wide) detected at line 33
+Overfull \hbox (0.43198pt too wide) detected at line 34
 \TU/LatinModernRoman(0)/b/n/12 5-11\TU/LatinModernRoman(0)/m/sc/12 . 
  []
 
@@ -2144,40 +2148,47 @@ LaTeX Info: Redefining \% on input line 114.
 LaTeX Info: Redefining \. on input line 114.
 LaTeX Info: Redefining \% on input line 114.
  [39]
-LaTeX Info: Redefining \. on input line 155.
-LaTeX Info: Redefining \% on input line 155.
-LaTeX Info: Redefining \. on input line 155.
-LaTeX Info: Redefining \% on input line 155.
- [40]
-LaTeX Info: Redefining \. on input line 234.
-LaTeX Info: Redefining \% on input line 234.
-LaTeX Info: Redefining \. on input line 234.
-LaTeX Info: Redefining \% on input line 234.
- [41]
-LaTeX Info: Redefining \. on input line 305.
-LaTeX Info: Redefining \% on input line 305.
-LaTeX Info: Redefining \. on input line 305.
-LaTeX Info: Redefining \% on input line 305.
- [42]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+File: 00Figuras/representación_malla.png Graphic file (type bmp)
+<00Figuras/representación_malla.png>
 
-LaTeX Info: Redefining \. on input line 370.
-LaTeX Info: Redefining \% on input line 370.
-LaTeX Info: Redefining \. on input line 370.
-LaTeX Info: Redefining \% on input line 370.
- [43]
-Overfull \hbox (62.82846pt too wide) detected at line 400
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+LaTeX Info: Redefining \. on input line 171.
+LaTeX Info: Redefining \% on input line 171.
+LaTeX Info: Redefining \. on input line 171.
+LaTeX Info: Redefining \% on input line 171.
+[40]
+LaTeX Info: Redefining \. on input line 233.
+LaTeX Info: Redefining \% on input line 233.
+LaTeX Info: Redefining \. on input line 233.
+LaTeX Info: Redefining \% on input line 233.
+ [41]
+LaTeX Info: Redefining \. on input line 367.
+LaTeX Info: Redefining \% on input line 367.
+LaTeX Info: Redefining \. on input line 367.
+LaTeX Info: Redefining \% on input line 367.
+ [42]
+
+LaTeX Warning: Reference `eq:velocidad_funcion_corriente_34' on page 43 undefin
+ed on input line 380.
+
+
+Overfull \hbox (62.82846pt too wide) detected at line 422
 [][] \OT1/cmr/m/n/12 + [] = \OMS/cmsy/m/n/12 ^^@\OML/cmm/m/it/12 R[][] \OMS/cms
 y/m/n/12 ^^@ \OML/cmm/m/it/12 R[][] \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 R[][]
 
  []
 
-LaTeX Info: Redefining \. on input line 415.
-LaTeX Info: Redefining \% on input line 415.
-LaTeX Info: Redefining \. on input line 415.
-LaTeX Info: Redefining \% on input line 415.
-[44]
-Overfull \hbox (21.70479pt too wide) in paragraph at lines 416--417
+
+Underfull \vbox (badness 1478) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 422.
+LaTeX Info: Redefining \% on input line 422.
+LaTeX Info: Redefining \. on input line 422.
+LaTeX Info: Redefining \% on input line 422.
+ [43]
+Overfull \hbox (21.70479pt too wide) in paragraph at lines 438--439
 []\TU/LatinModernRoman(0)/m/sc/12 AGREGAR: ecuación explícita de actualización 
 utilizada en el método de Liebmann/Gauss-
  []
@@ -2186,92 +2197,91 @@ Missing character: There is no ψ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
 Missing character: There is no ψ in font Latin Modern Roman 12 Regular/OT:scrip
 t=latn;language=dflt;mapping=tex-text;!
-LaTeX Info: Redefining \. on input line 455.
-LaTeX Info: Redefining \% on input line 455.
-LaTeX Info: Redefining \. on input line 455.
-LaTeX Info: Redefining \% on input line 455.
-[45]
-Underfull \vbox (badness 6204) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 499.
-LaTeX Info: Redefining \% on input line 499.
-LaTeX Info: Redefining \. on input line 499.
-LaTeX Info: Redefining \% on input line 499.
+LaTeX Info: Redefining \. on input line 454.
+LaTeX Info: Redefining \% on input line 454.
+LaTeX Info: Redefining \. on input line 454.
+LaTeX Info: Redefining \% on input line 454.
+[44]
+LaTeX Info: Redefining \. on input line 503.
+LaTeX Info: Redefining \% on input line 503.
+LaTeX Info: Redefining \. on input line 503.
+LaTeX Info: Redefining \% on input line 503.
+ [45]
+LaTeX Info: Redefining \. on input line 539.
+LaTeX Info: Redefining \% on input line 539.
+LaTeX Info: Redefining \. on input line 539.
+LaTeX Info: Redefining \% on input line 539.
  [46]
-LaTeX Info: Redefining \. on input line 537.
-LaTeX Info: Redefining \% on input line 537.
-LaTeX Info: Redefining \. on input line 537.
-LaTeX Info: Redefining \% on input line 537.
+LaTeX Info: Redefining \. on input line 611.
+LaTeX Info: Redefining \% on input line 611.
+LaTeX Info: Redefining \. on input line 611.
+LaTeX Info: Redefining \% on input line 611.
+ [47]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[47]
-LaTeX Info: Redefining \. on input line 625.
-LaTeX Info: Redefining \% on input line 625.
-LaTeX Info: Redefining \. on input line 625.
-LaTeX Info: Redefining \% on input line 625.
+LaTeX Info: Redefining \. on input line 687.
+LaTeX Info: Redefining \% on input line 687.
+LaTeX Info: Redefining \. on input line 687.
+LaTeX Info: Redefining \% on input line 687.
  [48]
-LaTeX Info: Redefining \. on input line 705.
-LaTeX Info: Redefining \% on input line 705.
-LaTeX Info: Redefining \. on input line 705.
-LaTeX Info: Redefining \% on input line 705.
- [49]
+LaTeX Info: Redefining \. on input line 761.
+LaTeX Info: Redefining \% on input line 761.
+LaTeX Info: Redefining \. on input line 761.
+LaTeX Info: Redefining \% on input line 761.
+
+[49]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Info: Redefining \. on input line 778.
-LaTeX Info: Redefining \% on input line 778.
-LaTeX Info: Redefining \. on input line 778.
-LaTeX Info: Redefining \% on input line 778.
+LaTeX Info: Redefining \. on input line 825.
+LaTeX Info: Redefining \% on input line 825.
+LaTeX Info: Redefining \. on input line 825.
+LaTeX Info: Redefining \% on input line 825.
  [50]
-LaTeX Info: Redefining \. on input line 821.
-LaTeX Info: Redefining \% on input line 821.
-LaTeX Info: Redefining \. on input line 821.
-LaTeX Info: Redefining \% on input line 821.
+LaTeX Info: Redefining \. on input line 858.
+LaTeX Info: Redefining \% on input line 858.
+LaTeX Info: Redefining \. on input line 858.
+LaTeX Info: Redefining \% on input line 858.
  [51]
-LaTeX Info: Redefining \. on input line 871.
-LaTeX Info: Redefining \% on input line 871.
-LaTeX Info: Redefining \. on input line 871.
-LaTeX Info: Redefining \% on input line 871.
+LaTeX Info: Redefining \. on input line 908.
+LaTeX Info: Redefining \% on input line 908.
+LaTeX Info: Redefining \. on input line 908.
+LaTeX Info: Redefining \% on input line 908.
  [52]
-Overfull \hbox (1.81279pt too wide) in paragraph at lines 900--901
+Overfull \hbox (1.81279pt too wide) in paragraph at lines 922--923
 []\TU/LatinModernRoman(0)/m/sc/12 AGREGAR: valor numérico de la tolerancia util
 izada en el método de Liebmann/Gauss-
  []
 
-
+LaTeX Info: Redefining \. on input line 951.
+LaTeX Info: Redefining \% on input line 951.
+LaTeX Info: Redefining \. on input line 951.
+LaTeX Info: Redefining \% on input line 951.
+[53]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 913.
-LaTeX Info: Redefining \% on input line 913.
-LaTeX Info: Redefining \. on input line 913.
-LaTeX Info: Redefining \% on input line 913.
- [53]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 942.
-LaTeX Info: Redefining \% on input line 942.
-LaTeX Info: Redefining \. on input line 942.
-LaTeX Info: Redefining \% on input line 942.
+LaTeX Info: Redefining \. on input line 991.
+LaTeX Info: Redefining \% on input line 991.
+LaTeX Info: Redefining \. on input line 991.
+LaTeX Info: Redefining \% on input line 991.
  [54]
-LaTeX Info: Redefining \. on input line 987.
-LaTeX Info: Redefining \% on input line 987.
-LaTeX Info: Redefining \. on input line 987.
-LaTeX Info: Redefining \% on input line 987.
+LaTeX Info: Redefining \. on input line 1030.
+LaTeX Info: Redefining \% on input line 1030.
+LaTeX Info: Redefining \. on input line 1030.
+LaTeX Info: Redefining \% on input line 1030.
 
 [55]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 1027.
-LaTeX Info: Redefining \% on input line 1027.
-LaTeX Info: Redefining \. on input line 1027.
-LaTeX Info: Redefining \% on input line 1027.
+LaTeX Info: Redefining \. on input line 1068.
+LaTeX Info: Redefining \% on input line 1068.
+LaTeX Info: Redefining \. on input line 1068.
+LaTeX Info: Redefining \% on input line 1068.
  [56])
 LaTeX Info: Redefining \. on input line 346.
 LaTeX Info: Redefining \% on input line 346.
 LaTeX Info: Redefining \. on input line 346.
 LaTeX Info: Redefining \% on input line 346.
-
-[57]
+ [57]
 \openout2 = `04Seccion04.aux'.
 
  (./04Seccion04.tex
@@ -2763,17 +2773,20 @@ Package rerunfilecheck Info: File `0000.out' has not changed.
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 
+LaTeX Warning: There were undefined references.
+
+
 LaTeX Warning: There were multiply-defined labels.
 
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 370.
  ) 
 Here is how much of TeX's memory you used:
- 31120 strings out of 479819
- 619786 string characters out of 5895831
- 1026284 words of memory out of 5000000
- 47518 multiletter control sequences out of 15000+600000
+ 31124 strings out of 479819
+ 619951 string characters out of 5895831
+ 1026059 words of memory out of 5000000
+ 47521 multiletter control sequences out of 15000+600000
  541232 words of font info for 97 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  60i,16n,71p,648b,1058s stack positions out of 5000i,500n,10000p,200000b,80000s
 
-Output written on 0000.xdv (125 pages, 2062472 bytes).
+Output written on 0000.xdv (125 pages, 2055144 bytes).

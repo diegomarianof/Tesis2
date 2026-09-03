@@ -400,11 +400,12 @@ OUTPUT 03Seccion03.aux
 INPUT 03Seccion03.tex
 INPUT 03Seccion03.tex
 INPUT 00Figuras/Diagrama_de_flujo_2026.png
+INPUT 00Figuras/representación_malla.png
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 OUTPUT 04Seccion04.aux
 INPUT 04Seccion04.tex
 INPUT 04Seccion04.tex
 INPUT 00Figuras/Efecto mov lateral.jpg
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm

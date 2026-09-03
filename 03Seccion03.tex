@@ -138,6 +138,22 @@ oportunamente en los capítulos correspondientes.
 
 AGREGAR: esquema o figura representando la malla bidimensional y la convención de índices i,j.
 
+\begin{figure}[h]
+\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+\includegraphics[width=0.45\textwidth]{00Figuras/representación_malla.png}
+
+\caption[Representación de la malla bidimensional y convención i,j]{
+Representación de la malla bidimensional y convención \(i,j\). 
+La discretización se realiza sobre una malla estructurada regular, 
+donde los índices \(i\) y \(j\) identifican la posición de cada nodo 
+en las direcciones \(x\) e \(y\), respectivamente.
+}
+\label{fig:representación_malla}
+%\caption{\label{fig:representación_malla}
+%Representación de la malla bidimensional y convención i,j.}
+\end{figure}
+
 AGREGAR: aclaración sobre el tratamiento de nodos de borde y nodos internos.
 
 \section{Resolución del campo hidrodinámico versión 1}
@@ -150,48 +166,50 @@ los efectos de flotabilidad asociados a las variaciones de densidad como la
 resistencia característica de la geometría confinada.
 
 Para un flujo bidimensional, incompresible y expresado en variables
-adimensionales, la ecuación de Darcy--Brinkman puede escribirse en términos de
+adimensionales, la ecuación que surge del modelo de Brinkman puede escribirse en términos de
 la vorticidad como
 
 \begin{equation}
 -Br\nabla^2\omega+\omega
-=
--Ra\frac{\partial c}{\partial y},
+=\sum_k Ra_k\frac{\partial c_k}{\partial y},
 \label{eq:brinkman_vorticidad}
 \end{equation}
 
-donde \(Br\) es el número de Brinkman, \(Ra\) es el número de Rayleigh asociado
-a la especie considerada, \(c\) representa su concentración adimensional y
-\(\omega\) es la vorticidad del campo de velocidades.
+donde \(Br\) es el número de Brinkman, \(\omega\) es la vorticidad del campo de velocidades,
+\(c_k\) representa la concentración adimensional de la especie \(k\) y
+\(Ra_k\) su correspondiente número de Rayleigh.
+Para los sistemas reactivos estudiados en el capítulo de
+optimización pueden considerarse las configuraciones \(A\rightarrow A\),
+\(A+B\rightarrow C\) y \(A+B\rightarrow C+D\), incorporando en cada caso las
+contribuciones correspondientes al campo de densidad.
+%Para expresar el campo de velocidades mediante una única variable escalar,
+%se introduce la función corriente \(\psi\), definida de manera que
 
-Para expresar el campo de velocidades mediante una única variable escalar,
-se introduce la función corriente \(\psi\), definida de manera que
+%\begin{equation}
+%v_x=\frac{\partial\psi}{\partial y},
+%\qquad
+%v_y=-\frac{\partial\psi}{\partial x}.
+%\label{eq:velocidad_funcion_corriente_34}
+%\end{equation}
 
-\begin{equation}
-v_x=\frac{\partial\psi}{\partial y},
-\qquad
-v_y=-\frac{\partial\psi}{\partial x}.
-\label{eq:velocidad_funcion_corriente_34}
-\end{equation}
+%Esta definición garantiza automáticamente el cumplimiento de la condición de
+%incompresibilidad,
 
-Esta definición garantiza automáticamente el cumplimiento de la condición de
-incompresibilidad,
+%\begin{equation}
+%\nabla\cdot\mathbf{v}=0.
+%\end{equation}
 
-\begin{equation}
-\nabla\cdot\mathbf{v}=0.
-\end{equation}
-
-La vorticidad se relaciona con la función corriente mediante
+Además, la vorticidad se relaciona con la función corriente mediante
 
 \begin{equation}
 \omega=-\nabla^2\psi.
 \label{eq:vorticidad_funcion_corriente}
 \end{equation}
 
-La ecuación de Darcy--Brinkman, ecuación
-\eqref{eq:brinkman_vorticidad}, se discretiza espacialmente mediante
-diferencias finitas centradas. Para una especie de concentración \(c\), se
-obtiene
+Para su tratamiento numérico, la ecuación
+\ref{eq:brinkman_vorticidad}, se discretiza espacialmente mediante
+diferencias finitas centradas. Para un sistema multiespecie, se
+obtiene:
 
 \begin{equation}
 \begin{aligned}
@@ -204,14 +222,14 @@ obtiene
 +\omega_{i,j}
 \\
 &=
--Ra
-\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}.
+\sum_k Ra_k
+\frac{c_{k,i,j+1}-c_{k,i,j-1}}{2\Delta y}.
 \end{aligned}
 \label{eq:brinkman_discreta}
 \end{equation}
 
-De manera análoga, la relación entre la vorticidad y la función corriente se
-discretiza como
+De manera análoga, la relación entre la vorticidad y la función corriente establecida en 
+la ecuación \ref{eq:vorticidad_funcion_corriente} se discretiza como:
 
 \begin{equation}
 \omega_{i,j}
@@ -225,23 +243,24 @@ discretiza como
 \label{eq:vorticidad_discreta}
 \end{equation}
 
-Las ecuaciones anteriores constituyen la formulación general de
-Darcy--Brinkman utilizada como punto de partida para describir el campo
-hidrodinámico. Sin embargo, en las simulaciones numéricas desarrolladas en
-este trabajo se emplea la aproximación de Darcy. En este límite, el término
-asociado a la difusión de la vorticidad puede despreciarse y la ecuación
-\eqref{eq:brinkman_vorticidad} se reduce a
+Las ecuaciones anteriores constituyen la formulación general del modelo Brinkman 
+(ver subsección \ref{subsec:modelo_brinkman}) utilizada como punto de partida para describir el campo
+hidrodinámico. Sin embargo, para el estudio de la disolución de \ce{CO_2} se emplea un modelo 
+menos general basado en la aproximación de Darcy (ver subsección \ref{subsec:aproximacion_darcy}). 
+En este límite, el término asociado a la difusión de la vorticidad en la ecuación \ref{eq:brinkman_vorticidad} 
+puede despreciarse y su combinación con la ecuación \ref{eq:vorticidad_funcion_corriente} conduce a 
 
-\begin{equation}
-\omega
-=
--Ra\frac{\partial c}{\partial y}.
-\label{eq:darcy_vorticidad}
-\end{equation}
+%\begin{equation}
+%\omega
+%=
+%-Ra\frac{\partial c}{\partial y}.
+%\label{eq:darcy_vorticidad}
+%\end{equation}
 
-Combinando esta expresión con la relación
-\eqref{eq:vorticidad_funcion_corriente}, se obtiene la ecuación de Poisson
-para la función corriente,
+
+%Combinando esta expresión con la relación
+%\eqref{eq:vorticidad_funcion_corriente}, se obtiene la ecuación de Poisson
+%para la función corriente,
 
 \begin{equation}
 \nabla^2\psi
@@ -250,58 +269,61 @@ Ra\frac{\partial c}{\partial y}.
 \label{eq:poisson_funcion_corriente}
 \end{equation}
 
-La formulación anterior puede extenderse directamente al caso de múltiples
-especies químicas. Si cada especie contribuye a la densidad del fluido, la
-ecuación de Poisson puede expresarse de forma general como
+que es la ecuación de Poisson para la función corriente. Dado que en este caso solo interesa la disolución del \ce{CO_2}
+no es necesario en este sistema contemplar más que una única especie.
 
-\begin{equation}
-\nabla^2\psi
-=
-\sum_k Ra_k\frac{\partial c_k}{\partial y},
-\label{eq:poisson_multiespecie}
-\end{equation}
+%La formulación anterior puede extenderse directamente al caso de múltiples
+%especies químicas. Si cada especie contribuye a la densidad del fluido, la
+%ecuación de Poisson puede expresarse de forma general como
 
-donde \(c_k\) representa la concentración adimensional de la especie \(k\) y
-\(Ra_k\) su correspondiente número de Rayleigh.
+%\begin{equation}
+%\nabla^2\psi
+%=
+%\sum_k Ra_k\frac{\partial c_k}{\partial y},
+%\label{eq:poisson_multiespecie}
+%\end{equation}
 
-Para las configuraciones consideradas en este trabajo, esta expresión puede
-particularizarse según el número de especies presentes. En el caso de
-disolución de \ce{CO2} sin reacción química, solamente se considera una
-especie en solución. Para los sistemas reactivos estudiados en el capítulo de
-optimización pueden considerarse las configuraciones \(A\rightarrow A\),
-\(A+B\rightarrow C\) y \(A+B\rightarrow C+D\), incorporando en cada caso las
-contribuciones correspondientes al campo de densidad.
+%donde \(c_k\) representa la concentración adimensional de la especie \(k\) y
+%\(Ra_k\) su correspondiente número de Rayleigh.
 
-Para el caso de cuatro especies, por ejemplo, la ecuación discretizada adopta
-la forma
+%Para las configuraciones consideradas en este trabajo, esta expresión puede
+%particularizarse según el número de especies presentes. En el caso de
+%disolución de \ce{CO2} sin reacción química, solamente se considera una
+%especie en solución. Para los sistemas reactivos estudiados en el capítulo de
+%optimización pueden considerarse las configuraciones \(A\rightarrow A\),
+%\(A+B\rightarrow C\) y \(A+B\rightarrow C+D\), incorporando en cada caso las
+%contribuciones correspondientes al campo de densidad.
 
-\begin{equation}
-\begin{aligned}
-&
-\frac{\psi_{i+1,j}-2\psi_{i,j}+\psi_{i-1,j}}{\Delta x^2}
-+
-\frac{\psi_{i,j+1}-2\psi_{i,j}+\psi_{i,j-1}}{\Delta y^2}
-\\
-&=
-R_A
-\frac{a_{i,j+1}-a_{i,j-1}}{2\Delta y}
-+
-R_B
-\frac{b_{i,j+1}-b_{i,j-1}}{2\Delta y}
-+
-R_C
-\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}
-+
-R_D
-\frac{d_{i,j+1}-d_{i,j-1}}{2\Delta y}.
-\end{aligned}
-\label{eq:poisson_discreta}
-\end{equation}
+%Para el caso de cuatro especies, por ejemplo, la ecuación discretizada adopta
+%la forma
 
-Los términos correspondientes a las especies que no forman parte de una
-determinada configuración se eliminan de esta expresión. De esta manera, la
-misma formulación numérica puede emplearse tanto para sistemas de una única
-especie como para sistemas reactivos multiespecie.
+%\begin{equation}
+%\begin{aligned}
+%&
+%\frac{\psi_{i+1,j}-2\psi_{i,j}+\psi_{i-1,j}}{\Delta x^2}
+%+
+%\frac{\psi_{i,j+1}-2\psi_{i,j}+\psi_{i,j-1}}{\Delta y^2}
+%\\
+%&=
+%R_A
+%\frac{a_{i,j+1}-a_{i,j-1}}{2\Delta y}
+%+
+%R_B
+%\frac{b_{i,j+1}-b_{i,j-1}}{2\Delta y}
+%+
+%R_C
+%\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}
+%+
+%R_D
+%\frac{d_{i,j+1}-d_{i,j-1}}{2\Delta y}.
+%\end{aligned}
+%\label{eq:poisson_discreta}
+%\end{equation}
+
+%Los términos correspondientes a las especies que no forman parte de una
+%determinada configuración se eliminan de esta expresión. De esta manera, la
+%misma formulación numérica puede emplearse tanto para sistemas de una única
+%especie como para sistemas reactivos multiespecie.
 
 La ecuación de Poisson para la función corriente fue resuelta iterativamente
 mediante el método de Gauss--Seidel, también denominado método de Liebmann.

@@ -156,7 +156,7 @@ en las direcciones \(x\) e \(y\), respectivamente.
 
 AGREGAR: aclaración sobre el tratamiento de nodos de borde y nodos internos.
 
-\section{Resolución del campo hidrodinámico versión 1}
+\section{Resolución del campo hidrodinámico}
 \label{sec:campo_hidrodinamico}
 
 El campo hidrodinámico asociado a la dinámica convectiva se obtiene a partir de
@@ -367,27 +367,26 @@ Ra\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}
 %misma formulación numérica puede emplearse tanto para sistemas de una única
 %especie como para sistemas reactivos multiespecie.
 
-Las ecuaciones discretizadas presentadas anteriormente se resuelven iterativamente 
-mediante el método de Gauss--Seidel, también denominado método de Liebmann. Esta 
-estrategia se aplica tanto a la ecuación para la vorticidad como a las ecuaciones 
-para la función corriente, tanto en la formulación de Brinkman como en la 
-aproximación de Darcy. En cada iteración, la variable buscada se actualiza utilizando 
-los valores más recientes disponibles en los nodos vecinos, de acuerdo con la 
-expresión despejada correspondiente a cada ecuación.
+Las ecuaciones discretizadas presentadas anteriormente se emplean para 
+actualizar los campos de vorticidad y función corriente mediante un 
+barrido de la malla. En cada nodo interior se calcula el nuevo valor de 
+la variable correspondiente a partir de los valores del campo disponibles 
+en los nodos vecinos, utilizando para ello la expresión despejada de la 
+ecuación discretizada. Esta estrategia se aplica de manera análoga a las 
+ecuaciones de vorticidad y función corriente de la formulación de Brinkman 
+y a la ecuación de función corriente correspondiente a la aproximación de Darcy.
 
-El proceso iterativo se repite hasta satisfacer un criterio de convergencia 
-previamente establecido. Para ello, se evalúa la diferencia máxima entre los valores 
-de la variable obtenidos en dos iteraciones consecutivas, y el proceso se detiene 
-cuando dicha diferencia resulta inferior a una tolerancia numérica prefijada. De este modo, 
-la misma estrategia de resolución iterativa se emplea para las distintas ecuaciones 
-del campo hidrodinámico, independientemente de que correspondan a la formulación 
-general de Brinkman o a la aproximación de Darcy.
+En cada paso temporal se realiza un único barrido de los nodos interiores 
+para obtener la actualización del campo hidrodinámico. El campo actualizado 
+de función corriente se emplea posteriormente para calcular las componentes 
+de velocidad, que intervienen en la evolución de las concentraciones. De esta 
+manera, la resolución del campo hidrodinámico queda acoplada al avance temporal 
+de las ecuaciones de transporte.
 
-
-El campo de función corriente obtenido en un paso temporal se utiliza como
-punto de partida para el paso temporal siguiente, evitando reinicializar la
-solución y reduciendo de esta manera el número de iteraciones requerido para
-alcanzar la convergencia.
+El campo de función corriente obtenido en un paso temporal se utiliza como 
+punto de partida para el paso temporal siguiente, evitando reinicializar la 
+solución y proporcionando una aproximación inicial consistente con la evolución 
+del campo hidrodinámico.
 
 Las condiciones de borde para la función corriente se imponen de acuerdo con
 las restricciones hidrodinámicas de la configuración considerada. En
@@ -411,69 +410,6 @@ vorticidad en los nodos próximos a las paredes.
 %ecuaciones de transporte de las especies químicas, desarrollada en la sección
 %siguiente.
 
-
-
-
-\section{Resolución del campo hidrodinámico}
-Con el objetivo de resolver el campo hidrodinámico asociado a la dinámica convectiva, se empleó una formulación basada en la 
-función corriente \(\psi\). Esta representación permite obtener un campo de velocidades automáticamente compatible con la condición 
-de incompresibilidad del flujo bidimensional.
-
-La evolución del campo hidrodinámico queda determinada por una ecuación de Poisson cuya fuente depende de los gradientes 
-verticales de concentración de las especies químicas presentes en el sistema. En su forma general, la ecuación utilizada 
-puede escribirse como
-
-\begin{equation}
-\nabla^{2}\psi
-=
--\sum_i Ra_i \frac{\partial c_i}{\partial y}
-\end{equation}
-
-donde \(Ra_i\) representa el número de Rayleigh asociado a cada especie y \(c_i\) su concentración adimensional 
-correspondiente. Esta formulación permite considerar tanto sistemas con una única especie 
-como configuraciones multiespecie con distintos aportes al campo de flotación.
-
-La discretización espacial de la ecuación anterior se realizó mediante diferencias finitas centradas. Para el caso general 
-de múltiples especies, la expresión discretizada adopta la forma
-
-
-\begin{equation}
-\frac{\psi_{i+1,j}-2\psi_{i,j}+\psi_{i-1,j}}{\Delta x^{2}}
-+
-\frac{\psi_{i,j+1}-2\psi_{i,j}+\psi_{i,j-1}}{\Delta y^{2}}
-=
--
-R_{A}\frac{a_{i,j+1}-a_{i,j-1}}{2\Delta y}
--
-R_{B}\frac{b_{i,j+1}-b_{i,j-1}}{2\Delta y}
--
-R_{C}\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}
-\end{equation}
-
-donde \(a\), \(b\) y \(c\) representan las concentraciones adimensionales de las especies involucradas. En configuraciones con menor número 
-de especies, los términos correspondientes se eliminan naturalmente de la expresión.
-
-La ecuación discretizada fue resuelta iterativamente utilizando el método de Gauss–Seidel method, también conocido como método 
-de Liebmann. En cada iteración, los valores de la función corriente son actualizados utilizando los resultados más recientes 
-disponibles, permitiendo acelerar la convergencia hacia la solución estacionaria correspondiente al paso temporal considerado.
-
-El procedimiento iterativo se repite hasta satisfacer un criterio de convergencia previamente establecido. Para ello, se evalúa 
-la diferencia máxima entre dos iteraciones consecutivas de la función corriente, deteniendo el proceso cuando dicha diferencia 
-resulta inferior a una tolerancia numérica prefijada.
-
-Las condiciones de borde para la función corriente fueron impuestas de acuerdo con la geometría física del sistema y las 
-restricciones hidrodinámicas consideradas en las simulaciones.
-
-AGREGAR: ecuación explícita de actualización utilizada en el método de Liebmann/Gauss-Seidel.
-
-AGREGAR: valor típico de la tolerancia numérica utilizada para determinar convergencia.
-
-AGREGAR: cantidad máxima de iteraciones permitidas por paso temporal.
-
-AGREGAR: descripción explícita de las condiciones de borde empleadas para ψ.
-
-AGREGAR: aclaración sobre si el campo de función corriente se reinicializa o utiliza como condición inicial la solución 
-convergida del paso temporal anterior.
 
 \section{Cálculo del campo de velocidades}
 Una vez obtenida la función corriente ψ, el campo de velocidades del sistema se calcula a partir de las relaciones cinemáticas 

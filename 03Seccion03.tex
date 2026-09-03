@@ -228,6 +228,20 @@ obtiene:
 \label{eq:brinkman_discreta}
 \end{equation}
 
+Expresión desde la cual puede obtenerse la vorticidad en todo el dominio si se despeja del siguiente modo:
+
+\begin{equation}
+\begin{aligned}
+\omega_{i,j}=\lambda_1 \Bigg[ Br \left(\frac{\omega_{i+1,j}+\omega_{i-1,j}}{\Delta x^2}+
+\frac{\omega_{i,j+1}+\omega_{i,j-1}}{\Delta y^2}\right)-\sum_k Ra_k
+\frac{c_{k,i,j+1}-c_{k,i,j-1}}{2\Delta y}\Bigg]
+\end{aligned}
+\label{eq:vorticidad_despejada}
+\end{equation}
+
+con \( \lambda_1=\frac{\Delta x^{2}\Delta y^{2}}{2 Br (\Delta x^{2} + \Delta y^{2})+1}\).
+
+
 De manera análoga, la relación entre la vorticidad y la función corriente establecida en 
 la ecuación \ref{eq:vorticidad_funcion_corriente} se discretiza como:
 
@@ -242,6 +256,22 @@ la ecuación \ref{eq:vorticidad_funcion_corriente} se discretiza como:
 \right].
 \label{eq:vorticidad_discreta}
 \end{equation}
+
+Y puede obtenerse la función corriente en todo el dominio si se despeja de la siguiente manera:
+
+\begin{equation}
+\begin{aligned}
+\psi_{i,j}=\lambda_2  \left(\omega_{i,j}+\frac{\psi_{i+1,j}+\psi_{i-1,j}}{\Delta x^2}
++
+\frac{\psi_{i,j+1}+\psi_{i,j-1}}{\Delta y^2}\right)
+\end{aligned}
+\label{eq:función_corriente_despejada_Brinkman}
+\end{equation}
+
+con \( \lambda_2=\frac{\Delta x^{2}\Delta y^{2}}{2 (\Delta x^{2} + \Delta y^{2})}\)
+
+
+
 
 Las ecuaciones anteriores constituyen la formulación general del modelo Brinkman 
 (ver subsección \ref{subsec:modelo_brinkman}) utilizada como punto de partida para describir el campo
@@ -270,7 +300,19 @@ Ra\frac{\partial c}{\partial y}.
 \end{equation}
 
 que es la ecuación de Poisson para la función corriente. Dado que en este caso solo interesa la disolución del \ce{CO_2}
-no es necesario en este sistema contemplar más que una única especie.
+no es necesario en este sistema contemplar más que una única especie. La discretización y posterior despeje para obtener
+la función corriente conduce a la siguiente expresión:
+
+\begin{equation}
+\begin{aligned}
+\psi_{i,j}=\frac{1}{2\left(\Delta x^{-2}+\Delta y^{-2}\right)}
+\left(\frac{\psi_{i+1,j}+\psi_{i-1,j}}{\Delta x^2}+
+\frac{\psi_{i,j+1}+\psi_{i,j-1}}{\Delta y^2}+
+Ra\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}
+\right).
+\end{aligned}
+\label{eq:funcion_corriente_despejada_darcy}
+\end{equation}
 
 %La formulación anterior puede extenderse directamente al caso de múltiples
 %especies químicas. Si cada especie contribuye a la densidad del fluido, la
@@ -325,35 +367,22 @@ no es necesario en este sistema contemplar más que una única especie.
 %misma formulación numérica puede emplearse tanto para sistemas de una única
 %especie como para sistemas reactivos multiespecie.
 
-La ecuación de Poisson para la función corriente fue resuelta iterativamente
-mediante el método de Gauss--Seidel, también denominado método de Liebmann.
-En cada iteración, los valores de \(\psi\) se actualizan utilizando los valores
-más recientes disponibles en los nodos vecinos. Para una malla general, la
-ecuación de actualización correspondiente puede escribirse como
+Las ecuaciones discretizadas presentadas anteriormente se resuelven iterativamente 
+mediante el método de Gauss--Seidel, también denominado método de Liebmann. Esta 
+estrategia se aplica tanto a la ecuación para la vorticidad como a las ecuaciones 
+para la función corriente, tanto en la formulación de Brinkman como en la 
+aproximación de Darcy. En cada iteración, la variable buscada se actualiza utilizando 
+los valores más recientes disponibles en los nodos vecinos, de acuerdo con la 
+expresión despejada correspondiente a cada ecuación.
 
-\begin{equation}
-\begin{aligned}
-\psi_{i,j}
-=
-\frac{1}{2\left(\Delta x^{-2}+\Delta y^{-2}\right)}
-\Bigg[
-&
-\frac{\psi_{i+1,j}+\psi_{i-1,j}}{\Delta x^2}
-+
-\frac{\psi_{i,j+1}+\psi_{i,j-1}}{\Delta y^2}
-\\
-&+
-\sum_k Ra_k
-\frac{c_{k,i,j+1}-c_{k,i,j-1}}{2\Delta y}
-\Bigg].
-\end{aligned}
-\label{eq:liebmann_actualizacion}
-\end{equation}
+El proceso iterativo se repite hasta satisfacer un criterio de convergencia 
+previamente establecido. Para ello, se evalúa la diferencia máxima entre los valores 
+de la variable obtenidos en dos iteraciones consecutivas, y el proceso se detiene 
+cuando dicha diferencia resulta inferior a una tolerancia numérica prefijada. De este modo, 
+la misma estrategia de resolución iterativa se emplea para las distintas ecuaciones 
+del campo hidrodinámico, independientemente de que correspondan a la formulación 
+general de Brinkman o a la aproximación de Darcy.
 
-El proceso iterativo se repite hasta satisfacer un criterio de convergencia
-previamente establecido. Para ello, se evalúa la diferencia máxima entre dos
-iteraciones consecutivas de la función corriente y se detiene el proceso
-cuando dicha diferencia resulta inferior a una tolerancia numérica prefijada.
 
 El campo de función corriente obtenido en un paso temporal se utiliza como
 punto de partida para el paso temporal siguiente, evitando reinicializar la
@@ -375,12 +404,12 @@ para la vorticidad en los bordes se incorporan mediante las condiciones de
 Wood, utilizadas para establecer la relación entre la función corriente y la
 vorticidad en los nodos próximos a las paredes.
 
-Una vez obtenida la solución convergida para \(\psi\), se calculan las
-componentes del campo de velocidades mediante la ecuación
-\eqref{eq:velocidad_funcion_corriente_34}. El campo de velocidades obtenido
-constituye entonces la entrada hidrodinámica utilizada en la resolución de las
-ecuaciones de transporte de las especies químicas, desarrollada en la sección
-siguiente.
+%Una vez obtenida la solución convergida para \(\psi\), se calculan las
+%componentes del campo de velocidades mediante la ecuación
+%\eqref{eq:velocidad_funcion_corriente_34}. El campo de velocidades obtenido
+%constituye entonces la entrada hidrodinámica utilizada en la resolución de las
+%ecuaciones de transporte de las especies químicas, desarrollada en la sección
+%siguiente.
 
 
 

@@ -386,10 +386,16 @@ punto de partida para el paso temporal siguiente, evitando reinicializar la
 solución y proporcionando una aproximación inicial consistente con la evolución 
 del campo hidrodinámico.
 
-Las condiciones de borde para la función corriente se imponen de acuerdo con
-las restricciones hidrodinámicas de la configuración considerada. En
-particular, se emplea una condición de no flujo en las paredes del dominio,
-consistente con la condición
+%Las condiciones de borde para la función corriente se imponen de acuerdo con
+%las restricciones hidrodinámicas de la configuración considerada. En
+%particular, se emplea una condición de no flujo en las paredes del dominio,
+%consistente con la condición
+
+Las condiciones de borde para la función corriente se imponen de acuerdo con 
+las restricciones hidrodinámicas de la configuración considerada. En particular, 
+se emplea una condición de no flujo en las paredes del dominio, 
+consistente con la condición:
+
 
 \begin{equation}
 \mathbf{v}\cdot\mathbf{n}=0,
@@ -650,7 +656,7 @@ a_{i,j}^{t+\frac{1}{2}}b_{i,j}^{t+\frac{1}{2}}
 %resulta computacionalmente eficiente.
 
 Los términos reactivos fueron tratados explícitamente en el tiempo. En cada subpaso del esquema ADI, las contribuciones de reacción 
-se calcularon utilizando las concentraciones conocidas del paso temporal previo. 
+se calcularon utilizando las concentraciones conocidas del paso temporal previo.
 
 En el caso de especies producto, los términos reactivos modifican únicamente el signo asociado a la contribución química. 
 De este modo, mientras las especies reactivas presentan términos de consumo proporcionales \(a-ab\), las especies producto 
@@ -713,7 +719,7 @@ aplicadas en todos los bordes del dominio.
 Dado que el objetivo principal del trabajo se centra en la reproducción física de los patrones hidrodinámicos y no en el análisis 
 formal del error numérico, no se realizó un estudio específico del orden temporal global del esquema.
 
-AGREGAR: ecuaciones correspondientes a una posible cuarta especie d, en caso de incluirse posteriormente en las simulaciones.
+%AGREGAR: ecuaciones correspondientes a una posible cuarta especie d, en caso de incluirse posteriormente en las simulaciones.
 
 \section{Estabilidad numérica y convergencia}
 
@@ -738,17 +744,10 @@ relación relativa entre transporte advectivo y difusión molecular dentro del d
 conducir a gradientes pronunciados de concentración y exigir una resolución espacial y temporal más estricta para evitar 
 inestabilidades numéricas o pérdida de precisión en la representación de las interfaces convectivas.
 
-La resolución iterativa de la ecuación de Poisson correspondiente a la función corriente se llevó a cabo mediante el método 
-de Gauss–Seidel method. El proceso iterativo se consideró convergente cuando la diferencia máxima entre dos iteraciones 
-sucesivas de la función corriente resultó inferior a una tolerancia numérica preestablecida. Este criterio permitió asegurar 
-la convergencia del campo hidrodinámico en cada paso temporal antes de proceder a la actualización de las concentraciones.
+El comportamiento numérico del esquema fue evaluado mediante el monitoreo temporal de las variables del sistema y la ausencia 
+de divergencias numéricas durante las simulaciones. Adicionalmente, la elección del paso temporal se realizó verificando el 
+cumplimiento de la condición de estabilidad adoptada para el tratamiento de los términos de transporte.
 
-La convergencia global del esquema ADI fue verificada mediante el monitoreo temporal de las variables del sistema y la 
-ausencia de divergencias numéricas durante simulaciones prolongadas. Adicionalmente, el código incorpora rutinas automáticas 
-de control destinadas a detectar posibles violaciones de estabilidad asociadas a velocidades excesivas, divergencias 
-iterativas o aparición de valores no físicos en los campos de concentración.
-
-%AGREGAR: expresión explícita del criterio CFL utilizado en las simulaciones.
 Con el fin de garantizar la estabilidad de la integración temporal, se verificó el cumplimiento de una condición de tipo CFL 
 combinada con la restricción difusiva. En su forma general, dicha condición puede expresarse como
 
@@ -778,24 +777,20 @@ considerada y \(\Delta t\), \(\Delta x\) y \(\Delta y\) representan los incremen
 En la implementación desarrollada para este trabajo, la verificación se realizó utilizando la velocidad máxima instantánea 
 calculada en el dominio y considerando la dirección \(x\), criterio que resultó suficiente para los conjuntos de parámetros analizados.
 
-%AGREGAR: valores típicos de Δt, Δx y Δy utilizados.
 Los espaciamientos espaciales \(\Delta x\) y \(\Delta y\), así como el paso temporal \(\Delta t\), se seleccionaron en función de los 
 requerimientos de estabilidad, precisión y costo computacional de cada conjunto de simulaciones. La implementación permite modificar 
 estos parámetros sin alterar la formulación numérica del método.
 
-Los valores específicos utilizados en cada caso de estudio se presentan oportunamente en los capítulos correspondientes, junto con los 
-análisis de convergencia y estabilidad asociados.
+Los valores específicos utilizados en cada caso de estudio se presentan oportunamente en los capítulos correspondientes.
 
-%AGREGAR EN CADA CAPÍTULO:
-%- Valores de \(\Delta x\), \(\Delta y\) y \(\Delta t\) utilizados.
-%- Justificación de su elección.
-%- Referencia al criterio de estabilidad presentado en la metodología.
+Debido a la elección de escalas utilizada en la adimensionalización, el número de Péclet asociado a las escalas 
+de referencia queda incorporado implícitamente en las ecuaciones, por lo que no aparece como un parámetro 
+independiente en los términos de transporte. En particular, al emplear como escala de velocidad la velocidad 
+característica inducida por la flotabilidad, se obtiene \((Pe=Ra)\). Por lo tanto, el número de Rayleigh establece la 
+relación característica entre los efectos advectivos y difusivos del sistema.
 
-AGREGAR: rango típico del número de Peclet considerado en las simulaciones.
-
-Debido a la elección de escalas utilizada en la adimensionalización, el número de Péclet asociado a las escalas de referencia queda incorporado implícitamente en las ecuaciones, por lo que no aparece como un parámetro independiente en los términos de transporte. En particular, al emplear como escala de velocidad la velocidad característica inducida por la flotabilidad, se obtiene (Pe=Ra). Por lo tanto, el número de Rayleigh establece la relación característica entre los efectos advectivos y difusivos del sistema.
-
-No obstante, durante la simulación el campo de velocidades varía espacial y temporalmente. Por este motivo, puede definirse adicionalmente un número de Péclet efectivo a partir de la velocidad máxima desarrollada en el dominio,
+No obstante, durante la simulación el campo de velocidades varía espacial y temporalmente. Por este motivo, puede 
+definirse adicionalmente un número de Péclet efectivo a partir de la velocidad máxima desarrollada en el dominio,
 
 \begin{equation}
 Pe_{\mathrm{ef}}=
@@ -804,20 +799,10 @@ Pe_{\mathrm{ef}}=
 
 el cual permite caracterizar el balance efectivo entre advección y difusión durante la evolución del sistema.
 
-
-%Debido a la elección de escalas utilizada en la adimensionalización, el número de Péclet queda incorporado implícitamente 
-%en las ecuaciones y resulta unitario. No obstante, el balance efectivo entre advección y difusión depende del campo de 
-%velocidades generado por la flotabilidad, el cual varía con el número de Rayleigh. En consecuencia, el régimen de transporte 
-%puede caracterizarse mediante un número de Péclet efectivo asociado a la velocidad máxima desarrollada durante la simulación.
-
-
-AGREGAR: valor numérico de la tolerancia utilizada en el método de Liebmann/Gauss-Seidel.
-
-AGREGAR: aclaración sobre la cantidad máxima de iteraciones permitidas por paso temporal.
-
 AGREGAR: descripción explícita de los criterios automáticos utilizados para detectar inestabilidades numéricas.
 
-AGREGAR: aclaración sobre el comportamiento del programa ante fallas de convergencia o aparición de valores no físicos.
+AGREGAR: aclaración sobre el comportamiento del programa ante la detección de una violación de las condiciones 
+de estabilidad o la aparición de valores no físicos.
 
 \section{Implementación computacional}
 

@@ -41,7 +41,7 @@
 \contentsline {section}{\numberline {3.1}Introducción}{37}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Esquema general del algoritmo}{38}{section.3.2}%
 \contentsline {section}{\numberline {3.3}Discretización espacial}{39}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Resolución del campo hidrodinámico}{40}{section.3.4}%
+\contentsline {section}{\numberline {3.4}Resolución del campo hidrodinámico}{41}{section.3.4}%
 \contentsline {section}{\numberline {3.5}Cálculo del campo de velocidades}{43}{section.3.5}%
 \contentsline {section}{\numberline {3.6}Resolución de las ecuaciones de transporte}{45}{section.3.6}%
 \contentsline {section}{\numberline {3.7}Estabilidad numérica y convergencia}{48}{section.3.7}%

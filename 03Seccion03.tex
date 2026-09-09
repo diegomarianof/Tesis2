@@ -54,7 +54,6 @@ de la función corriente y omite en todo momento el módulo de vorticidad.
 Por último, los resultados son procesados para generar mapas de concentración, campos de velocidad y 
 diagramas espacio-temporales utilizados en el análisis de la dinámica convectiva.
 
-%AGREGAR: diagrama de flujo general del algoritmo mostrando:
 
 \begin{figure}[h]
 \centering
@@ -74,9 +73,6 @@ Las distintas rutinas que conforman el algoritmo numérico se ejecutan de manera
 temporal. En particular, el cálculo de la función corriente precede a la actualización del campo de velocidades y, 
 posteriormente, a la resolución de las ecuaciones de transporte. De esta manera, cada módulo utiliza la información 
 actualizada obtenida en la etapa inmediatamente anterior.
-
-%AGREGAR: breve comentario sobre frecuencia de guardado de datos y generación de salidas gráficas, en caso de ser relevante 
-%para el costo computacional.
 
 \section{Discretización espacial}
 
@@ -120,15 +116,11 @@ en la dinámica convectiva.
 En los casos considerados en este trabajo se utilizó una malla cuadrada, de modo que \(\Delta x=\Delta y\), lo cual simplifica la 
 implementación numérica de las ecuaciones discretizadas y la resolución de los sistemas algebraicos asociados.
 
-%AGREGAR: dimensiones físicas del dominio de simulación.
-
 El modelo numérico resuelve las ecuaciones en un dominio bidimensional rectangular discretizado mediante una malla estructurada 
 uniforme. Las dimensiones del dominio se representan mediante \(L_{x}\) y \(L_{y}\), mientras que la longitud característica empleada 
 para la adimensionalización corresponde al espesor \(e\) de la celda de Hele-Shaw. Dependiendo del problema físico considerado, el dominio 
 puede representar la totalidad de la celda o únicamente una región de interés, 
 manteniendo siempre la misma formulación numérica.
-
-%AGREGAR: cantidad típica de puntos utilizados en las simulaciones 
 
 El dominio de integración se discretizó mediante una malla estructurada uniforme de \(N_x \times N_y\) nodos. El código fue desarrollado 
 de forma general, permitiendo trabajar con diferentes resoluciones espaciales sin modificar la formulación numérica ni el esquema de 
@@ -136,7 +128,6 @@ resolución. De este modo, el tamaño de la malla puede ajustarse en función de
 computacional de cada estudio. Los valores específicos de \(N_x\) y \(N_y\) utilizados en las simulaciones presentadas se indican 
 oportunamente en los capítulos correspondientes.
 
-AGREGAR: esquema o figura representando la malla bidimensional y la convención de índices i,j.
 
 \begin{figure}[h]
 \centering
@@ -182,22 +173,6 @@ Para los sistemas reactivos estudiados en el capítulo de
 optimización pueden considerarse las configuraciones \(A\rightarrow A\),
 \(A+B\rightarrow C\) y \(A+B\rightarrow C+D\), incorporando en cada caso las
 contribuciones correspondientes al campo de densidad.
-%Para expresar el campo de velocidades mediante una única variable escalar,
-%se introduce la función corriente \(\psi\), definida de manera que
-
-%\begin{equation}
-%v_x=\frac{\partial\psi}{\partial y},
-%\qquad
-%v_y=-\frac{\partial\psi}{\partial x}.
-%\label{eq:velocidad_funcion_corriente_34}
-%\end{equation}
-
-%Esta definición garantiza automáticamente el cumplimiento de la condición de
-%incompresibilidad,
-
-%\begin{equation}
-%\nabla\cdot\mathbf{v}=0.
-%\end{equation}
 
 Además, la vorticidad se relaciona con la función corriente mediante
 
@@ -278,17 +253,6 @@ menos general basado en la aproximación de Darcy (ver subsección \ref{subsec:a
 En este límite, el término asociado a la difusión de la vorticidad en la ecuación \ref{eq:brinkman_vorticidad} 
 puede despreciarse y su combinación con la ecuación \ref{eq:vorticidad_funcion_corriente} conduce a 
 
-%\begin{equation}
-%\omega
-%=
-%-Ra\frac{\partial c}{\partial y}.
-%\label{eq:darcy_vorticidad}
-%\end{equation}
-
-
-%Combinando esta expresión con la relación
-%\eqref{eq:vorticidad_funcion_corriente}, se obtiene la ecuación de Poisson
-%para la función corriente,
 
 \begin{equation}
 \nabla^2\psi
@@ -312,59 +276,6 @@ Ra\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}
 \label{eq:funcion_corriente_despejada_darcy}
 \end{equation}
 
-%La formulación anterior puede extenderse directamente al caso de múltiples
-%especies químicas. Si cada especie contribuye a la densidad del fluido, la
-%ecuación de Poisson puede expresarse de forma general como
-
-%\begin{equation}
-%\nabla^2\psi
-%=
-%\sum_k Ra_k\frac{\partial c_k}{\partial y},
-%\label{eq:poisson_multiespecie}
-%\end{equation}
-
-%donde \(c_k\) representa la concentración adimensional de la especie \(k\) y
-%\(Ra_k\) su correspondiente número de Rayleigh.
-
-%Para las configuraciones consideradas en este trabajo, esta expresión puede
-%particularizarse según el número de especies presentes. En el caso de
-%disolución de \ce{CO2} sin reacción química, solamente se considera una
-%especie en solución. Para los sistemas reactivos estudiados en el capítulo de
-%optimización pueden considerarse las configuraciones \(A\rightarrow A\),
-%\(A+B\rightarrow C\) y \(A+B\rightarrow C+D\), incorporando en cada caso las
-%contribuciones correspondientes al campo de densidad.
-
-%Para el caso de cuatro especies, por ejemplo, la ecuación discretizada adopta
-%la forma
-
-%\begin{equation}
-%\begin{aligned}
-%&
-%\frac{\psi_{i+1,j}-2\psi_{i,j}+\psi_{i-1,j}}{\Delta x^2}
-%+
-%\frac{\psi_{i,j+1}-2\psi_{i,j}+\psi_{i,j-1}}{\Delta y^2}
-%\\
-%&=
-%R_A
-%\frac{a_{i,j+1}-a_{i,j-1}}{2\Delta y}
-%+
-%R_B
-%\frac{b_{i,j+1}-b_{i,j-1}}{2\Delta y}
-%+
-%R_C
-%\frac{c_{i,j+1}-c_{i,j-1}}{2\Delta y}
-%+
-%R_D
-%\frac{d_{i,j+1}-d_{i,j-1}}{2\Delta y}.
-%\end{aligned}
-%\label{eq:poisson_discreta}
-%\end{equation}
-
-%Los términos correspondientes a las especies que no forman parte de una
-%determinada configuración se eliminan de esta expresión. De esta manera, la
-%misma formulación numérica puede emplearse tanto para sistemas de una única
-%especie como para sistemas reactivos multiespecie.
-
 Las ecuaciones discretizadas presentadas anteriormente se emplean para 
 actualizar los campos de vorticidad y función corriente mediante un 
 barrido de la malla. En cada nodo interior se calcula el nuevo valor de 
@@ -386,11 +297,6 @@ punto de partida para el paso temporal siguiente, evitando reinicializar la
 solución y proporcionando una aproximación inicial consistente con la evolución 
 del campo hidrodinámico.
 
-%Las condiciones de borde para la función corriente se imponen de acuerdo con
-%las restricciones hidrodinámicas de la configuración considerada. En
-%particular, se emplea una condición de no flujo en las paredes del dominio,
-%consistente con la condición
-
 Las condiciones de borde para la función corriente se imponen de acuerdo con 
 las restricciones hidrodinámicas de la configuración considerada. En particular, 
 se emplea una condición de no flujo en las paredes del dominio, 
@@ -406,13 +312,6 @@ donde \(\mathbf{n}\) es el vector normal a la pared. Las condiciones específica
 para la vorticidad en los bordes se incorporan mediante las condiciones de
 Wood, utilizadas para establecer la relación entre la función corriente y la
 vorticidad en los nodos próximos a las paredes.
-
-%Una vez obtenida la solución convergida para \(\psi\), se calculan las
-%componentes del campo de velocidades mediante la ecuación
-%\eqref{eq:velocidad_funcion_corriente_34}. El campo de velocidades obtenido
-%constituye entonces la entrada hidrodinámica utilizada en la resolución de las
-%ecuaciones de transporte de las especies químicas, desarrollada en la sección
-%siguiente.
 
 
 \section{Cálculo del campo de velocidades}
@@ -473,13 +372,6 @@ al incremento del costo computacional asociado.
 En los nodos correspondientes a los bordes del dominio se impusieron condiciones de no flujo, de modo que la componente 
 normal de la velocidad se anuló sobre las paredes del recinto. Esto garantiza que no exista transporte convectivo de 
 materia a través de los límites físicos de la celda.
-
-En las paredes del dominio se aplicaron condiciones de no flujo,
-\[
-\mathbf{u}\cdot\mathbf{n}=0,
-\]
-donde \(\mathbf{n}\) es el versor normal a la superficie. De esta manera, la componente normal de la velocidad se anuló 
-en los nodos de borde, evitando transferencia de masa a través de las fronteras físicas del sistema.
 
 \section{Resolución de las ecuaciones de transporte}
 
@@ -652,9 +544,6 @@ a_{i,j}^{t+\frac{1}{2}}b_{i,j}^{t+\frac{1}{2}}
 \end{aligned}
 \end{equation}
 
-%La discretización obtenida en ambos subpasos conduce a sistemas tridiagonales de ecuaciones lineales, cuya resolución 
-%resulta computacionalmente eficiente.
-
 Los términos reactivos fueron tratados explícitamente en el tiempo. En cada subpaso del esquema ADI, las contribuciones de reacción 
 se calcularon utilizando las concentraciones conocidas del paso temporal previo.
 
@@ -668,25 +557,11 @@ asociados al esquema ADI.
 
 AGREGAR: referencia bibliográfica formal utilizada para la implementación del esquema ADI.
 
-%AGREGAR: aclaración sobre el método utilizado para resolver los sistemas tridiagonales.
-
-%Opción 1: En cada subpaso del esquema ADI, la discretización espacial conduce a sistemas lineales tridiagonales. La resolución 
-%de dichos sistemas se realizó utilizando los algoritmos internos de álgebra lineal provistos por MATLAB mediante el 
-%operador de división matricial izquierda (\texttt{\textbackslash}), el cual selecciona automáticamente métodos optimizados 
-%según la estructura de la matriz involucrada.
-
-%Opción 2: La implementación del esquema ADI conduce, en cada dirección espacial, a sistemas tridiagonales de ecuaciones lineales. 
-%Estos sistemas fueron resueltos utilizando el operador \texttt{\textbackslash} de MATLAB, que emplea rutinas optimizadas de 
-%álgebra lineal para matrices dispersas y estructuradas.
-
-%Opción 3: 
 En cada subpaso del esquema ADI, la discretización conduce a sistemas lineales con estructura tridiagonal. Para su resolución, 
 se construyeron matrices cuadradas cuyos elementos no nulos se restringen a las tres diagonales principales del sistema. 
 Posteriormente, los sistemas lineales fueron resueltos utilizando el operador de división matricial 
 izquierda (\texttt{\textbackslash}) de MATLAB, el cual emplea rutinas internas optimizadas de álgebra lineal para 
 obtener la solución del sistema.
-
-%AGREGAR: descripción explícita de las condiciones de borde utilizadas para las concentraciones.
 
 Para las simulaciones correspondientes a la disolución de \ce{CO2}, se impuso una condición de concentración fija sobre el borde 
 superior del dominio,
@@ -706,20 +581,9 @@ difusiva de materia a través de los límites laterales e inferior del sistema.
 En los casos correspondientes a sistemas reactivos o configuraciones sin aporte externo de materia, las condiciones de no flujo fueron 
 aplicadas en todos los bordes del dominio.
 
-%AGREGAR: aclaración sobre el tratamiento temporal del término reactivo (explícito o semiimplícito).
 
-
-%AGREGAR: aclaración sobre el orden temporal global del esquema numérico implementado.
-
-%Opción 1:
-%El esquema implementado corresponde a un método semiimplícito basado en splitting temporal mediante ADI. La integración temporal 
-%combina términos tratados implícitamente con contribuciones evaluadas explícitamente utilizando información del paso temporal previo.
-
-%Opción 2:
 Dado que el objetivo principal del trabajo se centra en la reproducción física de los patrones hidrodinámicos y no en el análisis 
 formal del error numérico, no se realizó un estudio específico del orden temporal global del esquema.
-
-%AGREGAR: ecuaciones correspondientes a una posible cuarta especie d, en caso de incluirse posteriormente en las simulaciones.
 
 \section{Estabilidad numérica y convergencia}
 
@@ -840,9 +704,6 @@ aumento significativo en la cantidad de operaciones requeridas para resolver las
 cada paso temporal.
 
 
-%SUGERENCIA CHAT AGREGAR EN LGUN LUGAR:Los parámetros espaciales y temporales fueron seleccionados de forma tal que satisfacieran 
-%las restricciones de estabilidad 
-%presentadas en las ecuaciones (XX) y (YY)."
 
 AGREGAR: especificaciones del hardware utilizado en las simulaciones (CPU, GPU, memoria RAM).
 %AGREGAR: especificaciones del equipo utilizado para ejecutar las simulaciones

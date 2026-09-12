@@ -563,12 +563,12 @@ La condición de incompresibilidad establecida en la ecuación \ref{eqn:incompre
 
 
 En un sistema bidimensional, esta condición puede satisfacerse automáticamente mediante la introducción de una función corriente 
-\(\psi\). De esta manera, las componentes de la velocidad pueden expresarse como
+\(\Psi\). De esta manera, las componentes de la velocidad pueden expresarse como
 
 
 \begin{equation}
 \label{eqn:Ux}
-U_x=\partial_y\psi
+U_x=\partial_y\Psi
 \end{equation}
 
 
@@ -577,7 +577,7 @@ y
 
 \begin{equation}
 \label{eqn:Uy}
-U_y=-\partial_x\psi
+U_y=-\partial_x\Psi
 \end{equation}
 
 
@@ -589,7 +589,7 @@ Con esta definición, la condición de incompresibilidad se satisface de manera 
 =
 \partial_x U_x+\partial_y U_y
 =
-\partial_x\partial_y\psi-\partial_y\partial_x\psi
+\partial_x\partial_y\Psi-\partial_y\partial_x\Psi
 =
 0
 \end{equation}
@@ -614,7 +614,7 @@ se obtiene
 
 \begin{equation}
 %\omega=\partial_x\left(-\partial_x\psi\right)-\partial_y\left(\partial_y\psi\right)
-\Omega=\partial_x\left(-\partial_x\psi\right)-\partial_y\left(\partial_y\psi\right)
+\Omega=\partial_x\left(-\partial_x\Psi\right)-\partial_y\left(\partial_y\Psi\right)
 \end{equation}
 
 
@@ -624,7 +624,7 @@ y, por lo tanto,
 \begin{equation}
 \label{eqn:funcion corriente}
 %\omega=-\nabla^2\psi
-\Omega=-\nabla^2\psi
+\Omega=-\nabla^2\Psi
 \end{equation}
 
 
@@ -767,17 +767,17 @@ En forma general, el sistema puede resumirse mediante las siguientes ecuaciones:
 
 \begin{equation}
 %\omega=-\nabla^2\psi
-\Omega=-\nabla^2\psi
+\Omega=-\nabla^2\Psi
 \end{equation}
 
 
 \begin{equation}
-U_x=\partial_y\psi
+U_x=\partial_y\Psi
 \end{equation}
 
 
 \begin{equation}
-U_y=-\partial_x\psi
+U_y=-\partial_x\Psi
 \end{equation}
 
 
@@ -888,7 +888,7 @@ Utilizando la relación entre la vorticidad y la función corriente,
 
 \begin{equation}
 %\omega=-\nabla^2\psi
-\Omega=-\nabla^2\psi
+\Omega=-\nabla^2\Psi
 \end{equation}
 
 
@@ -897,7 +897,7 @@ la ecuación hidrodinámica puede escribirse como
 
 \begin{equation}
 \label{eqn:funcion corriente Darcy}
-\nabla^2\psi=\frac{kg}{\mu}\partial_y\rho
+\nabla^2\Psi=\frac{kg}{\mu}\partial_y\rho
 \end{equation}
 
 
@@ -948,7 +948,7 @@ t=\frac{L^2}{D}t^*
 y
 
 \begin{equation}
-C=C_0C^*.
+C=C_0c.
 \end{equation}
 
 La velocidad característica asociada al transporte difusivo es
@@ -963,14 +963,14 @@ de Darcy y se denota como \(U_C\). Las velocidades pueden expresarse,
 en general, mediante la escala convectiva como
 
 \begin{equation}
-\mathbf{U}=U_C\mathbf{U}^*.
+\mathbf{U}=U_C\mathbf{u}.
 \end{equation}
 
 La función corriente se escala de acuerdo con su relación con la velocidad,
-\(U\sim\psi/L\), por lo que
+\(U\sim\Psi/L\), por lo que
 
 \begin{equation}
-\psi=U_C L\psi^*.
+\Psi=U_C L\psi.
 \end{equation}
 
 En consecuencia, la vorticidad se escala como
@@ -1104,11 +1104,11 @@ adopta la forma adimensional
 
 \begin{equation}
 \label{eqn:transporte adimensional}
-\partial_{t^*}C^*
+\partial_{t^*}c
 +
-\mathbf{U}^*\cdot\nabla^*C^*
+\mathbf{u}\cdot\nabla^*c
 =
-\nabla^{*2}C^*.
+\nabla^{*2}c.
 \end{equation}
 
 En los sistemas reactivos, el término de reacción introduce un parámetro
@@ -1134,7 +1134,7 @@ se introducen las escalas características definidas anteriormente. En particula
 \(D/L\), por lo que la función corriente y la vorticidad pueden escalarse como
 
 \begin{equation}
-\psi=D\psi^*
+\Psi=D\psi
 \end{equation}
 
 y
@@ -1148,7 +1148,7 @@ La elección de estas escalas es consistente con la relación
 
 \begin{equation}
 %\omega=-\nabla^2\psi,
-\Omega=-\nabla^2\psi,
+\Omega=-\nabla^2\Psi,
 \end{equation}
 
 que, en términos adimensionales, conserva la forma
@@ -1169,7 +1169,7 @@ el gradiente de densidad puede expresarse como
 \begin{equation}
 \partial_y\rho
 =
-\frac{\rho_0\alpha C_0}{L}\partial_{y^*}C^*.
+\frac{\rho_0\alpha C_0}{L}\partial_{y^*}c.
 \end{equation}
 
 Al introducir estas expresiones en la ecuación de vorticidad de Brinkman y utilizar
@@ -1177,7 +1177,7 @@ Al introducir estas expresiones en la ecuación de vorticidad de Brinkman y util
 
 \begin{equation}
 %-\nabla^{*2}\omega^*+\frac{3L^2}{d^2}\omega^*=-\frac{g\rho_0\alpha C_0L^3}{\mu D}\partial_{y^*}C^*.
--\nabla^{*2}\omega+\frac{3L^2}{d^2}\omega=-\frac{g\rho_0\alpha C_0L^3}{\mu D}\partial_{y^*}C^*.
+-\nabla^{*2}\omega+\frac{3L^2}{d^2}\omega=-\frac{g\rho_0\alpha C_0L^3}{\mu D}\partial_{y^*}c.
 \end{equation}
 
 De acuerdo con la definición del número de Rayleigh solutal,
@@ -1199,7 +1199,7 @@ Con estas definiciones, la ecuación anterior puede escribirse en la forma adime
 \begin{equation}
 \label{eqn:Brinkman adimensional}
 %-Br\nabla^{*2}\omega^*+\omega^*=-Ra\,\partial_{y^*}C^*.
--Br\nabla^{*2}\omega+\omega=-Ra\,\partial_{y^*}C^*.
+-Br\nabla^{*2}\omega+\omega=-Ra\,\partial_{y^*}c.
 \end{equation}
 
 Esta expresión constituye la forma adimensional de la ecuación de vorticidad utilizada en la formulación de Brinkman. El primer
@@ -1219,7 +1219,7 @@ ecuación se aproxima a
 
 \begin{equation}
 %\omega^*=-Ra\,\partial_{y^*}C^*.
-\omega=-Ra\,\partial_{y^*}C^*.
+\omega=-Ra\,\partial_{y^*}c.
 \end{equation}
 
 Esta expresión corresponde a la formulación adimensional de Darcy obtenida a partir de la ecuación hidrodinámica presentada
@@ -1252,10 +1252,10 @@ Para el transporte de una especie \(C\), la ecuación adimensional de transporte
 
 \begin{equation}
 \label{eqn:transporte adimensional general}
-\partial_{t^*}C^*
-+\mathbf{U}^*\cdot\nabla^* C^*
+\partial_{t^*}c
++\mathbf{u}\cdot\nabla^* c
 =
-\nabla^{*2}C^*
+\nabla^{*2}c
 +\mathcal{R}^*,
 \end{equation}
 
@@ -1273,9 +1273,9 @@ La relación entre la función corriente, la vorticidad y el campo de velocidad 
 y
 
 \begin{equation}
-U_x^*=\partial_{y^*}\psi^*,
+u_x=\partial_{y^*}\psi,
 \qquad
-U_y^*=-\partial_{x^*}\psi^*.
+u_y=-\partial_{x^*}\psi.
 \end{equation}
 
 En la aproximación de Darcy, la ecuación hidrodinámica adimensional se obtiene como el límite de bajo \(Br\) de la formulación
@@ -1283,7 +1283,7 @@ de Brinkman y queda expresada como
 
 \begin{equation}
 \label{eqn:Darcy adimensional}
-\omega=-Ra\,\partial_{y^*}C^*.
+\omega=-Ra\,\partial_{y^*}c.
 \end{equation}
 
 Por lo tanto, para el caso de una especie sin reacción, el modelo adimensional de Darcy queda constituido por
@@ -1291,20 +1291,20 @@ Por lo tanto, para el caso de una especie sin reacción, el modelo adimensional 
 \begin{equation}
 \begin{cases}
 \displaystyle
-\partial_{t^*}C^*
-+\mathbf{U}^*\cdot\nabla^*C^*
+\partial_{t^*}c
++\mathbf{U}^*\cdot\nabla^*c
 =
-\nabla^{*2}C^*,
+\nabla^{*2}c,
 \\[6pt]
 \displaystyle
-\nabla^{*2}\psi^*
+\nabla^{*2}\psi
 =
--Ra\,\partial_{y^*}C^*,
+-Ra\,\partial_{y^*}c,
 \\[6pt]
 \displaystyle
-U_x^*=\partial_{y^*}\psi^*,
+U_x=\partial_{y^*}\psi,
 \qquad
-U_y^*=-\partial_{x^*}\psi^*.
+U_y=-\partial_{x^*}\psi.
 \end{cases}
 \label{eqn:sistema Darcy adimensional}
 \end{equation}
@@ -1318,23 +1318,23 @@ por lo que el sistema adimensional queda dado por
 \begin{equation}
 \begin{cases}
 \displaystyle
-\partial_{t^*}C^*
-+\mathbf{U}^*\cdot\nabla^*C^*
+\partial_{t^*}c
++\mathbf{u}^*\cdot\nabla^*c
 =
-\nabla^{*2}C^*
+\nabla^{*2}c
 +\mathcal{R}^*,
 \\[6pt]
 \displaystyle
 %-Br\nabla^{*2}\omega^*+\omega^*=-Ra\,\partial_{y^*}C^*,
--Br\nabla^{*2}\omega+\omega=-Ra\,\partial_{y^*}C^*,
+-Br\nabla^{*2}\omega+\omega=-Ra\,\partial_{y^*}c,
 \\[6pt]
 \displaystyle
-\omega=-\nabla^{*2}\psi^*,
+\omega=-\nabla^{*2}\psi,
 \\[6pt]
 \displaystyle
-U_x^*=\partial_{y^*}\psi^*,
+u_x^*=\partial_{y^*}\psi,
 \qquad
-U_y^*=-\partial_{x^*}\psi^*.
+u_y^*=-\partial_{x^*}\psi.
 \end{cases}
 \label{eqn:sistema Brinkman adimensional}
 \end{equation}

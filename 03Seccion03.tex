@@ -162,7 +162,7 @@ la vorticidad como
 
 \begin{equation}
 -Br\nabla^2\omega+\omega
-=\sum_k Ra_k\frac{\partial c_k}{\partial y},
+=-\sum_s Ra_s\frac{\partial c_s}{\partial y},
 \label{eq:brinkman_vorticidad}
 \end{equation}
 
@@ -197,7 +197,7 @@ obtiene:
 +\omega_{i,j}
 \\
 &=
-\sum_k Ra_k
+-\sum_k Ra_k
 \frac{c_{k,i,j+1}-c_{k,i,j-1}}{2\Delta y}.
 \end{aligned}
 \label{eq:brinkman_discreta}
@@ -304,7 +304,7 @@ consistente con la condición:
 
 
 \begin{equation}
-\mathbf{v}\cdot\mathbf{n}=0,
+\mathbf{u}\cdot\mathbf{n}=0,
 \label{eq:no_flujo_psi}
 \end{equation}
 
@@ -320,11 +320,11 @@ correspondientes a un flujo bidimensional incompresible. En esta formulación, l
 velocidad quedan definidas respectivamente por
 
 \begin{equation}
-v_x=\frac{\partial \psi}{\partial y}
+u_x=\frac{\partial \psi}{\partial y}
 \end{equation}
 
 \begin{equation}
-v_y=-\frac{\partial \psi}{\partial x}
+u_y=-\frac{\partial \psi}{\partial x}
 \end{equation}
 
 Estas expresiones garantizan automáticamente el cumplimiento de la condición de conservación de masa para un fluido incompresible.
@@ -333,13 +333,13 @@ Las derivadas espaciales fueron aproximadas mediante diferencias finitas centrad
 del campo de velocidades en cada nodo de la malla se calcularon utilizando las expresiones
 
 \begin{equation}
-v_{x\,i,j}
+u_{x\,i,j}
 =
 \frac{\psi_{i,j+1}-\psi_{i,j-1}}{2\Delta y}
 \end{equation}
 
 \begin{equation}
-v_{y\,i,j}
+u_{y\,i,j}
 =
 -\frac{\psi_{i+1,j}-\psi_{i-1,j}}{2\Delta x}
 \end{equation}
@@ -358,7 +358,7 @@ la velocidad máxima del dominio,
 
 \[
 \left(
-\frac{v_{\max}\,\Delta t}{\Delta x}
+\frac{u_{\max}\,\Delta t}{\Delta x}
 \right)^2
 <
 \frac{2D\,\Delta t}{\Delta x^2}
@@ -395,7 +395,7 @@ Para una especie reactiva genérica \(a\), la ecuación adimensional considerada
 \begin{equation}
 \partial_t a
 +
-(\mathbf{v}\cdot\nabla)a
+(\mathbf{u}\cdot\nabla)a
 =
 \nabla^2 a
 -
@@ -407,7 +407,7 @@ De manera análoga, para una segunda especie reactiva, \(b\),
 \begin{equation}
 \partial_t b
 +
-(\mathbf{v}\cdot\nabla)b
+(\mathbf{u}\cdot\nabla)b
 =
 \nabla^2 b
 -
@@ -419,7 +419,7 @@ mientras que para un producto de reacción \(c\),
 \begin{equation}
 \partial_t c
 +
-(\mathbf{v}\cdot\nabla)c
+(\mathbf{u}\cdot\nabla)c
 =
 \nabla^2 c
 +
@@ -431,7 +431,7 @@ y análogamente, para un segundo producto, \(d\),
 \begin{equation}
 \partial_t d
 +
-(\mathbf{v}\cdot\nabla)d
+(\mathbf{u}\cdot\nabla)d
 =
 \nabla^2 d
 +
@@ -455,12 +455,12 @@ aproximación utilizada adopta la forma
 \begin{aligned}
 \frac{a_{i,j}^{t+\frac{1}{2}}-a_{i,j}^{t}}{\Delta t/2}
 &+
-v_x^t
+u_x^t
 \left(
 \frac{a_{i+1,j}^{t}-a_{i-1,j}^{t}}{2\Delta x}
 \right)
 +
-v_y^t
+u_y^t
 \left(
 \frac{a_{i,j+1}^{t+\frac{1}{2}}-a_{i,j-1}^{t+\frac{1}{2}}}{2\Delta y}
 \right)
@@ -508,9 +508,9 @@ donde
 \qquad
 \alpha_y=\frac{\delta_A}{\Delta y^2},
 \qquad
-\beta_x=\frac{v_x^t}{2\Delta x},
+\beta_x=\frac{u_x^t}{2\Delta x},
 \qquad
-\beta_y=\frac{v_y^t}{2\Delta y}
+\beta_y=\frac{u_y^t}{2\Delta y}
 \end{equation}
 
 El segundo subpaso, correspondiente al avance desde \(t+\frac{1}{2} \Delta t\) hasta \(t+ \Delta t\), invierte 
@@ -521,12 +521,12 @@ introducido en la etapa anterior. La ecuación correspondiente se escribe como
 \begin{aligned}
 \frac{a_{i,j}^{t+1}-a_{i,j}^{t+\frac{1}{2}}}{\Delta t/2}
 &+
-v_x^t
+u_x^t
 \left(
 \frac{a_{i+1,j}^{t+1}-a_{i-1,j}^{t+1}}{2\Delta x}
 \right)
 +
-v_y^t
+u_y^t
 \left(
 \frac{a_{i,j+1}^{t+\frac{1}{2}}-a_{i,j-1}^{t+\frac{1}{2}}}{2\Delta y}
 \right)
@@ -614,25 +614,25 @@ combinada con la restricción difusiva. En su forma general, dicha condición pu
 
 \begin{equation}
 \left(
-\frac{v_x\,\Delta t}{\Delta x}
+\frac{u_x\,\Delta t}{\Delta x}
 \right)^2
 <
-\frac{2\delta_i\,\Delta t}{\Delta x^2}
+\frac{2\delta_k\,\Delta t}{\Delta x^2}
 <
 1
 \end{equation}
 
 \begin{equation}
 \left(
-\frac{v_y\,\Delta t}{\Delta y}
+\frac{u_y\,\Delta t}{\Delta y}
 \right)^2
 <
-\frac{2\delta_i\,\Delta t}{\Delta y^2}
+\frac{2\delta_k\,\Delta t}{\Delta y^2}
 <
 1
 \end{equation}
 
-donde \(v_x\) y \(v_y\) son las componentes de la velocidad, \(\delta_i\) es el coeficiente de difusión de la especie 
+donde \(u_x\) y \(u_y\) son las componentes de la velocidad, \(\delta_k\) es el coeficiente de difusión de la especie 
 considerada y \(\Delta t\), \(\Delta x\) y \(\Delta y\) representan los incrementos temporal y espaciales utilizados en la discretización.
 
 En la implementación desarrollada para este trabajo, la verificación se realizó utilizando la velocidad máxima instantánea 
@@ -655,7 +655,7 @@ definirse adicionalmente un número de Péclet efectivo a partir de la velocidad
 
 \begin{equation}
 Pe_{\mathrm{ef}}=
-\frac{v_{\max}L}{D},
+\frac{u_{\max}L}{D},
 \end{equation}
 
 el cual permite caracterizar el balance efectivo entre advección y difusión durante la evolución del sistema.
@@ -697,17 +697,17 @@ cada paso temporal.
 
 
 
-AGREGAR: especificaciones del hardware utilizado en las simulaciones (CPU, GPU, memoria RAM).
+%AGREGAR: especificaciones del hardware utilizado en las simulaciones (CPU, GPU, memoria RAM).
 %AGREGAR: especificaciones del equipo utilizado para ejecutar las simulaciones
 %(CPU, memoria RAM, sistema operativo y, cuando corresponda, GPU).
-opción 1
-Las simulaciones fueron ejecutadas en una computadora equipada con un procesador XXXXX, XX GB de memoria RAM y sistema operativo XXXXX. 
-Los ensayos de paralelización mediante GPU se realizaron utilizando una placa gráfica XXXXX compatible con NVIDIA CUDA.
-opción 2
+%opción 1
+%Las simulaciones fueron ejecutadas en una computadora equipada con un procesador XXXXX, XX GB de memoria RAM y sistema operativo XXXXX. 
+%Los ensayos de paralelización mediante GPU se realizaron utilizando una placa gráfica XXXXX compatible con NVIDIA CUDA.
+%opción 2
 El código fue desarrollado en MATLAB y diseñado para ejecutarse tanto en arquitecturas CPU como GPU. La implementación GPU aprovecha 
 las herramientas de paralelización provistas por NVIDIA CUDA a través de las bibliotecas disponibles en MATLAB.
 
-AGREGAR: Descripción explícita de las herramientas de paralelización utilizadas en MATLAB.
+%AGREGAR: Descripción explícita de las herramientas de paralelización utilizadas en MATLAB.
 La implementación numérica fue desarrollada en MATLAB siguiendo una estructura modular basada en diferencias finitas. Las primeras 
 versiones del código fueron ejecutadas de forma secuencial sobre CPU, mientras que desarrollos posteriores incorporaron técnicas de 
 vectorización y versiones paralelas compatibles con GPU NVIDIA mediante las herramientas provistas por MATLAB y el modelo CUDA.
@@ -719,7 +719,7 @@ secuenciales como en versiones optimizadas orientadas a reducir los tiempos de c
 Los detalles específicos de las estrategias de vectorización, paralelización y evaluación de rendimiento computacional se presentan 
 en el capítulo dedicado a optimización.
 
-AGREGAR: aclaración sobre qué rutinas específicas fueron paralelizadas.
+%AGREGAR: aclaración sobre qué rutinas específicas fueron paralelizadas.
 Las primeras versiones del código fueron ejecutadas de forma secuencial sobre CPU y no incorporaban estrategias explícitas de 
 paralelización. Posteriormente se desarrolló una versión orientada a arquitecturas GPU mediante las herramientas provistas por 
 MATLAB para dispositivos NVIDIA compatibles con CUDA.
@@ -732,7 +732,7 @@ bibliotecas internas de MATLAB sobre arreglos almacenados en memoria GPU.
 La lógica general del algoritmo, incluyendo los módulos hidrodinámicos, de transporte y de postprocesado, permaneció inalterada 
 respecto de la versión secuencial.
 
-AGREGAR: tiempos típicos de simulación para distintos tamaños de malla.
+%AGREGAR: tiempos típicos de simulación para distintos tamaños de malla.
 Los tiempos de ejecución dependen principalmente del tamaño de la malla, del número de especies consideradas, de la complejidad 
 del modelo físico implementado y de la arquitectura de hardware utilizada. En general, el costo computacional aumenta 
 significativamente al incrementar la resolución espacial debido al mayor número de nodos y operaciones requeridas en cada paso temporal.
@@ -743,7 +743,7 @@ obteniéndose reducciones sustanciales en los tiempos de cálculo.
 
 %AGREGAR: tabla o figura con tiempos de ejecución para distintos tamaños de malla obtenidos en el capítulo de optimización.
 
-AGREGAR: comparación cuantitativa de rendimiento entre CPU y GPU, si se incluirá posteriormente.
+%AGREGAR: comparación cuantitativa de rendimiento entre CPU y GPU, si se incluirá posteriormente.
 La implementación desarrollada permite ejecutar las simulaciones tanto sobre CPU como sobre GPU. Las diferencias de rendimiento 
 entre ambas arquitecturas no forman parte de la metodología de resolución propiamente dicha, sino de la evaluación computacional del algoritmo.
 %AGREGAR: comparación cuantitativa CPU–GPU obtenida en el capítulo de optimización, incluyendo factor de aceleración (speedup) y dependencia con el tamaño de la malla.
@@ -751,11 +751,9 @@ Las pruebas realizadas muestran que las ventajas de la ejecución sobre GPU se v
 donde se observan reducciones importantes en los tiempos de cálculo respecto de las implementaciones sobre CPU. El análisis cuantitativo 
 de estas diferencias se presenta en el capítulo de optimización computacional.
 
-AGREGAR: aclaración sobre el método específico utilizado para resolver los sistemas tridiagonales.
 
-AGREGAR: referencia al capítulo posterior de optimización computacional.
 
-section{Validación del modelo numérico}
+\section{Validación del modelo numérico}
 
 La validez del modelo numérico implementado fue evaluada mediante distintos procedimientos orientados a verificar la 
 estabilidad, consistencia y capacidad del esquema para reproducir las dinámicas convectivas observadas en sistemas de 
@@ -801,6 +799,5 @@ AGREGAR: métrica cuantitativa utilizada para evaluar conservación global de ma
 
 AGREGAR: aclaración sobre el error numérico estimado asociado a discretización espacial y temporal.
 
-AGREGAR: posibles efectos no considerados en el modelo (por ejemplo, tridimensionalidad, variaciones térmicas, etc.).
 
 

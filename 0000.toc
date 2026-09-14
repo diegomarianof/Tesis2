@@ -46,6 +46,7 @@
 \contentsline {section}{\numberline {3.6}Resolución de las ecuaciones de transporte}{45}{section.3.6}%
 \contentsline {section}{\numberline {3.7}Estabilidad numérica y convergencia}{48}{section.3.7}%
 \contentsline {section}{\numberline {3.8}Implementación computacional}{50}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Validación del modelo numérico}{52}{section.3.9}%
 \contentsline {chapter}{\numberline {4}Movimientos laterales en inestabilidades de Rayleigh-Taylor.}{55}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Movimientos laterales}{55}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Estado de la cuestión}{56}{subsection.4.1.1}%

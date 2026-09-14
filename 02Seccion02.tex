@@ -268,11 +268,11 @@ encuentra represantado en la ecuación por un término, además de la derivada t
 Debe notarse que el término reactivo \( R_{A}\), que representa la contribución de los procesos químicos o reacciones químicas a la 
 evolución de la especie transportada, ahora se encuentra expresada en unidades de velocidad molar de producción de A por unidad de volumen.
 
-En forma general, y utilizando subíndices, puede expresarse la ecuación para otras especies \( C_{i}\) del sistema de la siguiente manera:
+En forma general, y utilizando subíndices, puede expresarse la ecuación para otras especies \( C_{s}\) del sistema de la siguiente manera:
 
 \begin{equation}
 \label{eqn:Continuidad i concentración}
-\partial_{t} C_{i} +\mathbf{V} \cdot \nabla C_{i} =D_{i} \nabla^2 C_{i} +R_{i}
+\partial_{t} C_{s} +\mathbf{V} \cdot \nabla C_{s} =D_{i} \nabla^2 C_{s} +R_{s}
 \end{equation}
 Habitualmente, la ecuación \ref{eqn:Continuidad i concentración} se utiliza para estudiar sistemas en los que tanto la temperatura como la 
 presión son constantes y para soluciones líquidas que se encuentran diluidas. 
@@ -289,7 +289,7 @@ de la especie y las ecuaciones de cantidad de movimiento.
 \section{Aproximación de Boussinesq}
 
 Si bien se mencionó que en el presente trabajo se considera la hipótesis de fluido incompresible, también es cierto que existen pequeñas 
-variaciones en las concentraciones, las cuales inciden en la densidad. Es decir, la densidad puede expresarse como \( \rho=\rho(C_{i})\). 
+variaciones en las concentraciones, las cuales inciden en la densidad. Es decir, la densidad puede expresarse como \( \rho=\rho(C_{k})\). 
 Sin embargo, eso no invalida la hipótesis establecida, dado que en los sistemas de interés esas variaciones resultan pequeñas respecto a la 
 densidad promedio (\(|\rho-\rho_{0}|/\rho_{0}\ll 1\)). Es decir, se consideran sistemas líquidos diluidos.
 
@@ -297,18 +297,18 @@ Por lo tanto, puede describirse matemáticamante a la densidad como
 una constante, excepto por un término asociado a una pequeña variación en las concentraciones:
 \begin{equation}
 \label{eqn:Boussinesq}
-\rho(C_{i})=\rho_{0} (1+\alpha_{i}\:C_{i})
+\rho(C_{s})=\rho_{0} (1+\sum_s\alpha_{s}\:C_{s})
 \end{equation}
 
 Esta expresión es la denominada aproximación de Boussinesq. Aquí, \( \rho_{0}\) es la densidad del medio libre de especies disueltas 
-y \( \alpha_{i}\) son los coeficientes de expansión de concentración de cada especie \( C_{i}\) involucrada en la mezcla, cuya expresión es:
+y \( \alpha_{s}\) son los coeficientes de expansión de concentración de cada especie \( C_{s}\) involucrada en la mezcla, cuya expresión es:
 
 \begin{equation}
-\alpha_{i}=\frac{1}{\rho_0}\frac{\partial\rho}{\partial C_{i}}
+\alpha_{s}=\frac{1}{\rho_0}\frac{\partial\rho}{\partial C_{s}}
 \end{equation}
 
-En síntesis, la aproximación de Boussinesq expresa a la densidad \( \rho(C_{i})\) como una aproximación a primer orden en términos de 
-cada una de las concentraciones \(C_{i}\). 
+En síntesis, la aproximación de Boussinesq expresa a la densidad \( \rho(C_{s})\) como una aproximación a primer orden en términos de 
+cada una de las concentraciones \(C_{s}\). 
 El trabajo bajo esta condición simplifica el estudio, dado que esta aproximación supone constante la densidad en cualquier término, 
 excepto en aquellos en los que aparezca vinculada a la gravedad. En consecuencia, se verá que las ecuaciones de transporte de especies 
 quedan acopladas con las ecuaciones de cantidad de movimiento a través del término \( \rho \: \mathbf{g} \) donde la densidad depende de 
@@ -706,18 +706,18 @@ inestabilidades de densidad.
 \label{subsec:modelo_brinkman}
 
 El transporte de una especie disuelta puede describirse mediante la ecuación de advección-difusión-reacción presentada anteriormente. 
-Para una especie \(C\), considerando una difusividad constante, la ecuación puede escribirse como
+Para una especie \(C_s\), considerando una difusividad constante, la ecuación puede escribirse como
 
 
 \begin{equation}
 \label{eqn:modelo transporte Brinkman}
-\partial_t C+\mathbf{U}\cdot\nabla C=D\nabla^2 C+R
+\partial_t C_s+\mathbf{U}\cdot\nabla C_s=D_s\nabla^2 C_s+R_s
 \end{equation}
 
-donde \(C\) representa la concentración de la especie considerada, \(D\) es el coeficiente de difusión molecular, \(R\) representa 
-el término de reacción y \(\mathbf{U}\) es el campo de velocidad promedio en el plano de la celda.
+donde \(C_s\) representa la concentración de la especie considerada, \(D_s\) su correspondiente coeficiente de difusión molecular, \(R_s\) 
+el término de reacción asociado y \(\mathbf{U}\) es el campo de velocidad promedio en el plano de la celda.
 
-En ausencia de reacciones químicas, el término \(R\) se anula y la ecuación anterior se reduce a la ecuación de 
+En ausencia de reacciones químicas, el término \(R_s\) se anula y la ecuación anterior se reduce a la ecuación de 
 advección-difusión. Esta formulación permite describir tanto sistemas en los que una especie se disuelve y transporta sin reaccionar 
 como aquellos en los que pueden producirse reacciones químicas entre las especies presentes.
 
@@ -726,7 +726,7 @@ Bajo la aproximación de Boussinesq, la densidad puede expresarse como
 
 \begin{equation}
 \label{eqn:densidad modelo Brinkman}
-\rho=\rho_0(1+\alpha C)
+\rho=\rho_0(1+\sum_s \alpha_s C_s)
 \end{equation}
 
 para el caso de una única especie cuya concentración presenta variaciones respecto del estado de referencia. En sistemas con 
@@ -755,7 +755,7 @@ En forma general, el sistema puede resumirse mediante las siguientes ecuaciones:
 
 
 \begin{equation}
-\partial_t C+\mathbf{U}\cdot\nabla C=D\nabla^2 C+R
+\partial_t C_s+\mathbf{U}\cdot\nabla C_s=D\nabla^2 C_s+R_s
 \end{equation}
 
 
@@ -1256,10 +1256,10 @@ Para el transporte de una especie \(C\), la ecuación adimensional de transporte
 +\mathbf{u}\cdot\nabla^* c
 =
 \nabla^{*2}c
-+\mathcal{R}^*,
++\mathcal{R},
 \end{equation}
 
-donde \(\mathcal{R}^*\) representa el término de reacción adimensional. En los casos en los que no se consideran reacciones
+donde \(\mathcal{R}\) representa el término de reacción adimensional. En los casos en los que no se consideran reacciones
 químicas, como en el modelo de disolución de \ce{CO2}, este término se anula.
 
 La relación entre la función corriente, la vorticidad y el campo de velocidad se mantiene en ambos modelos y está dada por
@@ -1292,7 +1292,7 @@ Por lo tanto, para el caso de una especie sin reacción, el modelo adimensional 
 \begin{cases}
 \displaystyle
 \partial_{t^*}c
-+\mathbf{U}^*\cdot\nabla^*c
++\mathbf{u}\cdot\nabla^*c
 =
 \nabla^{*2}c,
 \\[6pt]
@@ -1302,9 +1302,9 @@ Por lo tanto, para el caso de una especie sin reacción, el modelo adimensional 
 -Ra\,\partial_{y^*}c,
 \\[6pt]
 \displaystyle
-U_x=\partial_{y^*}\psi,
+u_x=\partial_{y^*}\psi,
 \qquad
-U_y=-\partial_{x^*}\psi.
+u_y=-\partial_{x^*}\psi.
 \end{cases}
 \label{eqn:sistema Darcy adimensional}
 \end{equation}
@@ -1318,37 +1318,38 @@ por lo que el sistema adimensional queda dado por
 \begin{equation}
 \begin{cases}
 \displaystyle
-\partial_{t^*}c
-+\mathbf{u}^*\cdot\nabla^*c
+\partial_{t^*}c_s
++\mathbf{u}\cdot\nabla^*c_s
 =
-\nabla^{*2}c
-+\mathcal{R}^*,
+\nabla^{*2}c_s
++\mathcal{R}_s,
 \\[6pt]
 \displaystyle
 %-Br\nabla^{*2}\omega^*+\omega^*=-Ra\,\partial_{y^*}C^*,
--Br\nabla^{*2}\omega+\omega=-Ra\,\partial_{y^*}c,
+-Br\nabla^{*2}\omega+\omega=-\sum_s Ra_s\frac{\partial c_s}{\partial y}
 \\[6pt]
 \displaystyle
 \omega=-\nabla^{*2}\psi,
 \\[6pt]
 \displaystyle
-u_x^*=\partial_{y^*}\psi,
+u_x=\partial_{y^*}\psi,
 \qquad
-u_y^*=-\partial_{x^*}\psi.
+u_y=-\partial_{x^*}\psi.
 \end{cases}
 \label{eqn:sistema Brinkman adimensional}
 \end{equation}
 
-En ausencia de reacciones, \(\mathcal{R}^*=0\), y este sistema se reduce al correspondiente problema de transporte y convección
+En ausencia de reacciones, \(\mathcal{R}_s=0\), y este sistema se reduce al correspondiente problema de transporte y convección
 de una única especie. En los casos reactivos, la ecuación de transporte se extiende a las distintas especies presentes y los
-términos \(\mathcal{R}^*\) incorporan las correspondientes velocidades de reacción.
+términos \(\mathcal{R}_s\) incorporan las correspondientes velocidades de reacción.
 
 De esta manera, el número de Rayleigh \(Ra\) y el parámetro de Brinkman \(Br\) permiten identificar los dos mecanismos principales
 que diferencian los problemas considerados. El primero caracteriza la importancia relativa del transporte convectivo respecto
 del transporte difusivo, mientras que el segundo determina la importancia de las variaciones espaciales del campo de velocidad
 respecto del efecto de confinamiento. La formulación de Darcy se recupera como el límite \(Br\rightarrow0\) de la formulación de
 Brinkman.
-
-
+A partir de este punto, y con el fin de simplificar la notación, en los capítulos siguientes se omitirá el superíndice \(^*\) 
+utilizado para identificar las variables adimensionales. Por lo tano, salvo que se indique lo contrario, las variables 
+empleadas en las ecuaciones se entenderán como adimensionales.
 
 

@@ -755,49 +755,76 @@ de estas diferencias se presenta en el capítulo de optimización computacional.
 
 \section{Validación del modelo numérico}
 
-La validez del modelo numérico implementado fue evaluada mediante distintos procedimientos orientados a verificar la 
-estabilidad, consistencia y capacidad del esquema para reproducir las dinámicas convectivas observadas en sistemas de 
-advección–difusión–reacción.
+\subsection{Validación del modelo numérico}
 
-En primer lugar, se realizaron análisis de independencia de malla con el objetivo de determinar la sensibilidad de los 
-resultados frente a la resolución espacial utilizada. Para ello, se compararon simulaciones obtenidas utilizando diferentes 
-cantidades de nodos en el dominio bidimensional, verificando la estabilidad de magnitudes características del sistema, 
-tales como la morfología de las digitaciones, velocidades de crecimiento y evolución temporal de los patrones convectivos. 
-Estos análisis permitieron seleccionar resoluciones espaciales capaces de representar adecuadamente la dinámica del sistema 
-sin introducir variaciones significativas asociadas a discretización insuficiente.
+La evaluación del modelo numérico se realizó mediante la comparación de
+los resultados obtenidos con comportamientos físicos y resultados
+previamente reportados para sistemas de transporte convectivo e
+inestabilidad de Rayleigh--Taylor. El objetivo de esta etapa no fue
+realizar una caracterización formal del error numérico, sino verificar que
+la implementación reproduce las principales características de la dinámica
+física de interés y que el procedimiento de resolución resulta consistente
+con la formulación adoptada.
 
-De manera complementaria, se evaluó la sensibilidad temporal del esquema mediante simulaciones realizadas con distintos 
-valores del paso temporal Δt. Este análisis permitió verificar la estabilidad del método implementado y garantizar que las 
-dinámicas observadas no dependieran artificialmente de la discretización temporal empleada.
+Una primera verificación se realizó mediante la reproducción de
+configuraciones previamente estudiadas para sistemas de disolución de
+\ce{CO2} en agua. En estas configuraciones, el incremento de densidad
+asociado a la incorporación de \ce{CO2} genera una configuración
+gravitacionalmente inestable que conduce al desarrollo de estructuras
+convectivas. Los resultados obtenidos permiten reproducir las principales
+características de esta dinámica, incluyendo la aparición de digitaciones,
+su crecimiento y la evolución temporal de la distribución de
+concentración.
 
-La capacidad del modelo para reproducir correctamente la física del sistema fue además contrastada mediante comparación 
-cualitativa y cuantitativa con resultados reportados previamente en la bibliografía. En particular, se verificó la aparición 
-de patrones convectivos y estructuras de digitación compatibles con las dinámicas características descriptas para sistemas de 
-disolución y reacción química acoplados hidrodinámicamente.
+La comparación se realizó principalmente a partir de las características
+morfológicas y dinámicas de los campos obtenidos. En particular, se
+consideraron la aparición de las estructuras convectivas, su evolución
+espacial y temporal y la respuesta del campo de velocidades al desarrollo
+de los gradientes de concentración. Estas características constituyen
+indicadores relevantes de la correcta representación del acoplamiento entre
+transporte de masa, difusión y efectos de flotabilidad responsables de la
+inestabilidad de Rayleigh--Taylor.
 
-Asimismo, el esquema numérico fue evaluado respecto de la conservación global de las especies químicas presentes en el 
-dominio. El monitoreo temporal de las concentraciones permitió verificar la consistencia global del método y detectar 
-posibles errores numéricos asociados a pérdidas artificiales de masa o generación espuria de concentración.
+La consistencia del acoplamiento entre los campos de concentración e
+hidrodinámico se verificó asimismo mediante la evolución conjunta de la
+concentración, la función corriente, la vorticidad y las componentes de
+velocidad. El desarrollo de gradientes de concentración modifica el campo
+hidrodinámico a través del término de flotabilidad, mientras que el campo
+de velocidades resultante afecta posteriormente la distribución de las
+especies mediante el transporte advectivo. La evolución obtenida resulta
+consistente con este mecanismo de realimentación característico de los
+sistemas estudiados.
 
-El modelo implementado reproduce correctamente patrones convectivos conocidos, incluyendo la formación y evolución de 
-estructuras de digitación asociadas a inestabilidades gravitatorias inducidas por gradientes de densidad. La dinámica 
-obtenida resulta consistente con comportamientos reportados previamente tanto en trabajos numéricos como experimentales.
+La formulación implementada permite además considerar configuraciones de
+transporte reactivo, incluyendo los sistemas \(A+B\rightarrow C\) y
+\(A+B\rightarrow C+D\). En estos casos, la resolución simultánea de las
+ecuaciones de transporte de las distintas especies permite verificar la
+consistencia de la implementación del término de reacción y su
+acoplamiento con el campo hidrodinámico.
 
-A pesar de estas validaciones, el método utilizado presenta ciertas limitaciones inherentes a las aproximaciones 
-implementadas. Entre ellas pueden mencionarse la utilización de un modelo bidimensional, la discretización espacial 
-regular y las restricciones temporales asociadas a la estabilidad numérica del esquema. Asimismo, la resolución de 
-gradientes extremadamente abruptos puede requerir refinamientos espaciales adicionales para preservar precisión numérica en 
-determinadas configuraciones.
+Las verificaciones descritas en esta sección corresponden a la evaluación
+general del esquema numérico y de su implementación. Las comparaciones
+específicas asociadas a cada configuración física se presentan junto con
+los resultados correspondientes en los capítulos posteriores. En
+particular, el desarrollo de los movimientos laterales y la evolución de
+las estructuras convectivas se analizan en el capítulo correspondiente,
+mientras que las pruebas asociadas al comportamiento computacional de las
+distintas implementaciones se presentan en el capítulo de optimización.
 
-AGREGAR: tablas o figuras correspondientes al análisis de independencia de malla.
+Cabe señalar que la validación realizada no comprende una estimación
+formal del error de discretización ni un estudio sistemático del orden de
+convergencia espacial y temporal. La selección de la resolución espacial
+y del paso temporal se efectuó a partir de los criterios de estabilidad
+numérica y de las condiciones de cálculo descritas en las secciones
+anteriores. Por lo tanto, los resultados de esta sección deben
+interpretarse como una verificación de la consistencia física y numérica
+de la implementación, y no como una estimación cuantitativa del error
+discretización.
 
-AGREGAR: comparación explícita entre distintos valores de Δt.
 
 AGREGAR: referencias bibliográficas específicas utilizadas para validar patrones convectivos y velocidades de crecimiento.
 
-AGREGAR: métrica cuantitativa utilizada para evaluar conservación global de masa o concentración.
 
-AGREGAR: aclaración sobre el error numérico estimado asociado a discretización espacial y temporal.
 
 
 

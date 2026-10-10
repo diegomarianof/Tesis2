@@ -236,7 +236,7 @@ masa \ref{eqn:densidad de flujo de masa} y la expresión para la primera Ley de 
 incorporarse esta igualdad en la forma de masa de la ecuación de continuidad \ref{eqn:Continuidad A} de A para obtener:
 
 \begin {equation}
-\partial_{t} \rho_{A} + \nabla \cdot(- \rho D_{A} \nabla \rho_{A} )+ \nabla \cdot( \rho_{A} \mathbf{V})=r_{A}
+\partial_{t} \rho_{A} + \nabla \cdot(- D_{A} \nabla \rho_{A} )+ \nabla \cdot( \rho_{A} \mathbf{V})=r_{A}
 \end {equation}
 La cual puede expresarse como:
 
@@ -250,7 +250,8 @@ ecuación que es válida para sistemas cuya densidad total y difusividad pueden 
 %Condiciones sobre \( \rho\) y \( D_{AB}\)
 
 Con frecuencia, al llevar adelante estudios sobre sistemas difusivos, alcanza con considerar que tanto la densidad como la difusividad 
-son constantes, como sucede en el presente trabajo. Bajo estas suposiciones la expresión \ref{eqn:Continuidad A masa grl} se reduce a:
+son constantes. En este trabajo se supone que las variaciones de densidad son suficientemente pequeñas como para tratar al fluido 
+como incompresible. Bajo estas suposiciones la expresión \ref{eqn:Continuidad A masa grl} se reduce a:
 
 \begin{equation}
 \label{eqn:Continuidad A concentración grl}
@@ -272,7 +273,7 @@ En forma general, y utilizando subíndices, puede expresarse la ecuación para o
 
 \begin{equation}
 \label{eqn:Continuidad i concentración}
-\partial_{t} C_{s} +\mathbf{V} \cdot \nabla C_{s} =D_{i} \nabla^2 C_{s} +R_{s}
+\partial_{t} C_{s} +\mathbf{V} \cdot \nabla C_{s} =D_{s} \nabla^2 C_{s} +R_{s}
 \end{equation}
 Habitualmente, la ecuación \ref{eqn:Continuidad i concentración} se utiliza para estudiar sistemas en los que tanto la temperatura como la 
 presión son constantes y para soluciones líquidas que se encuentran diluidas. 
@@ -310,9 +311,9 @@ y \( \alpha_{s}\) son los coeficientes de expansión de concentración de cada e
 En síntesis, la aproximación de Boussinesq expresa a la densidad \( \rho(C_{s})\) como una aproximación a primer orden en términos de 
 cada una de las concentraciones \(C_{s}\). 
 El trabajo bajo esta condición simplifica el estudio, dado que esta aproximación supone constante la densidad en cualquier término, 
-excepto en aquellos en los que aparezca vinculada a la gravedad. En consecuencia, se verá que las ecuaciones de transporte de especies 
-quedan acopladas con las ecuaciones de cantidad de movimiento a través del término \( \rho \: \mathbf{g} \) donde la densidad depende de 
-la concentración local.
+excepto en el término de fuerza de cuerpo gravitatoria, que es donde producen el mecanismo de convección natural. En consecuencia, 
+se verá que las ecuaciones de transporte de especies quedan acopladas con las ecuaciones de cantidad de movimiento a través del 
+término \( \rho \: \mathbf{g} \) donde la densidad depende de la concentración local.
 
 \section{Ecuaciones de Navier-Stokes}
 
@@ -755,7 +756,7 @@ En forma general, el sistema puede resumirse mediante las siguientes ecuaciones:
 
 
 \begin{equation}
-\partial_t C_s+\mathbf{U}\cdot\nabla C_s=D\nabla^2 C_s+R_s
+\partial_t C_s+\mathbf{U}\cdot\nabla C_s=D_s\nabla^2 C_s+R_s
 \end{equation}
 
 

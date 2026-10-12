@@ -960,26 +960,25 @@ U_D=\frac{D}{L}.
 
 Por otro lado, la velocidad característica asociada al movimiento convectivo
 inducido por las diferencias de densidad se obtiene a partir de la formulación
-de Darcy y se denota como \(U_C\). Las velocidades pueden expresarse,
-en general, mediante la escala convectiva como
+de Darcy y se denota como \(U_C\). Para la adimensionalización se emplea la
+escala de velocidad difusiva, de modo que
 
 \begin{equation}
-\mathbf{U}=U_C\mathbf{u}.
+\mathbf{U}=U_D\mathbf{u}.
 \end{equation}
 
 La función corriente se escala de acuerdo con su relación con la velocidad,
 \(U\sim\Psi/L\), por lo que
 
 \begin{equation}
-\Psi=U_C L\psi.
+\Psi=U_D L\psi=D\psi.
 \end{equation}
 
 En consecuencia, la vorticidad se escala como
 
 \begin{equation}
 %\omega=\frac{U_C}{L}\omega^*.
-\Omega=\frac{U_C}{L}\omega.
-\end{equation}
+\Omega=\frac{U_D}{L}\omega=\frac{D}{L^2}\omega\end{equation}
 
 \subsection{Número de Rayleigh solutal}
 \label{subsec:numero_rayleigh}
@@ -1300,7 +1299,7 @@ Por lo tanto, para el caso de una especie sin reacción, el modelo adimensional 
 \displaystyle
 \nabla^{*2}\psi
 =
--Ra\,\partial_{y^*}c,
+Ra\,\partial_{y^*}c,
 \\[6pt]
 \displaystyle
 u_x=\partial_{y^*}\psi,

@@ -926,10 +926,10 @@ estudio de la disolución de \ce{CO2} y de los movimientos laterales se emplea l
 aproximación de Darcy, mientras que el modelo de Brinkman se utiliza para la
 descripción más general de sistemas de transporte y reacción. La
 adimensionalización de ambas formulaciones permite identificar dos parámetros
-principales: el número de Rayleigh solutal, asociado a la competencia entre el
-transporte convectivo y la difusión, y el parámetro de Brinkman, asociado a la
-importancia de las variaciones espaciales de la velocidad en el plano de la
-celda.
+hidrodinámicos principales: el número de Rayleigh solutal, asociado a la
+importancia relativa del transporte convectivo respecto de la difusión, y el
+parámetro de Brinkman, asociado a la importancia de las variaciones espaciales
+de la velocidad en el plano de la celda.
 
 Para la adimensionalización se considera una longitud característica \(L\),
 una concentración característica \(C_0\) y el tiempo difusivo
@@ -977,8 +977,10 @@ La función corriente se escala de acuerdo con su relación con la velocidad,
 En consecuencia, la vorticidad se escala como
 
 \begin{equation}
-%\omega=\frac{U_C}{L}\omega^*.
-\Omega=\frac{U_D}{L}\omega=\frac{D}{L^2}\omega\end{equation}
+\Omega=\frac{U_D}{L}\omega
+      =\frac{D}{L^2}\omega.
+\end{equation}
+
 
 \subsection{Número de Rayleigh solutal}
 \label{subsec:numero_rayleigh}
@@ -989,7 +991,6 @@ hidrodinámica de Darcy. A partir de la ecuación \ref{eqn:vorticidad Darcy}, la
 vorticidad puede expresarse como
 
 \begin{equation}
-%\omega=-\frac{kg}{\mu}\partial_y\rho.
 \Omega=-\frac{kg}{\mu}\partial_y\rho.
 \end{equation}
 
@@ -1002,7 +1003,6 @@ Considerando la aproximación de Boussinesq para una única especie,
 se obtiene
 
 \begin{equation}
-%\omega=-\frac{k\rho_0\alpha g}{\mu}\partial_y C.
 \Omega=-\frac{k\rho_0\alpha g}{\mu}\partial_y C.
 \end{equation}
 
@@ -1045,59 +1045,64 @@ Ra=
 \frac{\rho_0\alpha g C_0d^2L}{3\mu D}.
 \end{equation}
 
-El número de Rayleigh solutal representa, por lo tanto, la relación entre
-la escala de velocidad generada por las fuerzas de flotabilidad y la escala
-de velocidad asociada al transporte difusivo. Valores pequeños de \(Ra\)
-corresponden a sistemas en los que la difusión domina el transporte de la
-especie, mientras que valores elevados indican una mayor importancia del
-transporte convectivo y favorecen el desarrollo de inestabilidades de
-densidad.
+El número de Rayleigh solutal representa la relación entre la velocidad
+convectiva característica inducida por las fuerzas de flotabilidad y la
+velocidad característica asociada al transporte difusivo. Valores pequeños
+de \(Ra\) indican una mayor importancia relativa de la difusión, mientras
+que valores elevados indican una mayor importancia de la convección y pueden
+favorecer el desarrollo de inestabilidades de densidad, dependiendo también
+de la geometría, las condiciones de contorno y las condiciones iniciales.
 
-En términos del número de Péclet, definido a partir de la velocidad
-convectiva característica como
+El número de Péclet, definido a partir de la velocidad convectiva
+característica como
 
 \begin{equation}
 Pe=\frac{U_C L}{D},
 \end{equation}
 
-se obtiene directamente
+satisface, con las definiciones adoptadas,
 
 \begin{equation}
-Pe=Ra.
+Pe=\frac{U_C}{U_D}=Ra.
 \end{equation}
 
-Esta equivalencia surge de la elección de \(U_C\) como escala característica
-de la velocidad inducida por la flotabilidad y permite interpretar el número
-de Rayleigh como una medida de la importancia del transporte advectivo frente
-al difusivo.
+Esta equivalencia se debe a que ambos números se construyen utilizando la
+misma velocidad característica y la misma longitud característica. En este
+sentido, tanto \(Ra\) como \(Pe\) expresan la importancia relativa del
+transporte advectivo frente al difusivo, aunque el número de Rayleigh
+incorpora explícitamente la relación con el mecanismo de flotabilidad que
+genera el movimiento.
 
 En el caso particular de la disolución de \ce{CO2}, la concentración
-característica puede relacionarse con la presión del gas mediante la ley de
-Henry,
+característica puede relacionarse con la presión parcial del gas mediante
+la ley de Henry,
 
 \begin{equation}
-C_0=k_H P,
+C_0=k_H P_{\ce{CO2}},
 \end{equation}
 
-por lo que el número de Rayleigh puede escribirse como
+donde \(k_H\) es la constante de Henry expresada en términos de concentración
+por unidad de presión. Bajo esta relación, el número de Rayleigh puede
+escribirse como
 
 \begin{equation}
 Ra=
-\frac{k\rho_0\alpha g k_H P L}{\mu D}.
+\frac{k\rho_0\alpha g k_H P_{\ce{CO2}} L}{\mu D}.
 \end{equation}
 
-Esta expresión muestra que, manteniendo constantes las demás propiedades del
-sistema, un aumento de la presión de \ce{CO2} incrementa la concentración de
-equilibrio en la fase acuosa y, en consecuencia, aumenta el número de
-Rayleigh. La presión constituye así un parámetro experimental directamente
-relacionado con la intensidad esperada del transporte convectivo.
+Esta expresión muestra que, manteniendo constantes las demás propiedades
+del sistema, un aumento de la presión parcial de \ce{CO2} incrementa la
+concentración de equilibrio en la fase acuosa y, en consecuencia, el número
+de Rayleigh. La presión parcial constituye así un parámetro experimental
+directamente relacionado con la intensidad característica del transporte
+convectivo.
 
-A partir de las escalas anteriores, la ecuación de transporte sin reacción
+A partir de las escalas anteriores, la ecuación de transporte sin reacción,
 
 \begin{equation}
 \partial_t C+\mathbf{U}\cdot\nabla C
 =
-D\nabla^2C
+D\nabla^2C,
 \end{equation}
 
 adopta la forma adimensional
@@ -1111,27 +1116,33 @@ adopta la forma adimensional
 \nabla^{*2}c.
 \end{equation}
 
-En los sistemas reactivos, el término de reacción introduce un parámetro
-adimensional adicional asociado a la escala temporal de la reacción, que
-puede expresarse mediante un número de Damköhler.
+En los sistemas reactivos, la adimensionalización del término de reacción
+puede introducir un parámetro adicional asociado a la relación entre la
+escala temporal del transporte y la escala temporal de la reacción, como el
+número de Damköhler.
+
 
 \subsection{Parámetro de Brinkman}
 \label{subsec:parametro_brinkman}
 
-A diferencia de la aproximación de Darcy, el modelo de Brinkman conserva la contribución asociada a las variaciones espaciales
-del campo de velocidad en el plano de la celda. La importancia relativa de esta contribución respecto de la resistencia viscosa
-producida por las placas puede caracterizarse mediante un parámetro adimensional denominado parámetro de Brinkman.
+A diferencia de la aproximación de Darcy, el modelo de Brinkman conserva la
+contribución asociada a las variaciones espaciales del campo de velocidad en
+el plano de la celda. La importancia relativa de esta contribución respecto
+de la resistencia viscosa producida por las placas puede caracterizarse
+mediante un parámetro adimensional denominado parámetro de Brinkman.
 
 Partiendo de la ecuación de vorticidad de Brinkman,
 
 \begin{equation}
-%-\nabla^2\omega+\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y\rho,
--\nabla^2\Omega+\frac{3}{d^2}\Omega=-\frac{g}{\mu}\partial_y\rho,
+-\nabla^2\Omega+\frac{3}{d^2}\Omega
+=-\frac{g}{\mu}\partial_y\rho,
 \end{equation}
 
-se introducen las escalas características definidas anteriormente. En particular, se considera la longitud característica
-\(L\), la concentración característica \(C_0\) y la escala temporal difusiva \(L^2/D\). La velocidad se escala mediante
-\(D/L\), por lo que la función corriente y la vorticidad pueden escalarse como
+se introducen las escalas características definidas anteriormente. En
+particular, se considera la longitud característica \(L\), la concentración
+característica \(C_0\) y la escala temporal difusiva \(L^2/D\). La velocidad
+se escala mediante \(D/L\), por lo que la función corriente y la vorticidad
+se expresan como
 
 \begin{equation}
 \Psi=D\psi
@@ -1140,44 +1151,45 @@ se introducen las escalas características definidas anteriormente. En particula
 y
 
 \begin{equation}
-%\omega=\frac{D}{L^2}\omega^*.
 \Omega=\frac{D}{L^2}\omega.
 \end{equation}
 
-La elección de estas escalas es consistente con la relación
+Con estas escalas, la relación entre la vorticidad y la función corriente,
 
 \begin{equation}
-%\omega=-\nabla^2\psi,
 \Omega=-\nabla^2\Psi,
 \end{equation}
 
-que, en términos adimensionales, conserva la forma
+adopta la forma adimensional
 
 \begin{equation}
-%\omega^*=-\nabla^{*2}\psi^*.
 \omega=-\nabla^{*2}\psi.
 \end{equation}
 
-Asimismo, utilizando la aproximación de Boussinesq,
+Asimismo, utilizando la aproximación de Boussinesq para una única especie,
 
 \begin{equation}
 \rho=\rho_0(1+\alpha C),
 \end{equation}
 
-el gradiente de densidad puede expresarse como
+y la escala de concentración \(C=C_0c\), el gradiente de densidad puede
+expresarse como
 
 \begin{equation}
 \partial_y\rho
 =
-\frac{\rho_0\alpha C_0}{L}\partial_{y^*}c.
+\frac{\rho_0\alpha C_0}{L}
+\partial_{y^*}c.
 \end{equation}
 
-Al introducir estas expresiones en la ecuación de vorticidad de Brinkman y utilizar
-\(k=d^2/3\), se obtiene
+Al introducir estas expresiones en la ecuación de vorticidad de Brinkman,
+se obtiene
 
 \begin{equation}
-%-\nabla^{*2}\omega^*+\frac{3L^2}{d^2}\omega^*=-\frac{g\rho_0\alpha C_0L^3}{\mu D}\partial_{y^*}C^*.
--\nabla^{*2}\omega+\frac{3L^2}{d^2}\omega=-\frac{g\rho_0\alpha C_0L^3}{\mu D}\partial_{y^*}c.
+-\nabla^{*2}\omega+\frac{3L^2}{d^2}\omega
+=
+-\frac{g\rho_0\alpha C_0L^3}{\mu D}
+\partial_{y^*}c.
 \end{equation}
 
 De acuerdo con la definición del número de Rayleigh solutal,
@@ -1187,86 +1199,93 @@ Ra=
 \frac{k\rho_0\alpha g C_0L}{\mu D},
 \end{equation}
 
-y considerando que \(k=d^2/3\), puede definirse el parámetro de Brinkman como
+y considerando que la permeabilidad efectiva de la celda de Hele-Shaw es
+\(k=d^2/3\), se define el parámetro de Brinkman como
 
 \begin{equation}
 \label{eqn:Brinkman}
 Br=\frac{d^2}{3L^2}.
 \end{equation}
 
-Con estas definiciones, la ecuación anterior puede escribirse en la forma adimensional
+Con estas definiciones, la ecuación anterior puede escribirse en la forma
+adimensional
 
 \begin{equation}
 \label{eqn:Brinkman adimensional}
-%-Br\nabla^{*2}\omega^*+\omega^*=-Ra\,\partial_{y^*}C^*.
--Br\nabla^{*2}\omega+\omega=-Ra\,\partial_{y^*}c.
+-Br\nabla^{*2}\omega+\omega
+=-Ra\,\partial_{y^*}c.
 \end{equation}
 
-Esta expresión constituye la forma adimensional de la ecuación de vorticidad utilizada en la formulación de Brinkman. El primer
-término representa la contribución asociada a las variaciones espaciales de la vorticidad en el plano de la celda, mientras que
-el segundo término representa la resistencia viscosa asociada al confinamiento entre las placas. El término del segundo miembro
-describe la generación de vorticidad debida a los gradientes laterales de densidad y queda caracterizado por el número de Rayleigh.
+Esta expresión constituye la forma adimensional de la ecuación de
+vorticidad utilizada en la formulación de Brinkman. El primer término
+representa la contribución asociada a las variaciones espaciales de la
+vorticidad en el plano de la celda, mientras que el segundo representa el
+efecto de la resistencia viscosa asociada al confinamiento entre las placas.
+El término del segundo miembro describe la generación de vorticidad debida
+a los gradientes de densidad perpendiculares a la dirección de la gravedad.
 
-El parámetro de Brinkman,
+El parámetro de Brinkman mide la importancia relativa de las variaciones
+espaciales del campo de velocidad frente al efecto de confinamiento. Para
+\(Br\ll1\), y siempre que las demás condiciones del modelo sean compatibles
+con esta aproximación, la contribución del término diferencial resulta
+pequeña y la ecuación se aproxima a
 
 \begin{equation}
-Br=\frac{d^2}{3L^2},
-\end{equation}
-
-mide, por lo tanto, la importancia relativa de las variaciones espaciales del campo de velocidad frente al efecto de confinamiento.
-Para \(Br\ll1\), la contribución del término diferencial de la ecuación \ref{eqn:Brinkman adimensional} resulta pequeña y la
-ecuación se aproxima a
-
-\begin{equation}
-%\omega^*=-Ra\,\partial_{y^*}C^*.
 \omega=-Ra\,\partial_{y^*}c.
 \end{equation}
 
-Esta expresión corresponde a la formulación adimensional de Darcy obtenida a partir de la ecuación hidrodinámica presentada
-en la sección anterior. De esta manera, la aproximación de Darcy puede interpretarse como el límite de bajo \(Br\) del modelo de
-Brinkman.
+Esta expresión corresponde a la formulación adimensional de Darcy obtenida
+a partir de la ecuación hidrodinámica presentada en la sección anterior.
+De esta manera, la aproximación de Darcy puede interpretarse como el límite
+de bajo \(Br\) del modelo de Brinkman.
 
-Por el contrario, cuando \(Br\) aumenta, el término asociado a las variaciones espaciales de la vorticidad adquiere mayor
-importancia y la aproximación de Darcy deja de ser suficiente. En este régimen resulta necesario conservar la formulación completa
-de Brinkman.
+A medida que \(Br\) aumenta, la contribución asociada a las variaciones
+espaciales de la vorticidad adquiere mayor importancia, por lo que puede
+resultar necesario conservar la formulación completa de Brinkman.
 
-El parámetro \(Br\) depende exclusivamente de la relación entre la escala característica del movimiento en el plano de la celda
-y la separación entre las placas. En particular, dado que \(d\) corresponde a la mitad del espesor de la celda, puede escribirse
-como
+Dado que \(d\) corresponde a la mitad de la separación entre las placas,
+el parámetro también puede escribirse como
 
 \begin{equation}
 Br=\frac{1}{3}\left(\frac{d}{L}\right)^2.
 \end{equation}
 
-Por lo tanto, para una celda fuertemente confinada, en la que \(d\ll L\), el valor de \(Br\) es pequeño y la aproximación de Darcy
-resulta naturalmente adecuada. La formulación de Brinkman permite, en cambio, conservar los efectos asociados a las variaciones
-laterales del campo de velocidad cuando estos adquieren relevancia.
+Por lo tanto, cuando \(d\ll L\), el parámetro de Brinkman es pequeño y la
+aproximación de Darcy resulta adecuada si las variaciones relevantes del
+campo se desarrollan en una escala característica del orden de \(L\). La
+formulación de Brinkman permite, en cambio, conservar los efectos asociados
+a las variaciones espaciales de la velocidad cuando estos adquieren
+relevancia.
+
 
 \subsection{Sistemas adimensionales empleados en el modelo}
 
-A partir de la formulación desarrollada en las secciones anteriores, los modelos hidrodinámicos utilizados en el presente trabajo
-pueden expresarse mediante un sistema común de ecuaciones adimensionales. La diferencia entre las formulaciones de Darcy y
-Brinkman reside en la ecuación que relaciona la vorticidad con los gradientes de concentración.
+A partir de la formulación desarrollada en las secciones anteriores, los
+modelos hidrodinámicos utilizados en el presente trabajo pueden expresarse
+mediante sistemas de ecuaciones adimensionales. La diferencia entre las
+formulaciones de Darcy y Brinkman reside en la ecuación que relaciona la
+vorticidad con los gradientes de concentración.
 
-Para el transporte de una especie \(C\), la ecuación adimensional de transporte adopta la forma
+Para el transporte de una especie \(C\), la ecuación adimensional de
+transporte sin reacción adopta la forma
 
 \begin{equation}
 \label{eqn:transporte adimensional general}
 \partial_{t^*}c
-+\mathbf{u}\cdot\nabla^* c
++\mathbf{u}\cdot\nabla^*c
 =
-\nabla^{*2}c
-+\mathcal{R},
+\nabla^{*2}c.
 \end{equation}
 
-donde \(\mathcal{R}\) representa el término de reacción adimensional. En los casos en los que no se consideran reacciones
-químicas, como en el modelo de disolución de \ce{CO2}, este término se anula.
+En los sistemas que incluyen reacciones químicas, se incorpora el término
+de reacción adimensional \(\mathcal{R}\). En los casos en los que no se
+consideran reacciones, este término se anula.
 
-La relación entre la función corriente, la vorticidad y el campo de velocidad se mantiene en ambos modelos y está dada por
+La relación entre la función corriente, la vorticidad y el campo de
+velocidad se mantiene en ambos modelos y está dada por
 
 \begin{equation}
 \label{eqn:Laplaciano de psi-vorticidad adimensional}
-%\omega^*=-\nabla^{*2}\psi^*
 \omega=-\nabla^{*2}\psi
 \end{equation}
 
@@ -1278,15 +1297,17 @@ u_x=\partial_{y^*}\psi,
 u_y=-\partial_{x^*}\psi.
 \end{equation}
 
-En la aproximación de Darcy, la ecuación hidrodinámica adimensional se obtiene como el límite de bajo \(Br\) de la formulación
-de Brinkman y queda expresada como
+En la aproximación de Darcy, la ecuación hidrodinámica adimensional se
+obtiene como el límite de bajo \(Br\) de la formulación de Brinkman y queda
+expresada como
 
 \begin{equation}
 \label{eqn:Darcy adimensional}
 \omega=-Ra\,\partial_{y^*}c.
 \end{equation}
 
-Por lo tanto, para el caso de una especie sin reacción, el modelo adimensional de Darcy queda constituido por
+Por lo tanto, para el caso de una especie sin reacción, el modelo
+adimensional de Darcy queda constituido por
 
 \begin{equation}
 \begin{cases}
@@ -1309,24 +1330,26 @@ u_y=-\partial_{x^*}\psi.
 \label{eqn:sistema Darcy adimensional}
 \end{equation}
 
-Este es el sistema hidrodinámico utilizado posteriormente para el estudio de la disolución de \ce{CO2} y del desarrollo de
-los movimientos laterales asociados a la inestabilidad de Rayleigh-Taylor.
+Este es el sistema hidrodinámico utilizado posteriormente para el estudio
+de la disolución de \ce{CO2} y del desarrollo de los movimientos laterales
+asociados a la inestabilidad de Rayleigh-Taylor.
 
-En el modelo de Brinkman, la ecuación hidrodinámica conserva el término asociado a las variaciones espaciales de la vorticidad,
-por lo que el sistema adimensional queda dado por
+En el modelo de Brinkman, la ecuación hidrodinámica conserva el término
+asociado a las variaciones espaciales de la vorticidad. Para una única
+especie sin reacción, el sistema adimensional queda dado por
 
 \begin{equation}
 \begin{cases}
 \displaystyle
-\partial_{t^*}c_s
-+\mathbf{u}\cdot\nabla^*c_s
+\partial_{t^*}c
++\mathbf{u}\cdot\nabla^*c
 =
-\nabla^{*2}c_s
-+\mathcal{R}_s,
+\nabla^{*2}c,
 \\[6pt]
 \displaystyle
-%-Br\nabla^{*2}\omega^*+\omega^*=-Ra\,\partial_{y^*}C^*,
--Br\nabla^{*2}\omega+\omega=-\sum_s Ra_s\frac{\partial c_s}{\partial y}
+-Br\nabla^{*2}\omega+\omega
+=
+-Ra\,\partial_{y^*}c,
 \\[6pt]
 \displaystyle
 \omega=-\nabla^{*2}\psi,
@@ -1339,17 +1362,54 @@ u_y=-\partial_{x^*}\psi.
 \label{eqn:sistema Brinkman adimensional}
 \end{equation}
 
-En ausencia de reacciones, \(\mathcal{R}_s=0\), y este sistema se reduce al correspondiente problema de transporte y convección
-de una única especie. En los casos reactivos, la ecuación de transporte se extiende a las distintas especies presentes y los
-términos \(\mathcal{R}_s\) incorporan las correspondientes velocidades de reacción.
+Para sistemas con varias especies, las ecuaciones de transporte se
+escriben para cada especie \(s\). Si los coeficientes de difusión son
+diferentes y se definen las difusividades relativas como
+\(\delta_s=D_s/D\), la ecuación de transporte correspondiente es
 
-De esta manera, el número de Rayleigh \(Ra\) y el parámetro de Brinkman \(Br\) permiten identificar los dos mecanismos principales
-que diferencian los problemas considerados. El primero caracteriza la importancia relativa del transporte convectivo respecto
-del transporte difusivo, mientras que el segundo determina la importancia de las variaciones espaciales del campo de velocidad
-respecto del efecto de confinamiento. La formulación de Darcy se recupera como el límite \(Br\rightarrow0\) de la formulación de
-Brinkman.
-A partir de este punto, y con el fin de simplificar la notación, en los capítulos siguientes se omitirá el superíndice \(^*\) 
-utilizado para identificar las variables adimensionales. Por lo tano, salvo que se indique lo contrario, las variables 
-empleadas en las ecuaciones se entenderán como adimensionales.
+\begin{equation}
+\partial_{t^*}c_s
++\mathbf{u}\cdot\nabla^*c_s
+=
+\delta_s\nabla^{*2}c_s+\mathcal{R}_s,
+\end{equation}
+
+donde \(\mathcal{R}_s\) representa el término de reacción adimensional
+de la especie \(s\). La ecuación hidrodinámica de Brinkman puede
+generalizarse como
+
+\begin{equation}
+-Br\nabla^{*2}\omega+\omega
+=
+-\sum_s Ra_s\,\partial_{y^*}c_s,
+\end{equation}
+
+donde \(Ra_s\) representa la contribución de cada especie a la generación
+de vorticidad por flotabilidad. Para una escala común de concentración
+\(C_0\) y una difusividad de referencia \(D\), puede definirse como
+
+\begin{equation}
+Ra_s=
+\frac{k\rho_0\alpha_s g C_0L}{\mu D}.
+\end{equation}
+
+En ausencia de reacciones, \(\mathcal{R}_s=0\), aunque pueden mantenerse
+varias especies si estas se transportan de manera independiente. Cuando
+existen reacciones, los términos \(\mathcal{R}_s\) incorporan las
+correspondientes velocidades de reacción adimensionalizadas.
+
+De esta manera, el número de Rayleigh solutal \(Ra\) y el parámetro de
+Brinkman \(Br\) permiten caracterizar dos aspectos principales de la
+dinámica: la importancia relativa del transporte convectivo respecto del
+difusivo y la importancia de las variaciones espaciales del campo de
+velocidad respecto del efecto de confinamiento, respectivamente. En los
+sistemas reactivos pueden intervenir, además, las difusividades relativas
+y los parámetros asociados a la cinética de reacción.
+
+A partir de este punto, y con el fin de simplificar la notación, en los
+capítulos siguientes se omitirá el superíndice \(^*\) utilizado para
+identificar las variables adimensionales. Por lo tanto, salvo que se
+indique lo contrario, las variables empleadas en las ecuaciones se
+entenderán como adimensionales.
 
 

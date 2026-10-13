@@ -37,57 +37,57 @@
 \contentsline {subsection}{\numberline {2.15.1}Número de Rayleigh solutal}{30}{subsection.2.15.1}%
 \contentsline {subsection}{\numberline {2.15.2}Parámetro de Brinkman}{32}{subsection.2.15.2}%
 \contentsline {subsection}{\numberline {2.15.3}Sistemas adimensionales empleados en el modelo}{35}{subsection.2.15.3}%
-\contentsline {chapter}{\numberline {3}Metodología numérica.}{37}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Introducción}{37}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Esquema general del algoritmo}{38}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Discretización espacial}{39}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Resolución del campo hidrodinámico}{41}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Cálculo del campo de velocidades}{43}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Resolución de las ecuaciones de transporte}{45}{section.3.6}%
-\contentsline {section}{\numberline {3.7}Estabilidad numérica y convergencia}{48}{section.3.7}%
-\contentsline {section}{\numberline {3.8}Implementación computacional}{50}{section.3.8}%
-\contentsline {section}{\numberline {3.9}Validación del modelo numérico}{52}{section.3.9}%
-\contentsline {subsection}{\numberline {3.9.1}Validación del modelo numérico}{52}{subsection.3.9.1}%
-\contentsline {chapter}{\numberline {4}Movimientos laterales en inestabilidades de Rayleigh-Taylor.}{55}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Movimientos laterales}{55}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Estado de la cuestión}{56}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Objetivos del capítulo}{57}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {4.1.3}Organización del capítulo}{57}{subsection.4.1.3}%
-\contentsline {section}{\numberline {4.2}Modelo físico}{57}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Geometría del problema}{57}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Sistema de ecuaciones}{58}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Adimensionalización}{59}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Implementación numérica}{59}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Método de resolución}{59}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Verificación numérica}{60}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Caso con frontera}{60}{subsection.4.3.3}%
-\contentsline {subsection}{\numberline {4.3.4}Caso sin frontera}{61}{subsection.4.3.4}%
-\contentsline {subsection}{\numberline {4.3.5}Intervalo de números de Rayleigh}{61}{subsection.4.3.5}%
-\contentsline {section}{\numberline {4.4}Resultados}{62}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Análisis}{65}{section.4.5}%
-\contentsline {subsubsection}{Sistemas con frontera}{65}{section.4.5}%
-\contentsline {subsubsection}{Sistemas sin frontera}{70}{figure.4.10}%
-\contentsline {section}{\numberline {4.6}Discusión}{72}{section.4.6}%
-\contentsline {chapter}{\numberline {5}Optimización}{75}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Introducción}{76}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Contexto físico y matemático}{77}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Estrategia numérica de implementación}{79}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Optimización}{79}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Vectorización}{80}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Memoria compartida y distribuida}{80}{subsection.5.3.3}%
-\contentsline {subsection}{\numberline {5.3.4}Esquema ADI}{80}{subsection.5.3.4}%
-\contentsline {subsection}{\numberline {5.3.5}Algoritmo}{81}{subsection.5.3.5}%
-\contentsline {section}{\numberline {5.4}Experimentos numéricos}{83}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Caso \( A \rightarrow A\)}{83}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Benchmarking}{83}{subsection.5.4.2}%
-\contentsline {section}{\numberline {5.5}\(A+B \rightarrow C\)}{84}{section.5.5}%
-\contentsline {subsection}{\numberline {5.5.1}Benchmarking}{85}{subsection.5.5.1}%
-\contentsline {section}{\numberline {5.6}\( A+B \rightarrow C+D\)}{85}{section.5.6}%
-\contentsline {subsection}{\numberline {5.6.1}Benchmarking}{86}{subsection.5.6.1}%
-\contentsline {section}{\numberline {5.7}Discusión}{86}{section.5.7}%
-\contentsline {chapter}{\numberline {6}Recomendaciones}{91}{chapter.6}%
-\contentsline {chapter}{\numberline {7}Conclusiones}{93}{chapter.7}%
-\contentsline {chapter}{\numberline {A}Apéndice 1}{95}{appendix.Alph1}%
-\contentsline {section}{\numberline {A.1}Ecuaciones de Navier-Stokes}{95}{section.Alph1.1}%
-\contentsline {section}{\numberline {A.2}Modelado de celda de Hele-Shaw}{96}{section.Alph1.2}%
-\contentsline {chapter}{Referencias Bibliográficas}{99}{equation.Alph1.2.8}%
+\contentsline {chapter}{\numberline {3}Metodología numérica.}{39}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introducción}{39}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Esquema general del algoritmo}{40}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Discretización espacial}{41}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Resolución del campo hidrodinámico}{43}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Cálculo del campo de velocidades}{45}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Resolución de las ecuaciones de transporte}{47}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Estabilidad numérica y convergencia}{50}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Implementación computacional}{52}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Validación del modelo numérico}{54}{section.3.9}%
+\contentsline {subsection}{\numberline {3.9.1}Validación del modelo numérico}{54}{subsection.3.9.1}%
+\contentsline {chapter}{\numberline {4}Movimientos laterales en inestabilidades de Rayleigh-Taylor.}{57}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Movimientos laterales}{57}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Estado de la cuestión}{58}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Objetivos del capítulo}{59}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Organización del capítulo}{59}{subsection.4.1.3}%
+\contentsline {section}{\numberline {4.2}Modelo físico}{59}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Geometría del problema}{59}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Sistema de ecuaciones}{60}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Adimensionalización}{61}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Implementación numérica}{61}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Método de resolución}{61}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Verificación numérica}{62}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Caso con frontera}{62}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Caso sin frontera}{63}{subsection.4.3.4}%
+\contentsline {subsection}{\numberline {4.3.5}Intervalo de números de Rayleigh}{63}{subsection.4.3.5}%
+\contentsline {section}{\numberline {4.4}Resultados}{64}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Análisis}{67}{section.4.5}%
+\contentsline {subsubsection}{Sistemas con frontera}{67}{section.4.5}%
+\contentsline {subsubsection}{Sistemas sin frontera}{72}{figure.4.10}%
+\contentsline {section}{\numberline {4.6}Discusión}{74}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Optimización}{77}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introducción}{78}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Contexto físico y matemático}{79}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Estrategia numérica de implementación}{81}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Optimización}{81}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Vectorización}{82}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Memoria compartida y distribuida}{82}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Esquema ADI}{82}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.3.5}Algoritmo}{83}{subsection.5.3.5}%
+\contentsline {section}{\numberline {5.4}Experimentos numéricos}{85}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Caso \( A \rightarrow A\)}{85}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Benchmarking}{85}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}\(A+B \rightarrow C\)}{86}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Benchmarking}{87}{subsection.5.5.1}%
+\contentsline {section}{\numberline {5.6}\( A+B \rightarrow C+D\)}{87}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Benchmarking}{88}{subsection.5.6.1}%
+\contentsline {section}{\numberline {5.7}Discusión}{88}{section.5.7}%
+\contentsline {chapter}{\numberline {6}Recomendaciones}{93}{chapter.6}%
+\contentsline {chapter}{\numberline {7}Conclusiones}{95}{chapter.7}%
+\contentsline {chapter}{\numberline {A}Apéndice 1}{97}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Ecuaciones de Navier-Stokes}{97}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Modelado de celda de Hele-Shaw}{98}{section.Alph1.2}%
+\contentsline {chapter}{Referencias Bibliográficas}{101}{equation.Alph1.2.8}%

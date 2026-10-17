@@ -39,12 +39,12 @@ Habitualmente, los ensayos experimentales sobre flujos se realizan en dispositiv
 consiste en una cámara formada por dos placas paralelas transparentes, separadas por un pequeño espesor \(e\). Particularmenrte, en los 
 estudios experimentales reportados en la literatura se emplean celdas de espesor reducido (del orden del milímetro), configuradas 
 con una fase gaseosa sobre una fase líquida, bajo presiones controladas. El pequeño espacio entre las placas permite, bajo determinadas 
-hipótesis, describir el flujo mediante un modelo bidimensional promedio en el espesor.  
+hipótesis, describir el flujo mediante un modelo bidimensional promedio en el espesor de la celda \citep{DePaoli2023}.  
 
 La principal ventaja de estas celdas es que permiten un seguimiento óptico de la evolución del flujo. Para poder visualizar el proceso 
 de disolución del gas en la fase acuosa se puede utilizar un indicador de pH, dado que, como se mencionó anteriormente, la disociación del ácido 
 carbónico acidifica la solución, aunque también existen técnicas ópticas basadas en gradientes de índice de refracción 
-(como Schlieren o shadowgraph) que no precisan de indicadores químicos.
+(como Schlieren o shadowgraph) que no precisan de indicadores químicos (REferencia)%\citep{outeda2014experimental,Thomas2015ColorIndicators}.
 
 Por otro lado, para contemplar los efectos gravitatorios, la celda se orienta en forma vertical, es decir, con las placas paralelas a la 
 dirección de \(g\).  Además, la celda debe contar con una serie de válvulas que posibilitan la entrada 
@@ -57,7 +57,7 @@ AGREGAR FIGURA
 
 \section{Ley de Henry}
 La ley de Henry es un enunciado que, a temperatura constante, establece una relación directamente proporcional entre la presión 
-parcial de un gas con su solubilidad en un líquido, con el cual se encuentra en contacto. 
+parcial de un gas con su solubilidad en un líquido, con el cual se encuentra en contacto \citep{Viadero2019Henry}. 
 
 En este contexto, esta ley es importante dado que representa un vínculo entre la presión parcial de \ce{CO2} dentro de la celda de Hele-Shaw 
 y la cantidad de \ce{CO2} disuelto en la fase acuosa. Además, como se verá más adelante, esta relación se incorpora como condición de equilibrio 
@@ -82,24 +82,30 @@ relación ofrece un valor de concentración \(C\) útil para el planteo adimensi
 Como puede observarse en la ecuación \ref{eqn:Henry}, una mayor presión \(P\) de \ce{CO2} implica mayor concentración \(C\) disuelta 
 en la fase líquida. A partir de este punto es donde entran en juego los procesos difusivos y advectivos, dado que la acumulación de 
 \ce{CO2(aq)} en la parte superior de la fase acuosa, puede provocar la transición de un régimen al otro, mediante el desarrollo de 
-inestabilidades hidrodinámicas.
+inestabilidades hidrodinámicas. REFERENCIAS
 
 
 \section{Inestabilidades hidrodinámicas}
 
-Se denommina inestabilidades hidrodinámicas al conjunto de fenómenos en los que alguna magnitud 
-asociada a un fluido se amplifica, tras haber sido perturbada, lo que aleja al sistema del estado de equilibrio inicial
-correspondiente a esa magnitud. Surgen cuando un mecanismo desestabilizante supera a uno estabilizante. Por ejemplo, gravedad vs difusión,
-inercia vs viscosidad, gradiente de velocidad vs tensión superficial.
+Se denomina inestabilidad hidrodinámica al fenómeno por el cual pequeñas perturbaciones de un estado de referencia crecen con el tiempo, 
+dando lugar a una evolución que puede apartarse significativamente de la configuración inicial. Su desarrollo depende de la interacción 
+entre los distintos mecanismos físicos que actúan sobre el sistema. Por ejemplo, en ciertos flujos la gravedad puede favorecer el 
+crecimiento de perturbaciones mientras que la difusión tiende a atenuar los gradientes de concentración; en otros, los efectos inerciales, 
+viscosos o interfaciales desempeñan un papel determinante.
 
-Habitualmente, estas inestabilidades derivan en la formación de patrones y estructuras que involucran el desarrollo de vórtices, 
-ondas y otros fenómenos no lineales. 
+Las inestabilidades hidrodinámicas pueden dar lugar a la formación de estructuras y patrones espaciales, como ondas interfaciales, dedos 
+de fluido y vórtices. La morfología y evolución de estas estructuras dependen de las propiedades de los fluidos, las condiciones de flujo 
+y los mecanismos físicos involucrados.
 
-Algunos ejemplos de inestabilidades hidrodinámicas pueden ser la inestabilidad de Kelvin-Helmholtz, que surge debido a una 
-diferencia en la velocidad entre dos capas de flujos próximas; la inestabilidad de Saffman-Taylor, cuyo origen se debe al 
-desplazamiento de un flujo de menor viscosidad sobre otro de mayor viscosidad; y la inestabilidad de Rayleigh-Taylor, que se 
-desarrolla a causa del desplazamiento que un flujo de mayor densidad realiza sobre otro de menor densidad. Esta última inestabilidad es
-particularmente relevante para los sistemas considerados en este trabajo.
+Entre los ejemplos más conocidos se encuentran la inestabilidad de Kelvin–Helmholtz, asociada a la presencia de un gradiente de velocidad 
+entre regiones de fluido; la inestabilidad de Saffman–Taylor, que puede desarrollarse cuando un fluido menos viscoso desplaza a otro más 
+viscoso en una celda de Hele-Shaw o en un medio poroso; y la inestabilidad de Rayleigh–Taylor, que aparece cuando la distribución de 
+densidad es gravitacionalmente inestable, como ocurre cuando un fluido más denso se encuentra por encima de otro menos denso 
+\citep{SaffmanTaylor1958,Rayleigh1883}.
+
+Esta última inestabilidad es particularmente relevante para el presente trabajo, ya que la disolución de \ce{CO2} incrementa la densidad 
+de la fase acuosa y puede generar una configuración inestable bajo la acción de la gravedad, favoreciendo el desarrollo de estructuras 
+convectivas %\citep{outeda2014experimental}.
 
 \section{Inestabilidades de Rayleigh-Taylor}
 

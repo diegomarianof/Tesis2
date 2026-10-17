@@ -1,0 +1,70 @@
+This is BibTeX, Version 0.99d (TeX Live 2019/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: 0000.aux
+The style file: abbrvnat.bst
+A level-1 auxiliary file: 00Agradecimientos.aux
+A level-1 auxiliary file: 00Abreviaturas.aux
+A level-1 auxiliary file: 00ResumenAbstract.aux
+A level-1 auxiliary file: 01Seccion01.aux
+A level-1 auxiliary file: 02Seccion02.aux
+A level-1 auxiliary file: 03Seccion03.aux
+A level-1 auxiliary file: 04Seccion04.aux
+A level-1 auxiliary file: 05Seccion05.aux
+A level-1 auxiliary file: 06Seccion06.aux
+A level-1 auxiliary file: 07Seccion07.aux
+A level-1 auxiliary file: 08Apendice01.aux
+Database file #1: Referencias.bib
+Warning--entry type for "ipcc2021ar6" isn't style-file defined
+--line 15 of file Referencias.bib
+Warning--entry type for "IPCC2022AR6WG3" isn't style-file defined
+--line 35 of file Referencias.bib
+Warning--entry type for "fao2020fra" isn't style-file defined
+--line 44 of file Referencias.bib
+Warning--entry type for "ipcc2022mitigation" isn't style-file defined
+--line 53 of file Referencias.bib
+Warning--I didn't find a database entry for "IEA2018Cement"
+Warning--I didn't find a database entry for "Amarasinghe2020"
+Warning--I didn't find a database entry for "Salibindla2024"
+Warning--empty publisher in Viadero2019Henry
+You've used 40 entries,
+            2773 wiz_defined-function locations,
+            890 strings with 13410 characters,
+and the built_in function-call counts, 18158 in all, are:
+= -- 1619
+> -- 1031
+< -- 22
++ -- 356
+- -- 315
+* -- 1510
+:= -- 2845
+add.period$ -- 133
+call.type$ -- 40
+change.case$ -- 225
+chr.to.int$ -- 39
+cite$ -- 81
+duplicate$ -- 800
+empty$ -- 1508
+format.name$ -- 365
+if$ -- 3749
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 36
+newline$ -- 220
+num.names$ -- 160
+pop$ -- 410
+preamble$ -- 1
+purify$ -- 185
+quote$ -- 0
+skip$ -- 596
+stack$ -- 0
+substring$ -- 713
+swap$ -- 43
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 440
+warning$ -- 1
+while$ -- 167
+width$ -- 0
+write$ -- 545
+(There were 8 warnings)

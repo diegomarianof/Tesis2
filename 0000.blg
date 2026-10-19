@@ -25,46 +25,47 @@ Warning--entry type for "ipcc2022mitigation" isn't style-file defined
 Warning--I didn't find a database entry for "IEA2018Cement"
 Warning--I didn't find a database entry for "Amarasinghe2020"
 Warning--I didn't find a database entry for "Salibindla2024"
+Warning--I didn't find a database entry for "Egidi2022"
 Warning--empty publisher in Viadero2019Henry
-You've used 40 entries,
+You've used 42 entries,
             2773 wiz_defined-function locations,
-            890 strings with 13410 characters,
-and the built_in function-call counts, 18158 in all, are:
-= -- 1619
-> -- 1031
+            902 strings with 13811 characters,
+and the built_in function-call counts, 19172 in all, are:
+= -- 1696
+> -- 1118
 < -- 22
-+ -- 356
-- -- 315
-* -- 1510
-:= -- 2845
-add.period$ -- 133
-call.type$ -- 40
-change.case$ -- 225
-chr.to.int$ -- 39
-cite$ -- 81
-duplicate$ -- 800
-empty$ -- 1508
-format.name$ -- 365
-if$ -- 3749
++ -- 385
+- -- 342
+* -- 1605
+:= -- 3010
+add.period$ -- 139
+call.type$ -- 42
+change.case$ -- 239
+chr.to.int$ -- 41
+cite$ -- 85
+duplicate$ -- 842
+empty$ -- 1578
+format.name$ -- 394
+if$ -- 3953
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 36
-newline$ -- 220
-num.names$ -- 160
-pop$ -- 410
+missing$ -- 39
+newline$ -- 230
+num.names$ -- 168
+pop$ -- 441
 preamble$ -- 1
-purify$ -- 185
+purify$ -- 198
 quote$ -- 0
-skip$ -- 596
+skip$ -- 628
 stack$ -- 0
-substring$ -- 713
-swap$ -- 43
+substring$ -- 726
+swap$ -- 45
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 440
+type$ -- 457
 warning$ -- 1
-while$ -- 167
+while$ -- 174
 width$ -- 0
-write$ -- 545
-(There were 8 warnings)
+write$ -- 570
+(There were 9 warnings)

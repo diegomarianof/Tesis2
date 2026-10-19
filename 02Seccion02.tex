@@ -110,12 +110,14 @@ convectivas %\citep{outeda2014experimental}.
 \section{Inestabilidades de Rayleigh-Taylor}
 
 La inestabilidad de Rayleigh-Taylor, como se mencionó anteriormente, es un fenómeno hidrodinámico que consiste en el avance de un 
-flujo de mayor densidad sobre otro de menor densidad, por ejemplo, debido a la aceleración causada por la acción de un campo gravitatorio. 
+flujo de mayor densidad sobre otro de menor densidad, por ejemplo, debido a la aceleración causada por la acción de un 
+campo gravitatorio \citep{Rayleigh1883}.. 
 
 Esta inestabilidad se caracteriza por la formación de estructuras similares a "dedos" (digitación) que surgen a causa de la deformación de la 
 interfaz. Según el tipo de sistema, el desarrollo de estos patrones puede extenderse sobre ambas fases. Por otro lado, 
 un crecimiento y desarrollo pronunciado de la digitación provoca la fragmentación en estructuras similares más pequeñas cuya dinámica 
 favorece la mezcla de las especies involucradas.
+
 
 \begin{figure}[h]
 \centering
@@ -186,7 +188,7 @@ donde,
 Expresada de esta forma, \(\mathbf{j_{A}}\) contempla tanto el movimiento de la especie A como la velocidad media de masa de la mezcla completa, 
 ambas con respecto a ejes estacionarios. Cabe aclarar que aunque el sistema físico considerado involucra principalmente la disolución de \ce{CO2(aq)}, 
 la formulación se presenta en un marco multicomponente general, dado que el método numérico desarrollado posteriormente está orientado 
-al estudio de sistemas reactivos con múltiples especies químicas.
+al estudio de sistemas reactivos con múltiples especies químicas \citep{bird2020fenomenos}.
 De esta manera, en forma equivalente, se pueden definir los \(\mathbf{j_{i}}\) de cada especie \(i\)  para los \(n\) componentes de una mezcla. 
 En lo que sigue, y para simplificar el análisis, se considerará una mezcla de solo dos especies reactivas A y B. Esto permitirá explorar 
 las ecuaciones que luego serán aplicadas a la construcción del modelo matemático para la disolución de \ce{CO2}.
@@ -270,8 +272,9 @@ términos de \(C_{A}\) (concentración de la especie A), si simplemente se divid
 \label{eqn:Continuidad A concentración}
 \partial_{t} C_{A} +\mathbf{V} \cdot \nabla C_{A} =D_{A} \nabla^2 C_{A} +R_{A}
 \end{equation}
-Esta expresión se conoce con el nombre de ecuación de transporte advección-difusión-reacción debio a que cada uno de esos mecanismos se 
-encuentra represantado en la ecuación por un término, además de la derivada temporal.
+Esta expresión se conoce con el nombre de ecuación de transporte advección-difusión-reacción debido a que cada uno de esos mecanismos se 
+encuentra represantado en la ecuación por un término, además de la derivada temporal. Modelos con esta estructura se emplean en
+diversos problemas de transporte reactivo \citep{Egidi2022}.
 Debe notarse que el término reactivo \( R_{A}\), que representa la contribución de los procesos químicos o reacciones químicas a la 
 evolución de la especie transportada, ahora se encuentra expresada en unidades de velocidad molar de producción de A por unidad de volumen.
 
@@ -473,58 +476,15 @@ rotor a la ecuación \ref{eqn:Brinkman dimensional}. Hay que recordar que \(\mat
 
 Aplicando el operador rotor a ambos miembros se obtiene
 
-%\begin{equation}
-%\nabla \times \nabla P =
-%\mu \nabla \times \left(\nabla^2 \mathbf{U}\right)
-%-\frac{3\mu}{d^2}\nabla \times \mathbf{U}
-%+\nabla \times \left(\rho \mathbf{g}\right)
-%\end{equation}
-
-%Como el rotor de un gradiente escalar es nulo,
-
-%\begin{equation}
-%\nabla \times \nabla P = 0
-%\end{equation}
-
-%por lo que el campo de presión desaparece de la ecuación resultante.
-
-%En el sistema bidimensional considerado, la velocidad promedio puede expresarse como
-
-%\begin{equation}
-%\mathbf{U}=(U_x,U_y,0)
-%\end{equation}
-
-%mientras que la gravedad está orientada en la dirección \(x\), de modo que
-
-%\begin{equation}
-%\mathbf{g}=(g,0,0)
-%\end{equation}
-
-%La única componente no nula del rotor de la velocidad corresponde entonces a la dirección perpendicular al plano de la 
-%celda. Se define la vorticidad como
-
-%\begin{equation}
-%\omega = \left(\nabla \times \mathbf{U}\right)_z
-%\end{equation}
-
-%o, de manera explícita,
-
-%\begin{equation}
-%\omega = \partial_x U_y-\partial_y U_x
-%\end{equation}
-
-%Aplicando el operador rotor a la ecuación de Brinkman y utilizando la definición anterior, se obtiene
 
 \begin{equation}
 \label{eqn:vorticidad Brinkman}
-%-\nabla^2 \omega+\frac{3}{d^2}\omega=\frac{1}{\mu}\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z% VERSIÖN DIMENSIONAL
 -\nabla^2 \Omega+\frac{3}{d^2}\Omega=\frac{1}{\mu}\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z
 \end{equation}
 
 Donde
 
 \begin{equation}
-%\omega = \left(\nabla \times \mathbf{U}\right)_z
 \Omega = \left(\nabla \times \mathbf{U}\right)_z
 \end{equation}
 
@@ -541,7 +501,6 @@ Por lo tanto, la ecuación de vorticidad queda finalmente expresada como
 
 \begin{equation}
 \label{eqn:vorticidad Brinkman final}
-%-\nabla^2 \omega+\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y \rho
 -\nabla^2 \Omega+\frac{3}{d^2}\Omega=-\frac{g}{\mu}\partial_y \rho
 \end{equation}
 

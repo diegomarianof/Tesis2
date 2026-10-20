@@ -165,164 +165,322 @@ la influencia de la intensidad relativa del transporte
 convectivo sobre el desarrollo de los movimientos laterales
 y la interacción entre las estructuras convectivas.
 
-\section{Implementación numérica}
-\subsection{Método de resolución}
+\section{Configuración de las simulaciones}
 
-El sistema de ecuaciones presentado en la sección anterior fue resuelto mediante un programa desarrollado en MATLAB utilizando un 
-esquema de diferencias finitas sobre una malla bidimensional regular.
+Para analizar la influencia de la frontera física sobre los movimientos
+laterales y los procesos de coalescencia de las estructuras convectivas,
+se consideraron dos configuraciones numéricas: una con frontera y otra
+sin frontera. Ambas se estudiaron mediante el modelo adimensional de
+Darcy presentado en la sección anterior.
 
-La ecuación de Poisson asociada a la función corriente,
+Las simulaciones se realizaron utilizando la implementación numérica
+desarrollada en el Capítulo 3. A continuación, se describen las
+condiciones iniciales y de contorno correspondientes a cada
+configuración, los parámetros físicos considerados y las condiciones
+de discretización empleadas.
 
-\begin{equation}
-\nabla^2\psi=-Ra\,\partial_y a,
-\end{equation}
+\subsection{Casos con y sin frontera}
 
-se resolvió mediante el método iterativo de Gauss-Seidel, ampliamente utilizado en problemas definidos sobre mallas de gran tamaño.
+Con el objetivo de evaluar el efecto de la frontera física sobre
+la evolución de las estructuras convectivas, se consideraron
+dos configuraciones que difieren en la extensión del dominio
+de integración y en las condiciones de contorno impuestas.
 
-Por su parte, la ecuación de transporte convectivo-difusivo fue integrada mediante un esquema implícito de dirección alterna (Alternating 
-Direction Implicit, ADI). Este método consiste en descomponer cada paso temporal en dos subpasos consecutivos, resolviendo alternativamente 
-las direcciones espaciales del dominio. Debido a la geometría bidimensional considerada, cada paso temporal se obtuvo mediante una 
-integración sucesiva en las direcciones \(x\) e \(y\).
-
-El dominio de integración utilizado estuvo compuesto por una malla uniforme de \(N_x \times N_y\) nodos.
-
-\subsection{Verificación numérica}
-
-Con el objetivo de verificar la independencia de los resultados respecto de la discretización espacial y temporal, se realizaron estudios 
-de convergencia variando el tamaño de malla y el paso temporal.
-
-Las simulaciones presentadas en este trabajo se realizaron utilizando una malla de \(250\times750\) nodos, verificándose la convergencia 
-espacial para resoluciones \(\Delta x=\Delta y<0.2\). Asimismo, se comprobó la convergencia temporal para valores de \(\Delta t<0.001\).
-
-Adicionalmente, para garantizar la estabilidad numérica de las soluciones obtenidas, se verificó el cumplimiento de la condición
+En el caso con frontera, el dominio de integración se encuentra
+delimitado por
 
 \begin{equation}
-\left(
-\frac{V\,\Delta t}{\Delta x}
-\right)^2
-<
-2\frac{D\,\Delta t}{\Delta x^2}
-<
-1.
+0\leq x\leq L_x,
+\qquad
+0\leq y\leq L_y.
 \end{equation}
 
-Bajo estas condiciones, todas las simulaciones condujeron a resultados cualitativa y cuantitativamente equivalentes.
-
-\subsection{Caso con frontera}
-
-Para representar la presencia de una frontera física entre ambos fluidos, se consideró una condición de concentración 
-constante en la interfaz (\(x=0\)) y condiciones de ausencia de flujo en los restantes bordes del dominio. Este tipo de 
-condiciones de contorno ha sido utilizado previamente en estudios numéricos sobre absorción de \ce{CO2} en medios porosos 
-(Farajzadeh et al., REF).
-
-Las condiciones de contorno adoptadas fueron
+La presencia de la frontera se representa mediante una condición
+de concentración constante en la interfaz ubicada en \(x=0\).
+En dicha interfaz se imponen las condiciones
 
 \begin{equation}
 \psi=0,
 \qquad
 a=1,
-\qquad x=0
+\qquad x=0.
 \label{eqn:Condicion_de_borde_con_frontera}
 \end{equation}
+
+En los restantes límites del dominio se consideran condiciones
+de impermeabilidad para el transporte de materia y ausencia
+de flujo normal del fluido. Estas condiciones se expresan como
 
 \begin{equation}
 \psi=0,
 \qquad
 \partial_x a=0,
-\qquad x=L_x
+\qquad x=L_x,
 \end{equation}
 
 \begin{equation}
 \psi=0,
 \qquad
 \partial_y a=0,
-\qquad y=0
+\qquad y=0,\; y=L_y.
 \end{equation}
 
+Las condiciones iniciales en el interior del dominio corresponden
+a una concentración nula de la especie disuelta y a un fluido
+inicialmente en reposo,
+
 \begin{equation}
-\psi=0,
+a(x,y,0)=0,
 \qquad
-\partial_y a=0,
-\qquad y=L_y
+\psi(x,y,0)=0.
 \end{equation}
 
-mientras que las condiciones iniciales en el dominio fueron
+Para estudiar el comportamiento de las estructuras convectivas
+en ausencia de la frontera física, se consideró una segunda
+configuración cuyo dominio de integración se extiende a
 
 \begin{equation}
-\psi=0,
+-L_x\leq x\leq L_x,
 \qquad
-a=0,
-\qquad t=0.
+0\leq y\leq L_y.
 \end{equation}
 
-\subsection{Caso sin frontera}
+En esta configuración se elimina la condición de concentración
+constante asociada a la interfaz del caso anterior, permitiendo
+analizar la evolución de las estructuras convectivas en un
+dominio extendido.
 
-Con el objetivo de poner en evidencia el papel desempeñado por la frontera física sobre la dinámica lateral y los procesos de 
-coalescencia, se analizó adicionalmente un sistema equivalente sin frontera física.
+Las condiciones de contorno y la distribución inicial de
+concentración correspondientes a esta segunda configuración
+se establecen de acuerdo con la representación física del
+sistema sin frontera.
 
-Para ello, la condición de concentración fija en la interfaz fue reemplazada por una condición de ausencia de flujo:
+De esta manera, la comparación entre ambas configuraciones
+permite examinar la influencia de las restricciones impuestas
+por la frontera sobre los movimientos laterales y la
+coalescencia de las estructuras convectivas.
+
+\subsection{Parámetros físicos y rango de números de Rayleigh}
+
+Para estudiar la dependencia de los movimientos laterales
+con la intensidad del transporte convectivo, se realizaron
+simulaciones considerando diferentes valores del número
+de Rayleigh solutal.
+
+De acuerdo con la formulación presentada en la
+Sección \ref{subsec:numero_rayleigh}, este parámetro
+depende de la concentración característica de la
+especie disuelta. En el caso de la disolución de
+\ce{CO2}, dicha concentración puede relacionarse
+con la presión parcial del gas mediante la ley de
+Henry. Por lo tanto, la variación de la presión
+experimental permite modificar el número de Rayleigh,
+manteniendo constantes las restantes propiedades
+físicas del sistema.
+
+Los parámetros físicos de referencia considerados
+en las simulaciones fueron
 
 \begin{equation}
-\psi=0,
-\qquad
-\partial_y a=0,
-\qquad x=-L_x.
+\begin{aligned}
+k &= 8.3\times10^{-8}\;\mathrm{m^2},\\
+L &= 1\times10^{-3}\;\mathrm{m},\\
+g &= 9.8\;\mathrm{m\,s^{-2}},\\
+\alpha &= 4.4\times10^{-5}\;\mathrm{m^3\,mol^{-1}},\\
+D &= 2.15\times10^{-9}\;\mathrm{m^2\,s^{-1}},\\
+\nu &= 1.0037\times10^{-6}\;\mathrm{m^2\,s^{-1}}.
+\end{aligned}
 \end{equation}
 
-En este caso, el dominio de integración quedó definido por
+Estos valores se corresponden con las condiciones
+experimentales de referencia utilizadas para establecer
+la comparación entre los resultados numéricos y
+experimentales.
 
-\begin{equation}
--L_x\le x\le L_x,
-\qquad
-0\le y\le L_y.
-\end{equation}
+[AGREGAR: valores de Rayleigh efectivamente utilizados
+en las simulaciones y, cuando corresponda, las presiones
+o concentraciones asociadas.]
 
-\subsection{Intervalo de números de Rayleigh}
+\subsection{Discretización y verificaciones numéricas}
 
-El objetivo principal de este capítulo consiste en estudiar la dinámica de los movimientos laterales de la digitación en la 
-región próxima a la interfaz y su dependencia con el número de Rayleigh.
+Las simulaciones se realizaron mediante el código desarrollado
+en MATLAB, utilizando el procedimiento de resolución numérica
+descrito en el Capítulo 3. El dominio bidimensional se discretizó
+mediante una malla estructurada uniforme, empleando diferencias
+finitas para la resolución del campo hidrodinámico y un esquema
+implícito de dirección alternante (ADI) para la integración
+temporal de la ecuación de transporte.
 
-De acuerdo con la definición del número de Rayleigh obtenida en la sección anterior,
+Para las simulaciones de este capítulo se utilizó una malla de
+\(250\times750\) nodos, con espaciamientos espaciales uniformes.
+Los parámetros de discretización empleados correspondieron a
+\(\Delta x=\Delta y<0.2\) y \(\Delta t<0.001\).
 
-\begin{equation}
-Ra=
-\frac{kL_0g\,a_0\alpha}
-{D\nu},
-\end{equation}
+La selección de estos parámetros se realizó considerando las
+condiciones de estabilidad numérica del esquema implementado,
+descritas en el Capítulo 3. En particular, se tuvieron en
+cuenta las restricciones asociadas al transporte advectivo
+y difusivo.
 
-puede observarse que este parámetro depende linealmente de la concentración inicial de la especie disuelta. Por otra parte, la 
-ley de Henry establece una relación directa entre la concentración de equilibrio y la presión parcial del gas. En consecuencia, 
-la variación de la presión experimental permite modificar indirectamente el número de Rayleigh manteniendo constantes los restantes 
-parámetros del sistema.
 
-En las simulaciones presentadas en este capítulo se mantuvieron constantes los parámetros
+%\section{Implementación numérica}
+%\subsection{Método de resolución}
 
-\[
-k=8.3\times10^{-8}\;m^2,
-\]
+%El sistema de ecuaciones presentado en la sección anterior fue resuelto mediante un programa desarrollado en MATLAB utilizando un 
+%esquema de diferencias finitas sobre una malla bidimensional regular.
 
-\[
-L_0=1\times10^{-3}\;m,
-\]
+%La ecuación de Poisson asociada a la función corriente,
 
-\[
-g=9.8\;m/s^2,
-\]
+%\begin{equation}
+%\nabla^2\psi=-Ra\,\partial_y a,
+%\end{equation}
 
-\[
-\alpha=4.4\times10^{-5}\;m^3/mol,
-\]
+%se resolvió mediante el método iterativo de Gauss-Seidel, ampliamente utilizado en problemas definidos sobre mallas de gran tamaño.
 
-\[
-D=2.15\times10^{-9}\;m^2/s,
-\]
+%Por su parte, la ecuación de transporte convectivo-difusivo fue integrada mediante un esquema implícito de dirección alterna (Alternating 
+%Direction Implicit, ADI). Este método consiste en descomponer cada paso temporal en dos subpasos consecutivos, resolviendo alternativamente 
+%las direcciones espaciales del dominio. Debido a la geometría bidimensional considerada, cada paso temporal se obtuvo mediante una 
+%integración sucesiva en las direcciones \(x\) e \(y\).
 
-\[
-\nu=1.0037\times10^{-6}\;m^2/s.
-\]
+%El dominio de integración utilizado estuvo compuesto por una malla uniforme de \(N_x \times N_y\) nodos.
 
-Estos valores corresponden a las condiciones experimentales reportadas por Binda et al. (REF), permitiendo establecer una comparación 
-directa entre los resultados experimentales y numéricos.
+%\subsection{Verificación numérica}
+
+%Con el objetivo de verificar la independencia de los resultados respecto de la discretización espacial y temporal, se realizaron estudios 
+%de convergencia variando el tamaño de malla y el paso temporal.
+
+%Las simulaciones presentadas en este trabajo se realizaron utilizando una malla de \(250\times750\) nodos, verificándose la convergencia 
+%espacial para resoluciones \(\Delta x=\Delta y<0.2\). Asimismo, se comprobó la convergencia temporal para valores de \(\Delta t<0.001\).
+
+%Adicionalmente, para garantizar la estabilidad numérica de las soluciones obtenidas, se verificó el cumplimiento de la condición
+
+%\begin{equation}
+%\left(
+%\frac{V\,\Delta t}{\Delta x}
+%\right)^2
+%<
+%2\frac{D\,\Delta t}{\Delta x^2}
+%<
+%1.
+%\end{equation}
+
+%Bajo estas condiciones, todas las simulaciones condujeron a resultados cualitativa y cuantitativamente equivalentes.
+
+%\subsection{Caso con frontera}
+
+%Para representar la presencia de una frontera física entre ambos fluidos, se consideró una condición de concentración 
+%constante en la interfaz (\(x=0\)) y condiciones de ausencia de flujo en los restantes bordes del dominio. Este tipo de 
+%condiciones de contorno ha sido utilizado previamente en estudios numéricos sobre absorción de \ce{CO2} en medios porosos 
+%(Farajzadeh et al., REF).
+
+%Las condiciones de contorno adoptadas fueron
+
+%\begin{equation}
+%\psi=0,
+%\qquad
+%a=1,
+%\qquad x=0
+%\label{eqn:Condicion_de_borde_con_frontera}
+%\end{equation}
+
+%\begin{equation}
+%\psi=0,
+%\qquad
+%\partial_x a=0,
+%\qquad x=L_x
+%\end{equation}
+
+%\begin{equation}
+%\psi=0,
+%\qquad
+%\partial_y a=0,
+%\qquad y=0
+%\end{equation}
+
+%\begin{equation}
+%\psi=0,
+%\qquad
+%\partial_y a=0,
+%\qquad y=L_y
+%\end{equation}
+
+%mientras que las condiciones iniciales en el dominio fueron
+
+%\begin{equation}
+%\psi=0,
+%\qquad
+%a=0,
+%\qquad t=0.
+%\end{equation}
+
+%\subsection{Caso sin frontera}
+
+%Con el objetivo de poner en evidencia el papel desempeñado por la frontera física sobre la dinámica lateral y los procesos de 
+%coalescencia, se analizó adicionalmente un sistema equivalente sin frontera física.
+
+%Para ello, la condición de concentración fija en la interfaz fue reemplazada por una condición de ausencia de flujo:
+
+%\begin{equation}
+%\psi=0,
+%\qquad
+%\partial_y a=0,
+%\qquad x=-L_x.
+%\end{equation}
+
+%En este caso, el dominio de integración quedó definido por
+
+%\begin{equation}
+%-L_x\le x\le L_x,
+%\qquad
+%0\le y\le L_y.
+%\end{equation}
+
+%\subsection{Intervalo de números de Rayleigh}
+
+%El objetivo principal de este capítulo consiste en estudiar la dinámica de los movimientos laterales de la digitación en la 
+%región próxima a la interfaz y su dependencia con el número de Rayleigh.
+
+%De acuerdo con la definición del número de Rayleigh obtenida en la sección anterior,
+
+%\begin{equation}
+%Ra=
+%\frac{kL_0g\,a_0\alpha}
+%{D\nu},
+%\end{equation}
+
+%puede observarse que este parámetro depende linealmente de la concentración inicial de la especie disuelta. Por otra parte, la 
+%ley de Henry establece una relación directa entre la concentración de equilibrio y la presión parcial del gas. En consecuencia, 
+%la variación de la presión experimental permite modificar indirectamente el número de Rayleigh manteniendo constantes los restantes 
+%parámetros del sistema.
+
+%En las simulaciones presentadas en este capítulo se mantuvieron constantes los parámetros
+
+%\[
+%k=8.3\times10^{-8}\;m^2,
+%\]
+
+%\[
+%L_0=1\times10^{-3}\;m,
+%\]
+
+%\[
+%g=9.8\;m/s^2,
+%\]
+
+%\[
+%\alpha=4.4\times10^{-5}\;m^3/mol,
+%\]
+
+%\[
+%D=2.15\times10^{-9}\;m^2/s,
+%\]
+
+%\[
+%\nu=1.0037\times10^{-6}\;m^2/s.
+%\]
+
+%Estos valores corresponden a las condiciones experimentales reportadas por Binda et al. (REF), permitiendo establecer una comparación 
+%directa entre los resultados experimentales y numéricos.
 
 
 \section{Resultados}

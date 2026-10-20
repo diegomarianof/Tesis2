@@ -212,8 +212,8 @@ En esencia, esta ley sostiene que el flujo difusivo para una especie es directam
 En forma equivalente, esta expresión significa que la especie A difunde en la dirección decreciente a su concentración.
 
 \section{Balance de masa y ecuación de advección-difusión-reacción}
-Si se realiza un análisis de balance de materia a un elemento estacionario de volumen, a través del cual circula fluido, se obtiene la 
-denominada ecuación de continuidad:
+A partir de un balance de masa aplicado a un elemento estacionario de volumen, a través del cual circula un fluido, puede obtenerse 
+la ecuación de conservación de masa para una especie química A \citep{bird2020fenomenos}:
 
 \begin {equation}
 \label{eqn:Continuidad A} 
@@ -274,7 +274,7 @@ términos de \(C_{A}\) (concentración de la especie A), si simplemente se divid
 \end{equation}
 Esta expresión se conoce con el nombre de ecuación de transporte advección-difusión-reacción debido a que cada uno de esos mecanismos se 
 encuentra represantado en la ecuación por un término, además de la derivada temporal. Modelos con esta estructura se emplean en
-diversos problemas de transporte reactivo \citep{Egidi2022}.
+diversos problemas de transporte reactivo \citep{egidi2022advection}.
 Debe notarse que el término reactivo \( R_{A}\), que representa la contribución de los procesos químicos o reacciones químicas a la 
 evolución de la especie transportada, ahora se encuentra expresada en unidades de velocidad molar de producción de A por unidad de volumen.
 
@@ -293,7 +293,9 @@ debido al movimiento del fluido en sí mismo. Es decir, en el contexto de inter�
 son arrastradas por el flujo del fluido y, como consecuencia, el desplazamiento a lo largo del campo de velocidad.
 
 Si bien las ecuaciones obtenidas describen el transporte de especies en un campo de velocidad dado, en el sistema de interés, 
-dicho campo de velocidad no es prescripto. Por el contrario, el campo de velocidad resulta del acoplamiento entre la concentración local
+dicho campo de velocidad no es prescripto. Por ejemplo, la disolución de \ce{CO2} en agua produce variaciones locales de 
+concentración que modifican la densidad del fluido y pueden generar movimientos convectivos por efecto de la gravedad 
+\citep{outeda2014experimental}. De esta manera, el campo de velocidad resulta del acoplamiento entre la concentración local
 de la especie y las ecuaciones de cantidad de movimiento.
 
 \section{Aproximación de Boussinesq}
@@ -310,7 +312,8 @@ una constante, excepto por un término asociado a una pequeña variación en las
 \rho(C_{s})=\rho_{0} (1+\sum_s\alpha_{s}\:C_{s})
 \end{equation}
 
-Esta expresión es la denominada aproximación de Boussinesq. Aquí, \( \rho_{0}\) es la densidad del medio libre de especies disueltas 
+Esta formulación corresponde a una aproximación lineal de la dependencia de la densidad con las concentraciones, en el marco 
+de la aproximación de Boussinesq \citep{zeytounian2003joseph}. Aquí, \( \rho_{0}\) es la densidad del medio libre de especies disueltas 
 y \( \alpha_{s}\) son los coeficientes de expansión de concentración de cada especie \( C_{s}\) involucrada en la mezcla, cuya expresión es:
 
 \begin{equation}
@@ -326,24 +329,35 @@ término \( \rho \: \mathbf{g} \) donde la densidad depende de la concentración
 
 \section{Ecuaciones de Navier-Stokes}
 
-A las consideraciones anteriores, acerca de las características y propiedades de los fluidos que constituyen los sistemas de estudio de este 
-trabajo, es necesario agregar que las viscosidades de los fluidos involucradas se toman constantes. Esto se debe a que se trabaja bajo la 
-hipótesis de fluido newtoniano. Como consecuencia, las ecuaciones de cantidad de movimiento para un fluido newtoniano, conocidas como 
-ecuaciones de Navier-Stokes, que describen el movimiento de un elemento de fluido, pueden escribirse en forma vectorial como:
+
+\section{Ecuaciones de Navier-Stokes}
+
+A las consideraciones anteriores acerca de las características y propiedades de los fluidos que constituyen los sistemas de estudio de 
+este trabajo, es necesario agregar que se adopta la hipótesis de fluido newtoniano y se considera constante la viscosidad dinámica. 
+La primera hipótesis establece una relación lineal entre las tensiones viscosas y la tasa de deformación del fluido, mientras que 
+la segunda constituye una simplificación adicional del modelo.
+
+Bajo estas condiciones, y considerando la condición de incompresibilidad establecida previamente, las ecuaciones de conservación 
+de cantidad de movimiento, conocidas como ecuaciones de Navier-Stokes, pueden escribirse en forma vectorial como \citep{bird2020fenomenos}:
 
 \begin{equation}
 \label{eqn:Navier-Stokes}
-\rho [\: \partial_{t}\mathbf{V}+ \: (\mathbf{V}\cdot \nabla)\: \mathbf{V}]=-\nabla P+\mu \nabla^{2}\mathbf{V}+\rho \: \mathbf{g}
+\rho \left[
+\partial_{t}\mathbf{V}
++(\mathbf{V}\cdot\nabla)\mathbf{V}
+\right]
+=
+-\nabla P+\mu\nabla^{2}\mathbf{V}+\rho\mathbf{g}
 \end{equation}
 
-donde,
-
-donde \(\mathbf{V}\) es el campo de velocidad del fluido, \(P \) la presión, \(\mathbf{g} \) es la aceleración de la gravedad y
-\(\mu \) es la viscosidad dinámica. Vale recordar que a partir de \(\mu \) se define la viscosidad cinemática como \(\nu=\frac{\mu}{\rho} \) \\
-
-Junto con la ecuación de continuidad y las ecuaciones de transporte de especies presentadas previamente, las ecuaciones de Navier-Stokes 
-completan el conjunto de ecuaciones que describen, en su forma más general, la dinámica del sistema considerado en este trabajo. Sin embargo, 
-esta expresión debe simplificarse para poder aplicarse razonablemente a la geometría y a las escalas características del problema estudiado.
+donde \(\mathbf{V}\) es el campo de velocidad del fluido, \(P\) la presión, \(\mathbf{g}\) la aceleración de la gravedad, \(\rho\) la 
+densidad y \(\mu\) la viscosidad dinámica. A partir de esta última se define la viscosidad cinemática como \(\nu=\mu/\rho\).
+La ecuación presentada constituye el punto de partida para describir la dinámica del fluido. En el marco de la aproximación de 
+Boussinesq, desarrollada en la sección anterior, la densidad se considera constante e igual a \(\rho_0\) en los términos inerciales, 
+mientras que su dependencia con la concentración se conserva en el término gravitatorio.
+Junto con la ecuación de continuidad y las ecuaciones de transporte de especies presentadas previamente, las ecuaciones de 
+Navier-Stokes permiten describir el acoplamiento entre los campos de concentración y velocidad. Sin embargo, esta formulación 
+debe simplificarse para su aplicación a la geometría y a las escalas características del problema estudiado.
 
 \section{Modelado de celda de Hele-Shaw}
 Como se mencionó en la sección \ref{cap:Ddde}, el tipo de fenómenos que aquí se describe suele estudiarse experimentalmente en dispositivos 

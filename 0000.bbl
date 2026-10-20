@@ -1,4 +1,4 @@
-\begin{thebibliography}{42}
+\begin{thebibliography}{43}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -306,5 +306,11 @@ T.~Xu and Y.-c. Jin.
   a meshless model.
 \newblock \emph{Chemical Engineering Science}, 192:\penalty0 187--198, 2018.
 \newblock \doi{10.1016/j.ces.2018.07.016}.
+
+\bibitem[Zeytounian(2003)]{zeytounian2003joseph}
+R.~K. Zeytounian.
+\newblock Joseph boussinesq and his approximation: a contemporary view.
+\newblock \emph{Comptes Rendus Mecanique}, 331\penalty0 (8):\penalty0 575--586,
+  2003.
 
 \end{thebibliography}

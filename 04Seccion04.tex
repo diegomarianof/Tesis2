@@ -87,7 +87,7 @@ fija sobre la región inferior, donde se desarrollan todos los procesos de inter
 \begin{figure}[h]
 \centering
 %\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. 
-Yo conocía la de abajo:
+%Yo conocía la de abajo:
 \includegraphics[width=0.7\textwidth]{00Figuras/HS para mov lat.jpg}
 
 \caption{\label{fig:HS para mov lat} Esquema del modelo de inestabilidad.}
@@ -141,7 +141,7 @@ en las secciones siguientes.
 La adimensionalización del sistema se realiza de acuerdo con el
 procedimiento desarrollado en la Sección
 \ref{sec:formulacion_adimensional}, utilizando una concentración
-característica \(C_0\), una longitud característica \(L\) y el
+característica \(a_0\), una longitud característica \(L\) y el
 tiempo difusivo \(L^2/D\). La escala de velocidad correspondiente
 es \(D/L\).
 
@@ -149,7 +149,7 @@ El principal parámetro de control del modelo es el número de
 Rayleigh solutal, definido como
 
 \begin{equation}
-Ra=\frac{k\rho_0\alpha g C_0L}{\mu D},
+Ra=\frac{k\rho_0\alpha g a_0L}{\mu D},
 \end{equation}
 
 donde \(k\) es la permeabilidad efectiva de la celda, \(\rho_0\)
@@ -174,7 +174,7 @@ sin frontera. Ambas se estudiaron mediante el modelo adimensional de
 Darcy presentado en la sección anterior.
 
 Las simulaciones se realizaron utilizando la implementación numérica
-desarrollada en el Capítulo 3. A continuación, se describen las
+desarrollada en el capítulo \ref{chapter:Metodología_numérica}. A continuación, se describen las
 condiciones iniciales y de contorno correspondientes a cada
 configuración, los parámetros físicos considerados y las condiciones
 de discretización empleadas.
@@ -485,7 +485,8 @@ y difusivo.
 
 \section{Resultados}
 
-Antes de comenzar con el análisis principal es importante presentar las similitudes cualitativas entre las imágenes obtenidas numéricamente y las presentadas en REF de los ensayos experimentales.
+Antes de comenzar con el análisis principal es importante presentar las similitudes cualitativas entre las imágenes obtenidas 
+numéricamente y las presentadas en REF de los ensayos experimentales.
 
 \begin{figure}[h]
 \centering
@@ -508,7 +509,7 @@ en un experimento numérico de disolución de una especie A, dentro de un domini
 
 
 Como se puede observar en la figura \ref{fig:disolucion_numerica}, la evolución de la inestabilidad resulta
-similar a la presentada en la figura (AGREGAR referencia). Las etapas descriptas referidas al surgimiento, desarrollo y
+similar a la presentada en la figura \ref{fig:Efecto mov lateral}. Las etapas descriptas referidas al surgimiento, desarrollo y
 coalescencia de la digitación son visibles tanto en los ensayos numéricos como en los experimentales. 
 
 Nuevamente, una primera etapa difusiva domina el proceso. Seguidamente, el aumento de la densidad en las proximidades de la 
@@ -516,9 +517,9 @@ interfaz dispara la inestabilidad. Así, las estructuras caracterísiticas simil
 observa la coalescencia. Estas similitudes proporcionan una base sólida para la comparación y comprensión de los fenómenos
 asociados a los patrones de movimiento lateral.
 
-Además del desarrollo y movimiento lateral que puede observarse en La Fig. 2 (a), se puede percibir también un engrosamiento 
-de los dedos. Como es sabido, este fenómeno a menudo se asocia con efectos difusivos y reacciones químicas. El avance del
-frente químico se produce alrededor de toda la superficie del dedo. Sin embargo, dado que aquí no hay reacción el engrosamiento 
+Además del desarrollo y movimiento lateral que puede observarse en la figura \ref{fig:Efecto mov lateral}, se puede percibir 
+también un engrosamiento de los dedos. Como es sabido, este fenómeno a menudo se asocia con efectos difusivos y reacciones químicas. 
+El avance del frente químico se produce alrededor de toda la superficie del dedo. Sin embargo, dado que aquí no hay reacción el engrosamiento 
 de los dedos se debe únicamente a efectos de difusión. 
 
 Por otro lado, como ya se adelantó, también se realizaron ensayos en los que la interfaz original está lejos de la frontera
@@ -568,7 +569,7 @@ distancia determinada (\(l=1.5\) en unidades adimensionales) de la interfaz. De 
 temporal de un dedo en estos puntos específicos del espacio de manera similar a la que se realiza al graficar el movimiento de un 
 punto fijo en una cuerda oscilante. 
 
-Para el estudio acerca del comportamiento del sistema se analizó la relación entre la digitación y el número de Rayleigh \(Ra\), 
+Para el estudio acerca del comportamiento del sistema se analizó la relación entre la digitación y el número \(Ra\), 
 cuyo aumento está vinculado a una mayor concentración inicial de la especie \(A\) y por ende de la presión de trabajo.
 
 La figura \ref{fig:ET_con_frontera} muestra los mapas espacio-temporales para el caso con frontera para diferentes \(Ra\). En estos

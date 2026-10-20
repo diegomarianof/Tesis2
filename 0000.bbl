@@ -1,4 +1,4 @@
-\begin{thebibliography}{43}
+\begin{thebibliography}{46}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -77,6 +77,13 @@ M.~De~Paoli.
 \newblock \emph{The European Physical Journal E}, 46\penalty0 (12):\penalty0
   129, 2023.
 \newblock \doi{10.1140/epje/s10189-023-00390-8}.
+
+\bibitem[Diamond and Akinfiev(2003)]{diamond2003solubility}
+L.~W. Diamond and N.~N. Akinfiev.
+\newblock Solubility of co2 in water from- 1.5 to 100 c and from 0.1 to 100
+  mpa: evaluation of literature data and thermodynamic modelling.
+\newblock \emph{Fluid phase equilibria}, 208\penalty0 (1-2):\penalty0 265--290,
+  2003.
 
 \bibitem[{Ecke, Robert E. and Backhaus, Scott N.}(2016)]{EckeBackhaus2016}
 {Ecke, Robert E. and Backhaus, Scott N.}
@@ -166,6 +173,13 @@ T.~J. Kneafsey and K.~Pruess.
   density-driven brine convection.
 \newblock \emph{Transport in porous media}, 82\penalty0 (1):\penalty0 123--139,
   2010.
+
+\bibitem[Loodts et~al.(2014)Loodts, Rongy, and De~Wit]{Loodts2014}
+V.~Loodts, L.~Rongy, and A.~De~Wit.
+\newblock Impact of pressure, salt concentration, and temperature on the
+  convective dissolution of carbon dioxide in aqueous solutions.
+\newblock \emph{Chaos}, 24:\penalty0 043120, 2014.
+\newblock \doi{10.1063/1.4896974}.
 
 \bibitem[Mahyapour et~al.(2022)Mahyapour, Mahmoodpour, Singh, and
   Omrani]{Mahyapour2022}
@@ -299,6 +313,12 @@ Y.~Wang, D.~Fern{\`a}ndez-Garcia, and M.~W.~Saaltink.
   enhanced by gravity-driven convection.
 \newblock \emph{Hydrology and Earth System Sciences}, 29\penalty0
   (11):\penalty0 2485--2503, 2025.
+
+\bibitem[Weiss(1974)]{weiss1974carbon}
+R.~Weiss.
+\newblock Carbon dioxide in water and seawater: the solubility of a non-ideal
+  gas.
+\newblock \emph{Marine chemistry}, 2\penalty0 (3):\penalty0 203--215, 1974.
 
 \bibitem[Xu and Jin(2018)]{XuJin2018}
 T.~Xu and Y.-c. Jin.

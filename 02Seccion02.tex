@@ -75,9 +75,18 @@ como g/L);
 \(k_H\) es la constante de Henry, que depende del gas y del líquido específico a una temperatura determinada ; y \(P\) es la presión 
 parcial del gas sobre el líquido (en atmósferas, mmHg u otras unidades de presión).
 
-Cabe destacar que la aplicación de esta ley es pertinente para el caso de estudio debido a que, como se verá más adelante, se 
-trabajará sobre un sistema de baja concentración, y por lo tanto, dentro de los límites de validez de la ley. Por otro lado, esta 
-relación ofrece un valor de concentración \(C\) útil para el planteo adimensional de las ecuaciones de transporte.
+%Cabe destacar que la aplicación de esta ley es pertinente para el caso de estudio debido a que, como se verá más adelante, se 
+%trabajará sobre un sistema de baja concentración, y por lo tanto, dentro de los límites de validez de la ley. Por otro lado, esta 
+%relación ofrece un valor de concentración \(C\) útil para el planteo adimensional de las ecuaciones de transporte.
+
+Cabe destacar que la ley de Henry, en su formulación lineal, constituye una aproximación válida para soluciones diluidas y 
+presiones suficientemente bajas, condiciones bajo las cuales la fugacidad del gas puede aproximarse mediante su presión parcial 
+\citep{weiss1974carbon,diamond2003solubility}. 
+En el presente trabajo, donde se consideran presiones de \ce{CO2} comprendidas entre 2 y 4 atm y concentraciones relativamente 
+bajas del gas disuelto, se adopta esta aproximación para describir el equilibrio en la interfaz gas-líquido. Por otro lado, esta 
+relación permite establecer una concentración de referencia \(C_0=k_HP\), utilizada posteriormente en la formulación adimensional 
+de las ecuaciones de transporte.
+
 
 Como puede observarse en la ecuación \ref{eqn:Henry}, una mayor presión \(P\) de \ce{CO2} implica mayor concentración \(C\) disuelta 
 en la fase líquida. A partir de este punto es donde entran en juego los procesos difusivos y advectivos, dado que la acumulación de 
@@ -109,34 +118,118 @@ convectivas %\citep{outeda2014experimental}.
 
 \section{Inestabilidades de Rayleigh-Taylor}
 
-La inestabilidad de Rayleigh-Taylor, como se mencionó anteriormente, es un fenómeno hidrodinámico que consiste en el avance de un 
-flujo de mayor densidad sobre otro de menor densidad, por ejemplo, debido a la aceleración causada por la acción de un 
-campo gravitatorio \citep{Rayleigh1883}.. 
+%La inestabilidad de Rayleigh-Taylor, como se mencionó anteriormente, es un fenómeno hidrodinámico que consiste en el avance de un 
+%flujo de mayor densidad sobre otro de menor densidad, por ejemplo, debido a la aceleración causada por la acción de un 
+%campo gravitatorio \citep{Rayleigh1883}.. 
 
-Esta inestabilidad se caracteriza por la formación de estructuras similares a "dedos" (digitación) que surgen a causa de la deformación de la 
-interfaz. Según el tipo de sistema, el desarrollo de estos patrones puede extenderse sobre ambas fases. Por otro lado, 
-un crecimiento y desarrollo pronunciado de la digitación provoca la fragmentación en estructuras similares más pequeñas cuya dinámica 
-favorece la mezcla de las especies involucradas.
+%Esta inestabilidad se caracteriza por la formación de estructuras similares a "dedos" (digitación) que surgen a causa de la deformación de la 
+%interfaz. Según el tipo de sistema, el desarrollo de estos patrones puede extenderse sobre ambas fases. Por otro lado, 
+%un crecimiento y desarrollo pronunciado de la digitación provoca la fragmentación en estructuras similares más pequeñas cuya dinámica 
+%favorece la mezcla de las especies involucradas.
 
+
+%\begin{figure}[h]
+%\centering
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\includegraphics[width=0.3\textwidth]{00Figuras/Inestabilidad de RT.jpg}
+
+%\caption{\label{fig:Inestabilidad de RT}Evolución del patrón de la inestabilidad de Rayleigh-Taylor. 
+%La interfaz horizontal inicial se deforma para formar las estructuras de típicas de ``digitación'' }
+%\end{figure}
+
+%Es posible identificar los patrones característicos de esta inestabilidad en la naturaleza a diferentes escalas. Por ejemplo, 
+%la inestabilidad de Rayleigh-Taylor es evidente en la nebulosa del cangrejo, en fenómenos atmosféricos como las inversiones térmicas 
+%y en las formaciones geológicas conocidas como domos salinos. 
+
+%Precisamente, es la inestabilidad de Rayleigh-Taylor la que se pone de manifiesto en la interfaz entre el \ce{CO2} y el agua. En este caso, 
+%la fase acuosa enriquecida en \ce{CO2} adquiere mayor densidad y avanza sobre el medio subyacente lo cual causa el surgimiento de la digitación.
+
+%Para describir cuantitativamente los mecanismos responsables de la evolución de esta inestabilidad, resulta necesario introducir 
+%los fundamentos de los fenómenos de transporte.
+
+La inestabilidad de Rayleigh-Taylor, como se mencionó anteriormente,
+es un fenómeno hidrodinámico que se desarrolla cuando un fluido de
+mayor densidad se encuentra sobre otro de menor densidad, en presencia
+de un campo gravitatorio o de una aceleración dirigida desde el
+fluido más denso hacia el menos denso \citep{Rayleigh1883}.
+
+Esta inestabilidad se caracteriza por el crecimiento de perturbaciones
+en la interfaz entre ambos fluidos, que pueden dar lugar a la
+formación de estructuras similares a dedos, conocidas como
+digitaciones. Según las características del sistema, estas
+estructuras pueden desarrollarse en ambas fases. Durante su evolución
+no lineal, las digitaciones pueden experimentar deformaciones,
+interacciones y fragmentaciones que favorecen el transporte y
+la mezcla de las especies involucradas.
 
 \begin{figure}[h]
 \centering
-%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.3\textwidth]{00Figuras/Inestabilidad de RT.jpg}
-
-\caption{\label{fig:Inestabilidad de RT}Evolución del patrón de la inestabilidad de Rayleigh-Taylor. 
-La interfaz horizontal inicial se deforma para formar las estructuras de típicas de ``digitación'' }
+\includegraphics[width=0.3\textwidth]
+{00Figuras/Inestabilidad de RT.jpg}
+\caption{\label{fig:Inestabilidad de RT}
+Evolución esquemática de la inestabilidad de Rayleigh-Taylor.
+La interfaz horizontal inicialmente inestable se deforma,
+dando lugar a estructuras características de digitación.}
 \end{figure}
 
-Es posible identificar los patrones característicos de esta inestabilidad en la naturaleza a diferentes escalas. Por ejemplo, 
-la inestabilidad de Rayleigh-Taylor es evidente en la nebulosa del cangrejo, en fenómenos atmosféricos como las inversiones térmicas 
-y en las formaciones geológicas conocidas como domos salinos. 
+Es posible identificar patrones característicos de esta
+inestabilidad en la naturaleza a diferentes escalas. Entre
+los ejemplos se encuentran las estructuras observadas en
+la nebulosa del Cangrejo, determinados fenómenos atmosféricos
+y las formaciones geológicas conocidas como domos salinos.
 
-Precisamente, es la inestabilidad de Rayleigh-Taylor la que se pone de manifiesto en la interfaz entre el \ce{CO2} y el agua. En este caso, 
-la fase acuosa enriquecida en \ce{CO2} adquiere mayor densidad y avanza sobre el medio subyacente lo cual causa el surgimiento de la digitación.
+En sistemas asociados a la captura y almacenamiento geológico
+de \ce{CO2}, las inestabilidades gravitacionales pueden
+originarse mediante mecanismos relacionados con la disolución
+del gas en la fase acuosa. Uno de ellos es la convección por
+disolución (\textit{convective dissolution}), que se produce
+cuando la incorporación de \ce{CO2} modifica localmente la
+densidad del líquido y genera una distribución de densidades
+gravitacionalmente inestable \citep{Loodts2014}.
 
-Para describir cuantitativamente los mecanismos responsables de la evolución de esta inestabilidad, resulta necesario introducir 
-los fundamentos de los fenómenos de transporte.
+En este proceso, el \ce{CO2} presente sobre la fase acuosa
+se disuelve inicialmente y se transporta hacia el interior
+del líquido principalmente mediante difusión molecular.
+Como consecuencia, se desarrolla una región enriquecida
+en \ce{CO2}, cuya densidad puede superar la del líquido
+subyacente. Bajo determinadas condiciones, las perturbaciones
+de concentración y densidad se amplifican y dan lugar a
+movimientos convectivos caracterizados por la formación de
+digitaciones descendentes. Estos movimientos incrementan
+el transporte de \ce{CO2} hacia regiones de menor concentración
+y pueden favorecer su disolución respecto de un régimen
+puramente difusivo \citep{Loodts2014}.
+
+Aunque este mecanismo comparte con la inestabilidad clásica
+de Rayleigh-Taylor el origen gravitacional asociado a una
+distribución inestable de densidades, existen diferencias
+en la forma en que se establece dicha distribución. Mientras
+que en la configuración clásica de Rayleigh-Taylor se
+consideran inicialmente dos fluidos de diferente densidad,
+en la convección por disolución la estratificación inestable
+se desarrolla progresivamente como consecuencia del
+transporte de soluto.
+
+En particular, las inestabilidades inducidas por la disolución
+de \ce{CO2} en agua han sido estudiadas experimentalmente
+en celdas de Hele-Shaw. \citet{Outeda2014} analizaron
+la evolución de los patrones convectivos y caracterizaron
+los regímenes lineal y no lineal de la inestabilidad,
+considerando diferentes presiones de \ce{CO2} y
+concentraciones de indicador de color.
+
+En el sistema estudiado en esta tesis, la disolución
+de \ce{CO2} genera una región acuosa de mayor densidad
+próxima a la interfaz gas-líquido, que puede volverse
+hidrodinámicamente inestable. La evolución de las
+digitaciones resultantes se encuentra determinada por
+el acoplamiento entre difusión, advección y flotabilidad.
+Para describir cuantitativamente estos procesos, resulta
+necesario introducir los fundamentos de los fenómenos
+de transporte.
+
+
+
 
 \section{Fenómenos de transporte}
  

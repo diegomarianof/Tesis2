@@ -57,17 +57,17 @@
 \contentsline {subsection}{\numberline {4.2.1}Geometría del problema}{59}{subsection.4.2.1}%
 \contentsline {subsection}{\numberline {4.2.2}Sistema de ecuaciones}{60}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Adimensionalización}{61}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Implementación numérica}{61}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Método de resolución}{61}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.3}Implementación numérica}{62}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Método de resolución}{62}{subsection.4.3.1}%
 \contentsline {subsection}{\numberline {4.3.2}Verificación numérica}{62}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Caso con frontera}{62}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.3}Caso con frontera}{63}{subsection.4.3.3}%
 \contentsline {subsection}{\numberline {4.3.4}Caso sin frontera}{63}{subsection.4.3.4}%
-\contentsline {subsection}{\numberline {4.3.5}Intervalo de números de Rayleigh}{63}{subsection.4.3.5}%
-\contentsline {section}{\numberline {4.4}Resultados}{64}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Análisis}{67}{section.4.5}%
-\contentsline {subsubsection}{Sistemas con frontera}{67}{section.4.5}%
-\contentsline {subsubsection}{Sistemas sin frontera}{72}{figure.4.10}%
-\contentsline {section}{\numberline {4.6}Discusión}{74}{section.4.6}%
+\contentsline {subsection}{\numberline {4.3.5}Intervalo de números de Rayleigh}{64}{subsection.4.3.5}%
+\contentsline {section}{\numberline {4.4}Resultados}{65}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Análisis}{68}{section.4.5}%
+\contentsline {subsubsection}{Sistemas con frontera}{68}{section.4.5}%
+\contentsline {subsubsection}{Sistemas sin frontera}{73}{figure.4.10}%
+\contentsline {section}{\numberline {4.6}Discusión}{75}{section.4.6}%
 \contentsline {chapter}{\numberline {5}Optimización}{77}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Introducción}{78}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Contexto físico y matemático}{79}{section.5.2}%

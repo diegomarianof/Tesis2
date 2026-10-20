@@ -2,7 +2,7 @@
 
 \section{Movimientos laterales}
 
-El conjunto de ecuaciones al que se arribó al final del capítulo ANTERIOR constituye la base para modelar diferentes sistemas físicoquimicos. 
+El conjunto de ecuaciones al que se arribó en la subsección \ref{subsec:Modelos_matemáticos_adimensionales} constituye la base para modelar diferentes sistemas físicoquimicos. 
 Para especificar el modelo es necesario determinar, por ejemplo, la cantidad de especies involucradas, su reactividad, las condiciones 
 iniciales y las condiciones de borde del sistema para particularizar el escenario en el que se desarrollarán las inestabilidades que se 
 analizarán.
@@ -99,43 +99,71 @@ gobernada únicamente por un proceso de transporte convectivo-difusivo.
 
 \subsection{Sistema de ecuaciones}
 
-Particularizando el modelo general desarrollado en el Capítulo 3 para una única especie no reactiva, el sistema queda gobernado por 
-la formulación vorticidad-función corriente dada por
+El estudio de los movimientos laterales se realiza mediante el modelo
+adimensional de Darcy presentado en la Sección
+\ref{subsec:Modelos_matemáticos_adimensionales}, particularizado para
+el transporte de una única especie sin reacción química.
+
+En estas condiciones, el sistema de ecuaciones que gobierna la evolución
+de la concentración y del campo de velocidades queda expresado como
 
 \begin{equation}
-\nabla^{2}\psi=-Ra\,\partial_y a
-\label{eqn:Rotor Darcy adimensional}
-\end{equation}
-
-\begin{equation}
+\begin{cases}
+\displaystyle
+\partial_t a+\mathbf{u}\cdot\nabla a=\nabla^2 a,
+\\[6pt]
+\displaystyle
+\nabla^2\psi=Ra\,\partial_y a,
+\\[6pt]
+\displaystyle
 u_x=\partial_y\psi,
 \qquad
-u_y=-\partial_x\psi
+u_y=-\partial_x\psi.
+\end{cases}
+\label{eqn:sistema Darcy movimientos laterales}
 \end{equation}
 
-\begin{equation}
-\partial_t a+\mathbf{u}\cdot\nabla a=\nabla^{2}a
-\label{eqn:concentracion}
-\end{equation}
+donde \(a\) representa la concentración adimensional de la especie
+disuelta, \(\mathbf{u}=(u_x,u_y)\) es el campo de velocidades y
+\(\psi\) es la función corriente. El número de Rayleigh solutal
+\(Ra\) caracteriza la intensidad del acoplamiento entre las
+variaciones de concentración y el movimiento convectivo.
 
-donde \(a\) representa la concentración adimensional de la especie disuelta, \(\mathbf{u}\) es el campo de velocidades y \(\psi\) la 
-función corriente.
-
+Este sistema permite describir la evolución de las perturbaciones
+de concentración y los movimientos del fluido asociados al desarrollo
+de la inestabilidad de Rayleigh-Taylor. Las diferencias entre las
+configuraciones estudiadas se introducen mediante la geometría del
+dominio y las condiciones iniciales y de contorno, que se especifican
+en las secciones siguientes.
 
 \subsection{Adimensionalización}
 
-La adimensionalización del sistema se realizó siguiendo el procedimiento desarrollado en el Capítulo 3, utilizando como escalas 
-características la concentración inicial \(a_0\), el espesor de la celda \(L_0\), el tiempo difusivo \(t_0\) y la velocidad 
-característica \(u_0=L_0/t_0\).
+La adimensionalización del sistema se realiza de acuerdo con el
+procedimiento desarrollado en la Sección
+\ref{sec:formulacion_adimensional}, utilizando una concentración
+característica \(C_0\), una longitud característica \(L\) y el
+tiempo difusivo \(L^2/D\). La escala de velocidad correspondiente
+es \(D/L\).
 
-El parámetro de control que surge de este procedimiento es el número de Rayleigh,
+El principal parámetro de control del modelo es el número de
+Rayleigh solutal, definido como
 
 \begin{equation}
-Ra=\frac{k\,L_0\,g\,a_0\,\alpha}{D\,\nu},
+Ra=\frac{k\rho_0\alpha g C_0L}{\mu D},
 \end{equation}
 
-el cual cuantifica la relación entre los efectos de flotabilidad y difusión. En este trabajo, el número de Rayleigh constituye el 
-principal parámetro de control y se modifica variando la concentración inicial de la especie disuelta.
+donde \(k\) es la permeabilidad efectiva de la celda, \(\rho_0\)
+la densidad de referencia, \(\alpha\) el coeficiente de expansión
+solutal, \(g\) la aceleración de la gravedad, \(\mu\) la viscosidad
+dinámica y \(D\) el coeficiente de difusión.
+
+En las simulaciones de este capítulo, el número de Rayleigh
+se modifica mediante la concentración característica de la
+especie disuelta, manteniendo constantes las restantes
+propiedades físicas del sistema. De esta manera, se analiza
+la influencia de la intensidad relativa del transporte
+convectivo sobre el desarrollo de los movimientos laterales
+y la interacción entre las estructuras convectivas.
 
 \section{Implementación numérica}
 \subsection{Método de resolución}

@@ -1,4 +1,4 @@
-\begin{thebibliography}{47}
+\begin{thebibliography}{48}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -181,6 +181,13 @@ T.~J. Kneafsey and K.~Pruess.
   density-driven brine convection.
 \newblock \emph{Transport in porous media}, 82\penalty0 (1):\penalty0 123--139,
   2010.
+
+\bibitem[Lemaigre et~al.(2013)Lemaigre, Budroni, Riolfo, Grosfils, and
+  De~Wit]{lemaigre2013asymmetric}
+L.~Lemaigre, M.~Budroni, L.~A. Riolfo, P.~Grosfils, and A.~De~Wit.
+\newblock Asymmetric rayleigh-taylor and double-diffusive fingers in reactive
+  systems.
+\newblock \emph{Physics of Fluids}, 25\penalty0 (1), 2013.
 
 \bibitem[Loodts et~al.(2014)Loodts, Rongy, and De~Wit]{Loodts2014}
 V.~Loodts, L.~Rongy, and A.~De~Wit.

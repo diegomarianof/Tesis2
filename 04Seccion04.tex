@@ -303,26 +303,32 @@ o concentraciones asociadas.]
 
 \subsection{Discretización y verificaciones numéricas}
 
-Las simulaciones se realizaron mediante el código desarrollado
-en MATLAB, utilizando el procedimiento de resolución numérica
-descrito en el Capítulo 3. El dominio bidimensional se discretizó
-mediante una malla estructurada uniforme, empleando diferencias
-finitas para la resolución del campo hidrodinámico y un esquema
-implícito de dirección alternante (ADI) para la integración
-temporal de la ecuación de transporte.
+%Las simulaciones se realizaron mediante el código desarrollado
+%en MATLAB, utilizando el procedimiento de resolución numérica
+%descrito en el capítulo \ref{chapter:Metodología_numérica}. El dominio bidimensional se discretizó
+%mediante una malla estructurada uniforme, empleando diferencias
+%finitas para la resolución del campo hidrodinámico y un esquema
+%implícito de dirección alternante (ADI) para la integración
+%temporal de la ecuación de transporte.
 
-Para las simulaciones de este capítulo se utilizó una malla de
-\(250\times750\) nodos, con espaciamientos espaciales uniformes.
-Los parámetros de discretización empleados correspondieron a
-\(\Delta x=\Delta y<0.2\) y \(\Delta t<0.001\).
+%Para las simulaciones de este capítulo se utilizó una malla de
+%\(250\times750\) nodos, con espaciamientos espaciales uniformes.
+%Los parámetros de discretización empleados correspondieron a
+%\(\Delta x=\Delta y<0.2\) y \(\Delta t<0.001\).
 
-La selección de estos parámetros se realizó considerando las
-condiciones de estabilidad numérica del esquema implementado,
-descritas en el Capítulo 3. En particular, se tuvieron en
-cuenta las restricciones asociadas al transporte advectivo
-y difusivo.
+%La selección de estos parámetros se realizó considerando las
+%condiciones de estabilidad numérica del esquema implementado,
+%descritas en el Capítulo 3. En particular, se tuvieron en
+%cuenta las restricciones asociadas al transporte advectivo
+%y difusivo.
 
+Las simulaciones se realizaron mediante el código desarrollado en MATLAB, siguiendo el procedimiento de resolución numérica 
+descrito en el Capítulo \ref{chapter:Metodología_numérica}. Se empleó un dominio bidimensional discretizado mediante una malla 
+estructurada uniforme de \(250\times750\) nodos. Para la resolución del campo hidrodinámico se utilizaron diferencias 
+finitas, mientras que la ecuación de transporte se integró temporalmente mediante un esquema implícito de dirección alternante (ADI).
 
+Los parámetros de discretización empleados fueron \(\Delta x=\Delta y<0.2\) y \(\Delta t<0.001\), seleccionados teniendo en 
+cuenta las restricciones de estabilidad numérica asociadas a los procesos de advección y difusión.
 %\section{Implementación numérica}
 %\subsection{Método de resolución}
 
@@ -541,7 +547,7 @@ representa esta situación.
 \end{figure}
 
 Lo primero que puede distinguirse en la imagen es la simetría de la digitación presente en las inestabilidades de Rayleigh-Taylor
-puras (ver, por ejemplo, \citep{lemaigre2013asymmetric} y sus referencias). Es decir, la forma de las estructuras es equivalente hacia cada lado de
+puras, tal como se describe en \citep{lemaigre2013asymmetric} y en las referencias allí citadas. Es decir, la forma de las estructuras es equivalente hacia cada lado de
 la separación inicial de los fluidos. En cuanto al movimiento lateral, en este caso no se observan desplazamientos transversales
 evidentes en la proximidad de la interfaz original. Por lo que esta diferencia resulta útil para el análisis.
 

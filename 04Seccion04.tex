@@ -149,10 +149,10 @@ El principal parámetro de control del modelo es el número de
 Rayleigh solutal, definido como
 
 \begin{equation}
-Ra=\frac{k\rho_0\alpha g a_0L}{\mu D},
+Ra=\frac{K\rho_0\alpha g a_0L}{\mu D},
 \end{equation}
 
-donde \(k\) es la permeabilidad efectiva de la celda, \(\rho_0\)
+donde \(K\) es la permeabilidad efectiva de la celda, \(\rho_0\)
 la densidad de referencia, \(\alpha\) el coeficiente de expansión
 solutal, \(g\) la aceleración de la gravedad, \(\mu\) la viscosidad
 dinámica y \(D\) el coeficiente de difusión.
@@ -323,7 +323,7 @@ o concentraciones asociadas.]
 %y difusivo.
 
 Las simulaciones se realizaron mediante el código desarrollado en MATLAB, siguiendo el procedimiento de resolución numérica 
-descrito en el Capítulo \ref{chapter:Metodología_numérica}. Se empleó un dominio bidimensional discretizado mediante una malla 
+descrito en el capítulo \ref{chapter:Metodología_numérica}. Se empleó un dominio bidimensional discretizado mediante una malla 
 estructurada uniforme de \(250\times750\) nodos. Para la resolución del campo hidrodinámico se utilizaron diferencias 
 finitas, mientras que la ecuación de transporte se integró temporalmente mediante un esquema implícito de dirección alternante (ADI).
 
@@ -588,13 +588,13 @@ Estas observaciones están de acuerdo con los resultados experimentales informad
 
 \section{Análisis}
 
-\subsubsection{Sistemas con frontera}
+\subsection{Sistemas con frontera}
 
-A partir de las diferencias observadas entre los sistemas con y sin frontera, se ha llevado a cabo una serie de mediciones para 
-poder caracterizar el movimiento lateral en los sistemas con frontera física. En primer lugar, se determinará la velocidad 
-transversal de la raíz de los dedos. Es decir, la velocidad lateral en la región próxima a la interfaz. En  segundo lugar, se 
-medirá la amplitud de estas oscilaciones. Finalmente, se determinará la variación del número de onda para inestabilidades RT 
-en función de \(Ra\). 
+A partir de las diferencias observadas entre los sistemas con y sin frontera, se llevó a cabo una serie de mediciones para 
+caracterizar el movimiento lateral de los dedos en los sistemas con frontera física. En primer lugar, se determinó la velocidad 
+transversal de la raíz de los dedos, es decir, la velocidad lateral en la región próxima a la interfaz original. En  segundo lugar, se 
+midió la amplitud de estas oscilaciones. Finalmente, se determinó la variación del número de onda \(k\) para inestabilidades de Rayleigh-Taylor 
+en función del número \(Ra\). 
 
 \begin{figure}[h]
 \centering
@@ -606,22 +606,22 @@ en función de \(Ra\).
 \begin{minipage}{0.8\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{La imagen presenta diagramas espaciotemporales para diferentes \(Ra\).}
+\textit{La imagen presenta diagramas espaciotemporales para diferentes \(Ra\).Como se describió anteriormente, estos diagramas permiten 
+identificar los desplazamientos laterales de los dedos, así como las oscilaciones y los eventuales colapsos entre estructuras vecinas.}
 \end{minipage}
 \end{figure}
 
 
-Se define la velocidad transversal de un dedo como la distancia de desplazamiento lateral del dedo en el mapa espacio-temporal 
-dividida por el tiempo que tarda en hacerlo:
+Se define la velocidad transversal de un dedo como la distancia de desplazamiento lateral recorrida en el mapa espacio-temporal 
+dividida por el intervalo de tiempo corrspondiente:
 \begin{equation}
 \label{eqn:Definicion_velocidad}
 v=\frac{\Delta y}{\Delta t}\
 \end{equation}
 
-Tanto el desplazamiento \(\Delta y\) como el intervalo de tiempo \(\Delta t\) se determinan para cada dedo desde los diagramas 
-espacio temporales. La figura \ref{fig:ejemplo_medicion_velocidad} muestra gráficamente cómo se realiza este proceso. La 
-velocidad media transversal, para cada \(Ra\), se obtiene promediando los valores de velocidad de cada dedo identificado, 
-medidos desde el diagrama espacio temporal correspondiente. 
+Tanto el desplazamiento \(\Delta y\) como el intervalo de tiempo \(\Delta t\) se determinan para cada dedo a partir de los diagramas 
+espacio temporales. La figura \ref{fig:ejemplo_medicion_velocidad} muestra gráficamente cómo se realiza este procedimiento. La 
+velocidad transversal media, para cada \(Ra\), se obtiene promediando los valores de velocidad de los dedos identificados en el diagrama correspondiente. 
 
 \begin{figure}[h]
 \centering
@@ -638,31 +638,33 @@ medidos desde el diagrama espacio temporal correspondiente.
 \end{figure}
 
 
-Los resultados asociados a la variación de la velocidad transversal se muestran en la Fig. \ref{fig:grafico_velocidad} 
+Los resultados asociados a la variación de la velocidad transversal se muestran en la figura \ref{fig:grafico_velocidad} 
 (puntos azules). Se puede observar que a medida que \(Ra\) aumenta, también lo hace la velocidad de desplazamiento 
-transversal. Como \(Ra\) está directamente relacionado con la variación de la diferencia de densidad entre las soluciones 
-intervinientes en la inestabilidad, que se modifica al incrementar la concentración inicial \(a_{0}\), el aumento de la 
+transversal. Dado que \(Ra\) está directamente relacionado con la diferencia de densidad entre las soluciones 
+que intervinienen en la inestabilidad, la cual se modifica al incrementar la concentración inicial \(a_{0}\), el aumento de la 
 velocidad transversal explicaría la mayor cantidad de colapsos observados en los mapas espacio-temporales mostrados en la 
 figura \ref{fig:ET_con_frontera}. 
 
-Nótese que en la figura \ref{fig:grafico_velocidad} se han incorporado datos experimentales: cuadrados rojos para el sistema 
-Gas-Líquido (G-L) y diamantes negros para el sistema Líquido-Líquido (L-L), obtenidos por Binda et al. (TENGO QUE ACLARAR QUÉ 
-ES G-L Y L-L? O YA LO HICE?). La incorporación de estos datos permite apreciar la misma tendencia tanto para los resultados 
-experimentales como numéricos.
+Nótese que en la figura \ref{fig:grafico_velocidad} se han incorporado datos experimentales obtenidos por \citep{binda2018lateral}: 
+cuadrados rojos para el sistema gas-líquido (G-L) y diamantes negros para el sistema líquido-líquido (L-L). La incorporación de estos 
+datos permite apreciar que tanto los resultados experimentales como los num`ricos presentan una misma tendencia de crecimiento de la velocidad
+transversal con \(Ra\).
 
-De hecho, el ajuste lineal de los resultados numéricos presentados en la figura \ref{fig:grafico_velocidad} arroja que la 
+De hecho, el ajuste lineal de los resultados numéricos presentados en la figura \ref{fig:grafico_velocidad} muestra que la 
 relación entre la velocidad transversal \(v\) y el \(Ra\) está dada por 
 
 \(v=(7,9 \; \pm \; 0,3) \; \cdot \; 10^{-4}\) \(Ra-(2,7 \; \pm \; 0,5) \; \cdot \; 10^{-1}\)
 
-Por su parte, el ajuste lineal de los datos experimentales reportados por BINDA ET. AL son compatibles con la siguiente relación:
+Por su parte, el ajuste lineal de los datos experimentales reportados por \citep{binda2018lateral} está dado por
 
-ECUACIÓN
+\(v=(8,1 \; \pm \; 0,2) \; \cdot \; 10^{-4}\) \(Ra-(9 \; \pm \; 3) \; \cdot \; 10^{-2}\)
 
-Puede observarse el buen acuerdo entre los resultados experimentales y numéricos. De hecho, la diferencia entre ambas pendientes 
-es inferior al 2,5\% [\((8,1 \; \pm \; 0,2) \; \cdot \; 10^{-4} \; \text{y} \; (7,9 \; \pm \; 0,3) \; \cdot \; 10^{-4}\), 
-respectivamente], y la coincidencia promedio entre la velocidad transversal numérica y experimental es superior al 19\%. 
-
+En particular, la diferencia relativa entre las pendientes centrales de ambos ajustes es inferior al 2,5\%, mientras que la 
+diferencia promedio entre las velocidades transversales obtenidas numérica y experimentalmente es inferior al 19\%. Estos resultados 
+muestran que el modelo numérico reproduce satisfactoriamente la dependencia de la velocidad transversal con el número de Rayleigh observada experimentalmente.
+%Puede observarse el buen acuerdo entre los resultados experimentales y numéricos. De hecho, la diferencia entre ambas pendientes 
+%es inferior al 2,5\% [\((8,1 \; \pm \; 0,2) \; \cdot \; 10^{-4} \; \text{y} \; (7,9 \; \pm \; 0,3) \; \cdot \; 10^{-4}\), 
+%respectivamente], y la coincidencia promedio entre la velocidad transversal numérica y experimental es superior al 19\%. 
 
 \begin{figure}[h]
 \centering
@@ -675,20 +677,24 @@ respectivamente], y la coincidencia promedio entre la velocidad transversal num�
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
 \textit{Velocidad transversal adimensional en función de \(Ra\) con una frontera física. G–L y L–L corresponden a los datos experimentales obtenidos por
-Binda et al. (CORREGIR)}
+\citep{binda2018lateral}}
 \end{minipage}
 \end{figure}
 
 Por otro lado, como se adelantó previamente, también se determinó la amplitud media de las oscilaciones. Esta amplitud 
-corresponde a la distancia máxima de desplazamiento lateral del dedo en el mapa espacio-temporal (EN QUÉ UNIDADES?). 
-Precisamene, la figura \ref{fig:grafico_amplitud} muestra la variación de la amplitud de estos desplazamientos transversales 
-en función de \(Ra\). Como en el caso anterior se han incorporado datos experimentales correspondientes a los mismos ensayos 
-ya referidos (BINDA ET AL). Desde el gráfico, puede observarse que no existe una variación apreciable de amplitud con \(Ra\) 
-oscilando entre 1000 y 2500. De hecho, un comportamiento similar se percibe en los resultados experimentales. Específicamente, 
-mientras la amplitud promedio es \(1,4 \pm \; 0,2\) (EN EL GRÁFICO NO HAY BARRAS DE ERROR) cuando se calcula numéricamente la 
-informada experimentalmente es de \(1,1 \pm \; 0,1\). Con base en estos resultados y los mostrados en la 
-figura \ref{fig:grafico_velocidad}, al aumentar la velocidad transversal, puede suponerse que existe un aumento en la 
-frecuencia de oscilación de los dedos, favoreciendo su colapso cuando aumenta \(Ra\).
+corresponde al máximo desplazamiento lateral alcazado por un dedo en el mapa espacio-temporal.
+
+La figura \ref{fig:grafico_amplitud} muestra la variación de la amplitud de estos desplazamientos transversales 
+en función de \(Ra\). Como en el caso anterior se incorporaron los datos experimentales correspondientes correspondientes 
+a los ensayos de \citep{binda2018lateral}. A partir del gráfico, puede observarse que no existe una variación apreciable de amplitud con \(Ra\) 
+oscilando entre 1000 y 2500. Un comportamiento similar se percibe en los resultados experimentales. Específicamente, 
+mientras la amplitud promedio calculada numéricamente es de \(1,4 \pm \; 0,2\), la informada experimentalmente es 
+de \(1,1 \pm \; 0,1\), ambas expresadas e unidades adimensionales. Con base en estos resultados y los mostrados en la 
+figura \ref{fig:grafico_velocidad}, puede suponerse que el aumeto de la velocidad transversal, acompañado de una amplitud 
+de oscilación aproximadamente constante, está asociado con un incremento en la frecuencia de oscilación de los dedos. Este comportamiento
+favorecería su colapso a medida que aumenta \(Ra\).
+%puede suponerse que existe un aumento en la 
+%frecuencia de oscilación de los dedos, favoreciendo su colapso cuando aumenta \(Ra\).
 
 \begin{figure}[h]
 \centering
@@ -709,9 +715,9 @@ Dado que el aumento en el número de \(Ra\) sugiere una mayor cantidad de colaps
 caracterizar este efecto. La medición consistió en determinar los números de onda cerca de la frontera, al inicio del 
 desarrollo de las inestabilidades (número de onda inicial \(k_{0}\)) y, en el mismo lugar, después del colapso 
 (número de onda después del colapso \(k_{f}\)), para diferentes \(Ra\) valores FIGURA DE EJEMPLO. Del mismo modo que para los 
-análisis previos, se incorporaron los datos experimentales reportados por Binda et.al (REF).
+análisis previos, se incorporaron los datos experimentales reportados por \citep{binda2018lateral}.
 
-Desde el gráfico, correspondiente a la figura \ref{fig:grafico_k}, lo primero que puede observarse es un crecimiento de 
+A partir del gráfico, correspondiente a la figura \ref{fig:grafico_k}, lo primero que puede observarse es un crecimiento de 
 \(k_{0}\) (indicado por rombos azules) a medida que aumenta \(Ra\), cuya tendencia es compatible con los resultados 
 reportados por Hassanzadeh et al.28. En segundo lugar, se observa una disminución de \(k_{f}\) (círculos celestes) con el 
 incremento de \(Ra\). Si se comparan estos resultados con los reportados experimentalmente (rombos negros y círculos grises, 
@@ -746,7 +752,7 @@ del mayor colapso de los dedos.
  realizadas para los sistemas con frontera, no se especificó el tipo de frontera. Por lo tanto, los resultados obtenidos son 
  independientes del sistema considerado, ya sea gas-líquido, líquido-líquido o sólido-líquido.
 
-\subsubsection{Sistemas sin frontera}
+\subsection{Sistemas sin frontera}
 
 Hasta el momento se presentaron análisis sobre sistemas con frontera. En lo que sigue, se prestará atención a la diferencia 
 observada en sistemas equivalentes, en este caso, sin frontera. Para empezar, se presenta en la figura xxx los diagramas 

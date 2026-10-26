@@ -1,0 +1,71 @@
+This is BibTeX, Version 0.99d (TeX Live 2019/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: 0000.aux
+The style file: abbrvnat.bst
+A level-1 auxiliary file: 00Agradecimientos.aux
+A level-1 auxiliary file: 00Abreviaturas.aux
+A level-1 auxiliary file: 00ResumenAbstract.aux
+A level-1 auxiliary file: 01Seccion01.aux
+A level-1 auxiliary file: 02Seccion02.aux
+A level-1 auxiliary file: 03Seccion03.aux
+A level-1 auxiliary file: 04Seccion04.aux
+A level-1 auxiliary file: 05Seccion05.aux
+A level-1 auxiliary file: 06Seccion06.aux
+A level-1 auxiliary file: 07Seccion07.aux
+A level-1 auxiliary file: 08Apendice01.aux
+Database file #1: Referencias.bib
+Warning--entry type for "ipcc2021ar6" isn't style-file defined
+--line 15 of file Referencias.bib
+Warning--entry type for "IPCC2022AR6WG3" isn't style-file defined
+--line 35 of file Referencias.bib
+Warning--entry type for "fao2020fra" isn't style-file defined
+--line 44 of file Referencias.bib
+Warning--entry type for "ipcc2022mitigation" isn't style-file defined
+--line 53 of file Referencias.bib
+Warning--I didn't find a database entry for "IEA2018Cement"
+Warning--I didn't find a database entry for "Amarasinghe2020"
+Warning--I didn't find a database entry for "Salibindla2024"
+Warning--I didn't find a database entry for "Outeda2014"
+Warning--empty publisher in Viadero2019Henry
+You've used 48 entries,
+            2773 wiz_defined-function locations,
+            937 strings with 14904 characters,
+and the built_in function-call counts, 21947 in all, are:
+= -- 1942
+> -- 1285
+< -- 25
++ -- 442
+- -- 393
+* -- 1845
+:= -- 3446
+add.period$ -- 158
+call.type$ -- 48
+change.case$ -- 274
+chr.to.int$ -- 47
+cite$ -- 97
+duplicate$ -- 963
+empty$ -- 1801
+format.name$ -- 453
+if$ -- 4523
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 45
+newline$ -- 261
+num.names$ -- 192
+pop$ -- 500
+preamble$ -- 1
+purify$ -- 227
+quote$ -- 0
+skip$ -- 721
+stack$ -- 0
+substring$ -- 831
+swap$ -- 51
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 523
+warning$ -- 1
+while$ -- 199
+width$ -- 0
+write$ -- 650
+(There were 9 warnings)

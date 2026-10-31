@@ -659,7 +659,7 @@ Por su parte, el ajuste lineal de los datos experimentales reportados por \citep
 
 \(v=(8,1 \; \pm \; 0,2) \; \cdot \; 10^{-4}\) \(Ra-(9 \; \pm \; 3) \; \cdot \; 10^{-2}\)
 
-En particular, la diferencia relativa entre las pendientes centrales de ambos ajustes es inferior al 2,5\%, mientras que la 
+Puede observarse un buen acuerdo entre los resultados experimentales y numéricos. En particular, la diferencia relativa entre las pendientes centrales de ambos ajustes es inferior al 2,5\%, mientras que la 
 diferencia promedio entre las velocidades transversales obtenidas numérica y experimentalmente es inferior al 19\%. Estos resultados 
 muestran que el modelo numérico reproduce satisfactoriamente la dependencia de la velocidad transversal con el número de Rayleigh observada experimentalmente.
 %Puede observarse el buen acuerdo entre los resultados experimentales y numéricos. De hecho, la diferencia entre ambas pendientes 
@@ -687,9 +687,12 @@ corresponde al máximo desplazamiento lateral alcazado por un dedo en el mapa es
 La figura \ref{fig:grafico_amplitud} muestra la variación de la amplitud de estos desplazamientos transversales 
 en función de \(Ra\). Como en el caso anterior se incorporaron los datos experimentales correspondientes correspondientes 
 a los ensayos de \citep{binda2018lateral}. A partir del gráfico, puede observarse que no existe una variación apreciable de amplitud con \(Ra\) 
-oscilando entre 1000 y 2500. Un comportamiento similar se percibe en los resultados experimentales. Específicamente, 
-mientras la amplitud promedio calculada numéricamente es de \(1,4 \pm \; 0,2\), la informada experimentalmente es 
-de \(1,1 \pm \; 0,1\), ambas expresadas e unidades adimensionales. Con base en estos resultados y los mostrados en la 
+oscilando entre 1000 y 2500. Un comportamiento similar se percibe en los resultados experimentales. 
+
+Específicamente, mientras la amplitud promedio calculada numéricamente es de \(1,4 \pm \; 0,2\), la informada experimentalmente es 
+de \(1,1 \pm \; 0,1\), ambas expresadas e unidades adimensionales. 
+
+Con base en estos resultados y los mostrados en la 
 figura \ref{fig:grafico_velocidad}, puede suponerse que el aumeto de la velocidad transversal, acompañado de una amplitud 
 de oscilación aproximadamente constante, está asociado con un incremento en la frecuencia de oscilación de los dedos. Este comportamiento
 favorecería su colapso a medida que aumenta \(Ra\).
@@ -714,24 +717,48 @@ favorecería su colapso a medida que aumenta \(Ra\).
 Dado que el aumento en el número de \(Ra\) sugiere una mayor cantidad de colapsos entre dedos, se realizó una medición para 
 caracterizar este efecto. La medición consistió en determinar los números de onda cerca de la frontera, al inicio del 
 desarrollo de las inestabilidades (número de onda inicial \(k_{0}\)) y, en el mismo lugar, después del colapso 
-(número de onda después del colapso \(k_{f}\)), para diferentes \(Ra\) valores FIGURA DE EJEMPLO. Del mismo modo que para los 
-análisis previos, se incorporaron los datos experimentales reportados por \citep{binda2018lateral}.
+(número de onda después del colapso \(k_{f}\)), para diferentes \(Ra\) valores. %Esas mediciones se muestran en la figura
+%\ref{fig:grafico_k}. 
 
-A partir del gráfico, correspondiente a la figura \ref{fig:grafico_k}, lo primero que puede observarse es un crecimiento de 
-\(k_{0}\) (indicado por rombos azules) a medida que aumenta \(Ra\), cuya tendencia es compatible con los resultados 
-reportados por Hassanzadeh et al.28. En segundo lugar, se observa una disminución de \(k_{f}\) (círculos celestes) con el 
-incremento de \(Ra\). Si se comparan estos resultados con los reportados experimentalmente (rombos negros y círculos grises, 
-respectivamente), se percibe la misma tendencia en ambos casos. 
+Del mismo modo que para los análisis previos, se incorporaron los datos experimentales reportados por \citep{binda2018lateral}, con 
+el propósito de comparar las tendencias obtenidas numéricamente con las observadas en los ensayos experimentales.
 
-Según lo observado, el aumento del número de onda inicial con una diferencia de densidad creciente, es decir con un mayor 
-\(Ra\), favorece el colapso de los dedos vecinos por encontrarse más próximos, lo cual provoca una disminución de \(k_{f}\) a 
-medida que el sistema evoluciona. Para \(Ra\) inferior a 803, los números de onda \(k_{0}\) y \(k_{f}\) permanecen iguales, lo 
-que indica que aún no se ha producido el colapso de dedos. Esto sucede porque la intensidad en la dinámica del sistema disminuye
- y, en consecuencia, los movimientos laterales no son tan significativos. 
+En la figura \ref{fig:grafico_k}, lo primero que puede observarse es un crecimiento de \(k_0\) (indicado por rombos azules) a medida que 
+aumenta \(Ra\), cuya tendencia es compatible con los resultados reportados por Hassanzadeh et al. En segundo lugar, se observa una 
+disminución de \(k_f\) (círculos celestes) con el incremento de \(Ra\). Al comparar estos resultados con los reportados 
+experimentalmente (rombos negros y círculos grises, respectivamente), se aprecia la misma tendencia en ambos casos.
 
-De acuerdo con lo anterior y la correspondencia con los datos experimentales, y dado que la amplitud de las oscilaciones no 
-muestra una variación significativa con el aumento de \(Ra\), se infiere que la amplitud del movimiento lateral no es la causa 
-del mayor colapso de los dedos.
+Según lo observado, el aumento del número de onda inicial con una diferencia de densidad creciente, es decir, con un mayor \(Ra\), 
+implica una mayor cantidad de dedos por unidad de longitud de la interfaz. En consecuencia, las estructuras se encuentran más 
+próximas entre sí, lo que favorece su colapso y provoca una disminución de \(k_f\) a medida que el sistema evoluciona.
+
+Para valores de \(Ra\) inferiores a 803, los números de onda \(k_0\) y \(k_f\) permanecen iguales, lo que indica que no se producen 
+colapsos entre dedos vecinos. Esto se debe a que, para estos valores de \(Ra\), la dinámica del sistema es menos intensa y, en 
+consecuencia, los movimientos laterales no resultan suficientemente importantes como para producir dichos colapsos.
+
+De acuerdo con los resultados anteriores, el aumento de \(Ra\) produce un incremento tanto de la velocidad transversal como 
+del número de onda inicial. Ambos efectos favorecen el colapso de dedos vecinos cerca de la frontera y, por lo tanto, 
+la disminución del número de onda final \(k_f\).
+
+Por otra parte, dado que la amplitud de las oscilaciones no muestra una variación significativa con el aumento de \(Ra\), 
+se infiere que esta magnitud no es la responsable de la mayor cantidad de colapsos observados. En cambio, el aumento de la 
+velocidad transversal y la mayor proximidad inicial entre los dedos permiten explicar este comportamiento.
+
+
+
+
+
+
+
+%Según lo observado, el aumento del número de onda inicial con una diferencia de densidad creciente, es decir con un mayor 
+%\(Ra\), favorece el colapso de los dedos vecinos por encontrarse más próximos, lo cual provoca una disminución de \(k_{f}\) a 
+%medida que el sistema evoluciona. Para \(Ra\) inferior a 803, los números de onda \(k_{0}\) y \(k_{f}\) permanecen iguales, lo 
+%que indica que aún no se ha producido el colapso de dedos. Esto sucede porque la intensidad en la dinámica del sistema disminuye
+% y, en consecuencia, los movimientos laterales no son tan significativos. 
+
+%De acuerdo con lo anterior y la correspondencia con los datos experimentales, y dado que la amplitud de las oscilaciones no 
+%muestra una variación significativa con el aumento de \(Ra\), se infiere que la amplitud del movimiento lateral no es la causa 
+%del mayor colapso de los dedos.
 
 \begin{figure}[h]
 \centering
@@ -747,10 +774,19 @@ del mayor colapso de los dedos.
 \end{minipage}
 \end{figure}
 
- La compatibilidad entre datos experimentales y numéricos valida las ecuaciones y supuestos utilizados para estimar \(Ra\) en 
- la parte experimental y muestra que el modelo numérico utilizado es adecuado. Cabe señalar que en las simulaciones numéricas 
- realizadas para los sistemas con frontera, no se especificó el tipo de frontera. Por lo tanto, los resultados obtenidos son 
- independientes del sistema considerado, ya sea gas-líquido, líquido-líquido o sólido-líquido.
+Finalmente, la correspondencia entre los resultados numéricos y experimentales, particularmente en las velocidades 
+transversales y en los números de onda iniciales y finales, proporciona evidencia a favor de la adecuación del modelo 
+numérico utilizado para describir la dinámica de las inestabilidades en presencia de una frontera.
+
+Cabe señalar que en las simulaciones numéricas realizadas no se especificó la naturaleza física de la frontera. Por 
+lo tanto, dentro de las hipótesis y condiciones de contorno consideradas, los resultados no dependen de que la frontera 
+corresponda a un sistema gas-líquido, líquido-líquido o sólido-líquido. 
+
+
+%La compatibilidad entre datos experimentales y numéricos valida las ecuaciones y supuestos utilizados para estimar \(Ra\) en 
+% la parte experimental y muestra que el modelo numérico utilizado es adecuado. Cabe señalar que en las simulaciones numéricas 
+% realizadas para los sistemas con frontera, no se especificó el tipo de frontera. Por lo tanto, los resultados obtenidos son 
+% independientes del sistema considerado, ya sea gas-líquido, líquido-líquido o sólido-líquido.
 
 \subsection{Sistemas sin frontera}
 

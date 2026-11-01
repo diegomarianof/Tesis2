@@ -647,7 +647,7 @@ figura \ref{fig:ET_con_frontera}.
 
 Nótese que en la figura \ref{fig:grafico_velocidad} se han incorporado datos experimentales obtenidos por \citep{binda2018lateral}: 
 cuadrados rojos para el sistema gas-líquido (G-L) y diamantes negros para el sistema líquido-líquido (L-L). La incorporación de estos 
-datos permite apreciar que tanto los resultados experimentales como los num`ricos presentan una misma tendencia de crecimiento de la velocidad
+datos permite apreciar que tanto los resultados experimentales como los numéricos presentan una misma tendencia de crecimiento de la velocidad
 transversal con \(Ra\).
 
 De hecho, el ajuste lineal de los resultados numéricos presentados en la figura \ref{fig:grafico_velocidad} muestra que la 
@@ -790,10 +790,20 @@ corresponda a un sistema gas-líquido, líquido-líquido o sólido-líquido.
 
 \subsection{Sistemas sin frontera}
 
-Hasta el momento se presentaron análisis sobre sistemas con frontera. En lo que sigue, se prestará atención a la diferencia 
-observada en sistemas equivalentes, en este caso, sin frontera. Para empezar, se presenta en la figura xxx los diagramas 
-espaciotemporales de los ensayos mostrados en la figura xxxx aunque en este caso ha sido retirada la frontera. Esto, con el 
-fin de comparar el comportamiento de la digitación en cada caso.
+Hasta el momento se presentaron los resultados correspondientes a sistemas con frontera. En lo que sigue, se analizará el 
+comportamiento de sistemas equivalentes, pero en los que la interfaz original se encuentra alejada de una frontera física. 
+Esta comparación permitirá identificar las diferencias en la dinámica de la digitación y, particularmente, en los 
+movimientos laterales de los dedos.
+
+Para comenzar, la figura \ref{fig:ET_sin_frontera} presenta los diagramas espacio-temporales correspondientes a ensayos realizados para 
+diferentes valores de \(Ra\), en los que se ha retirado la frontera próxima a la interfaz original. Estos diagramas 
+permiten comparar el comportamiento de la digitación con el observado anteriormente en los sistemas con frontera.
+
+
+%Hasta el momento se presentaron análisis sobre sistemas con frontera. En lo que sigue, se prestará atención a la diferencia 
+%observada en sistemas equivalentes, en este caso, sin frontera. Para empezar, se presenta en la figura xxx los diagramas 
+%espaciotemporales de los ensayos mostrados en la figura xxxx aunque en este caso ha sido retirada la frontera. Esto, con el 
+%fin de comparar el comportamiento de la digitación en cada caso.
 
 \begin{figure}[h]
 \centering
@@ -808,17 +818,40 @@ fin de comparar el comportamiento de la digitación en cada caso.
 \textit{La imagen presenta diagramas espaciotemporales para diferentes \(Ra\).}
 \end{minipage}
 \end{figure}
-AGREGAR COMENTARIOS SOBRE LA IMAGEN.
-
-En el caso de sistemas sin frontera, solo cuando los dedos llegan al límite dado por el dominio de integración 
-(\(x=L_{x} \; \text{o} \; x=-L_{x} \)), se perceptibles oscilaciones similares a las descriptas para el caso anterior. 
-Esto ocurre porque las paredes del receptor actúan como una frontera sólida. Habitualmente, los sistemas se analizan lejos 
-de los extremos sólidos del contenedor para minimizar influencias no deseadas. No obstante, en este trabajo, la dinámica 
-cerca de estos límites resulta de interés para caracterizar su papel en los movimientos laterales de los dedos. 
 
 
-En el mapa espacio-temporal, correspondiente a un ensayo sin frontera, que se muestra en la Fig. 7, se observa el colapso de 
-los dedos vecinos en la proximidad del límite superior del dominio de integración. 
+A diferencia de lo observado en la figura \ref{fig:ET_con_frontera}, los mapas espacio-temporales de los sistemas sin frontera 
+muestran que las raíces de los dedos mantienen posiciones transversales aproximadamente constantes durante su evolución. Esto 
+se manifiesta mediante trayectorias prácticamente rectas en los diagramas, sin las desviaciones laterales características de 
+los sistemas con frontera. Asimismo, no se observan oscilaciones ni colapsos significativos entre dedos vecinos en las 
+proximidades de la interfaz original.
+
+Sin embargo, cuando los dedos alcanzan los límites del dominio de integración \((x=L_x)\) o \((x=-L_x)\), pueden observarse oscilaciones 
+similares a las descriptas para los sistemas con frontera. Esto ocurre porque las paredes del recipiente actúan como 
+fronteras sólidas que restringen el movimiento del fluido.
+
+Habitualmente, los sistemas se analizan lejos de los extremos sólidos del contenedor para evitar la influencia de estas 
+restricciones sobre la dinámica de las inestabilidades. No obstante, en este trabajo, el comportamiento de los dedos cerca de 
+dichos límites resulta de interés para caracterizar el papel de las fronteras en los movimientos laterales.
+
+En particular, la figura \ref{fig:ET_otra_frontera} muestra un mapa espacio-temporal obtenido para un sistema sin frontera próxima a la 
+interfaz original, pero construido en una región cercana al límite superior del dominio de integración. En este caso, se 
+observa que los dedos desarrollan desplazamientos laterales que eventualmente producen colapsos entre estructuras vecinas, de manera similar a lo observado en los sistemas con frontera.
+
+
+Estos resultados sugieren que el comportamiento de los dedos cerca de las paredes del recipiente es comparable al de los 
+desplazamientos laterales descriptos anteriormente. Por lo tanto, la aparición de estos movimientos no estaría asociada 
+exclusivamente a la naturaleza de la interfaz entre los fluidos, sino a la presencia de una frontera que restringe su movimiento.
+
+%En el caso de sistemas sin frontera, solo cuando los dedos llegan al límite dado por el dominio de integración 
+%(\(x=L_{x} \; \text{o} \; x=-L_{x} \)), se perceptibles oscilaciones similares a las descriptas para el caso anterior. 
+%Esto ocurre porque las paredes del receptor actúan como una frontera sólida. Habitualmente, los sistemas se analizan lejos 
+%de los extremos sólidos del contenedor para minimizar influencias no deseadas. No obstante, en este trabajo, la dinámica 
+%cerca de estos límites resulta de interés para caracterizar su papel en los movimientos laterales de los dedos. 
+
+
+%En el mapa espacio-temporal, correspondiente a un ensayo sin frontera, que se muestra en la Fig. 7, se observa el colapso de 
+%los dedos vecinos en la proximidad del límite superior del dominio de integración. 
 
 \begin{figure}[h]
 \centering
@@ -835,13 +868,16 @@ integration domain (x=4,75). The total time is equal to 5, and \(Ra=1069\). Full
 \end{minipage}
 \end{figure}
 
+Con el propósito de analizar el papel que desempeña la frontera en el desarrollo de los movimientos laterales, se construyeron 
+los campos de velocidades del fluido para sistemas con y sin frontera. La figura \ref{fig:grafico_zoom} presenta una comparación entre ambos 
+casos para \(Ra=1618\), en el instante \(t=2\).
 
 
-Con base en estos resultados, puede sugerirse que el comportamiento de los dedos cerca de las paredes será similar a 
-los desplazamientos laterales descriptos en este trabajo. Además, en el mapa espacio-temporal sin frontera que se muestra 
-en la Fig. 7, se observa el colapso de los dedos vecinos cerca del límite superior del dominio de integración. Para demostrar 
-que la presencia de la frontera es responsable de los movimientos laterales, se construyó el campo de velocidades del fluido 
-cerca de la frontera para \(Ra=1618\) en \(t=2\) (ver Fig. 8). 
+%Con base en estos resultados, puede sugerirse que el comportamiento de los dedos cerca de las paredes será similar a 
+%los desplazamientos laterales descriptos en este trabajo. Además, en el mapa espacio-temporal sin frontera que se muestra 
+%en la Fig. 7, se observa el colapso de los dedos vecinos cerca del límite superior del dominio de integración. Para demostrar 
+%que la presencia de la frontera es responsable de los movimientos laterales, se construyó el campo de velocidades del fluido 
+%cerca de la frontera para \(Ra=1618\) en \(t=2\) (ver Fig. 8). 
 
 \begin{figure}[h]
 \centering
@@ -853,48 +889,123 @@ cerca de la frontera para \(Ra=1618\) en \(t=2\) (ver Fig. 8).
 \begin{minipage}{1\textwidth} % Definimos el ancho del minipage
 \small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{Campo de velocidades en: (a) sin frontera y (b) con frontera. Las líneas rojas indican la posición que se utilizaría para construir los mapas espacio-temporales mientras que las líneas negras indican la posición original de la interfaz (Ra=1618 en t= 2).}
+\textit{Campo de velocidades en: (a) sin frontera y (b) con frontera. Las líneas rojas indican la posición que se utilizaría 
+para construir los mapas espacio-temporales mientras que las líneas negras indican la posición original de la interfaz (Ra=1618 en t= 2).}
 \end{minipage}
 \end{figure}
 
+%De esta manera, se ve claramente que sin frontera, el fluido se mueve en línea recta siguiendo el gradiente de densidad a 
+%través del segmento que marca la interfaz inicial [línea negra en la figura \ref{fig:grafico_zoom} a)]. Sin embargo, cuando 
+%hay una frontera, como en la figura \ref{fig:grafico_zoom} b), el fluido no puede continuar su camino original y los vectores 
+%deben tomar otra orientación. Particularmente, sucede que el fluido gira y comienza a moverse en la dirección opuesta. Por 
+%estas razones, puede afirmarse que la mera existencia de la frontera, cualquiera sea, es la causa del comportamiento que 
+%deriva en el movimiento lateral y, eventualmente, en los colapsos. Este comportamiento ha sido reportado tanto experimental 
+%como numéricamente en varios artículos de la literatura11,22,29 pero sin explicación hasta el momento.
 
-De esta manera, se ve claramente que sin frontera, el fluido se mueve en línea recta siguiendo el gradiente de densidad a 
-través del segmento que marca la interfaz inicial [línea negra en la figura \ref{fig:grafico_zoom} a)]. Sin embargo, cuando 
-hay una frontera, como en la figura \ref{fig:grafico_zoom} b), el fluido no puede continuar su camino original y los vectores 
-deben tomar otra orientación. Particularmente, sucede que el fluido gira y comienza a moverse en la dirección opuesta. Por 
-estas razones, puede afirmarse que la mera existencia de la frontera, cualquiera sea, es la causa del comportamiento que 
-deriva en el movimiento lateral y, eventualmente, en los colapsos. Este comportamiento ha sido reportado tanto experimental 
-como numéricamente en varios artículos de la literatura11,22,29 pero sin explicación hasta el momento.
 
+En la figura \ref{fig:grafico_zoom} a), correspondiente al sistema sin frontera, puede observarse que el fluido se desplaza 
+siguiendo trayectorias aproximadamente rectas, en la dirección asociada al gradiente de densidad que se establece a través de 
+la interfaz original. En estas condiciones, el campo de velocidades no presenta desviaciones transversales significativas en las 
+proximidades de dicha interfaz.
+
+Por el contrario, cuando existe una frontera próxima a la interfaz original, como se muestra en la figura \ref{fig:grafico_zoom} b), 
+el fluido no puede continuar libremente su trayectoria. En consecuencia, los vectores velocidad modifican su orientación y el flujo 
+desarrolla componentes transversales que producen desplazamientos laterales de los dedos. Particularmente, puede observarse que el 
+fluido cambia de dirección y comienza a desplazarse en sentido opuesto al movimiento transversal original.
+
+De esta manera, la comparación entre ambos campos de velocidades permite identificar el papel de la frontera en la modificación de 
+las trayectorias del fluido. Mientras que en los sistemas sin frontera próxima a la interfaz original los dedos evolucionan sin 
+desplazamientos laterales apreciables, la presencia de una frontera restringe el movimiento y provoca una redistribución del campo de 
+velocidades.
+
+Por lo tanto, los resultados obtenidos indican que la presencia de una frontera constituye un factor determinante para la 
+aparición de movimientos laterales y, eventualmente, de colapsos entre dedos vecinos. Esta interpretación permite explicar el 
+comportamiento observado tanto en los sistemas con frontera próxima a la interfaz como en aquellos en los que los dedos alcanzan 
+los límites del dominio de integración.
 
 \section{Discusión}
 
-En este capítulo se ha puesto a prueba un modelo de sistema DC en el que se desarrollan inestabilidades de Rayleigh-Taylor. 
-Particularmente, mediante ensayos numéricos, se han explorado los movimientos laterales que la raíz de los dedos realizan 
-cuando cerca de la interfaz original se coloca una frontera física. Para poner en evidencia el papel que desempeña la 
-frontera en estos movimientos también se realizaron simulaciones equivalentes desde el punto de vista del número de Ra, pero 
-en los que la frontera se encuentra muy lejos de la interfaz original.
+En este capítulo se ha puesto a prueba un modelo numérico de un sistema de disolución convectiva (DC) en el que se desarrollan 
+inestabilidades de Rayleigh-Taylor. Particularmente, mediante simulaciones numéricas, se han explorado los movimientos laterales 
+que realizan las raíces de los dedos cuando existe una frontera física próxima a la interfaz original. Para poner en evidencia el 
+papel que desempeña la frontera en estos movimientos, también se realizaron simulaciones equivalentes desde el punto de vista del 
+número de Rayleigh (\(Ra\)), pero en las que la interfaz original se encuentra alejada de los límites del dominio.
 
-Para sistemas con frontera, se observó que la dinámica vinculada al surgimiento y desarrollo de las inestabilidades observada 
-en los ensayos numéricos de este trabajo es compatible con la dinámica conocida en ensayos experimentales, lo cual sienta una 
-base para los análisis realizados sobre las simulaciones. Específicamente, se cuantificó la velocidad de los dedos al 
-desplazarse y oscilar lateralmente, la amplitud de esas oscilaciones y la variación en el número de onda referido a la inestabilidad.
-Se halló que el incremento de Ra está correlacionado con un aumento en la velocidad transversal de la raíz de los dedos y con 
-la disminución en el número de onda debido a los colapsos, lo cual es compatible con el hecho de que mayores presiones de trabajo 
-favorecen la aparición de colapsos entre dedos vecinos.
+Para los sistemas con frontera, se observó que la dinámica asociada al surgimiento y desarrollo de las inestabilidades obtenida 
+numéricamente es compatible con la observada en los ensayos experimentales. Esta correspondencia proporciona una base para el 
+análisis de los movimientos laterales y permite comparar cuantitativamente los resultados del modelo con las mediciones experimentales. 
+Específicamente, se caracterizó la velocidad transversal de las raíces de los dedos, la amplitud de sus oscilaciones y la variación 
+del número de onda de la inestabilidad.
 
-Respecto de la amplitud, se encontró que en las oscilaciones de los dedos esta magnitud se mantuvo relativamente constante, a pesar 
-del aumento de Ra. Esto sugiere que, aunque la velocidad de desplazamiento aumenta, la amplitud no se ve igualmente afectada, lo que 
-podría estar relacionado a la frecuencia de oscilación y la dinámica del sistema.
+Los resultados mostraron que el incremento de \(Ra\) está asociado con un aumento de la velocidad transversal de los dedos. Dado que 
+este número adimensional está relacionado con la diferencia de densidad que impulsa el movimiento convectivo, su incremento favorece 
+una dinámica más intensa y, en consecuencia, mayores velocidades de desplazamiento lateral. Este comportamiento resulta compatible 
+con la aparición de colapsos entre dedos vecinos en tiempos cada vez menores, tal como se observó en los mapas espacio-temporales.
 
-Además, el análisis del número de onda inicial y final reveló que el aumento en Ra no solo incrementa la velocidad lateral de los 
-dedos, sino que también facilita el colapso entre ellos dado que también se incrementa la cantidad de dedos inicial y, por lo tanto, 
-su proximidad.
+Respecto de la amplitud de las oscilaciones, se encontró que esta magnitud permanece aproximadamente constante en el intervalo 
+de \(Ra\) estudiado, a pesar del incremento de la velocidad transversal. Esta observación sugiere que el aumento de los colapsos 
+no se debe a un incremento de la amplitud del movimiento lateral, sino que podría estar relacionado con una mayor frecuencia de 
+oscilación de los dedos.
 
-Por otra parte, en sistemas sin fronteras, se identificó que los dedos continúan el movimiento establecido por el gradiente de 
-densidad sin importantes desviaciones, excepto cuando alcanzan los límites impuestos por el dominio de integración. De hecho, en 
-las proximidades de estos límites, se observan oscilaciones similares a las descriptas en los sistemas con frontera. 
-Por lo tanto, la comparación entre sistemas con y sin frontera mostró que la sola presencia de una frontera impone restricciones 
-geométricas que modifican la trayectoria del fluido. Esto sugiere que cuando existe una frontera, el fluido no puede continuar su 
-trayectoria original y debe cambiar de dirección, lo que provoca movimientos laterales y, eventualmente, colapsos entre dedos 
-vecinos. 
+Por otra parte, el análisis de los números de onda inicial y final permitió identificar otro factor que favorece los colapsos. Se 
+observó que, a medida que aumenta \(Ra\), también lo hace el número de onda inicial, lo que implica una mayor cantidad de dedos por 
+unidad de longitud de la interfaz y, por lo tanto, una menor separación entre ellos. Esta mayor proximidad, junto con el incremento 
+de la velocidad transversal, favorece el encuentro y posterior colapso de estructuras vecinas. Como consecuencia, se produce una 
+disminución del número de onda final a medida que evoluciona la inestabilidad.
+
+En conjunto, estos resultados indican que la mayor cantidad de colapsos observada para valores crecientes de \(Ra\) puede explicarse 
+por la combinación de dos efectos: el incremento de la velocidad transversal y la disminución de la separación inicial entre dedos. Por 
+el contrario, la amplitud de las oscilaciones no presenta variaciones significativas que permitan atribuirle un papel determinante 
+en este comportamiento.
+
+Por otra parte, en los sistemas sin frontera próxima a la interfaz original, se identificó que los dedos evolucionan siguiendo 
+principalmente el movimiento establecido por las diferencias de densidad, sin presentar desplazamientos laterales significativos. 
+Sin embargo, cuando alcanzan los límites del dominio de integración, se observan oscilaciones y colapsos similares a los descriptos 
+para los sistemas con frontera. Esto pone de manifiesto que los límites del dominio también pueden actuar como fronteras físicas 
+capaces de modificar la dinámica de la digitación.
+
+La comparación de los campos de velocidades permitió profundizar en la interpretación de este comportamiento. En ausencia de una frontera 
+próxima, el fluido puede desplazarse siguiendo trayectorias aproximadamente rectas en la dirección del movimiento convectivo. 
+En cambio, cuando existe una frontera, esta impone una restricción al movimiento y obliga al flujo a modificar su dirección, generando 
+componentes transversales de velocidad. Esta redistribución del campo de velocidades permite explicar la aparición de movimientos 
+laterales en las raíces de los dedos y, eventualmente, los colapsos entre estructuras vecinas.
+
+De esta manera, la comparación entre ambos sistemas indica que la presencia de una frontera desempeña un papel fundamental en el 
+desarrollo de los movimientos laterales. Asimismo, el hecho de que el modelo numérico reproduzca las tendencias observadas 
+experimentalmente, tanto para la velocidad transversal como para los números de onda, respalda su capacidad para describir estos 
+fenómenos dentro de las condiciones consideradas.
+
+Finalmente, dado que en las simulaciones no se especificó la naturaleza física de la frontera, los resultados sugieren que el 
+mecanismo responsable de los movimientos laterales está asociado principalmente con la restricción geométrica impuesta al flujo, 
+independientemente del tipo particular de interfaz considerado dentro de las hipótesis del modelo.
+
+
+%En este capítulo se ha puesto a prueba un modelo de sistema DC en el que se desarrollan inestabilidades de Rayleigh-Taylor. 
+%Particularmente, mediante ensayos numéricos, se han explorado los movimientos laterales que la raíz de los dedos realizan 
+%cuando cerca de la interfaz original se coloca una frontera física. Para poner en evidencia el papel que desempeña la 
+%frontera en estos movimientos también se realizaron simulaciones equivalentes desde el punto de vista del número de Ra, pero 
+%en los que la frontera se encuentra muy lejos de la interfaz original.
+
+%Para sistemas con frontera, se observó que la dinámica vinculada al surgimiento y desarrollo de las inestabilidades observada 
+%en los ensayos numéricos de este trabajo es compatible con la dinámica conocida en ensayos experimentales, lo cual sienta una 
+%base para los análisis realizados sobre las simulaciones. Específicamente, se cuantificó la velocidad de los dedos al 
+%desplazarse y oscilar lateralmente, la amplitud de esas oscilaciones y la variación en el número de onda referido a la inestabilidad.
+%Se halló que el incremento de Ra está correlacionado con un aumento en la velocidad transversal de la raíz de los dedos y con 
+%la disminución en el número de onda debido a los colapsos, lo cual es compatible con el hecho de que mayores presiones de trabajo 
+%favorecen la aparición de colapsos entre dedos vecinos.
+
+%Respecto de la amplitud, se encontró que en las oscilaciones de los dedos esta magnitud se mantuvo relativamente constante, a pesar 
+%del aumento de Ra. Esto sugiere que, aunque la velocidad de desplazamiento aumenta, la amplitud no se ve igualmente afectada, lo que 
+%podría estar relacionado a la frecuencia de oscilación y la dinámica del sistema.
+
+%Además, el análisis del número de onda inicial y final reveló que el aumento en Ra no solo incrementa la velocidad lateral de los 
+%dedos, sino que también facilita el colapso entre ellos dado que también se incrementa la cantidad de dedos inicial y, por lo tanto, 
+%su proximidad.
+
+%Por otra parte, en sistemas sin fronteras, se identificó que los dedos continúan el movimiento establecido por el gradiente de 
+%densidad sin importantes desviaciones, excepto cuando alcanzan los límites impuestos por el dominio de integración. De hecho, en 
+%las proximidades de estos límites, se observan oscilaciones similares a las descriptas en los sistemas con frontera. 
+%Por lo tanto, la comparación entre sistemas con y sin frontera mostró que la sola presencia de una frontera impone restricciones 
+%geométricas que modifican la trayectoria del fluido. Esto sugiere que cuando existe una frontera, el fluido no puede continuar su 
+%trayectoria original y debe cambiar de dirección, lo que provoca movimientos laterales y, eventualmente, colapsos entre dedos 
+%vecinos. 

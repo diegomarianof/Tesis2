@@ -1,277 +1,451 @@
 \chapter{Optimización}
 
-La disolución de \(CO_2\) en agua es un proceso que ha merecido atención en el contexto del secuestro geológico de carbono. El gas se transfiere desde 
-la fase gaseosa a la fase líquida, dentro de la cual se transporta.  En el capítulo anterior se mostró que el proceso de disolución puede estar 
-acompañado de inestabilidades del tipo Rayleigh-Taylor, que favorecen la mezcla y, en consecuencia, la disolución. En estos fenómenos se hallan 
-involucrados una combinación de diferentes procesos. De hecho, para comprender y realizar predicciones acerca de este tipo de comportamiento, puede 
-modelarse el sistema como un problema advectivo-difusivo-reactivo, tal como se mostró anteriormente. Sin embargo, el sistema analizado sólo 
-constituye un caso particular de otros escenarios fisicoquímicos. Es decir, de forma similar al caso analizado, una modelización equivalente es 
-aplicable a una amplia variedad de situaciones naturales y de interés industrial. 
+%La disolución de \(CO_2\) en agua es un proceso que ha merecido atención en el contexto del secuestro geológico de carbono. El gas se transfiere desde 
+%la fase gaseosa a la fase líquida, dentro de la cual se transporta.  En el capítulo anterior se mostró que el proceso de disolución puede estar 
+%acompañado de inestabilidades del tipo Rayleigh-Taylor, que favorecen la mezcla y, en consecuencia, la disolución. En estos fenómenos se hallan 
+%involucrados una combinación de diferentes procesos. De hecho, para comprender y realizar predicciones acerca de este tipo de comportamiento, puede 
+%modelarse el sistema como un problema advectivo-difusivo-reactivo, tal como se mostró anteriormente. Sin embargo, el sistema analizado sólo 
+%constituye un caso particular de otros escenarios fisicoquímicos. Es decir, de forma similar al caso analizado, una modelización equivalente es 
+%aplicable a una amplia variedad de situaciones naturales y de interés industrial. 
 
-Esto ocurre dado que, la ecuación de Reacción-Advección-Difusión (ADR) forma parte de un modelo general ampliamente utilizado para describir 
-procesos de transporte reactivo en medios fluidos, como en medios porosos e interfaces entre fluidos, donde diferencias en la movilidad en la 
-proximidad de una interfaz puede provocar el surgimiento de inestabilidades hidrodinámicas. Además, la combinación con la ecuación de Darcy-Brinkman, 
-permite analizar estos fenómenos a diferentes escalas características. Por otro lado, los sistemas adquieren mayor complejidad al aumentar la 
-cantidad de especies químicas o al incluir distintos tipos de reacciones y condiciones de borde específicas. Todas estas variaciones, que modelan 
-el comportamiento de estos sistemas, exigen una resolución cuidadosa de las ecuaciones involucradas y un considerable poder computacional.
+%Esto ocurre dado que, la ecuación de Reacción-Advección-Difusión (ADR) forma parte de un modelo general ampliamente utilizado para describir 
+%procesos de transporte reactivo en medios fluidos, como en medios porosos e interfaces entre fluidos, donde diferencias en la movilidad en la 
+%proximidad de una interfaz puede provocar el surgimiento de inestabilidades hidrodinámicas. Además, la combinación con la ecuación de Darcy-Brinkman, 
+%permite analizar estos fenómenos a diferentes escalas características. Por otro lado, los sistemas adquieren mayor complejidad al aumentar la 
+%cantidad de especies químicas o al incluir distintos tipos de reacciones y condiciones de borde específicas. Todas estas variaciones, que modelan 
+%el comportamiento de estos sistemas, exigen una resolución cuidadosa de las ecuaciones involucradas y un considerable poder computacional.
 
-Para hacer frente a la necesidad de mayores recursos computacionales, se construyó para este trabajo una herramienta de resolución basada en un 
-esquema de Dirección Alternativa Implícita (ADI) que puede ejecutarse en arquitecturas de Unidad Central de Procesamiento (CPU) y Unidad de 
-Procesamiento Gráfico (GPU) en cualquier computadora portátil. La implementación se realiza utilizando la plataforma MATLAB para comparar ambas 
-versiones. En este capítulo se verá que el uso de la versión GPU ahorra fuertemente tanto recursos como tiempos de cálculo.
+%Para hacer frente a la necesidad de mayores recursos computacionales, se construyó para este trabajo una herramienta de resolución basada en un 
+%esquema de Dirección Alternativa Implícita (ADI) que puede ejecutarse en arquitecturas de Unidad Central de Procesamiento (CPU) y Unidad de 
+%Procesamiento Gráfico (GPU) en cualquier computadora portátil. La implementación se realiza utilizando la plataforma MATLAB para comparar ambas 
+%versiones. En este capítulo se verá que el uso de la versión GPU ahorra fuertemente tanto recursos como tiempos de cálculo.
 
 \section{Introducción}
 
-La modelización numérica de un fenómeno natural suele demandar un trabajo computacional exigente. Por ejemplo, la dinámica de la interacción entre 
-dos fluidos es un caso típico que requiere el uso de varias ecuaciones específicas como la ecuación de Reacción-Advección-Difusión (ADR) o la 
-ecuación de Darcy-Brinkman (DB). Este caso constituye un modelo general útil en varios fenómenos físicos, desde medios porosos hasta procesos 
-atmosféricos, donde pueden estar involucradas varias variables y las estrategias de resolución son generalmente muy exigentes en términos de costo 
-computacional. Aunque este capítulo se restringe a fenómenos naturales, existen otras disciplinas, como la economía en las ciencias sociales, que 
-pueden abordarse como sistemas complejos donde comportamientos altamente sensibles a perturbaciones pueden modelarse matemáticamente para describir 
-diversos procesos económicos [1]. Además, en ocasiones para describir adecuadamente un sistema o para tener una mejor resolución de los resultados 
-numéricos, el refinamiento de la malla aumenta los requerimientos computacionales.
+La modelización numérica de fenómenos que involucran procesos de transporte y reacciones químicas puede requerir un considerable 
+esfuerzo computacional. En particular, la resolución de sistemas de ecuaciones de advección-difusión-reacción (ADR) acopladas a modelos 
+hidrodinámicos, como el de Darcy-Brinkman, permite describir una amplia variedad de fenómenos físicos, incluyendo procesos de transporte 
+en medios porosos y el desarrollo de inestabilidades hidrodinámicas en interfaces entre fluidos.
 
-Para la resolución de la ecuación ADR, con el fin de simular el desplazamiento de fluidos miscibles, se han aplicado diversos métodos, entre ellos, 
-diferencias finitas, métodos pseudoespectrales y métodos modificados de características. También se han aplicado métodos de elementos finitos (véase [2] 
-y las referencias allí citadas).
+Como se mostró en los capítulos anteriores, la disolución de \ce{CO2} en agua constituye un ejemplo de estos fenómenos, en el cual los 
+gradientes de concentración pueden generar diferencias de densidad capaces de producir inestabilidades de Rayleigh-Taylor. Sin embargo, 
+el modelo numérico desarrollado no se limita a este sistema particular, sino que permite considerar configuraciones fisicoquímicas más 
+complejas, incluyendo múltiples especies químicas y reacciones entre ellas.
 
-Por otro lado, en problemas de campo o situaciones con varias especies interactuando, la creciente complejidad del problema hace necesario apelar a 
-criterios de optimización que ahorren recursos computacionales y reduzcan el tiempo de las simulaciones. Claramente, las estrategias de 
-optimización son dependientes del hardware y del software. Habitualmente se utilizan códigos secuenciales, pero no son adecuados para la 
-paralelización. Sin embargo, la paralelización y los recursos computacionales de alto rendimiento se han convertido en estrategias fundamentales 
-para mejorar el rendimiento numérico (ver [3] y referencias allí). A pesar de este nuevo paradigma, el procedimiento no es sencillo. En 
-multiprocesadores basados ​​en bus de memoria compartida, cuando el número de procesadores crece, los procesadores pasan una cantidad cada vez
-mayor de tiempo esperando el acceso al bus (y a la memoria compartida). Esta afirmación reduce el rendimiento de los procesadores e impone una 
-limitación en el número de procesadores que pueden usarse eficientemente en sistemas basados en bus. Por ejemplo, en [4] se realiza un estudio 
-detallado sobre la relación entre el comportamiento de un sistema multiprocesador basado en bus de memoria compartida y su rendimiento temporal.
+El incremento en la cantidad de especies consideradas, así como la necesidad de utilizar mallas de mayor resolución espacial o extender 
+los tiempos de simulación, aumenta los requerimientos de memoria y el número de operaciones necesarias para resolver las ecuaciones 
+involucradas. Por este motivo, resulta de interés desarrollar estrategias de optimización que permitan reducir los tiempos de cálculo 
+sin modificar la formulación física del problema.
 
-En la literatura aparecen varios ejemplos en los que se aplica la ecuación ADR no solo para resolver procesos ambientales, sino también en 
-otros problemas de índole cotidiana [5]. Mientras tanto, el uso de la Unidad de Procesamiento Gráfico (GPU) para optimizar el rendimiento computacional 
-ha merecido atención últimamente. Por ejemplo, en [6], el tiempo de procesamiento podría mejorarse en un factor de 70 utilizando un código de Unidad 
-de Procesamiento Gráfico de Propósito General (GPGPU) considerando medios heterogéneos y anisotrópicos. En [7], se aplicó un algoritmo GPU a procesos 
-hidrogeológicos que mostraban diferentes puntos de referencia. Su et al. [8] presentó la paralelización de un código bien conocido (MIN3P-THCm) 
-ampliamente utilizado para la simulación de modelado de transporte reactivo para evaluar procesos geoquímicos a largo plazo. Li et al. [9] propuso 
-códigos de paralelización para estudiar problemas hidrológicos en ríos de cuenca. Otras aplicaciones de la GPU son posibles, por ejemplo, para acelerar 
-la Transformación Rápida de Fourier para el procesamiento de imágenes [10].
+Para la resolución de ecuaciones ADR, particularmente en el estudio del desplazamiento de fluidos miscibles, se han utilizado diferentes 
+métodos numéricos, entre ellos diferencias finitas, métodos pseudoespectrales, métodos modificados de características y métodos de 
+elementos finitos (véase [2] y las referencias allí citadas). La elección del método depende tanto de las características físicas del 
+problema como de los recursos computacionales disponibles.
 
-Aquí, se utilizó un entorno de alto nivel como MATLAB [11] que cuenta con herramientas disponibles para el perfilado e incluye una batería de 
-recursos de GPU NVIDIA que permiten implementar criterios de paralelización. El objetivo principal es disponer de un código de bajo costo 
-dedicado a modelar fenómenos de digitación realizados experimentalmente en una celda Hele-Shaw para analizar varios procesos. Para validar el 
-los resultados y la precisión del algoritmo aplicado, lse comparó con trabajos experimentales y numéricos previos [12] [13] [14]. Además, 
-para verificar su eficiencia, se comparó el tiempo de cómputo de varias simulaciones.
+En problemas que involucran varias especies interactuando, la creciente complejidad del sistema hace necesario recurrir a estrategias 
+que permitan aprovechar de manera más eficiente los recursos computacionales. Estas estrategias dependen tanto del hardware disponible 
+como de la estructura del algoritmo y del entorno de programación utilizado. En particular, la paralelización y el empleo de recursos 
+de computación de alto rendimiento se han convertido en herramientas fundamentales para reducir los tiempos de ejecución de 
+simulaciones numéricas (ver [3] y referencias allí citadas).
 
-En la siguiente sección, se presenta el contexto físico. En la Sección 3, presenta el método ADI para resolver este tipo de problemas y las 
-características esenciales del algoritmo implementado y se discute acerca de estrategias de optimización y paralelización. En la Sección 4, 
-se realizan pruebas de calidad de renderizado y evaluación comparativa. Finalmente, se presentan las conclusiones.
+Sin embargo, la implementación de estrategias de paralelización presenta dificultades asociadas a la arquitectura computacional. En 
+sistemas multiprocesador basados en memoria compartida, por ejemplo, el incremento del número de procesadores puede producir una mayor 
+competencia por el acceso a la memoria, limitando las mejoras de rendimiento. En [4] se presenta un estudio detallado de la relación 
+entre la arquitectura de memoria compartida y el rendimiento temporal de estos sistemas.
 
-\section{Contexto físico y matemático}
+En este contexto, el uso de unidades de procesamiento gráfico (GPU) para realizar cálculos científicos ha recibido una atención creciente. Estas
+ arquitecturas permiten ejecutar simultáneamente numerosas operaciones sobre grandes conjuntos de datos, lo que resulta especialmente 
+ conveniente para determinados algoritmos numéricos basados en operaciones matriciales.
 
-El fenómeno de deformación de una interfaz entre dos fluidos aparece en diversas ramas de la ciencia y la tecnología. Su dinámica se ha estudiado 
-ampliamente de forma experimental, teórica y numérica (véanse trabajos anteriores de Whitaker [15] [16], Turner et al. [17] y Homsy [18]). Dichas 
-deformaciones se manifiestan como dedos que invaden la fase de menor movilidad, provocando un fuerte aumento de la velocidad de avance de un fluido 
-sobre otro. Las inestabilidades pueden deberse a diferencias de densidad (Rayleigh-Taylor, un fluido más denso sobre uno menos denso [19]), diferencias 
-de viscosidad (Saffman-Taylor, un fluido menos viscoso desplazando a uno más viscoso), diferencias en los coeficientes de difusión o diferencias de 
-concentración del mismo soluto en ambos fluidos y en la doble difusión [20]. Por ejemplo, el caso de la inestabilidad de Turner se encuentra en los 
-océanos cuando dos masas de agua con diferentes concentraciones de sal y a diferentes temperaturas entran en contacto [21].
+En la literatura se encuentran diversos ejemplos de aplicación de estas estrategias. En [6] se informa una mejora del rendimiento 
+computacional de hasta un factor de 70 mediante una implementación de propósito general sobre GPU (GPGPU) para sistemas que consideran 
+medios heterogéneos y anisotrópicos. En [7] se aplicaron algoritmos basados en GPU al estudio de procesos hidrogeológicos. Por su parte, 
+Su et al. [8] desarrollaron una estrategia de paralelización del código MIN3P-THCm, utilizado para la simulación de procesos de transporte 
+reactivo y la evaluación de procesos geoquímicos a largo plazo. Asimismo, Li et al. [9] propusieron implementaciones paralelas para el 
+estudio de problemas hidrológicos en cuencas fluviales. Estas aplicaciones muestran el potencial de las arquitecturas paralelas para 
+abordar problemas que requieren una elevada cantidad de operaciones numéricas.
 
-En muchos trabajos se ha prestado especial atención al caso de las reacciones bimoleculares de la forma \( A+B \rightarrow C\) [22] [23] y a la disolución de \(CO_2\) (g) 
-en soluciones acuosas (véase también [24] y sus referencias). En todos estos sistemas aparecen inestabilidades de tipo Rayleigh-Taylor (RT), Doble 
-Difusión (DD) y/o Convección Dinámica de Capas. Por otro lado, el caso de las interfaces líquido-líquido ha merecido estudios detallados, tanto numéricos 
-como experimentales. Se ha demostrado que, generalmente, en sistemas a priori estables, el surgimiento y desarrollo de inestabilidades hidrodinámicas 
-está regulada por la existencia de reacciones químicas [25]. En situaciones que podrían dar lugar a procesos tanto de RT como de DD, la 
-existencia de reacciones químicas provoca cambios importantes en el patrón de digitación [22]. A su vez, la disolución de \(CO_2\) también se ha analizado 
-ampliamente en el contexto de su secuestro geológico.
+En el presente trabajo se utilizó MATLAB [11], un entorno de programación de alto nivel que dispone de herramientas para el análisis 
+del rendimiento computacional y permite aprovechar dispositivos GPU NVIDIA mediante bibliotecas compatibles con CUDA. A partir del 
+algoritmo numérico presentado en el Capítulo \ref{chapter:Metodología_numérica}, se desarrollaron implementaciones orientadas a CPU y GPU, 
+incorporando estrategias de vectorización y procesamiento paralelo.
 
-Debido a la dificultad de realizar ensayos in situ para analizar y caracterizar los mecanismos que originan estas inestabilidades, un 
-conjunto experimental típico de laboratorio es una celda de Hele-Shaw, como se muestra en la Figura 1, que consta de dos placas separadas por un 
-espacio delgado. La celda tiene un ancho \(L_y\), una altura \(L_x\) y un espesor \(e\), con \(e \ll L_y\), \(L_x\) (véanse más detalles en [23]).
+El objetivo de este capítulo es evaluar el rendimiento computacional de estas implementaciones y analizar las ventajas y limitaciones de 
+utilizar arquitecturas GPU para la resolución de sistemas de transporte convectivo y reactivo. Para ello, se consideran configuraciones 
+de complejidad creciente, desde sistemas con una única especie hasta sistemas con múltiples especies acopladas mediante reacciones 
+químicas. La consistencia de los resultados obtenidos se evalúa mediante la comparación entre las versiones CPU y GPU, así como mediante 
+su contraste con resultados experimentales y numéricos previamente publicados [12], [13] y [14].
 
-Para estudiar la variedad de procesos que podrían considerarse, se presenta aquí un ejemplo con una reacción bimolecular en una celda de Hele-Shaw. 
-De esta manera, se considera un flujo bidimensional estacionario, laminar, incompresible e isotérmico. Dado que el problema es bidimensional, 
-se puede expresar la velocidad de campo en términos de la función de corriente  
-\(\psi \hspace{0.5cm} (u_{x} = \partial_{y} \psi ,\hspace{0.5cm}  u_{y} = -\partial_{x} \psi\)).
-Particularmente, para el caso de un sistema reactivo como \( A+B \rightarrow C\), tras algunos pasos matemáticos, el conjunto de ecuaciones dinámicas que describe 
-el problema puede escribirse en su forma adimensional como [24]:
+Finalmente, se analiza la dependencia del tiempo de ejecución con el tamaño de la malla y se determina en qué condiciones el uso de GPU 
+proporciona ventajas respecto de la implementación sobre CPU. De esta manera, se busca establecer el alcance de las estrategias de 
+optimización desarrolladas y su utilidad para estudiar sistemas fisicoquímicos de mayor complejidad.
 
-AGREGAR ecuaciones
+
+
+%La modelización numérica de un fenómeno natural suele demandar un trabajo computacional exigente. Por ejemplo, la dinámica de la interacción entre 
+%dos fluidos es un caso típico que requiere el uso de varias ecuaciones específicas como la ecuación de Reacción-Advección-Difusión (ADR) o la 
+%ecuación de Darcy-Brinkman (DB). Este caso constituye un modelo general útil en varios fenómenos físicos, desde medios porosos hasta procesos 
+%atmosféricos, donde pueden estar involucradas varias variables y las estrategias de resolución son generalmente muy exigentes en términos de costo 
+%computacional. Aunque este capítulo se restringe a fenómenos naturales, existen otras disciplinas, como la economía en las ciencias sociales, que 
+%pueden abordarse como sistemas complejos donde comportamientos altamente sensibles a perturbaciones pueden modelarse matemáticamente para describir 
+%diversos procesos económicos [1]. Además, en ocasiones para describir adecuadamente un sistema o para tener una mejor resolución de los resultados 
+%numéricos, el refinamiento de la malla aumenta los requerimientos computacionales.
+
+%Para la resolución de la ecuación ADR, con el fin de simular el desplazamiento de fluidos miscibles, se han aplicado diversos métodos, entre ellos, 
+%diferencias finitas, métodos pseudoespectrales y métodos modificados de características. También se han aplicado métodos de elementos finitos (véase [2] 
+%y las referencias allí citadas).
+
+%Por otro lado, en problemas de campo o situaciones con varias especies interactuando, la creciente complejidad del problema hace necesario apelar a 
+%criterios de optimización que ahorren recursos computacionales y reduzcan el tiempo de las simulaciones. Claramente, las estrategias de 
+%optimización son dependientes del hardware y del software. Habitualmente se utilizan códigos secuenciales, pero no son adecuados para la 
+%paralelización. Sin embargo, la paralelización y los recursos computacionales de alto rendimiento se han convertido en estrategias fundamentales 
+%para mejorar el rendimiento numérico (ver [3] y referencias allí). A pesar de este nuevo paradigma, el procedimiento no es sencillo. En 
+%multiprocesadores basados ​​en bus de memoria compartida, cuando el número de procesadores crece, los procesadores pasan una cantidad cada vez
+%mayor de tiempo esperando el acceso al bus (y a la memoria compartida). Esta afirmación reduce el rendimiento de los procesadores e impone una 
+%limitación en el número de procesadores que pueden usarse eficientemente en sistemas basados en bus. Por ejemplo, en [4] se realiza un estudio 
+%detallado sobre la relación entre el comportamiento de un sistema multiprocesador basado en bus de memoria compartida y su rendimiento temporal.
+
+%En la literatura aparecen varios ejemplos en los que se aplica la ecuación ADR no solo para resolver procesos ambientales, sino también en 
+%otros problemas de índole cotidiana [5]. Mientras tanto, el uso de la Unidad de Procesamiento Gráfico (GPU) para optimizar el rendimiento computacional 
+%ha merecido atención últimamente. Por ejemplo, en [6], el tiempo de procesamiento podría mejorarse en un factor de 70 utilizando un código de Unidad 
+%de Procesamiento Gráfico de Propósito General (GPGPU) considerando medios heterogéneos y anisotrópicos. En [7], se aplicó un algoritmo GPU a procesos 
+%hidrogeológicos que mostraban diferentes puntos de referencia. Su et al. [8] presentó la paralelización de un código bien conocido (MIN3P-THCm) 
+%ampliamente utilizado para la simulación de modelado de transporte reactivo para evaluar procesos geoquímicos a largo plazo. Li et al. [9] propuso 
+%códigos de paralelización para estudiar problemas hidrológicos en ríos de cuenca. Otras aplicaciones de la GPU son posibles, por ejemplo, para acelerar 
+%la Transformación Rápida de Fourier para el procesamiento de imágenes [10].
+
+%Aquí, se utilizó un entorno de alto nivel como MATLAB [11] que cuenta con herramientas disponibles para el perfilado e incluye una batería de 
+%recursos de GPU NVIDIA que permiten implementar criterios de paralelización. El objetivo principal es disponer de un código de bajo costo 
+%dedicado a modelar fenómenos de digitación realizados experimentalmente en una celda Hele-Shaw para analizar varios procesos. Para validar el 
+%los resultados y la precisión del algoritmo aplicado, lse comparó con trabajos experimentales y numéricos previos [12] [13] [14]. Además, 
+%para verificar su eficiencia, se comparó el tiempo de cómputo de varias simulaciones.
+
+%En la siguiente sección, se presenta el contexto físico. En la Sección 3, presenta el método ADI para resolver este tipo de problemas y las 
+%características esenciales del algoritmo implementado y se discute acerca de estrategias de optimización y paralelización. En la Sección 4, 
+%se realizan pruebas de calidad de renderizado y evaluación comparativa. Finalmente, se presentan las conclusiones.
+
+
+\section{Sistemas considerados para la evaluación computacional}
+
+El modelo numérico presentado en el Capítulo \ref{chapter:Metodología_numérica} permite resolver sistemas
+de transporte convectivo con diferentes cantidades de especies químicas, incluyendo configuraciones reactivas
+y no reactivas. Esta característica permite evaluar el rendimiento computacional del algoritmo en problemas
+de complejidad creciente, manteniendo un mismo esquema general de resolución.
+
+Para analizar el comportamiento de las implementaciones desarrolladas sobre CPU y GPU, se consideraron tres
+configuraciones: un sistema no reactivo con una única especie transportada, representado como
+\(A \rightarrow A\), y dos sistemas reactivos bimoleculares, \(A+B\rightarrow C\) y \(A+B\rightarrow C+D\).
+
+Los sistemas reactivos considerados corresponden a configuraciones ampliamente estudiadas en el contexto
+de las inestabilidades hidrodinámicas, en las cuales las reacciones químicas pueden modificar los gradientes
+de densidad y, en consecuencia, la evolución de los patrones de digitación [22], [23], [25].
+
+En todos los casos, el campo hidrodinámico se encuentra acoplado a la distribución espacial de las especies
+mediante sus contribuciones a la densidad. En la formulación adimensional, estas contribuciones pueden
+expresarse mediante
 
 \begin{equation}
+\Gamma=\sum_k Ra_k c_k,
+\end{equation}
+
+donde \(c_k\) representa la concentración adimensional de cada especie y \(Ra_k\) su correspondiente número
+de Rayleigh. La formulación y resolución numérica de las ecuaciones gobernantes se describieron en los
+capítulos anteriores.
+
+La utilización de estas tres configuraciones permite examinar la consistencia de los resultados obtenidos
+con ambas implementaciones y analizar cómo varía el costo computacional al incrementar la cantidad de
+especies y ecuaciones de transporte que deben resolverse en cada paso temporal.
+
+%\section{Contexto físico y matemático}
+
+%El fenómeno de deformación de una interfaz entre dos fluidos aparece en diversas ramas de la ciencia y la tecnología. Su dinámica se ha estudiado 
+%ampliamente de forma experimental, teórica y numérica (véanse trabajos anteriores de Whitaker [15] [16], Turner et al. [17] y Homsy [18]). Dichas 
+%deformaciones se manifiestan como dedos que invaden la fase de menor movilidad, provocando un fuerte aumento de la velocidad de avance de un fluido 
+%sobre otro. Las inestabilidades pueden deberse a diferencias de densidad (Rayleigh-Taylor, un fluido más denso sobre uno menos denso [19]), diferencias 
+%de viscosidad (Saffman-Taylor, un fluido menos viscoso desplazando a uno más viscoso), diferencias en los coeficientes de difusión o diferencias de 
+%concentración del mismo soluto en ambos fluidos y en la doble difusión [20]. Por ejemplo, el caso de la inestabilidad de Turner se encuentra en los 
+%océanos cuando dos masas de agua con diferentes concentraciones de sal y a diferentes temperaturas entran en contacto [21].
+
+%En muchos trabajos se ha prestado especial atención al caso de las reacciones bimoleculares de la forma \( A+B \rightarrow C\) [22] [23] y a la disolución de \(CO_2\) (g) 
+%en soluciones acuosas (véase también [24] y sus referencias). En todos estos sistemas aparecen inestabilidades de tipo Rayleigh-Taylor (RT), Doble 
+%Difusión (DD) y/o Convección Dinámica de Capas. Por otro lado, el caso de las interfaces líquido-líquido ha merecido estudios detallados, tanto numéricos 
+%como experimentales. Se ha demostrado que, generalmente, en sistemas a priori estables, el surgimiento y desarrollo de inestabilidades hidrodinámicas 
+%está regulada por la existencia de reacciones químicas [25]. En situaciones que podrían dar lugar a procesos tanto de RT como de DD, la 
+%existencia de reacciones químicas provoca cambios importantes en el patrón de digitación [22]. A su vez, la disolución de \(CO_2\) también se ha analizado 
+%ampliamente en el contexto de su secuestro geológico.
+
+%Debido a la dificultad de realizar ensayos in situ para analizar y caracterizar los mecanismos que originan estas inestabilidades, un 
+%conjunto experimental típico de laboratorio es una celda de Hele-Shaw, como se muestra en la Figura 1, que consta de dos placas separadas por un 
+%espacio delgado. La celda tiene un ancho \(L_y\), una altura \(L_x\) y un espesor \(e\), con \(e \ll L_y\), \(L_x\) (véanse más detalles en [23]).
+
+%Para estudiar la variedad de procesos que podrían considerarse, se presenta aquí un ejemplo con una reacción bimolecular en una celda de Hele-Shaw. 
+%De esta manera, se considera un flujo bidimensional estacionario, laminar, incompresible e isotérmico. Dado que el problema es bidimensional, 
+%se puede expresar la velocidad de campo en términos de la función de corriente  
+%\(\psi \hspace{0.5cm} (u_{x} = \partial_{y} \psi ,\hspace{0.5cm}  u_{y} = -\partial_{x} \psi\)).
+%Particularmente, para el caso de un sistema reactivo como \( A+B \rightarrow C\), tras algunos pasos matemáticos, el conjunto de ecuaciones dinámicas que describe 
+%el problema puede escribirse en su forma adimensional como [24]:
+
+%AGREGAR ecuaciones
+
+%\begin{equation}
 %\label{eqn:modelo optimizacion}
-\begin{aligned}
-\partial_t a + (\mathbf{u} \cdot \nabla)a &= \delta_a \nabla^2 a - ab \\
-\partial_t b + (\mathbf{u} \cdot \nabla)b &= \delta_b \nabla^2 b - ab \\
-\partial_t c + (\mathbf{u} \cdot \nabla)c &= \delta_c \nabla^2 c + ab
-\end{aligned}
-\end{equation}
-\begin{equation}
+%\begin{aligned}
+%\partial_t a + (\mathbf{u} \cdot \nabla)a &= \delta_a \nabla^2 a - ab \\
+%\partial_t b + (\mathbf{u} \cdot \nabla)b &= \delta_b \nabla^2 b - ab \\
+%\partial_t c + (\mathbf{u} \cdot \nabla)c &= \delta_c \nabla^2 c + ab
+%\end{aligned}
+%\end{equation}
+%\begin{equation}
 %\label{eqn:velocidades}
-\omega-\nabla^2 \omega=-\partial_y \Gamma(a,b,c)
-\end{equation}
-\begin{equation}
+%\omega-\nabla^2 \omega=-\partial_y \Gamma(a,b,c)
+%\end{equation}
+%\begin{equation}
 %\label{eqn:concentración}
-\Gamma(a,b,c)=R_a a+R_b b+R_c c
-\end{equation}
+%\Gamma(a,b,c)=R_a a+R_b b+R_c c
+%\end{equation}
+
+%Las primeras tres ecuaciones corresponden a las ecuaciones de transporte para dos reactivos (\(a\) y \(b\)) y el producto (\(c\)), la cuarta describe el 
+%movimiento del fluido (ecuación de Brinkmann), en términos del rotor adimensional de la velocidad \(\omega=\nabla \times u=\nabla^2 \psi\) [24] y la última es la densidad (\(\Gamma\)) 
+%del fluido. \(u\) es la velocidad y \(\delta\) es el coeficiente de dispersión, mientras que \(R\) es el número de Rayleigh correspondiente asociado con flujos 
+%impulsados ​​por flotabilidad.
 
 
+\section{Estrategias de optimización e implementación computacional}
 
-Las primeras tres ecuaciones corresponden a las ecuaciones de transporte para dos reactivos (\(a\) y \(b\)) y el producto (\(c\)), la cuarta describe el 
-movimiento del fluido (ecuación de Brinkmann), en términos del rotor adimensional de la velocidad \(\omega=\nabla \times u=\nabla^2 \psi\) [24] y la última es la densidad (\(\Gamma\)) 
-del fluido. \(u\) es la velocidad y \(\delta\) es el coeficiente de dispersión, mientras que \(R\) es el número de Rayleigh correspondiente asociado con flujos 
-impulsados ​​por flotabilidad.
+El algoritmo numérico desarrollado en el Capítulo \ref{chapter:Metodología_numérica} permite resolver
+sistemas de transporte convectivo y reactivo mediante un esquema de diferencias finitas que combina la
+resolución del campo hidrodinámico con un método de Dirección Alternada Implícita (ADI) para las
+ecuaciones de transporte.
 
+Como se mencionó anteriormente, existen diferentes estrategias numéricas para resolver este tipo de
+problemas, entre ellas los métodos pseudoespectrales basados en transformadas rápidas de Fourier (FFT)
+[25] y los esquemas de diferencias finitas semiimplícitos [26], [27].
 
-\section{Estrategia numérica de implementación}
+En este trabajo se adoptó el segundo enfoque, cuya formulación y condiciones de contorno fueron
+presentadas en el capítulo metodológico. La optimización desarrollada se centró, por lo tanto,
+en mejorar la implementación computacional del algoritmo existente, manteniendo el esquema general
+de resolución.
 
-Para resolver el tipo de problemas descritos por las ecuaciones mencionadas anteriormente, existen diferentes estrategias, 
-pero generalmente las más frecuentes son los códigos pseudoespectrales [25] que utilizan bibliotecas de Transformada Rápida 
-de Fourier (FFT) y esquemas de diferencias finitas semi-implícitas [26] [27].
-
-AGREGAR FIGURAS
-
-En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
-computacional, como se muestra en la Figura 2(A), y en los códigos pseudoespectrales, es necesario imponer condiciones de 
-contorno periódicas, lo que requiere duplicar el dominio computacional, como se muestra en la Figura 2(A), y aumentar los 
-recursos de memoria. Por otro lado, en los esquemas de diferencias finitas semi-implícitos, los dominios físicos y numéricos 
-son los mismos, y las condiciones de contorno se imponen de forma más directa (véase la Figura 2(B)). A continuación, 
-se utilizará el método semi-implícito y se aplicarán técnicas de optimización.
-
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.6\textwidth]{00Figuras/Pseudo VS DifF.png}
-
-\caption{\label{fig:Comparación_esquemas} Modelado de dos especies en celda de Hele-Shaw en presencia de gravedad.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{a) Configuración incial para esquema FFT el cual necesita condiciones de borde periódicas (c.b.p). b) Configuración
-para esquema ADI con condiciones arbitrarias de borde (c.a.b). }
-\end{minipage}
-\end{figure}
-
-\subsection{Optimización}
-
-En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
-computacional, como se muestra en la Figura 2(A), y aumentar los recursos de memoria. En general, para aplicaciones 
-científicas específicas, los códigos numéricos se escriben para resolver un problema específico. Esto significa que 
-probablemente no haya lugar para la eficiencia ni la aceleración en el primer paso para lograr este objetivo. En estos casos, 
-la paralelización es el camino a seguir. Sin embargo, antes de implementar un código paralelo, es fundamental asegurar una versión 
-serial óptima del mismo. Posteriormente, es necesario elegir la estrategia de paralelización adecuada.
+En particular, se consideraron estrategias de vectorización y ejecución sobre arquitecturas
+CPU y GPU, con el propósito de reducir los tiempos de cálculo asociados a las simulaciones y evaluar
+su comportamiento frente al incremento del tamaño de la malla y de la cantidad de especies químicas.
 
 \subsection{Vectorización}
 
-En esquemas pseudoespectrales, para reducir el número de cálculos, MATLAB permite fácilmente optimizar mediante la 
-vectorización del conjunto de variables el sistema de ecuaciones (1)-(5). Algunas ventajas de implementar esta estrategia 
-son la programación concisa y sencilla, y la reducción del tiempo de procesamiento.
+Una de las estrategias utilizadas para mejorar el rendimiento computacional fue la vectorización
+de operaciones numéricas en MATLAB.
 
-\subsection{Memoria compartida y distribuida}
+Esta técnica consiste en expresar operaciones sobre conjuntos de datos mediante instrucciones matriciales
+o vectoriales, evitando, cuando resulta posible, la utilización explícita de bucles para recorrer
+individualmente los elementos de una matriz.
 
-En una arquitectura de memoria compartida, varios procesadores independientes comparten una única memoria y pueden acceder 
-directamente a cualquier ubicación de datos. En la memoria distribuida, se utilizan mensajes para coordinar la transmisión 
-de datos entre procesadores. El tiempo necesario para intercambiar datos entre procesadores favorece a los ordenadores con 
-memoria compartida, que se comunican más rápido que los ordenadores con memoria distribuida. Los paradigmas de CPU y GPU 
-combinan inteligentemente las mejores características de ambos para lograr aún mayores ganancias computacionales. Ambos se 
-consideran cada vez más como coprocesadores indispensables, en lugar de sustitutos mutuos. VER ESTA FRASE: Aprovechamos 
-los paralelismos en la computación mediante el modelo de programación NVIDIA CUDA.
+En problemas discretizados mediante diferencias finitas, como los considerados en este trabajo,
+numerosas operaciones se realizan repetidamente sobre los nodos de una malla bidimensional.
+La vectorización permite aprovechar las funciones y operaciones matriciales implementadas en MATLAB,
+reduciendo parte de los costos asociados a la ejecución de instrucciones interpretadas.
 
-\subsection{Esquema ADI}
+Además de favorecer una representación más compacta del algoritmo, esta estrategia facilita la adaptación
+de determinadas operaciones para su ejecución sobre arquitecturas GPU.
 
-Los códigos semi-implícitos son condicionalmente estables y su estabilidad es fácil de gestionar numéricamente. Aquí, se 
-utilizó el método de Dirección Alternada Implícita (ADI), que calcula los vecinos más cercanos en direcciones alternadas 
-en un solo paso intermedio (véase el esquema de plantilla en la Figura 3). Para más detalles, véase [27] y sus referencias. 
-El uso de este esquema presenta las siguientes ventajas: las condiciones de contorno son más realistas y permiten utilizar 
-aproximadamente el 90\% del dominio de integración, como se muestra en la Figura 2(B).
+No obstante, la posibilidad de vectorizar una operación depende de las relaciones de dependencia
+entre los datos. En particular, las operaciones que requieren actualizaciones sucesivas de valores
+no siempre pueden transformarse directamente en operaciones matriciales independientes.
 
-\begin{figure}[h]
-\centering
+\subsection{Implementación sobre CPU y GPU}
+
+Para evaluar las posibilidades de aceleración computacional, se desarrollaron implementaciones
+del algoritmo destinadas a su ejecución sobre CPU y GPU, utilizando el entorno MATLAB.
+
+Las unidades de procesamiento central (CPU) están diseñadas para ejecutar una amplia variedad
+de tareas y operaciones, mientras que las unidades de procesamiento gráfico (GPU) disponen de una
+arquitectura orientada a la ejecución simultánea de numerosas operaciones sobre conjuntos de datos.
+
+Esta característica resulta especialmente útil en problemas numéricos que involucran matrices
+de gran tamaño y operaciones que pueden ejecutarse de manera independiente sobre distintos elementos
+del dominio computacional.
+
+En el presente trabajo, la implementación sobre GPU se realizó mediante las herramientas disponibles
+en MATLAB para dispositivos NVIDIA compatibles con CUDA, sin desarrollar núcleos CUDA específicos.
+
+Si bien la ejecución sobre GPU permite aprovechar el paralelismo de determinadas operaciones, su
+utilización también introduce costos adicionales asociados a la inicialización del dispositivo,
+la administración de memoria y, cuando corresponde, la transferencia de datos entre CPU y GPU.
+
+Por esta razón, una implementación sobre GPU no necesariamente presenta un menor tiempo de ejecución
+para cualquier tamaño de problema. Las ventajas dependen, entre otros factores, del número de
+operaciones realizadas, del tamaño de las matrices y de las características del hardware utilizado.
+
+\subsection{Adaptación del algoritmo numérico}
+
+Las implementaciones CPU y GPU conservan la  estructura general del algoritmo descrito en el
+Capítulo \ref{chapter:Metodología_numérica}. En ambos casos, la evolución temporal del sistema
+requiere actualizar el campo hidrodinámico y resolver las ecuaciones de transporte de las
+especies consideradas.
+
+La estrategia de optimización se orientó a aprovechar las operaciones matriciales y las
+posibilidades de procesamiento paralelo del entorno de programación, sin modificar el
+modelo físico ni el esquema de discretización espacial y temporal.
+
+En particular, la resolución de las ecuaciones de transporte mediante el método ADI constituye
+una parte relevante del procedimiento computacional, debido a la necesidad de resolver sistemas
+lineales en direcciones alternadas para cada especie química.
+
+La forma en que estas operaciones se implementan resulta, por lo tanto, especialmente importante
+para el rendimiento del programa, tanto en CPU como en GPU.
+
+Las diferencias de rendimiento entre ambas implementaciones se analizan en las secciones
+siguientes mediante la comparación de los tiempos de ejecución correspondientes a
+diferentes tamaños de malla y configuraciones fisicoquímicas.
+
+
+
+%\section{Estrategia numérica de implementación}
+
+%Para resolver el tipo de problemas descritos por las ecuaciones mencionadas anteriormente, existen diferentes estrategias, 
+%pero generalmente las más frecuentes son los códigos pseudoespectrales [25] que utilizan bibliotecas de Transformada Rápida 
+%de Fourier (FFT) y esquemas de diferencias finitas semi-implícitas [26] [27].
+
+%AGREGAR FIGURAS
+
+%En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
+%computacional, como se muestra en la Figura 2(A), y en los códigos pseudoespectrales, es necesario imponer condiciones de 
+%contorno periódicas, lo que requiere duplicar el dominio computacional, como se muestra en la Figura 2(A), y aumentar los 
+%recursos de memoria. Por otro lado, en los esquemas de diferencias finitas semi-implícitos, los dominios físicos y numéricos 
+%son los mismos, y las condiciones de contorno se imponen de forma más directa (véase la Figura 2(B)). A continuación, 
+%se utilizará el método semi-implícito y se aplicarán técnicas de optimización.
+
+%\begin{figure}[h]
+%\centering
 %\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.6\textwidth]{00Figuras/Esquema ADI.png}
+%\includegraphics[width=0.6\textwidth]{00Figuras/Pseudo VS DifF.png}
 
-\caption{\label{fig:ADI} Esquema ADI.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
+%\caption{\label{fig:Comparación_esquemas} Modelado de dos especies en celda de Hele-Shaw en presencia de gravedad.}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{Esquema ADI en tres medios pasos \(t_n\): se muestra cómo se usan los nodos \(i-1, i , i+1 \:\: \text{y}\:\: j-1, j, j+1\)
-para avanzar la solución alternando direcciones, lo cual mejora la estabilidad y eficiencia.}
-\end{minipage}
-\end{figure}
+%\textit{a) Configuración incial para esquema FFT el cual necesita condiciones de borde periódicas (c.b.p). b) Configuración
+%para esquema ADI con condiciones arbitrarias de borde (c.a.b). }
+%\end{minipage}
+%\end{figure}
 
+%\subsection{Optimización}
 
-\begin{figure}[h]
-\centering
+%En los códigos pseudoespectrales, es necesario imponer condiciones de contorno periódicas que requieren duplicar el dominio 
+%computacional, como se muestra en la Figura 2(A), y aumentar los recursos de memoria. En general, para aplicaciones 
+%científicas específicas, los códigos numéricos se escriben para resolver un problema específico. Esto significa que 
+%probablemente no haya lugar para la eficiencia ni la aceleración en el primer paso para lograr este objetivo. En estos casos, 
+%la paralelización es el camino a seguir. Sin embargo, antes de implementar un código paralelo, es fundamental asegurar una versión 
+%serial óptima del mismo. Posteriormente, es necesario elegir la estrategia de paralelización adecuada.
+
+%\subsection{Vectorización}
+
+%En esquemas pseudoespectrales, para reducir el número de cálculos, MATLAB permite fácilmente optimizar mediante la 
+%vectorización del conjunto de variables el sistema de ecuaciones (1)-(5). Algunas ventajas de implementar esta estrategia 
+%son la programación concisa y sencilla, y la reducción del tiempo de procesamiento.
+
+%\subsection{Memoria compartida y distribuida}
+
+%En una arquitectura de memoria compartida, varios procesadores independientes comparten una única memoria y pueden acceder 
+%directamente a cualquier ubicación de datos. En la memoria distribuida, se utilizan mensajes para coordinar la transmisión 
+%de datos entre procesadores. El tiempo necesario para intercambiar datos entre procesadores favorece a los ordenadores con 
+%memoria compartida, que se comunican más rápido que los ordenadores con memoria distribuida. Los paradigmas de CPU y GPU 
+%combinan inteligentemente las mejores características de ambos para lograr aún mayores ganancias computacionales. Ambos se 
+%consideran cada vez más como coprocesadores indispensables, en lugar de sustitutos mutuos. VER ESTA FRASE: Aprovechamos 
+%los paralelismos en la computación mediante el modelo de programación NVIDIA CUDA.
+
+%\subsection{Esquema ADI}
+
+%Los códigos semi-implícitos son condicionalmente estables y su estabilidad es fácil de gestionar numéricamente. Aquí, se 
+%utilizó el método de Dirección Alternada Implícita (ADI), que calcula los vecinos más cercanos en direcciones alternadas 
+%en un solo paso intermedio (véase el esquema de plantilla en la Figura 3). Para más detalles, véase [27] y sus referencias. 
+%El uso de este esquema presenta las siguientes ventajas: las condiciones de contorno son más realistas y permiten utilizar 
+%aproximadamente el 90\% del dominio de integración, como se muestra en la Figura 2(B).
+
+%\begin{figure}[h]
+%\centering
 %\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.9\textwidth]{00Figuras/Diagrama_flujo.png}
+%\includegraphics[width=0.6\textwidth]{00Figuras/Esquema ADI.png}
 
-\caption{\label{fig:Diag-flujo} Diagrama de flujo para resolver el sistema Advectivo-Difusivo-Reactivo (ADR).}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
+%\caption{\label{fig:ADI} Esquema ADI.}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
 %\justify % Alineamos el texto justificado
-\textit{Representación de funcionamiento programa.}
-\end{minipage}
-\end{figure}
-\subsection{Algoritmo}
+%\textit{Esquema ADI en tres medios pasos \(t_n\): se muestra cómo se usan los nodos \(i-1, i , i+1 \:\: \text{y}\:\: j-1, j, j+1\)
+%para avanzar la solución alternando direcciones, lo cual mejora la estabilidad y eficiencia.}
+%\end{minipage}
+%\end{figure}
 
-Para este trabajo se implementó el modelo, ecuaciones (1)-(5), en un entorno MATLAB cuyas condiciones de contorno son:
-\(\mathbf{u}\cdot \mathbf{\check{n}}=0\) (sin condición de flujo).
-Y las condiciones de Wood para la vorticidad [28]:
 
-\begin{equation}
+%\begin{figure}[h]
+%\centering
+%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\includegraphics[width=0.9\textwidth]{00Figuras/Diagrama_flujo.png}
+
+%\caption{\label{fig:Diag-flujo} Diagrama de flujo para resolver el sistema Advectivo-Difusivo-Reactivo (ADR).}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+%\textit{Representación de funcionamiento programa.}
+%\end{minipage}
+%\end{figure}
+%\subsection{Algoritmo}
+
+%Para este trabajo se implementó el modelo, ecuaciones (1)-(5), en un entorno MATLAB cuyas condiciones de contorno son:
+%\(\mathbf{u}\cdot \mathbf{\check{n}}=0\) (sin condición de flujo).
+%Y las condiciones de Wood para la vorticidad [28]:
+
+%\begin{equation}
 %\label{eqn:velocidades}
-\omega \Big|_x=\frac{-3\psi\Big|_{x+\Delta x}}{(\Delta x)^2}-\frac{1}{2}\omega\Big|_{x+\Delta x}  \text{en} \;  x=0
-\end{equation}
-\begin{equation}
+%\omega \Big|_x=\frac{-3\psi\Big|_{x+\Delta x}}{(\Delta x)^2}-\frac{1}{2}\omega\Big|_{x+\Delta x}  \text{en} \;  x=0
+%\end{equation}
+%\begin{equation}
 %\label{eqn:velocidades}
-\omega \Big|_x=\frac{-3\psi\Big|_{x-\Delta x}}{(\Delta x)^2}-\frac{1}{2}\omega\Big|_{L_x-\Delta x} \text{en} \; x=L_x
-\end{equation}
-\begin{equation}
+%\omega \Big|_x=\frac{-3\psi\Big|_{x-\Delta x}}{(\Delta x)^2}-\frac{1}{2}\omega\Big|_{L_x-\Delta x} \text{en} \; x=L_x
+%\end{equation}
+%\begin{equation}
 %\label{eqn:velocidades}
-\omega \Big|_y=\frac{-3\psi\Big|_{y+\Delta y}}{(\Delta y)^2}-\frac{1}{2}\omega\Big|_{y+\Delta y} \text{en} \; y=0
-\end{equation}
-\begin{equation}
+%\omega \Big|_y=\frac{-3\psi\Big|_{y+\Delta y}}{(\Delta y)^2}-\frac{1}{2}\omega\Big|_{y+\Delta y} \text{en} \; y=0
+%\end{equation}
+%\begin{equation}
 %\label{eqn:velocidades}
-\omega \Big|_y=\frac{-3\psi\Big|_{L_y-\Delta y}}{(\Delta y)^2}-\frac{1}{2}\omega\Big|_{L_y-\Delta y} \text{en} \; y=L_y
-\end{equation}
+%\omega \Big|_y=\frac{-3\psi\Big|_{L_y-\Delta y}}{(\Delta y)^2}-\frac{1}{2}\omega\Big|_{L_y-\Delta y} \text{en} \; y=L_y
+%\end{equation}
 
 
-En este caso, el algoritmo sigue el diagrama de flujo mostrado en la Figura 4 que cuenta con los siguientes módulos:
+%En este caso, el algoritmo sigue el diagrama de flujo mostrado en la Figura 4 que cuenta con los siguientes módulos:
 
-\begin{itemize}
-    \item Inicialización: Inicializa todas las variables y campos.
+%%   \item Inicialización: Inicializa todas las variables y campos.
     
-    \begin{equation}
+  %  \begin{equation}
     %\label{eqn:velocidades}
-    \left (\frac{u_x\: \Delta t}{\Delta x}\right)^2<2\frac{\delta_i\Delta t}{\Delta x^2}<1
-    \end{equation}
-    \begin{equation}
+   %%\end{equation}
+    %\begin{equation}
     %\label{eqn:velocidades}
-    \left (\frac{u_y\: \Delta t}{\Delta y}\right)^2<2\frac{\delta_i\Delta t}{\Delta y^2}<1
-    \end{equation}
+   %%\end{equation}
 
-    \item Entradas: Introducimos los valores de entrada del experimento numérico, que incluyen valores
-    de concentración, difusividades, tipos de reacciones, números de Rayleigh y velocidades iniciales.
-    \item Comprobación de la condición de estabilidad: en cada iteración, es necesario un
-    paso para garantizar que la velocidad de la información numérica sea menor que la velocidad
-    de la información física.
-    \item Sentencia if de la base de datos: el punto clave del algoritmo es determinar si se trata de un 
-problema de Darcy-Brinkman.
-\end{itemize}
-En caso afirmativo, el código activa:
-\begin{itemize}
-    \item Módulo de vorticidad: El código calcula la vorticidad, incluyendo el término de difusión. En caso 
-negativo, pasa directamente al siguiente módulo:
-    \item Módulo de línea de corriente. Este módulo calcula las funciones de línea de corriente y sus 
-condiciones de contorno. Posteriormente, inicia el bucle en el tiempo final deseado.
-    \item Velocidad: En cada paso, se calcula el campo de velocidad mediante iteración directa hacia adelante 
-    y se vuelve a comprobar la estabilidad.
-    \item Módulo ADR (ADI): Calcula la evolución química de la difusión reactiva y la advección. Aquí, 
-    se implementa el esquema ADI y se resuelve el sistema tridiagonal que aparece en este tipo de resolución [26].
-    \item Salidas: Finalmente, se guardan las salidas.
-\end{itemize}
- En esencia, aunque este diagrama de flujo representa la ejecución de la versión en serie, la versión en paralelo reproduce la 
-    misma lógica.
+    %\item Entradas: Introducimos los valores de entrada del experimento numérico, que incluyen valores
+    %de concentración, difusividades, tipos de reacciones, números de Rayleigh y velocidades iniciales.
+    %\item Comprobación de la condición de estabilidad: en cada iteración, es necesario un
+    %paso para garantizar que la velocidad de la información numérica sea menor que la velocidad
+    %de la información física.
+    %\item Sentencia if de la base de datos: el punto clave del algoritmo es determinar si se trata de un 
+%problema de Darcy-Brinkman.
+%\end{itemize}
+%En caso afirmativo, el código activa:
+%\begin{itemize}
+ %   \item Módulo de vorticidad: El código calcula la vorticidad, incluyendo el término de difusión. En caso 
+%negativo, pasa directamente al siguiente módulo:
+ %   \item Módulo de línea de corriente. Este módulo calcula las funciones de línea de corriente y sus 
+%%   \item Velocidad: En cada paso, se calcula el campo de velocidad mediante iteración directa hacia adelante 
+  %  y se vuelve a comprobar la estabilidad.
+   % \item Módulo ADR (ADI): Calcula la evolución química de la difusión reactiva y la advección. Aquí, 
+    %se implementa el esquema ADI y se resuelve el sistema tridiagonal que aparece en este tipo de resolución [26].
+    %\item Salidas: Finalmente, se guardan las salidas.
+%%En esencia, aunque este diagrama de flujo representa la ejecución de la versión en serie, la versión en paralelo reproduce la 
+  %  misma lógica.
 
 
 

@@ -67,24 +67,22 @@
 \BOOKMARK [1][-]{section.4.6}{Discusión}{chapter.4}% 67
 \BOOKMARK [0][-]{chapter.5}{Optimización}{}% 68
 \BOOKMARK [1][-]{section.5.1}{Introducción}{chapter.5}% 69
-\BOOKMARK [1][-]{section.5.2}{Contexto físico y matemático}{chapter.5}% 70
-\BOOKMARK [1][-]{section.5.3}{Estrategia numérica de implementación}{chapter.5}% 71
-\BOOKMARK [2][-]{subsection.5.3.1}{Optimización}{section.5.3}% 72
-\BOOKMARK [2][-]{subsection.5.3.2}{Vectorización}{section.5.3}% 73
-\BOOKMARK [2][-]{subsection.5.3.3}{Memoria\040compartida\040y\040distribuida}{section.5.3}% 74
-\BOOKMARK [2][-]{subsection.5.3.4}{Esquema\040ADI}{section.5.3}% 75
-\BOOKMARK [2][-]{subsection.5.3.5}{Algoritmo}{section.5.3}% 76
-\BOOKMARK [1][-]{section.5.4}{Experimentos numéricos}{chapter.5}% 77
-\BOOKMARK [2][-]{subsection.5.4.1}{Caso\040\040A\040A}{section.5.4}% 78
-\BOOKMARK [2][-]{subsection.5.4.2}{Benchmarking}{section.5.4}% 79
-\BOOKMARK [1][-]{section.5.5}{A+B\040C}{chapter.5}% 80
-\BOOKMARK [2][-]{subsection.5.5.1}{Benchmarking}{section.5.5}% 81
-\BOOKMARK [1][-]{section.5.6}{\040A+B\040C+D}{chapter.5}% 82
-\BOOKMARK [2][-]{subsection.5.6.1}{Benchmarking}{section.5.6}% 83
-\BOOKMARK [1][-]{section.5.7}{Discusión}{chapter.5}% 84
-\BOOKMARK [0][-]{chapter.6}{Recomendaciones}{}% 85
-\BOOKMARK [0][-]{chapter.7}{Conclusiones}{}% 86
-\BOOKMARK [0][-]{appendix.Alph1}{Apéndice 1}{}% 87
-\BOOKMARK [1][-]{section.Alph1.1}{Ecuaciones\040de\040Navier-Stokes}{appendix.Alph1}% 88
-\BOOKMARK [1][-]{section.Alph1.2}{Modelado\040de\040celda\040de\040Hele-Shaw}{appendix.Alph1}% 89
-\BOOKMARK [0][-]{equation.Alph1.2.8}{Referencias Bibliográficas}{}% 90
+\BOOKMARK [1][-]{section.5.2}{Sistemas considerados para la evaluación computacional}{chapter.5}% 70
+\BOOKMARK [1][-]{section.5.3}{Estrategias de optimización e implementación computacional}{chapter.5}% 71
+\BOOKMARK [2][-]{subsection.5.3.1}{Vectorización}{section.5.3}% 72
+\BOOKMARK [2][-]{subsection.5.3.2}{Implementación sobre CPU y GPU}{section.5.3}% 73
+\BOOKMARK [2][-]{subsection.5.3.3}{Adaptación del algoritmo numérico}{section.5.3}% 74
+\BOOKMARK [1][-]{section.5.4}{Experimentos numéricos}{chapter.5}% 75
+\BOOKMARK [2][-]{subsection.5.4.1}{Caso\040\040A\040A}{section.5.4}% 76
+\BOOKMARK [2][-]{subsection.5.4.2}{Benchmarking}{section.5.4}% 77
+\BOOKMARK [1][-]{section.5.5}{A+B\040C}{chapter.5}% 78
+\BOOKMARK [2][-]{subsection.5.5.1}{Benchmarking}{section.5.5}% 79
+\BOOKMARK [1][-]{section.5.6}{\040A+B\040C+D}{chapter.5}% 80
+\BOOKMARK [2][-]{subsection.5.6.1}{Benchmarking}{section.5.6}% 81
+\BOOKMARK [1][-]{section.5.7}{Discusión}{chapter.5}% 82
+\BOOKMARK [0][-]{chapter.6}{Recomendaciones}{}% 83
+\BOOKMARK [0][-]{chapter.7}{Conclusiones}{}% 84
+\BOOKMARK [0][-]{appendix.Alph1}{Apéndice 1}{}% 85
+\BOOKMARK [1][-]{section.Alph1.1}{Ecuaciones\040de\040Navier-Stokes}{appendix.Alph1}% 86
+\BOOKMARK [1][-]{section.Alph1.2}{Modelado\040de\040celda\040de\040Hele-Shaw}{appendix.Alph1}% 87
+\BOOKMARK [0][-]{equation.Alph1.2.8}{Referencias Bibliográficas}{}% 88

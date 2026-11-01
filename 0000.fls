@@ -425,9 +425,6 @@ INPUT 00Figuras/zoom_rol_frontera.png
 OUTPUT 05Seccion05.aux
 INPUT 05Seccion05.tex
 INPUT 05Seccion05.tex
-INPUT 00Figuras/Pseudo VS DifF.png
-INPUT 00Figuras/Esquema ADI.png
-INPUT 00Figuras/Diagrama_flujo.png
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm

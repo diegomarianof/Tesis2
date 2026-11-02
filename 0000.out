@@ -73,16 +73,13 @@
 \BOOKMARK [2][-]{subsection.5.3.2}{Implementación sobre CPU y GPU}{section.5.3}% 73
 \BOOKMARK [2][-]{subsection.5.3.3}{Adaptación del algoritmo numérico}{section.5.3}% 74
 \BOOKMARK [1][-]{section.5.4}{Experimentos numéricos}{chapter.5}% 75
-\BOOKMARK [2][-]{subsection.5.4.1}{Caso\040\040A\040A}{section.5.4}% 76
-\BOOKMARK [2][-]{subsection.5.4.2}{Benchmarking}{section.5.4}% 77
-\BOOKMARK [1][-]{section.5.5}{A+B\040C}{chapter.5}% 78
-\BOOKMARK [2][-]{subsection.5.5.1}{Benchmarking}{section.5.5}% 79
-\BOOKMARK [1][-]{section.5.6}{\040A+B\040C+D}{chapter.5}% 80
-\BOOKMARK [2][-]{subsection.5.6.1}{Benchmarking}{section.5.6}% 81
-\BOOKMARK [1][-]{section.5.7}{Discusión}{chapter.5}% 82
-\BOOKMARK [0][-]{chapter.6}{Recomendaciones}{}% 83
-\BOOKMARK [0][-]{chapter.7}{Conclusiones}{}% 84
-\BOOKMARK [0][-]{appendix.Alph1}{Apéndice 1}{}% 85
-\BOOKMARK [1][-]{section.Alph1.1}{Ecuaciones\040de\040Navier-Stokes}{appendix.Alph1}% 86
-\BOOKMARK [1][-]{section.Alph1.2}{Modelado\040de\040celda\040de\040Hele-Shaw}{appendix.Alph1}% 87
-\BOOKMARK [0][-]{equation.Alph1.2.8}{Referencias Bibliográficas}{}% 88
+\BOOKMARK [2][-]{subsection.5.4.1}{Sistema\040no\040reactivo:\040AA}{section.5.4}% 76
+\BOOKMARK [2][-]{subsection.5.4.2}{Sistema\040reactivo:\040A+BC}{section.5.4}% 77
+\BOOKMARK [2][-]{subsection.5.4.3}{Sistema\040reactivo:\040A+BC+D}{section.5.4}% 78
+\BOOKMARK [1][-]{section.5.5}{Discusión}{chapter.5}% 79
+\BOOKMARK [0][-]{chapter.6}{Recomendaciones}{}% 80
+\BOOKMARK [0][-]{chapter.7}{Conclusiones}{}% 81
+\BOOKMARK [0][-]{appendix.Alph1}{Apéndice 1}{}% 82
+\BOOKMARK [1][-]{section.Alph1.1}{Ecuaciones\040de\040Navier-Stokes}{appendix.Alph1}% 83
+\BOOKMARK [1][-]{section.Alph1.2}{Modelado\040de\040celda\040de\040Hele-Shaw}{appendix.Alph1}% 84
+\BOOKMARK [0][-]{equation.Alph1.2.8}{Referencias Bibliográficas}{}% 85

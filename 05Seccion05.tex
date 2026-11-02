@@ -451,228 +451,763 @@ diferentes tamaños de malla y configuraciones fisicoquímicas.
 
 \section{Experimentos numéricos}
 
-En las secciones anteriores, se expusieron las ideas principales para desarrollar dos versiones de un 
-código que simula el surgimiento de inestabilidades en ciertas situaciones físicas: una versión vectorizada 
-secuencialmente por CPU y una versión paralelizada por GPU-CUDA. A continuación, se comprueba su eficacia 
-para reproducir los resultados experimentales. Por otro lado, se verá que los códigos son lo 
-suficientemente versátiles como para gestionar un número creciente de variables y finalmente que la versión 
-GPU es más eficiente en el procesamiento de la información.
+Con el propósito de evaluar las implementaciones desarrolladas para
+CPU y GPU, se realizaron simulaciones numéricas de sistemas de
+transporte con diferente cantidad de especies químicas y complejidad
+fisicoquímica. Los ensayos permitieron comparar los resultados
+obtenidos mediante ambas implementaciones y analizar su rendimiento
+computacional frente al incremento del tamaño de la malla.
 
-\subsection{Caso \( A \rightarrow A\)}
+En primer lugar, se consideró un sistema no reactivo con una única
+especie, representativo de procesos de disolución en los que pueden
+desarrollarse inestabilidades hidrodinámicas. Posteriormente, se
+estudiaron dos sistemas reactivos, \(A+B\rightarrow C\) y
+\(A+B\rightarrow C+D\), que incorporan un mayor número de especies
+y permiten examinar la capacidad del algoritmo para resolver
+problemas de transporte multiespecie.
 
-El primer ejemplo a estudiar corresponde a un experimento numérico que considera una sola especie. Esto  
-es equivalente a la absorción de \(CO_2\) gaseoso en un medio líquido (\( A \rightarrow A\)), como es el caso del secuestro de \(CO_2\). 
-La Figura 5 muestra la comparación del mapa de concentración en la misma simulación de tiempo final para las 
-versiones de CPU y GPU, lo cual es consistente con los experimentos reales y numéricos realizados en [12] y 
-[13]. La similitud entre los resultados previos y actuales es notable. En la Figura 6, se compara cada punto 
-de la cuadrícula para los resultados de ambas versiones del código, con las mismas y diferentes semillas 
-iniciales, para verificar la consistencia de las salidas del sistema. Para diferentes semillas iniciales, 
-las soluciones son cualitativamente idénticas en un rango del 10\% con respecto a la concentración total. 
-Con base en estos resultados, podemos concluir que ambos códigos reproducen correctamente los experimentos.
+Para los dos primeros sistemas se compararon los campos de
+concentración obtenidos mediante las implementaciones CPU y GPU.
+Asimismo, se analizaron las diferencias entre simulaciones
+realizadas con perturbaciones iniciales iguales y diferentes.
+Estas comparaciones permiten examinar la consistencia entre
+ambas implementaciones y la influencia de las condiciones
+iniciales sobre las soluciones numéricas.
 
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.9\textwidth]{00Figuras/A_A.png}
+Por otra parte, se evaluó el rendimiento computacional mediante
+la comparación de los tiempos de ejecución correspondientes a
+diferentes resoluciones espaciales. Para ello, se consideró
+el factor de aceleración (\textit{speed-up}), definido como
 
-\caption{\label{fig:Disolución_A} Disolución de A ejecutadas en CPU y GPU.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{
-Mapa de concentración de un sistema \(A (gaseoso) \rightarrow A(acuoso)\) en \(t = 150 (u.a)\), resolución espacial 128 × 256, \(\Delta x = 0,5 , \Delta y = 0,5 , \Delta t = 0,75\).
-Izquierda: versión de CPU. Derecha: versión de GPU.}
-\end{minipage}
+\begin{equation}
+    S=\frac{T_{\mathrm{CPU}}}{T_{\mathrm{GPU}}},
+    \label{eq:speedup}
+\end{equation}
+
+donde \(T_{\mathrm{CPU}}\) y \(T_{\mathrm{GPU}}\) representan
+los tiempos de ejecución de ambas implementaciones para una
+misma configuración numérica. De acuerdo con esta definición,
+los valores \(S>1\) indican que la implementación GPU presenta
+un menor tiempo de ejecución que la versión CPU.
+
+\subsection{Sistema no reactivo: \(A\rightarrow A\)}
+
+El primer sistema considerado corresponde al transporte de una
+única especie mediante mecanismos de advección y difusión,
+sin reacciones químicas. Esta configuración permite representar,
+de manera simplificada, procesos de disolución de un gas en
+un medio líquido, como ocurre durante la absorción de
+\ce{CO2} en agua.
+
+En determinadas condiciones, la disolución produce gradientes
+de densidad que pueden dar lugar al desarrollo de
+inestabilidades hidrodinámicas. Este tipo de comportamiento
+ha sido estudiado previamente mediante experimentos y
+simulaciones numéricas [12], [13].
+
+La Figura \ref{fig:Disolución_A} presenta los mapas de
+concentración obtenidos mediante las implementaciones CPU
+y GPU para un mismo tiempo de simulación. En ambos casos
+se observan patrones de digitación con características
+cualitativamente similares. Asimismo, las estructuras
+resultantes son compatibles con las informadas en los
+trabajos mencionados anteriormente.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{00Figuras/A_A.png}
+    \caption{Mapas de concentración correspondientes a un
+    sistema de disolución de una única especie,
+    \(A_{(g)}\rightarrow A_{(ac)}\), obtenidos mediante
+    las implementaciones CPU (izquierda) y GPU (derecha).
+    Los resultados corresponden a \(t=150\), una malla
+    de \(128\times256\) puntos,
+    \(\Delta x=\Delta y=0{,}5\) y
+    \(\Delta t=0{,}75\).}
+    \label{fig:Disolución_A}
+\end{figure}
+
+Para examinar con mayor detalle las diferencias entre ambas
+implementaciones, se compararon los valores de concentración
+correspondientes a cada punto de la malla. Se consideraron
+simulaciones realizadas con la misma semilla de perturbación
+inicial y simulaciones con semillas diferentes.
+
+La Figura \ref{fig:Comp_ruido_inicial} muestra las diferencias
+absolutas de concentración entre los resultados obtenidos
+mediante CPU y GPU. En el primer caso, ambas implementaciones
+utilizaron la semilla 500, mientras que en el segundo se
+utilizaron las semillas 500 y 400 para CPU y GPU,
+respectivamente.
+
+La comparación con una misma semilla permite examinar
+las diferencias asociadas a la implementación computacional.
+Por otra parte, la utilización de semillas diferentes
+introduce variaciones en las perturbaciones iniciales,
+que pueden modificar la evolución de los patrones de
+digitación.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]
+    {00Figuras/comparacioni_ruido_inicial.png}
+    \caption{Diferencia absoluta de concentración entre
+    simulaciones ejecutadas sobre CPU y GPU.
+    Izquierda: ambas implementaciones utilizan la
+    semilla inicial 500. Derecha: la implementación
+    CPU utiliza la semilla 500 y la GPU la semilla 400.
+    El eje horizontal identifica los puntos de la
+    malla, numerados de 0 a 32767, mientras que
+    el eje vertical representa la diferencia absoluta
+    de concentración entre ambas simulaciones.}
+    \label{fig:Comp_ruido_inicial}
+\end{figure}
+
+En conjunto, estas comparaciones muestran que ambas
+implementaciones permiten obtener patrones de digitación
+cualitativamente compatibles. No obstante, las diferencias
+observadas al modificar las perturbaciones iniciales
+deben distinguirse de aquellas que pueden atribuirse
+exclusivamente a la arquitectura computacional utilizada.
+
+Además de comparar los campos de concentración, se evaluó
+el rendimiento computacional de ambas implementaciones
+para diferentes resoluciones espaciales.
+
+La Figura \ref{fig:CPU_GPU} presenta los tiempos de
+ejecución y el correspondiente factor de aceleración
+en función del número de puntos de la malla.
+
+Los resultados muestran que, para mallas de baja
+resolución, la utilización de GPU no proporciona
+necesariamente una reducción del tiempo de ejecución.
+Este comportamiento se relaciona con los costos
+adicionales asociados a la inicialización y preparación
+de los cálculos sobre GPU, que en las condiciones
+evaluadas representan un tiempo del orden de
+40 segundos.
+
+En cambio, a medida que aumenta el número de puntos
+de la malla, la implementación GPU presenta un mejor
+rendimiento relativo. Esto indica que, para problemas
+de mayor tamaño, las ventajas del procesamiento paralelo
+pueden compensar los costos adicionales asociados
+a su utilización.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {00Figuras/Cocientes_CPU_GPU.png}
+    \caption{Comparación del rendimiento computacional
+    entre las implementaciones CPU y GPU para el
+    sistema \(A\rightarrow A\).
+    (a) Tiempos de ejecución en función del número
+    de puntos de la malla.
+    (b) Factor de aceleración definido como
+    \(S=T_{\mathrm{CPU}}/T_{\mathrm{GPU}}\).}
+    \label{fig:CPU_GPU}
 \end{figure}
 
 
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.9\textwidth]{00Figuras/comparacioni_ruido_inicial.png}
+\subsection{Sistema reactivo: \(A+B\rightarrow C\)}
 
-\caption{\label{fig:Comp_ruido_inicial} Comparación de concentraciones para CPU y GPU con igual y diferente ruido inicial.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{Izquierda: Semilla de CPU = 500, semilla de GPU = 500. Derecha: Semilla de CPU = 500, semilla de GPU = 400. 
-Escala horizontal desde los puntos de la cuadrícula 0 hasta 32767. La escala vertical representa la diferencia absoluta 
-en el valor de concentración entre simulaciones.}
-\end{minipage}
+El segundo sistema considerado corresponde a una reacción
+bimolecular en la que dos especies, \(A\) y \(B\),
+reaccionan para formar un producto \(C\).
+A diferencia del caso anterior, la evolución temporal
+del sistema depende de la interacción entre los
+mecanismos de advección, difusión y reacción química.
+
+La incorporación de tres especies permite evaluar
+el comportamiento de las implementaciones CPU y GPU
+frente a un problema de mayor complejidad
+fisicoquímica.
+
+La Figura \ref{fig:A_B_C} presenta los campos de
+concentración de las especies \(A\), \(B\) y \(C\)
+obtenidos mediante ambas implementaciones para
+un mismo tiempo de simulación. En este caso,
+se utilizaron las mismas perturbaciones iniciales
+para las ejecuciones sobre CPU y GPU.
+
+Los resultados muestran una correspondencia
+cualitativa entre las distribuciones espaciales
+obtenidas mediante ambas implementaciones.
+Asimismo, los patrones de digitación observados
+presentan características compatibles con los
+resultados experimentales informados en [29].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{00Figuras/ABC.png}
+    \caption{Campos de concentración de las especies
+    \(A\), \(B\) y \(C\) correspondientes al sistema
+    reactivo \(A+B\rightarrow C\), obtenidos mediante
+    las implementaciones CPU (izquierda) y GPU (derecha).
+    Los resultados corresponden a \(t=75\),
+    \(\Delta t=0{,}5\) y una malla de
+    \(128\times256\) puntos. Ambas simulaciones
+    utilizan la misma semilla de perturbación inicial.}
+    \label{fig:A_B_C}
 \end{figure}
 
-\subsection{Benchmarking}
+Para examinar las diferencias entre ambas
+implementaciones, se calcularon las diferencias
+de concentración correspondientes a cada especie
+en los puntos de la malla.
 
-También se consideró el factor de speed-up de la versión de GPU en comparación con la de CPU. La Figura 7 
-muestra que una GPU de muy baja resolución no es conveniente debido a que el tiempo necesario para la 
-inicialización de las variables es de aproximadamente 40 s. Para resoluciones más altas, la versión 
-optimizada es claramente más rápida que la de CPU.
+La Figura \ref{fig:diferencia_concentraciones_ABC}
+presenta estas diferencias para simulaciones
+realizadas con perturbaciones iniciales iguales
+y diferentes.
 
-\section{\(A+B \rightarrow C\)}
+Cuando se utiliza la misma semilla inicial,
+las diferencias entre los resultados de CPU y GPU
+son reducidas. En cambio, al utilizar semillas
+diferentes, aparecen variaciones en los campos
+de concentración que reflejan la influencia
+de las perturbaciones iniciales sobre la
+evolución del sistema.
 
-Aquí, se aplicaron ambos códigos a una situación más compleja: una reacción bimolecular, es decir, dos especies 
-\(A\) y \(B\) que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 
-un momento dado de las versiones de CPU (izquierda) y GPU (derecha). Ambos resultados numéricos son bastante 
-similares a los experimentos reales [29].
+En los ensayos con semillas diferentes se
+informaron variaciones de concentración del
+orden del 1\,\% al 5\,\% respecto de los valores
+de concentración de las especies consideradas.
+Para la especie \(C\), las diferencias resultan
+poco apreciables en la escala utilizada
+para la representación.
 
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/Cocientes_CPU_GPU.png}
-
-\caption{\label{fig:CPU_GPU} Speed up entre versiones CPU y GPU.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{Izquierda: (a) Tiempo de comparación entre las versiones de GPU y CPU en función del número de puntos de la cuadrícula; 
-(b) Cociente de tiempo relativo entre las versiones de GPU y CPU.}
-\end{minipage}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {00Figuras/dif_conc_ABC1.png}
+    \caption{Diferencias de concentración entre
+    simulaciones ejecutadas sobre CPU y GPU
+    para el sistema \(A+B\rightarrow C\).
+    Se representan las especies \(A\) (rojo),
+    \(B\) (azul) y \(C\) (verde).
+    Los paneles corresponden a las siguientes
+    semillas iniciales:
+    (a) CPU = 100, GPU = 100;
+    (b) CPU = 4, GPU = 100;
+    (c) CPU = 99, GPU = 100;
+    (d) CPU = 999, GPU = 100.
+    El eje horizontal identifica los puntos
+    de la malla correspondientes a cada especie,
+    mientras que el eje vertical representa
+    las diferencias de concentración.}
+    \label{fig:diferencia_concentraciones_ABC}
 \end{figure}
 
+Estas comparaciones permiten distinguir dos
+aspectos del comportamiento numérico.
+Por un lado, las simulaciones con las mismas
+condiciones iniciales permiten examinar la
+consistencia entre las implementaciones CPU y GPU.
+Por otro lado, las simulaciones con diferentes
+semillas muestran que la evolución de los
+patrones de digitación puede depender de las
+perturbaciones iniciales consideradas.
 
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/ABC.png}
+Posteriormente, se evaluó el rendimiento
+computacional de ambas implementaciones
+mediante simulaciones realizadas con mallas
+de diferentes resoluciones espaciales.
 
-\caption{\label{fig:A+B_C} CPU GPU.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{Concentraciones A, B y C para \(t = 75 (u.a.)\), \(\Delta t = 0,5\) y resolución 128 × 256. 
-Versión de CPU (izquierda) y versión de GPU (derecha) utilizando la misma semilla de ruido.}
-\end{minipage}
+Para ello, se consideraron configuraciones
+comprendidas entre \(50\times50\) y
+\(900\times900\) puntos, manteniendo un mismo
+tiempo final de simulación.
+
+La Figura \ref{fig:CPU_GPU2} presenta los tiempos
+de ejecución de ambas implementaciones y el
+factor de aceleración correspondiente.
+
+Los resultados muestran que, para las mallas
+de menor tamaño, los tiempos de ejecución
+de CPU y GPU son comparables. En estas
+condiciones, los costos asociados a la
+inicialización y preparación de los cálculos
+sobre GPU pueden representar una fracción
+importante del tiempo total de ejecución.
+
+A medida que aumenta el número de puntos
+de la malla, la implementación GPU presenta
+una reducción progresiva de los tiempos
+de ejecución respecto de la versión CPU.
+
+En particular, los resultados indican que
+la implementación GPU comienza a presentar
+ventajas de rendimiento para mallas de
+aproximadamente 40\,000 puntos.
+
+Para las resoluciones más elevadas consideradas,
+el factor de aceleración alcanza valores
+cercanos a 18, lo que representa una
+reducción significativa del tiempo de
+ejecución respecto de la implementación CPU.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {00Figuras/Cocientes-CPU_GPU_2.png}
+    \caption{Comparación del rendimiento
+    computacional entre las implementaciones
+    CPU y GPU para el sistema reactivo
+    \(A+B\rightarrow C\).
+    (a) Tiempos de ejecución en función
+    del número de puntos de la malla.
+    (b) Factor de aceleración
+    \(S=T_{\mathrm{CPU}}/T_{\mathrm{GPU}}\).}
+    \label{fig:CPU_GPU2}
 \end{figure}
 
+Estos resultados muestran que la conveniencia
+de utilizar GPU depende del tamaño del problema
+numérico. Para mallas pequeñas, los costos
+adicionales asociados a esta arquitectura
+pueden limitar sus ventajas. En cambio,
+para mallas de mayor resolución, el
+procesamiento paralelo permite reducir
+considerablemente los tiempos de cálculo.
 
-Para verificar la precisión entre versiones se calcularon, para las simulaciones correspondientes a la Figura 8, 
-la diferencia para cada punto de la cuadrícula comparando las concentraciones A, B y C en ambas versiones. 
-En la Figura 9(A), muestra que si se utiliza la misma semilla de ruido inicial para generar la evolución, 
-se obtiene el mismo resultado. En las Figuras 9(B)-(D), se utilizó diferentes semillas de ruido inicial en las 
-versiones de CPU y GPU. Como se observa en las figuras, la diferencia de concentración para cada caso es del 
-orden del 1\% al 5\% con respecto a los valores absolutos de concentración para cada especie reactiva. La 
-diferencia para la concentración C en esta escala no es apreciable.
 
-\subsection{Benchmarking}
+\subsection{Sistema reactivo: \(A+B\rightarrow C+D\)}
 
-Para tener una idea del rendimiento comparativo de ambas versiones del código, se realizaron varios experimentos 
-con una cuadrícula de 50 × 50 a 900 × 900 puntos para el mismo tiempo final. Los resultados se muestran en la 
-Figura 10(A). Se observa claramente, a escala logarítmica, que la estrategia de GPU se ejecuta más de un orden 
-de magnitud más rápido que la de CPU. En la Figura 10(B), se muestra la relación de tiempo computacional entre 
-CPU y GPU. Como se observa, la versión de GPU es más rápida que la de CPU después de aproximadamente 40 000 
-puntos. Con 900 000 puntos, la relación de tiempo computacional es de aproximadamente 18.
+El tercer sistema considerado corresponde
+a una reacción bimolecular que involucra
+cuatro especies químicas,
 
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/dif_conc_ABC1.png}
+\begin{equation}
+    A+B\rightarrow C+D.
+\end{equation}
 
-\caption{\label{fig:diferencia entre concentraciones ABC} CPU GPU.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{Diferencia de concentración entre las salidas de CPU y GPU para cada especie. Concentración \(A\): rojo, 
-Concentración \(B\): azul y Concentración \(C\): verde. Escala horizontal de 0 a 32767 puntos de cuadrícula (A), 
-de 32768 a 65535 (B) y de 65536 a 98303 (C). La escala vertical representa la diferencia absoluta entre 
-simulaciones en el rango de −0,008 a 0,008. (A) Semilla de CPU = 100, Semilla de GPU = 100; (B) Semilla de CPU = 4, 
-Semilla de GPU = 100; (C) Semilla de CPU = 99, Semilla de GPU = 100; (D) Semilla de CPU = 999, Semilla de GPU = 100.}
-\end{minipage}
+Este caso permite examinar la capacidad
+del algoritmo para resolver problemas
+de transporte reactivo con un mayor
+número de variables.
+
+Una aplicación de este tipo de sistemas
+se encuentra en el estudio de reacciones
+químicas mediante indicadores de color,
+utilizados experimentalmente para
+visualizar la evolución de los procesos
+reactivos.
+
+En determinadas configuraciones,
+las especies asociadas a estos
+indicadores pueden participar en
+las reacciones y contribuir a las
+variaciones de densidad del sistema,
+por lo que resulta necesario
+considerarlas explícitamente en
+el modelo [29].
+
+La Figura \ref{fig:den_con} presenta
+los mapas de densidad y concentración
+total correspondientes a una simulación
+del sistema \(A+B\rightarrow C+D\).
+
+En este caso, se consideró una malla
+de \(175\times50\) puntos, un paso
+temporal \(\Delta t=0{,}001\) y un
+tiempo final \(t=210\).
+El contraste inicial entre las
+concentraciones de los reactivos
+fue \(a/b=12\), de acuerdo con
+la configuración considerada en [14].
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {00Figuras/densidad_concentracion.png}
+    \caption{Distribuciones espaciales de
+    densidad (izquierda) y concentración
+    total (derecha) correspondientes
+    al sistema reactivo
+    \(A+B\rightarrow C+D\).
+    Los resultados corresponden a
+    \(t=210\), \(\Delta t=0{,}001\)
+    y una malla de \(175\times50\)
+    puntos. El contraste inicial
+    entre las concentraciones de los
+    reactivos es \(a/b=12\) [14].}
+    \label{fig:den_con}
 \end{figure}
 
+La representación conjunta de la
+densidad y la concentración total
+permite observar la distribución
+espacial de las estructuras
+desarrolladas durante la evolución
+del sistema.
 
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/Cocientes-CPU_GPU_2.png}
+Sin embargo, una de las ventajas
+del modelo numérico es que permite
+examinar por separado los campos
+de concentración de cada especie
+química.
 
-\caption{\label{fig:CPU_GPU2} CPU GPU.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{(a) Tiempo de comparación entre las versiones de GPU y CPU en función del número de cuadrícula; 
-(B) Cociente de tiempo relativo entre las versiones de GPU y CPU.}
-\end{minipage}
+La Figura \ref{fig:ABCD_concentraciones}
+presenta las distribuciones de
+concentración de las cuatro especies
+para el mismo ensayo numérico.
+
+Esta representación permite analizar
+la distribución espacial de los
+reactivos y productos, proporcionando
+información adicional respecto de
+la obtenida a partir de la
+concentración total.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {00Figuras/ABCD.png}
+    \caption{Distribuciones espaciales
+    de concentración de las especies
+    \(A\), \(B\), \(C\) y \(D\)
+    correspondientes al sistema
+    reactivo \(A+B\rightarrow C+D\).
+    Los resultados corresponden
+    al mismo ensayo numérico
+    presentado en la Figura
+    \ref{fig:den_con}.}
+    \label{fig:ABCD_concentraciones}
 \end{figure}
 
-Ambas figuras muestran que la configuración e inicialización del código requieren tiempo adicional para la 
-versión de GPU. Este tiempo es relevante para cuadrículas más pequeñas, pero para dominios numéricos del orden 
-de 100 × 100 puntos, el coste computacional es similar. Por lo tanto, para mallas más grandes, el tiempo de 
-simulación aumenta considerablemente en la versión con CPU en comparación con la versión con GPU. Esto 
-significa que, para experimentos de baja resolución, no es estrictamente necesario usar paralelización, pero sí 
-es obligatorio cuando los requisitos de resolución implican muchos puntos de malla.
+Los resultados de este caso muestran
+la posibilidad de extender el
+algoritmo a sistemas reactivos
+con un mayor número de especies,
+conservando la capacidad de
+representar individualmente
+sus distribuciones de concentración
+y la evolución de las magnitudes
+globales del sistema.
 
-\section{\( A+B \rightarrow C+D\)}
+En conjunto, los tres sistemas
+considerados permiten evaluar
+las implementaciones numéricas
+frente a diferentes niveles
+de complejidad fisicoquímica.
+Las comparaciones de rendimiento
+realizadas para los dos primeros
+casos muestran, además, que las
+ventajas de utilizar GPU se
+incrementan al aumentar el
+tamaño del problema computacional.
 
-Los códigos presentados aquí se pueden adaptar fácilmente a problemas con un número creciente de variables. 
-Por ejemplo, el análisis de una reacción bimolecular a veces se realiza utilizando indicadores de color para 
-visualizar cómo procede la reacción.
-De hecho, se sabe que si bien los indicadores de color no son especies pasiva y juegan un papel en el 
-desarrollo de las inestabilidades. De esta manera, se debe aumentar el número de especies involucradas. Para 
-comparar el rendimiento de ambos códigos cuando el número de variables aumenta, se estudió una reacción 
-bimolecular que incluye un indicador de color (\( A+B \rightarrow C+D\)) [29]. Además, en este caso, los resultados de 
-las simulaciones numéricas utilizando versiones de CPU y GPU del código son compatibles con los experimentos reales. 
-En la Figura 11, se presenta el mapa de la densidad y la concentración total. Nótese que 
-numéricamente, se puede estudiar cada especie por separado para comprender mejor los procesos físicos subyacentes .
-La Figura 12 muestra cómo cada reactivo y producto contribuye al comportamiento de todo el sistema.
-
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/densidad_concentracion.png}
-
-\caption{\label{fig:den_con} Densidad y concentración.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{Sistema \(A + B \rightarrow C + D\) en el tiempo \(t = 210\) en unidades de tiempo arbitrarias, \(\Delta t = 0,001\) para una 
-cuadrícula de resolución de 175 × 50. 
-Contraste inicial \(a/b = 12\) [14]. Izquierda: Mapa de densidad. Derecha: Concentración total.}
-\end{minipage}
-\end{figure}
-
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.95\textwidth]{00Figuras/ABCD.png}
-
-\caption{\label{fig:ABCD_concentraciones} Concetraciones.}
-\medskip
-\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
-\small % Cambiamos el tamaño de la fuente para la descripción
-%\justify % Alineamos el texto justificado
-\textit{Concentración de cada especie para el mismo ensayo numérico.}
-\end{minipage}
-\end{figure}
-
-
-\subsection{Benchmarking}
 \section{Discusión}
 
-Aquí se presenta un solucionador optimizado para problemas relacionados con la ecuación de reacción de 
-advección-difusión. Se desarrollaron dos versiones utilizando un esquema semi-implícito. Los códigos se implementan 
-en MATLAB utilizando arquitecturas vectorizadas para CPU y GPU-CUDA. Con estas herramientas, se puede analizar el
- estudio de cómo resolver fenómenos de digitación utilizando modelos ADR. Para resumir las ideas principales 
- presentadas, se puede decir que:
+En este capítulo se analizaron estrategias de optimización computacional
+aplicadas a un algoritmo numérico para resolver sistemas de advección,
+difusión y reacción química acoplados a un campo hidrodinámico.
+Para ello, se consideraron implementaciones sobre CPU y GPU,
+conservando el modelo físico y el esquema numérico desarrollados
+en el Capítulo \ref{chapter:Metodología_numérica}.
 
-\begin{enumerate}
-    \item El problema de digitación se resuelve explícitamente utilizando las versiones del código vectorizadas 
-    secuencialmente y para GPU.
+Las comparaciones realizadas entre ambas implementaciones mostraron
+una correspondencia cualitativa entre los campos de concentración
+obtenidos para los sistemas considerados. En particular, las
+simulaciones realizadas con las mismas perturbaciones iniciales
+permitieron examinar la consistencia de los resultados producidos
+por ambas arquitecturas. Por otra parte, las diferencias observadas
+al modificar las semillas iniciales pusieron de manifiesto la
+influencia de las perturbaciones sobre la evolución de los
+patrones de digitación.
+
+Asimismo, las estructuras obtenidas presentaron características
+compatibles con las informadas en estudios experimentales y
+numéricos previos [12], [13], [29]. Esta correspondencia
+constituye un elemento favorable para la evaluación de las
+implementaciones desarrolladas, aunque no representa por sí
+misma una validación cuantitativa de las soluciones.
+
+En cuanto al rendimiento computacional, los resultados mostraron
+que las ventajas de utilizar GPU dependen del tamaño del problema
+considerado. Para mallas de baja resolución, los costos adicionales
+asociados a la preparación y ejecución de los cálculos sobre GPU
+pueden representar una proporción significativa del tiempo total,
+reduciendo las ventajas del procesamiento paralelo. En cambio,
+a medida que aumenta el número de puntos de la malla, la
+implementación GPU presenta menores tiempos de ejecución
+respecto de la versión CPU.
+
+Este comportamiento resultó especialmente evidente en el sistema
+reactivo \(A+B\rightarrow C\), para el cual se observaron factores
+de aceleración crecientes con el tamaño de la malla. En particular,
+para las resoluciones más elevadas consideradas, se alcanzaron
+factores de aceleración cercanos a 18. Estos resultados muestran
+que la conveniencia de utilizar GPU debe evaluarse en función
+de las dimensiones del problema y de los costos asociados
+a cada implementación.
+
+Por otra parte, los sistemas \(A\rightarrow A\),
+\(A+B\rightarrow C\) y \(A+B\rightarrow C+D\) permitieron
+considerar configuraciones con diferente cantidad de especies
+químicas y complejidad fisicoquímica. En particular, el último
+caso mostró la posibilidad de representar individualmente
+las distribuciones de concentración de cuatro especies,
+además de analizar magnitudes globales como la densidad
+y la concentración total.
+
+Esta capacidad resulta relevante para el estudio de sistemas
+reactivos en los que las diferentes especies pueden contribuir
+de manera distinta a la distribución espacial de densidad
+y, en consecuencia, a la evolución del campo hidrodinámico.
+Asimismo, la estructura del algoritmo permite considerar
+su extensión a otros problemas de transporte acoplado,
+aunque estas aplicaciones requerirían adaptaciones y
+evaluaciones específicas.
+
+En conjunto, los resultados obtenidos muestran que las
+estrategias de optimización consideradas permiten reducir
+los tiempos de ejecución para problemas de tamaño
+suficientemente grande, conservando la capacidad del
+algoritmo para representar sistemas de transporte
+convectivo y reactivo con diferente cantidad de especies.
+De este modo, la implementación desarrollada constituye
+una herramienta para abordar simulaciones numéricas
+de mayor complejidad y explorar configuraciones cuyo
+costo computacional puede resultar elevado mediante
+una ejecución exclusivamente sobre CPU.
+
+
+
+
+
+
+
+
+
+
+%\section{Experimentos numéricos}
+
+%En las secciones anteriores, se expusieron las ideas principales para desarrollar dos versiones de un 
+%código que simula el surgimiento de inestabilidades en ciertas situaciones físicas: una versión vectorizada 
+%secuencialmente por CPU y una versión paralelizada por GPU-CUDA. A continuación, se comprueba su eficacia 
+%para reproducir los resultados experimentales. Por otro lado, se verá que los códigos son lo 
+%suficientemente versátiles como para gestionar un número creciente de variables y finalmente que la versión 
+%GPU es más eficiente en el procesamiento de la información.
+
+%\subsection{Caso \( A \rightarrow A\)}
+
+%El primer ejemplo a estudiar corresponde a un experimento numérico que considera una sola especie. Esto  
+%es equivalente a la absorción de \(CO_2\) gaseoso en un medio líquido (\( A \rightarrow A\)), como es el caso del secuestro de \(CO_2\). 
+%La Figura 5 muestra la comparación del mapa de concentración en la misma simulación de tiempo final para las 
+%versiones de CPU y GPU, lo cual es consistente con los experimentos reales y numéricos realizados en [12] y 
+%[13]. La similitud entre los resultados previos y actuales es notable. En la Figura 6, se compara cada punto 
+%de la cuadrícula para los resultados de ambas versiones del código, con las mismas y diferentes semillas 
+%iniciales, para verificar la consistencia de las salidas del sistema. Para diferentes semillas iniciales, 
+%las soluciones son cualitativamente idénticas en un rango del 10\% con respecto a la concentración total. 
+%Con base en estos resultados, podemos concluir que ambos códigos reproducen correctamente los experimentos.
+
+%\begin{figure}[h]
+%\centering
+%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\includegraphics[width=0.9\textwidth]{00Figuras/A_A.png}
+
+%\caption{\label{fig:Disolución_A} Disolución de A ejecutadas en CPU y GPU.}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+%\textit{
+%Mapa de concentración de un sistema \(A (gaseoso) \rightarrow A(acuoso)\) en \(t = 150 (u.a)\), resolución espacial 128 × 256, \(\Delta x = 0,5 , \Delta y = 0,5 , \Delta t = 0,75\).
+%Izquierda: versión de CPU. Derecha: versión de GPU.}
+%\end{minipage}
+%\end{figure}
+
+
+%\begin{figure}[h]
+%\centering
+%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\includegraphics[width=0.9\textwidth]{00Figuras/comparacioni_ruido_inicial.png}
+
+%\caption{\label{fig:Comp_ruido_inicial} Comparación de concentraciones para CPU y GPU con igual y diferente ruido inicial.}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
+%\justify % Alineamos el texto justificado
+%\textit{Izquierda: Semilla de CPU = 500, semilla de GPU = 500. Derecha: Semilla de CPU = 500, semilla de GPU = 400. 
+%Escala horizontal desde los puntos de la cuadrícula 0 hasta 32767. La escala vertical representa la diferencia absoluta 
+%en el valor de concentración entre simulaciones.}
+%\end{minipage}
+%\end{figure}
+
+%\subsection{Benchmarking}
+
+%También se consideró el factor de speed-up de la versión de GPU en comparación con la de CPU. La Figura 7 
+%muestra que una GPU de muy baja resolución no es conveniente debido a que el tiempo necesario para la 
+%inicialización de las variables es de aproximadamente 40 s. Para resoluciones más altas, la versión 
+%optimizada es claramente más rápida que la de CPU.
+
+%\subsection{\(A+B \rightarrow C\)}
+
+%Aquí, se aplicaron ambos códigos a una situación más compleja: una reacción bimolecular, es decir, dos especies 
+%\(A\) y \(B\) que reaccionan y dan lugar a un producto C. En la Figura 8, mostramos la evolución de la digitación en 
+%un momento dado de las versiones de CPU (izquierda) y GPU (derecha). Ambos resultados numéricos son bastante 
+%similares a los experimentos reales [29].
+
+%\begin{figure}[h]
+%\centering
+%%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\includegraphics[width=0.95\textwidth]{00Figuras/Cocientes_CPU_GPU.png}
+
+%\caption{\label{fig:CPU_GPU} Speed up entre versiones CPU y GPU.}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
+%%\justify % Alineamos el texto justificado
+%\textit{Izquierda: (a) Tiempo de comparación entre las versiones de GPU y CPU en función del número de puntos de la cuadrícula; 
+%(b) Cociente de tiempo relativo entre las versiones de GPU y CPU.}
+%\end{minipage}
+%\end{figure}
+
+
+%\begin{figure}[h]
+%\centering
+%%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\includegraphics[width=0.95\textwidth]{00Figuras/ABC.png}
+
+%\caption{\label{fig:A+B_C} CPU GPU.}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
+%%\justify % Alineamos el texto justificado
+%\textit{Concentraciones A, B y C para \(t = 75 (u.a.)\), \(\Delta t = 0,5\) y resolución 128 × 256. 
+%Versión de CPU (izquierda) y versión de GPU (derecha) utilizando la misma semilla de ruido.}
+%\end{minipage}
+%\end{figure}
+
+
+%Para verificar la precisión entre versiones se calcularon, para las simulaciones correspondientes a la Figura 8, 
+%la diferencia para cada punto de la cuadrícula comparando las concentraciones A, B y C en ambas versiones. 
+%En la Figura 9(A), muestra que si se utiliza la misma semilla de ruido inicial para generar la evolución, 
+%se obtiene el mismo resultado. En las Figuras 9(B)-(D), se utilizó diferentes semillas de ruido inicial en las 
+%versiones de CPU y GPU. Como se observa en las figuras, la diferencia de concentración para cada caso es del 
+%orden del 1\% al 5\% con respecto a los valores absolutos de concentración para cada especie reactiva. La 
+%diferencia para la concentración C en esta escala no es apreciable.
+
+%\subsection{Benchmarking}
+
+%Para tener una idea del rendimiento comparativo de ambas versiones del código, se realizaron varios experimentos 
+%con una cuadrícula de 50 × 50 a 900 × 900 puntos para el mismo tiempo final. Los resultados se muestran en la 
+%Figura 10(A). Se observa claramente, a escala logarítmica, que la estrategia de GPU se ejecuta más de un orden 
+%de magnitud más rápido que la de CPU. En la Figura 10(B), se muestra la relación de tiempo computacional entre 
+%CPU y GPU. Como se observa, la versión de GPU es más rápida que la de CPU después de aproximadamente 40 000 
+%puntos. Con 900 000 puntos, la relación de tiempo computacional es de aproximadamente 18.
+
+%\begin{figure}[h]
+%\centering
+%%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\includegraphics[width=0.95\textwidth]{00Figuras/dif_conc_ABC1.png}
+
+%\caption{\label{fig:diferencia entre concentraciones ABC} CPU GPU.}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
+%%\justify % Alineamos el texto justificado
+%\textit{Diferencia de concentración entre las salidas de CPU y GPU para cada especie. Concentración \(A\): rojo, 
+%Concentración \(B\): azul y Concentración \(C\): verde. Escala horizontal de 0 a 32767 puntos de cuadrícula (A), 
+%de 32768 a 65535 (B) y de 65536 a 98303 (C). La escala vertical representa la diferencia absoluta entre 
+%simulaciones en el rango de −0,008 a 0,008. (A) Semilla de CPU = 100, Semilla de GPU = 100; (B) Semilla de CPU = 4, 
+%Semilla de GPU = 100; (C) Semilla de CPU = 99, Semilla de GPU = 100; (D) Semilla de CPU = 999, Semilla de GPU = 100.}
+%\end{minipage}
+%\end{figure}
+
+
+%\begin{figure}[h]
+%\centering
+%%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\includegraphics[width=0.95\textwidth]{00Figuras/Cocientes-CPU_GPU_2.png}
+
+%\caption{\label{fig:CPU_GPU2} CPU GPU.}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
+%%\justify % Alineamos el texto justificado
+%\textit{(a) Tiempo de comparación entre las versiones de GPU y CPU en función del número de cuadrícula; 
+%(B) Cociente de tiempo relativo entre las versiones de GPU y CPU.}
+%\end{minipage}
+%\end{figure}
+
+%Ambas figuras muestran que la configuración e inicialización del código requieren tiempo adicional para la 
+%versión de GPU. Este tiempo es relevante para cuadrículas más pequeñas, pero para dominios numéricos del orden 
+%de 100 × 100 puntos, el coste computacional es similar. Por lo tanto, para mallas más grandes, el tiempo de 
+%simulación aumenta considerablemente en la versión con CPU en comparación con la versión con GPU. Esto 
+%significa que, para experimentos de baja resolución, no es estrictamente necesario usar paralelización, pero sí 
+%es obligatorio cuando los requisitos de resolución implican muchos puntos de malla.
+
+%\subsection{\( A+B \rightarrow C+D\)}
+
+%Los códigos presentados aquí se pueden adaptar fácilmente a problemas con un número creciente de variables. 
+%Por ejemplo, el análisis de una reacción bimolecular a veces se realiza utilizando indicadores de color para 
+%visualizar cómo procede la reacción.
+%De hecho, se sabe que si bien los indicadores de color no son especies pasiva y juegan un papel en el 
+%desarrollo de las inestabilidades. De esta manera, se debe aumentar el número de especies involucradas. Para 
+%comparar el rendimiento de ambos códigos cuando el número de variables aumenta, se estudió una reacción 
+%bimolecular que incluye un indicador de color (\( A+B \rightarrow C+D\)) [29]. Además, en este caso, los resultados de 
+%las simulaciones numéricas utilizando versiones de CPU y GPU del código son compatibles con los experimentos reales. 
+%En la Figura 11, se presenta el mapa de la densidad y la concentración total. Nótese que 
+%numéricamente, se puede estudiar cada especie por separado para comprender mejor los procesos físicos subyacentes .
+%La Figura 12 muestra cómo cada reactivo y producto contribuye al comportamiento de todo el sistema.
+
+%\begin{figure}[h]
+%\centering
+%%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\includegraphics[width=0.95\textwidth]{00Figuras/densidad_concentracion.png}
+
+%\caption{\label{fig:den_con} Densidad y concentración.}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
+%%\justify % Alineamos el texto justificado
+%\textit{Sistema \(A + B \rightarrow C + D\) en el tiempo \(t = 210\) en unidades de tiempo arbitrarias, \(\Delta t = 0,001\) para una 
+%cuadrícula de resolución de 175 × 50. 
+%Contraste inicial \(a/b = 12\) [14]. Izquierda: Mapa de densidad. Derecha: Concentración total.}
+%\end{minipage}
+%\end{figure}
+
+%\begin{figure}[h]
+%\centering
+%\epsfig{file=00Figuras/Disolucion A,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
+%\includegraphics[width=0.95\textwidth]{00Figuras/ABCD.png}
+
+%\caption{\label{fig:ABCD_concentraciones} Concetraciones.}
+%\medskip
+%\begin{minipage}{1\textwidth} % Definimos el ancho del minipage
+%\small % Cambiamos el tamaño de la fuente para la descripción
+%%\justify % Alineamos el texto justificado
+%\textit{Concentración de cada especie para el mismo ensayo numérico.}
+%\end{minipage}
+%\end{figure}
+
+
+%\subsection{Benchmarking}
+
+
+%\section{Discusión}
+
+%Aquí se presenta un solucionador optimizado para problemas relacionados con la ecuación de reacción de 
+%advección-difusión. Se desarrollaron dos versiones utilizando un esquema semi-implícito. Los códigos se implementan 
+%en MATLAB utilizando arquitecturas vectorizadas para CPU y GPU-CUDA. Con estas herramientas, se puede analizar el
+ %estudio de cómo resolver fenómenos de digitación utilizando modelos ADR. Para resumir las ideas principales 
+ %presentadas, se puede decir que:
+
+%\begin{enumerate}
+ %   \item El problema de digitación se resuelve explícitamente utilizando las versiones del código vectorizadas 
+%  secuencialmente y para GPU.
     
-    \item Los resultados numéricos de los casos presentados concuerdan con los resultados experimentales y otros 
-    resultados numéricos mostrados en trabajos previos.
+  %  \item Los resultados numéricos de los casos presentados concuerdan con los resultados experimentales y otros 
+  %  resultados numéricos mostrados en trabajos previos.
     
-    \item Para simulaciones de baja resolución, el rendimiento de ambos códigos es similar, pero para mallas con un 
-    mayor número de puntos, el uso de GPU es más adecuado. Se observa que a medida que aumenta el número de puntos 
-    de la malla, la versión para GPU se vuelve más eficiente.
+  %  \item Para simulaciones de baja resolución, el rendimiento de ambos códigos es similar, pero para mallas con un 
+  %  mayor número de puntos, el uso de GPU es más adecuado. Se observa que a medida que aumenta el número de puntos 
+  %  de la malla, la versión para GPU se vuelve más eficiente.
     
-    \item Este solucionador podría implementarse en un número arbitrario de variables; esto nos permitirá estudiar 
-    fenómenos como la temperatura, por ejemplo. En resumen, obtenemos un código que puede ser útil incluso en un 
-    entorno donde no hay mucha potencia de hardware disponible.
-\end{enumerate}
+  %  \item Este solucionador podría implementarse en un número arbitrario de variables; esto nos permitirá estudiar 
+  %  fenómenos como la temperatura, por ejemplo. En resumen, obtenemos un código que puede ser útil incluso en un 
+  %  entorno donde no hay mucha potencia de hardware disponible.
+%\end{enumerate}

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  1 NOV 2026 23:55
+This is XeTeX, Version 3.14159265-2.6-0.999991 (TeX Live 2019/Debian) (preloaded format=xelatex 2026.2.13)  2 NOV 2026 18:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1777,10 +1777,26 @@ Overfull \hbox (0.43198pt too wide) detected at line 22
  []
 
 
-Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
-(spanish)                faked small caps on input line 29.
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-[11])
+
+
+Package spanish Warning: Replacing `TU/LatinModernRoman(0)/m/sc' by 
+(spanish)                faked small caps on input line 26.
+
+[11]
+Overfull \hbox (1.1841pt too wide) in paragraph at lines 26--26
+ [][] [][]\TU/LatinModernRoman(0)/m/sc/12 Comparación del rendimiento computaci
+onal entre las implementaciones CPU 
+ []
+
+
+Overfull \hbox (1.1841pt too wide) in paragraph at lines 29--29
+ [][] [][]\TU/LatinModernRoman(0)/m/sc/12 Comparación del rendimiento computaci
+onal entre las implementaciones CPU 
+ []
+
+)
 \tf@lof=\write5
 \openout5 = `0000.lof'.
 
@@ -2477,137 +2493,129 @@ LaTeX Info: Redefining \% on input line 288.
 LaTeX Info: Redefining \. on input line 288.
 LaTeX Info: Redefining \% on input line 288.
  [83]
+LaTeX Info: Redefining \. on input line 492.
+LaTeX Info: Redefining \% on input line 492.
+LaTeX Info: Redefining \. on input line 492.
+LaTeX Info: Redefining \% on input line 492.
+ [84]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 461.
+(hyperref)                removing `math shift' on input line 493.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\rightarrow' on input line 461.
+(hyperref)                removing `\rightarrow' on input line 493.
 
 File: 00Figuras/A_A.png Graphic file (type bmp)
 <00Figuras/A_A.png>
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
+LaTeX Info: Redefining \. on input line 542.
+LaTeX Info: Redefining \% on input line 542.
+LaTeX Info: Redefining \. on input line 542.
+LaTeX Info: Redefining \% on input line 542.
+[85]
 File: 00Figuras/comparacioni_ruido_inicial.png Graphic file (type bmp)
 <00Figuras/comparacioni_ruido_inicial.png>
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-LaTeX Info: Redefining \. on input line 512.
-LaTeX Info: Redefining \% on input line 512.
-LaTeX Info: Redefining \. on input line 512.
-LaTeX Info: Redefining \% on input line 512.
-[84]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 513.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\rightarrow' on input line 513.
-
 File: 00Figuras/Cocientes_CPU_GPU.png Graphic file (type bmp)
 <00Figuras/Cocientes_CPU_GPU.png>
+LaTeX Info: Redefining \. on input line 609.
+LaTeX Info: Redefining \% on input line 609.
+LaTeX Info: Redefining \. on input line 609.
+LaTeX Info: Redefining \% on input line 609.
+ [86]
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 612.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\rightarrow' on input line 612.
 
 File: 00Figuras/ABC.png Graphic file (type bmp)
 <00Figuras/ABC.png>
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-LaTeX Info: Redefining \. on input line 560.
-LaTeX Info: Redefining \% on input line 560.
-LaTeX Info: Redefining \. on input line 560.
-LaTeX Info: Redefining \% on input line 560.
-[85]
+LaTeX Info: Redefining \. on input line 671.
+LaTeX Info: Redefining \% on input line 671.
+LaTeX Info: Redefining \. on input line 671.
+LaTeX Info: Redefining \% on input line 671.
+[87]
 File: 00Figuras/dif_conc_ABC1.png Graphic file (type bmp)
 <00Figuras/dif_conc_ABC1.png>
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
+LaTeX Info: Redefining \. on input line 733.
+LaTeX Info: Redefining \% on input line 733.
+LaTeX Info: Redefining \. on input line 733.
+LaTeX Info: Redefining \% on input line 733.
+ [88]
+LaTeX Info: Redefining \. on input line 733.
+LaTeX Info: Redefining \% on input line 733.
+LaTeX Info: Redefining \. on input line 733.
+LaTeX Info: Redefining \% on input line 733.
+ [89]
 File: 00Figuras/Cocientes-CPU_GPU_2.png Graphic file (type bmp)
 <00Figuras/Cocientes-CPU_GPU_2.png>
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 775.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 610.
+(hyperref)                removing `\rightarrow' on input line 775.
 
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\rightarrow' on input line 610.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 623.
-LaTeX Info: Redefining \% on input line 623.
-LaTeX Info: Redefining \. on input line 623.
-LaTeX Info: Redefining \% on input line 623.
- [86]
+LaTeX Info: Redefining \. on input line 790.
+LaTeX Info: Redefining \% on input line 790.
+LaTeX Info: Redefining \. on input line 790.
+LaTeX Info: Redefining \% on input line 790.
+[90]
 File: 00Figuras/densidad_concentracion.png Graphic file (type bmp)
 <00Figuras/densidad_concentracion.png>
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
+LaTeX Info: Redefining \. on input line 856.
+LaTeX Info: Redefining \% on input line 856.
+LaTeX Info: Redefining \. on input line 856.
+LaTeX Info: Redefining \% on input line 856.
+ [91]
 File: 00Figuras/ABCD.png Graphic file (type bmp)
 <00Figuras/ABCD.png>
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-LaTeX Info: Redefining \. on input line 663.
-LaTeX Info: Redefining \% on input line 663.
-LaTeX Info: Redefining \. on input line 663.
-LaTeX Info: Redefining \% on input line 663.
-[87])
+LaTeX Info: Redefining \. on input line 919.
+LaTeX Info: Redefining \% on input line 919.
+LaTeX Info: Redefining \. on input line 919.
+LaTeX Info: Redefining \% on input line 919.
+ [92])
 LaTeX Info: Redefining \. on input line 348.
 LaTeX Info: Redefining \% on input line 348.
 LaTeX Info: Redefining \. on input line 348.
 LaTeX Info: Redefining \% on input line 348.
- [88]
-LaTeX Info: Redefining \. on input line 348.
-LaTeX Info: Redefining \% on input line 348.
-LaTeX Info: Redefining \. on input line 348.
-LaTeX Info: Redefining \% on input line 348.
- [89]
-LaTeX Info: Redefining \. on input line 348.
-LaTeX Info: Redefining \% on input line 348.
-LaTeX Info: Redefining \. on input line 348.
-LaTeX Info: Redefining \% on input line 348.
- [90]
+ [93]
 \openout2 = `06Seccion06.aux'.
 
  (./06Seccion06.tex
-\sffamilyFB Capítulo 6.
-) [91
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+ [94
 
 
 
 ]
+\sffamilyFB Capítulo 6.
+) [95]
 \openout2 = `07Seccion07.aux'.
 
  (./07Seccion07.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [92
+ [96
 
 
 
 ]
 \sffamilyFB Capítulo 7.
-) [93]
+) [97]
 \openout2 = `08Apendice01.aux'.
 
  (./08Apendice01.tex
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [94
+ [98
 
 
 
@@ -2621,7 +2629,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 17--19
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [95]
+ [99]
 File: 00Figuras/Celda de Hele-Shaw.jpg Graphic file (type bmp)
 <00Figuras/Celda de Hele-Shaw.jpg>
 LaTeX Info: Redefining \. on input line 55.
@@ -2629,7 +2637,7 @@ LaTeX Info: Redefining \% on input line 55.
 LaTeX Info: Redefining \. on input line 55.
 LaTeX Info: Redefining \% on input line 55.
 
-[96]
+[100]
 Underfull \hbox (badness 10000) in paragraph at lines 67--69
 
  []
@@ -2648,15 +2656,15 @@ LaTeX Info: Redefining \. on input line 91.
 LaTeX Info: Redefining \% on input line 91.
 LaTeX Info: Redefining \. on input line 91.
 LaTeX Info: Redefining \% on input line 91.
-[97])
+[101])
 LaTeX Info: Redefining \. on input line 354.
 LaTeX Info: Redefining \% on input line 354.
 LaTeX Info: Redefining \. on input line 354.
 LaTeX Info: Redefining \% on input line 354.
- [98] (./0000.bbl [99
+ [102] (./0000.bbl [103
 
 
-] [100]) [101] [102
+] [104]) [105] [106
 
 ]
 
@@ -2674,7 +2682,7 @@ LaTeX Info: Redefining \% on input line 25.
 Package atveryend Info: Empty hook `AtVeryEndDocument' on input line 370.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 370.
 Package rerunfilecheck Info: File `0000.out' has not changed.
-(rerunfilecheck)             Checksum: 19C685F8C0CF50A6CEF8BF91F981E76A;6674.
+(rerunfilecheck)             Checksum: A34791F6D02D148FF62A88C7708C45EE;6540.
 
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
@@ -2685,12 +2693,12 @@ LaTeX Warning: There were multiply-defined labels.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 370.
  ) 
 Here is how much of TeX's memory you used:
- 31126 strings out of 479819
- 620088 string characters out of 5895831
- 1026517 words of memory out of 5000000
- 47528 multiletter control sequences out of 15000+600000
+ 31123 strings out of 479819
+ 620038 string characters out of 5895831
+ 1028670 words of memory out of 5000000
+ 47525 multiletter control sequences out of 15000+600000
  541216 words of font info for 95 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 60i,16n,71p,648b,1087s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,16n,71p,690b,1075s stack positions out of 5000i,500n,10000p,200000b,80000s
 
-Output written on 0000.xdv (123 pages, 2089604 bytes).
+Output written on 0000.xdv (127 pages, 2188912 bytes).

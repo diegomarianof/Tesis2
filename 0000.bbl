@@ -48,8 +48,8 @@ R.~B. Bird, W.~E. Stewart, and E.~N. Lightfoot.
 \newblock \emph{Fen{\'o}menos de transporte}.
 \newblock Revert{\'e}, 2020.
 
-\bibitem[{Blunt, Martin J. and others}(2013)]{Blunt2013}
-{Blunt, Martin J. and others}.
+\bibitem[Blunt et~al.(2013)]{Blunt2013}
+M.~J. Blunt et~al.
 \newblock Pore-scale imaging and modelling.
 \newblock \emph{Advances in Water Resources}, 51:\penalty0 197--216, 2013.
 \newblock \doi{10.1016/j.advwatres.2012.03.003}.
@@ -93,8 +93,8 @@ L.~W. Diamond and N.~N. Akinfiev.
 \newblock \emph{Fluid phase equilibria}, 208\penalty0 (1-2):\penalty0 265--290,
   2003.
 
-\bibitem[{Ecke, Robert E. and Backhaus, Scott N.}(2016)]{EckeBackhaus2016}
-{Ecke, Robert E. and Backhaus, Scott N.}
+\bibitem[Ecke and Backhaus(2016)]{EckeBackhaus2016}
+R.~E. Ecke and S.~N. Backhaus.
 \newblock Plume dynamics in hele-shaw porous media convection.
 \newblock \emph{Philosophical Transactions of the Royal Society A},
   374:\penalty0 20150420, 2016.
@@ -128,9 +128,9 @@ M.~H. Golestan and C.~F. Berg.
   volume-of-fluid method.
 \newblock \emph{Energies}, 17\penalty0 (3):\penalty0 629, 2024.
 
-\bibitem[{Hidalgo, Juan J. and Fe, J. and Cueto-Felgueroso, L. and Juanes,
-  Ruben}(2012)]{Hidalgo2012}
-{Hidalgo, Juan J. and Fe, J. and Cueto-Felgueroso, L. and Juanes, Ruben}.
+\bibitem[Hidalgo et~al.(2012)Hidalgo, Fe, Cueto-Felgueroso, and
+  Juanes]{Hidalgo2012}
+J.~J. Hidalgo, J.~Fe, L.~Cueto-Felgueroso, and R.~Juanes.
 \newblock Scaling of convective mixing in porous media.
 \newblock \emph{Physical Review Letters}, 109:\penalty0 264503, 2012.
 \newblock \doi{10.1103/PhysRevLett.109.264503}.
@@ -153,10 +153,8 @@ M.~H. Golestan and C.~F. Berg.
   working group iii to the sixth assessment report of the ipcc,
   2022{\natexlab{b}}.
 
-\bibitem[{Juanes, Ruben and Spiteri, E. J. and Orr Jr., Franklin M. and Blunt,
-  Martin J.}(2006)]{Juanes2006}
-{Juanes, Ruben and Spiteri, E. J. and Orr Jr., Franklin M. and Blunt, Martin
-  J.}
+\bibitem[Juanes et~al.(2006)Juanes, Spiteri, Orr~Jr., and Blunt]{Juanes2006}
+R.~Juanes, E.~J. Spiteri, F.~M. Orr~Jr., and M.~J. Blunt.
 \newblock Impact of relative permeability hysteresis on geological co2 storage.
 \newblock \emph{Water Resources Research}, 42:\penalty0 W12418, 2006.
 \newblock \doi{10.1029/2005WR004806}.
@@ -168,8 +166,8 @@ H.~Kabbadj, L.~Rongy, and A.~De~Wit.
 \newblock \emph{Physical Chemistry Chemical Physics}, 17:\penalty0 1160--1171,
   2015.
 
-\bibitem[{Kim, Kyuhyun and others}(2023)]{Kim2023}
-{Kim, Kyuhyun and others}.
+\bibitem[Kim et~al.(2023)]{Kim2023}
+K.~Kim et~al.
 \newblock A review of carbon mineralization mechanism during geological co2
   storage.
 \newblock \emph{Heliyon}, 9\penalty0 (12), 2023.
@@ -206,8 +204,8 @@ R.~Mahyapour, S.~Mahmoodpour, M.~Singh, and S.~Omrani.
   8\penalty0 (2):\penalty0 1--18, 2022.
 \newblock \doi{10.1007/s40948-022-00377-3}.
 
-\bibitem[{Mwakinpunda, Grant Charles and others}(2026)]{Mwakinpunda2026}
-{Mwakinpunda, Grant Charles and others}.
+\bibitem[Mwakinpunda et~al.(2026)]{Mwakinpunda2026}
+G.~C. Mwakinpunda et~al.
 \newblock Carbon dioxide (co2) storage in geological formations: Overview of
   mechanisms, storage media, leakage risk, and monitoring techniques.
 \newblock \emph{Petroleum Research}, 2026.
@@ -243,8 +241,8 @@ Rayleigh.
 \newblock \emph{Proceedings of the London mathematical society}, 1\penalty0
   (1):\penalty0 170--177, 1882.
 
-\bibitem[{Rayleigh, Lord}(1883)]{Rayleigh1883}
-{Rayleigh, Lord}.
+\bibitem[Rayleigh(1883)]{Rayleigh1883}
+L.~Rayleigh.
 \newblock Investigation of the character of the equilibrium of an
   incompressible heavy fluid of variable density.
 \newblock \emph{Proceedings of the London Mathematical Society}, 14:\penalty0

@@ -14,7 +14,7 @@ a 420 ppm en años recientes \citep{ipcc2021ar6}.
 Los medios de transporte, la producción de electricidad y numerosos procesos industriales requieren del uso de carbón, petróleo 
 y gas natural, cuya combustión libera grandes cantidades de este gas. Entre las actividades industriales que contribuyen 
 significativamente a estas emisiones se encuentra la producción de cemento, tanto por el consumo energético como por las 
-reacciones químicas involucradas en su fabricación \citep{IEA2018Cement,Andrew2018CementCO2,IPCC2022AR6WG3}. A estas emisiones se 
+reacciones químicas involucradas en su fabricación \citep{Andrew2018CementCO2,IPCC2022AR6WG3}. A estas emisiones se 
 suman las asociadas a la deforestación y a los cambios en el uso del suelo, que además reducen la capacidad de los ecosistemas terrestres 
 para absorber \ce{CO2} \citep{fao2020fra}.
 
@@ -47,21 +47,22 @@ los poros de la roca, incorporándose a la fase acuosa y reduciendo su movilidad
 mecanismo resulta especialmente relevante debido a que la disolución puede modificar la densidad de la solución y dar lugar al desarrollo 
 de movimientos convectivos.
 
+
 Concretamente, cuando el \ce{CO2} se disuelve en el agua, su concentración aumenta inicialmente en las regiones próximas a la interfaz 
 de contacto. Este incremento de concentración puede producir un aumento local de la densidad, generando una configuración 
 gravitatoriamente inestable cuando la solución más densa se encuentra por encima de otra menos densa. Bajo determinadas condiciones, 
 pequeñas perturbaciones pueden desarrollarse y dar lugar a movimientos convectivos impulsados por diferencias de densidad, fenómeno 
-conocido como \textit{density-driven convection} o convección solutal.
+conocido como \textit{density-driven convection} o convección solutal \citep{emami2015convective}.
 
 El desarrollo de estos movimientos modifica el transporte del \ce{CO2} disuelto, que deja de estar gobernado exclusivamente por la 
 difusión molecular. La aparición de estructuras convectivas favorece el transporte de soluto hacia regiones más profundas y la 
-renovación del fluido próximo a la interfaz, lo que puede incrementar la tasa de disolución del gas.
+renovación del fluido próximo a la interfaz, lo que puede incrementar la tasa de disolución del gas \citep{neufeld2010convective}.
 
 El estudio directo de estos procesos en formaciones geológicas presenta importantes dificultades experimentales debido a las 
-condiciones de presión, temperatura y accesibilidad del medio. Por este motivo, se utilizan dispositivos de laboratorio que 
-permiten reproducir algunos de los mecanismos físicos involucrados. Entre ellos se encuentran las celdas de Hele-Shaw, formadas por 
-dos placas paralelas transparentes separadas por una distancia pequeña en comparación con sus dimensiones laterales. Esta configuración 
-permite visualizar la evolución de los patrones convectivos y analizar su dinámica.
+condiciones de presión, temperatura y accesibilidad del medio. Por este motivo, se utilizan dispositivos de laboratorio que permiten 
+reproducir algunos de los mecanismos físicos involucrados. Entre ellos se encuentran las celdas de Hele-Shaw, formadas por dos 
+placas paralelas transparentes separadas por una distancia pequeña en comparación con sus dimensiones laterales. Esta configuración 
+permite visualizar la evolución de los patrones convectivos y analizar su dinámica \citep{kneafsey2010laboratory}.
 
 Bajo determinadas hipótesis, como la existencia de un flujo laminar a bajo número de Reynolds y una separación suficientemente pequeña 
 entre las placas, el movimiento del fluido puede describirse mediante una formulación promediada en el espesor, análoga a la ley de Darcy 
@@ -105,11 +106,15 @@ disolución convectiva de \ce{CO2} en agua de formación bajo condiciones de res
 presión y la temperatura sobre las condiciones de desarrollo de la convección. Otros estudios también han investigado estos efectos en 
 condiciones de presión y temperatura elevadas \citep{amarasinghe2021co2}.
 
-Por otra parte, se han estudiado las posibilidades y limitaciones de diferentes técnicas de visualización experimental. Entre ellas se 
-encuentran el uso de indicadores de pH y las técnicas de Schlieren, que permiten registrar la evolución espacial y temporal de los 
-patrones asociados a la disolución de \ce{CO2}. Sin embargo, la información obtenida depende del principio físico de cada técnica, por 
-lo que las estructuras visualizadas no necesariamente representan de manera completa la distribución de concentración del 
-soluto \citep{Amarasinghe2020,EckeBackhaus2016}.
+Por otra parte, se han utilizado diferentes técnicas de visualización experimental para estudiar la disolución de \ce{CO2} y el 
+desarrollo de las estructuras convectivas. Entre ellas se encuentran el uso de indicadores de pH y las técnicas ópticas de 
+Schlieren, que permiten registrar la evolución espacial y temporal de los patrones asociados al proceso de 
+disolución \citep{amarasinghe2020effects,thomas2018convective}. Sin embargo, la información proporcionada por 
+estas técnicas depende de la magnitud física a la que son sensibles. Mientras que los indicadores de pH permiten identificar 
+regiones donde se producen cambios de acidez, las técnicas de Schlieren permiten visualizar variaciones espaciales del índice 
+de refracción. En consecuencia, las imágenes obtenidas no constituyen necesariamente una medida directa de la distribución de 
+concentración de \ce{CO2}.
+
 
 %Una gran cantidad de estudios experimentales se han orientado a la visualización de la advección inducida por gradientes de densidad en el 
 %contexto de la disolución de \ce{CO2} en medios acuosos. Por ejemplo, se han utilizado celdas de Hele-Shaw como dispositivos para emular y poder 
@@ -125,10 +130,6 @@ soluto \citep{Amarasinghe2020,EckeBackhaus2016}.
 %Por otro lado, se han explorado los límites de los métodos de visualización. Por ejemplo, el uso de indicadores de pH y las técnicas de Schlieren
 % permiten poner de manifiesto los patrones de inestabilidad para ser registrados, aunque podrían no reflejar su extensión completa de acuerdo a 
 % lo que estos trabajos han mostrado \citep{Amarasinghe2020,EckeBackhaus2016}.
-
-\subsection{Uso de imágenes experimentales y métricas observables}
-
-
 
 \subsection{Uso de imágenes experimentales y métricas observables}
 
@@ -176,6 +177,41 @@ y numéricos.
 %crea una brecha entre aquello que puede medirse y el interés por cuantificar dinámicas complejas del proceso en cuestión.
 
 \subsection{Estudios numéricos y modelos teóricos}
+
+Además de los estudios experimentales, se han desarrollado numerosos modelos teóricos y numéricos para describir la disolución 
+de \ce{CO2} en medios acuosos y la convección inducida por las diferencias de densidad que se generan durante este proceso. En 
+medios porosos, estos modelos suelen basarse en la ley de Darcy, acoplada a una ecuación de transporte de la concentración del 
+soluto, que contempla los mecanismos de advección y difusión \citep{DePaoli2023}. Mediante simulaciones numéricas se han estudiado 
+las condiciones para el desarrollo de las inestabilidades convectivas, así como la influencia de los parámetros físicos que gobiernan 
+su evolución \citep{Hidalgo2012,De2022}.
+
+Estos enfoques permiten analizar la formación y evolución de los dedos convectivos, la interacción entre estructuras vecinas y los 
+mecanismos de mezcla asociados al transporte del soluto. En particular, las simulaciones numéricas constituyen una herramienta para 
+estudiar la dependencia de la dinámica convectiva respecto de parámetros de control, como el número de Rayleigh solutal. En 
+configuraciones próximas a los dispositivos experimentales, se han utilizado modelos numéricos para reproducir la evolución de 
+las estructuras convectivas y examinar su comportamiento bajo diferentes condiciones físicas \citep{De2022}.
+
+Por otra parte, el estudio de la convección inducida por diferencias de densidad también se ha extendido a sistemas que involucran 
+múltiples especies químicas y reacciones entre ellas. En estos casos, las ecuaciones de transporte incorporan términos de reacción y 
+las variaciones de concentración de las distintas especies pueden modificar la distribución de densidad del fluido. Por ejemplo, 
+Kabbadj y colaboradores, así como Rongy y colaboradores, estudiaron modelos con reacciones bimoleculares del tipo \ce{A + B \rightarrow C}, 
+mostrando que las reacciones pueden favorecer o inhibir el desarrollo de las inestabilidades según su influencia sobre los perfiles de 
+densidad \citep{kabbadj2015,rongy2017}.
+
+En forma paralela, se han explorado diferentes estrategias numéricas para resolver estos problemas y representar configuraciones físicas 
+de mayor complejidad. Por ejemplo, \citet{XuJin2018} utilizaron un método sin malla para simular la mezcla convectiva asociada a la 
+disolución de \ce{CO2} en formaciones geológicas homogéneas y estratificadas. Los resultados obtenidos mostraron concordancia con los 
+de otros enfoques numéricos y permitieron reproducir la evolución de las estructuras de digitación. Asimismo, \citet{Mahyapour2022} 
+analizaron mediante simulaciones numéricas la influencia de la heterogeneidad de la permeabilidad sobre la disolución convectiva 
+de \ce{CO2}, considerando configuraciones bidimensionales y tridimensionales. Sus resultados mostraron que la distribución espacial de 
+la permeabilidad modifica la morfología de los dedos convectivos y la dinámica de disolución.
+
+En conjunto, estos antecedentes muestran que los modelos numéricos permiten abordar tanto la disolución convectiva de una única especie 
+como sistemas de transporte con múltiples especies e interacciones reactivas. Sin embargo, la incorporación de mecanismos adicionales y 
+el aumento de la resolución espacial y temporal pueden incrementar considerablemente el costo computacional. Esto plantea la necesidad 
+de desarrollar e implementar estrategias numéricas eficientes que permitan estudiar estos sistemas con una demanda computacional razonable.
+
+
 %Además de los estudios experimentales, se han llevado a cabo numerosos estudios numéricos y explorado modelos teóricos con el objetivo de 
 %describir la dinámica de disolución de \ce{CO2} y las inestabilidades hidrodinámicas asociadas en el proceso. Estos estudios suelen basarse en 
 %formulaciones para modelos de flujos en medios porosos por lo que el conjunto de ecuaciones comúnmente contempla la Ley de Darcy acoplada con 
@@ -202,7 +238,40 @@ y numéricos.
 %efectos de heterogeneidad en el medio o diferentes condiciones de borde, para mencionar algunos, requieren de herramientas numéricas flexibles 
 %que faciliten una exploración más amplia y profunda a los casos de interés.
 
-%\subsection{Limitaciones del modelado numérico y desafíos computacionales}
+
+\subsection{Limitaciones del modelado numérico y desafíos computacionales}
+
+Los modelos numéricos permiten reproducir la aparición y evolución de inestabilidades convectivas en medios porosos y obtener resultados 
+compatibles con observaciones experimentales. Sin embargo, su aplicación también presenta limitaciones asociadas tanto a la 
+representación de los procesos físicos como al costo computacional necesario para resolverlos \citep{emami2015convective,DePaoli2023}.
+
+Una de las principales dificultades se relaciona con la presencia de múltiples escalas espaciales y temporales en los procesos 
+de disolución y convección. La difusión y la advección pueden actuar sobre escalas diferentes, lo que exige seleccionar adecuadamente 
+la resolución espacial y temporal para representar la evolución de las estructuras convectivas y evitar errores numéricos 
+significativos. En consecuencia, la utilización de mallas más finas y pasos temporales más pequeños incrementa el número de operaciones 
+necesarias y puede limitar las dimensiones del dominio o la duración de las simulaciones \citep{DePaoli2023}.
+
+La complejidad del problema también puede aumentar cuando se incorporan mecanismos adicionales, como reacciones químicas entre 
+especies disueltas o variaciones espaciales de las propiedades del medio. En los sistemas reactivos, por ejemplo, es necesario resolver 
+ecuaciones de transporte acopladas mediante términos de reacción. Por otra parte, la presencia de heterogeneidades en la permeabilidad 
+puede modificar la distribución de velocidades, la evolución de las estructuras convectivas y las tasas de disolución \citep{wang2025numerical}. Estas características requieren formulaciones y procedimientos numéricos adecuados para representar los procesos involucrados y mantener la estabilidad de las soluciones.
+
+El costo computacional también condiciona la posibilidad de realizar estudios paramétricos. La exploración de diferentes valores de los 
+parámetros de control, condiciones iniciales o configuraciones del sistema puede requerir numerosas simulaciones. Cuando el tiempo de 
+cálculo es elevado, suele ser necesario restringir la cantidad de casos estudiados, lo que dificulta la caracterización de los distintos 
+regímenes y el establecimiento de relaciones cuantitativas entre los parámetros y las magnitudes observables.
+
+Frente a estas dificultades, se han desarrollado diferentes estrategias de resolución numérica que permiten representar procesos físicos 
+con distintos niveles de detalle. Por ejemplo, \citet{golestan2024simulations} utilizaron el método Volume of Fluid (VOF) para simular el 
+flujo bifásico y la transferencia de masa asociada a la disolución de \ce{CO2} a escala de poro. Este tipo de aproximaciones permite 
+describir características que no se representan explícitamente en los modelos continuos, aunque requiere resolver la dinámica del 
+fluido y el transporte de masa en geometrías más detalladas.
+
+En conjunto, estas consideraciones muestran que uno de los desafíos del modelado numérico consiste en alcanzar un equilibrio entre 
+la resolución de los procesos físicos, la precisión de los resultados y el costo computacional. En este contexto, la optimización de 
+los algoritmos y el aprovechamiento de arquitecturas de procesamiento paralelo constituyen herramientas de interés para ampliar las 
+posibilidades de simulación y facilitar el estudio de sistemas de mayor complejidad.
+
 %La aplicación de los modelos permiten reproducir la aparición y evolución de inestabilidades en medios porosos y sus simulaciones resultan 
 %compatibles con las observaciones experimentales. Sin embargo, también ponen de manifiesto ciertos límites y desafíos asociados a la 
 %complejidad física y computacional del problema  \citep{emami2015convective}, \citep{salibindla2018dissolution}.
@@ -225,7 +294,39 @@ y numéricos.
 %representación de heterogeneidades físicas y la capacidad de realizar estudios paramétricos exhaustivos que puedan ser comparados de 
 %forma directa con observaciones experimentales.
 
-%\subsection{Brecha global abordada por la tesis}
+\subsection{Problemas abordados y contribuciones de la tesis}
+
+Los estudios experimentales y numéricos han contribuido a comprender los mecanismos que gobiernan la disolución de \ce{CO2} y el 
+desarrollo de inestabilidades convectivas inducidas por diferencias de densidad. En particular, los experimentos realizados en 
+celdas de Hele-Shaw han permitido visualizar la formación y evolución de los patrones de digitación, mientras que los modelos 
+numéricos han proporcionado herramientas para analizar su dinámica y la influencia de diferentes parámetros físicos.
+
+Sin embargo, la caracterización cuantitativa de estos fenómenos continúa presentando dificultades. Por una parte, las técnicas de 
+visualización experimental permiten identificar y seguir la evolución de las estructuras convectivas, aunque la información que 
+proporcionan depende de los procedimientos de adquisición y procesamiento de imágenes. Por otra parte, si bien los modelos numéricos 
+permiten reproducir diferentes aspectos de la convección, la resolución de las estructuras que se desarrollan y la exploración de 
+distintas condiciones físicas pueden requerir recursos computacionales considerables \citep{DePaoli2023}.
+
+Entre los aspectos de interés se encuentra la dinámica lateral de los dedos convectivos y su interacción con las condiciones de 
+frontera. Estos movimientos pueden modificar la distribución espacial de las estructuras y producir fenómenos de aproximación, 
+oscilación y coalescencia entre dedos vecinos. Su estudio mediante simulaciones numéricas permite complementar las observaciones 
+experimentales y establecer relaciones cuantitativas entre la evolución de los patrones y los parámetros que gobiernan el sistema.
+
+Asimismo, la necesidad de resolver sistemas de transporte con mayor resolución espacial o con múltiples especies plantea desafíos 
+relacionados con la eficiencia de los algoritmos numéricos. La incorporación de términos reactivos y el aumento del número de ecuaciones 
+acopladas incrementan el costo computacional de las simulaciones. En este contexto, la implementación de estrategias de 
+vectorización y procesamiento paralelo constituye una alternativa para reducir los tiempos de cálculo y ampliar las posibilidades de 
+aplicación de estos algoritmos.
+
+En consecuencia, esta tesis aborda dos aspectos complementarios. Por un lado, se estudia la convección inducida por la disolución 
+de \ce{CO2} en agua, mediante simulaciones numéricas y su comparación con observaciones experimentales, con especial atención a la 
+evolución de las estructuras convectivas y sus movimientos laterales bajo diferentes condiciones de frontera. Por otro lado, se 
+desarrollan y evalúan estrategias de optimización computacional aplicadas a modelos de transporte por advección, difusión y 
+reacción, utilizando sistemas con múltiples especies como casos de evaluación del desempeño de los algoritmos. De esta manera, se busca 
+contribuir a la caracterización cuantitativa de las inestabilidades convectivas y al desarrollo de herramientas numéricas eficientes 
+para el estudio de problemas de transporte.
+
+
 %Los estudios desde los diferentes enfoques han echado luz sobre los mecanismos que gobiernan la disolución de \ce{CO2} y el desarrollo de 
 %inestabilidades en sistemas equivalentes a medios porosos. La visualización del fenómeno en ensayos que han utilizado celdas de Hele-Shaw, 
 %ha permitido identificar patrones y cuantificar magnitudes para caracterizar la dinámica, pero con ciertas limitaciones \citep{thomas2018convective}.
@@ -244,46 +345,88 @@ y numéricos.
 %brecha global define un espacio de investigación donde los métodos numéricos eficientes y las estrategias de análisis cuantitativo de imágenes 
 %pueden contribuir a una comprensión más completa y aplicable de la convección inducida por disolución de \ce{CO2} \citep{bouzgarrou2023co2}. 
 
+
 \section{Objetivos}
 
-En este contexto, es de interés comprender los mecanismos que gobiernan el surgimiento y el desarrollo de inestabilidades hidrodinámicas 
-durante la disolución y transporte de especies, así como también conocer su impacto en la eficiencia de mezcla y absorción.
+En este contexto, resulta de interés comprender los mecanismos que gobiernan el surgimiento y desarrollo de inestabilidades convectivas 
+durante la disolución de \ce{CO2} en agua, así como su influencia sobre el transporte del soluto y la transferencia de masa.
 
-En particular, la presencia de gradientes de concentración puede afectar la densidad y eventualmente conducir a regímenes advectivos que 
-no siempre resultan sencillos de estudiar desde un enfoque únicamente experimental.
+En particular, los gradientes de concentración generados durante la disolución producen variaciones de densidad que pueden dar lugar a 
+movimientos convectivos. La evolución de estas estructuras y sus interacciones presentan características que no siempre resultan 
+sencillas de estudiar únicamente mediante observaciones experimentales.
 
-Por estas razones, en este trabajo se desarrolla y emplea un modelo numérico al estudio de procesos de disolución y transporte 
-acoplados a inestabilidades hidrodinámicas en celdas de Hele-Shaw. Este modelo se aplica principalmente al análisis de la dinámica 
-de la inestabilidad de Rayleigh-Taylor mediante simulaciones numéricas. Por otro lado, se busca la optimización del desempeño computacional 
-para la extensión del modelo y la reproducción de sistemas con más de una especie y la posibilidad de contemplar efectos reactivos. 
+Por estas razones, en este trabajo se desarrolla y utiliza un modelo numérico para estudiar los procesos de disolución y transporte 
+acoplados al movimiento del fluido en celdas de Hele-Shaw. El modelo se aplica principalmente al análisis de la convección inducida 
+por diferencias de densidad, con especial atención a la evolución e interacción de las estructuras convectivas. Asimismo, se aborda 
+la optimización del desempeño computacional de los algoritmos numéricos, considerando su aplicación a sistemas de transporte con múltiples 
+especies y reacciones químicas.
 
 Específicamente, este trabajo busca:
+
 \begin{enumerate}
-\item Desarrollar un modelo y un código numérico que sean capaces de reproducir la dinámica de disolución y transporte en celdas de Hele-Shaw y 
-que contemplen el eventual surgimiento de inestabilidades de Rayleigh–Taylor.
 
+\item Desarrollar un modelo y un código numérico capaces de reproducir los procesos de disolución y transporte de \ce{CO2} en agua en 
+celdas de Hele-Shaw, incluyendo el surgimiento y desarrollo de inestabilidades convectivas inducidas por diferencias de densidad.
 
-\item Analizar, mediante simulaciones numéricas, la formación, evolución e interacción de estructuras convectivas, con énfasis en fenómenos de 
-desplazamiento lateral, oscilaciones y coalescencia.
+\item Analizar, mediante simulaciones numéricas, la formación, evolución e interacción de las estructuras convectivas, con énfasis en 
+los movimientos laterales, las oscilaciones y los fenómenos de coalescencia entre dedos vecinos.
 
+\item Comparar los resultados numéricos con observaciones experimentales reportadas en la literatura y obtenidas en ensayos de 
+laboratorio, evaluando la capacidad del modelo para reproducir los patrones convectivos observados.
 
-\item Comparar resultados numéricos con observaciones experimentales reportadas en la literatura y en ensayos de laboratorio, evaluando la 
-capacidad del modelo para reproducir patrones observados.
+\item Optimizar el desempeño computacional de los algoritmos numéricos mediante técnicas de vectorización y paralelización en GPU, 
+evaluando los tiempos de ejecución y su aplicación a sistemas de advección, difusión y reacción con múltiples especies.
 
-
-\item Optimizar el desempeño computacional del código mediante técnicas de vectorización y paralelización en GPU, evaluando el impacto en 
-tiempos de ejecución.
-
-
-\item Extender el modelo a sistemas con múltiples especies e interacciones reactivas, explorando distintos escenarios físico-químicos.
-
-
-\item Explorar la posibilidad de extraer información de flujo a partir de imágenes experimentales y contrastarla con resultados numéricos.
 \end{enumerate}
-Los objetivos aquí planteados delimitan el alcance del presente trabajo y establecen el enfoque desde el cual se abordará el estudio de los 
-procesos de disolución y transporte acoplados a inestabilidades hidrodinámicas en celdas de Hele-Shaw. Para su análisis es necesario 
-introducir el formalismo físico y matemático que describe la dinámica del flujo, el transporte de especies y los mecanismos de acoplamiento 
-responsables de la aparición de regímenes convectivos. Por estos motivos, se presentan en las secciones siguientes los fundamentos teóricos 
-que constituyen la base del modelo numérico desarrollado.
+
+Los objetivos planteados delimitan el alcance del presente trabajo y establecen el enfoque desde el cual se abordará el estudio de los 
+procesos de disolución y transporte acoplados a movimientos convectivos en celdas de Hele-Shaw. Para su desarrollo, es necesario 
+introducir el formalismo físico y matemático que describe la dinámica del flujo, el transporte de especies y los mecanismos responsables 
+del surgimiento de las inestabilidades. En el capítulo siguiente se presentan los fundamentos teóricos que constituyen la base de los 
+modelos numéricos utilizados.
+
+
+
+
+
+%En este contexto, es de interés comprender los mecanismos que gobiernan el surgimiento y el desarrollo de inestabilidades hidrodinámicas 
+%durante la disolución y transporte de especies, así como también conocer su impacto en la eficiencia de mezcla y absorción.
+
+%En particular, la presencia de gradientes de concentración puede afectar la densidad y eventualmente conducir a regímenes advectivos que 
+%no siempre resultan sencillos de estudiar desde un enfoque únicamente experimental.
+
+%Por estas razones, en este trabajo se desarrolla y emplea un modelo numérico al estudio de procesos de disolución y transporte 
+%acoplados a inestabilidades hidrodinámicas en celdas de Hele-Shaw. Este modelo se aplica principalmente al análisis de la dinámica 
+%de la inestabilidad de Rayleigh-Taylor mediante simulaciones numéricas. Por otro lado, se busca la optimización del desempeño computacional 
+%para la extensión del modelo y la reproducción de sistemas con más de una especie y la posibilidad de contemplar efectos reactivos. 
+
+%Específicamente, este trabajo busca:
+%\begin{enumerate}
+%\item Desarrollar un modelo y un código numérico que sean capaces de reproducir la dinámica de disolución y transporte en celdas de Hele-Shaw y 
+%que contemplen el eventual surgimiento de inestabilidades de Rayleigh–Taylor.
+
+
+%\item Analizar, mediante simulaciones numéricas, la formación, evolución e interacción de estructuras convectivas, con énfasis en fenómenos de 
+%desplazamiento lateral, oscilaciones y coalescencia.
+
+
+%\item Comparar resultados numéricos con observaciones experimentales reportadas en la literatura y en ensayos de laboratorio, evaluando la 
+%capacidad del modelo para reproducir patrones observados.
+
+
+%\item Optimizar el desempeño computacional del código mediante técnicas de vectorización y paralelización en GPU, evaluando el impacto en 
+%tiempos de ejecución.
+
+
+%\item Extender el modelo a sistemas con múltiples especies e interacciones reactivas, explorando distintos escenarios físico-químicos.
+
+
+%\item Explorar la posibilidad de extraer información de flujo a partir de imágenes experimentales y contrastarla con resultados numéricos.
+%\end{enumerate}
+%Los objetivos aquí planteados delimitan el alcance del presente trabajo y establecen el enfoque desde el cual se abordará el estudio de los 
+%procesos de disolución y transporte acoplados a inestabilidades hidrodinámicas en celdas de Hele-Shaw. Para su análisis es necesario 
+%introducir el formalismo físico y matemático que describe la dinámica del flujo, el transporte de especies y los mecanismos de acoplamiento 
+%responsables de la aparición de regímenes convectivos. Por estos motivos, se presentan en las secciones siguientes los fundamentos teóricos 
+%que constituyen la base del modelo numérico desarrollado.
 
 

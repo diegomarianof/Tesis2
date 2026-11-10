@@ -1,120 +1,237 @@
 \chapter{Marco teórico}
 
 \section{Disolución de \ce{CO2}}
-La disolución consiste en la incorporación y mezcla de un gas en un líquido, de forma tal que forman una solución homogénea. 
-De esta manera, las moléculas del gas quedan dispersas y distribuidas en toda la fase líquida.
-Particularmente, la disolución de \ce{CO2} en agua es un fenómeno importante en la naturaleza, de interés en ciencia y con 
-aplicaciones en industria y tecnología.
 
-Cuando el \ce{CO2} entra en contacto con el agua una serie de reacciones permite su disolución. Esencialmente, lo que ocurre 
-es la formación de ácido carbónico 
+La disolución consiste en la incorporación y distribución de un soluto en un disolvente, dando lugar a una solución homogénea.
+En este proceso, las partículas del soluto quedan dispersas en el disolvente.
+Particularmente, la disolución de \ce{CO2} en agua es un fenómeno importante en la naturaleza, de interés científico y con
+aplicaciones industriales y tecnológicas.
 
-Las reacciones y los equilibrios establecidos en el proceso mencionado están representadas por las siguientes ecuaciones:
+Cuando el \ce{CO2} entra en contacto con el agua, parte del gas se disuelve en la fase acuosa y participa en una serie de
+equilibrios químicos. Entre ellos se encuentra la formación de ácido carbónico, aunque solo una pequeña fracción del
+\ce{CO2} disuelto se encuentra bajo esta forma.
 
-\begin{center}
-\ce{CO2(g) <=> CO2(aq)}
+Los procesos de disolución, hidratación y disociación pueden representarse mediante las siguientes ecuaciones
+\citep{outeda2014experimental}:
 
-\ce{CO2(aq) + H2O <=> HCO3- (aq)+ H+ (aq) }
+\begin{align}
+\ce{CO2(g) &<=> CO2(aq)} \\
+\ce{CO2(aq) + H2O &<=> H2CO3} \\
+\ce{H2CO3 &<=> HCO3- + H+} \\
+\ce{HCO3- &<=> CO3^{2-} + H+}
+\end{align}
 
-\ce{HCO3- (aq) <=> CO3^{2-} (aq)+ H+ (aq)  }
-\end{center}
+Estas ecuaciones describen la transferencia del \ce{CO2} hacia la fase acuosa, su hidratación y la posterior
+disociación del ácido carbónico en dos etapas. En ambas etapas se liberan protones, primero para formar iones
+bicarbonato y luego para formar iones carbonato. La distribución de estas especies depende de las condiciones
+fisicoquímicas del sistema.
 
-Estas ecuaciones muestran la disociación del ácido carbónico en dos etapas. En ambos equilibrios, se liberan protones, 
-primero para formar iones bicarbonato, y luego para formar iones carbonato.
+Si bien el proceso de disolución del \ce{CO2} involucra distintos equilibrios químicos, el interés del presente
+trabajo se centra en los mecanismos de transporte y en las inestabilidades hidrodinámicas inducidas por
+variaciones de densidad. Por este motivo, para el estudio de la disolución de \ce{CO2} se adopta una descripción
+simplificada en la que el soluto disuelto se representa mediante una única variable de concentración, sin
+resolver explícitamente las reacciones químicas asociadas a su hidratación y disociación.
 
-Dado que las reacciones ácido base asociadas a la hidratación y disociación del \ce{CO2} ocurren en escalas temporales 
-mucho menores que aquellas características del transporte difusivo y convectivo, puede sponerse que el sistema alcanza 
-equilibrio químico local de manera prácticamente instantánea. En consecuencia, y dado que el interés del presente trabajo 
-se centra en los mecanismos de transporte y en las inestabilidades hidrodinámicas inducidas por variaciones de densidad, el 
-proceso de disolución puede describirse mediante una única concentración efectiva de \ce{CO2} disuelto en la fase acuosa \citep{outeda2014experimental}.
+Esta aproximación permite estudiar el acoplamiento entre el transporte de soluto y el movimiento del fluido
+mediante un modelo de advección-difusión, en el que las variaciones de concentración modifican la densidad
+de la solución.
 
-Para estudiar experimentalmente este fenómeno y caracterizar la evolución de la interfaz gas líquido bajo condiciones controladas, 
-se emplean configuraciones físicas específicas, siendo la celda de Hele-Shaw una de las más utilizadas en este tipo de estudios. 
-A continuación, se describe la configuración de referencia considerada en este trabajo.
+Para estudiar experimentalmente este fenómeno bajo condiciones controladas, se emplean configuraciones
+físicas específicas, entre las cuales se encuentran las celdas de Hele-Shaw. A continuación, se describe
+la configuración de referencia considerada en este trabajo.
+
+%La disolución consiste en la incorporación y mezcla de un gas en un líquido, de forma tal que forman una solución homogénea. 
+%De esta manera, las moléculas del gas quedan dispersas y distribuidas en toda la fase líquida.
+%Particularmente, la disolución de \ce{CO2} en agua es un fenómeno importante en la naturaleza, de interés en ciencia y con 
+%aplicaciones en industria y tecnología.
+
+%Cuando el \ce{CO2} entra en contacto con el agua una serie de reacciones permite su disolución. Esencialmente, lo que ocurre 
+%es la formación de ácido carbónico 
+
+%Las reacciones y los equilibrios establecidos en el proceso mencionado están representadas por las siguientes ecuaciones:
+
+%\begin{center}
+%\ce{CO2(g) <=> CO2(aq)}
+
+%\ce{CO2(aq) + H2O <=> HCO3- (aq)+ H+ (aq) }
+
+%\ce{HCO3- (aq) <=> CO3^{2-} (aq)+ H+ (aq)  }
+%\end{center}
+
+%Estas ecuaciones muestran la disociación del ácido carbónico en dos etapas. En ambos equilibrios, se liberan protones, 
+%primero para formar iones bicarbonato, y luego para formar iones carbonato.
+
+%Dado que las reacciones ácido base asociadas a la hidratación y disociación del \ce{CO2} ocurren en escalas temporales 
+%mucho menores que aquellas características del transporte difusivo y convectivo, puede sponerse que el sistema alcanza 
+%equilibrio químico local de manera prácticamente instantánea. En consecuencia, y dado que el interés del presente trabajo 
+%se centra en los mecanismos de transporte y en las inestabilidades hidrodinámicas inducidas por variaciones de densidad, el 
+%proceso de disolución puede describirse mediante una única concentración efectiva de \ce{CO2} disuelto en la fase acuosa \citep{outeda2014experimental}.
+
+%Para estudiar experimentalmente este fenómeno y caracterizar la evolución de la interfaz gas líquido bajo condiciones controladas, 
+%se emplean configuraciones físicas específicas, siendo la celda de Hele-Shaw una de las más utilizadas en este tipo de estudios. 
+%A continuación, se describe la configuración de referencia considerada en este trabajo.
 
 \section{Configuración física de referencia: Celda de Hele-Shaw}
 \label{cap:Ddde}
 
-Habitualmente, los ensayos experimentales sobre flujos se realizan en dispositivos denominados celdas de Hele-Shaw. Este dispositivo 
-consiste en una cámara formada por dos placas paralelas transparentes, separadas por un pequeño espesor \(e\). Particularmenrte, en los 
-estudios experimentales reportados en la literatura se emplean celdas de espesor reducido (del orden del milímetro), configuradas 
-con una fase gaseosa sobre una fase líquida, bajo presiones controladas. El pequeño espacio entre las placas permite, bajo determinadas 
-hipótesis, describir el flujo mediante un modelo bidimensional promedio en el espesor de la celda \citep{DePaoli2023}.  
+Los estudios experimentales de flujos confinados e inestabilidades
+hidrodinámicas suelen realizarse mediante dispositivos denominados
+celdas de Hele-Shaw. Una celda de este tipo consiste en una cámara
+formada por dos placas paralelas transparentes, separadas por un
+pequeño espesor \(e\). En particular, para estudiar la disolución
+de \ce{CO2} en agua, se emplean celdas de espesor reducido
+(del orden del milímetro), configuradas con una fase gaseosa
+sobre una fase líquida, bajo presiones controladas.
+El pequeño espacio entre las placas permite, bajo determinadas
+hipótesis, describir el flujo mediante un modelo bidimensional
+promediado en el espesor de la celda \citep{DePaoli2023}.
 
-La principal ventaja de estas celdas es que permiten un seguimiento óptico de la evolución del flujo. Para poder visualizar el proceso 
-de disolución del gas en la fase acuosa se puede utilizar un indicador de pH, dado que, como se mencionó anteriormente, la disociación del ácido 
-carbónico acidifica la solución, aunque también existen técnicas ópticas basadas en gradientes de índice de refracción 
-(como Schlieren o shadowgraph) que no precisan de indicadores químicos (REferencia)%\citep{outeda2014experimental,Thomas2015ColorIndicators}.
+La principal ventaja de estas celdas es que permiten realizar
+un seguimiento óptico de la evolución del flujo. Para visualizar
+el proceso de disolución del gas en la fase acuosa, se pueden
+utilizar indicadores de pH, dado que, como se mencionó
+anteriormente, la disociación del ácido carbónico produce
+una acidificación de la solución. Estos indicadores permiten
+identificar regiones donde se producen cambios de pH asociados
+a la presencia de \ce{CO2} disuelto. También existen técnicas
+ópticas basadas en variaciones del índice de refracción, como
+la interferometría y la técnica de shadowgraph, que no requieren
+indicadores químicos \citep{outeda2014experimental}.
 
-Por otro lado, para contemplar los efectos gravitatorios, la celda se orienta en forma vertical, es decir, con las placas paralelas a la 
-dirección de \(g\).  Además, la celda debe contar con una serie de válvulas que posibilitan la entrada 
-y salida de \ce{CO2} y agua según se necesite. Debido a que, experimentalmente, el parámetro de control lo constituye la presión del gas, y 
-que el interés sobre este sistema está vinculado a la disolución del \ce{CO2} en la fase acuosa, es necesario tener en cuenta una relación que 
-contemple dicha presión y la concentración de \ce{CO2} en la solución. Esta relación se establece mediante la Ley de Henry, que vincula la 
-presión parcial del gas con su concentración de equilibrio en la fase líquida.
+Para estudiar los efectos gravitatorios asociados a la disolución
+del \ce{CO2}, la celda se orienta verticalmente, con las placas
+paralelas a la dirección de la gravedad. Además, cuenta con
+un conjunto de válvulas que permiten controlar la entrada
+y salida de gas y líquido durante los experimentos.
 
-AGREGAR FIGURA
+Dado que la presión del gas constituye uno de los principales
+parámetros de control experimental y que el interés se centra
+en la disolución del \ce{CO2} en la fase acuosa, resulta
+necesario establecer una relación entre dicha presión y la
+concentración de gas disuelto. Esta relación se describe
+mediante la ley de Henry, que vincula la presión parcial
+del gas con su concentración de equilibrio en la fase líquida.
 
+% AGREGAR FIGURA: esquema de la celda de Hele-Shaw
 \section{Ley de Henry}
-La ley de Henry es un enunciado que, a temperatura constante, establece una relación directamente proporcional entre la presión 
-parcial de un gas con su solubilidad en un líquido, con el cual se encuentra en contacto \citep{Viadero2019Henry}. 
 
-En este contexto, esta ley es importante dado que representa un vínculo entre la presión parcial de \ce{CO2} dentro de la celda de Hele-Shaw 
-y la cantidad de \ce{CO2} disuelto en la fase acuosa. Además, como se verá más adelante, esta relación se incorpora como condición de equilibrio 
-en la interfaz gas-líquido.
+La ley de Henry establece que, a temperatura constante, la
+concentración de un gas disuelto en un líquido es directamente
+proporcional a su presión parcial en la fase gaseosa con la
+cual se encuentra en equilibrio \citep{Viadero2019Henry}.
+
+En este contexto, esta ley es importante dado que establece
+un vínculo entre la presión parcial de \ce{CO2} dentro de la
+celda de Hele-Shaw y la concentración de \ce{CO2} disuelto
+en la fase acuosa. Además, como se verá más adelante, esta
+relación se incorpora como condición de equilibrio en la
+interfaz gas-líquido.
 
 Matemáticamente, la ley se expresa del siguiente modo:
 
-\begin {equation}
-\label{eqn:Henry} 
-C = k_H\:P
-\end {equation}
+\begin{equation}
+\label{eqn:Henry}
+C = k_H P
+\end{equation}
 
-Aquí, \(C\) representa la concentración de gas disuelto en el líquido (generalmente, expresada en mol/L o en unidades de masa/volumen, 
-como g/L);
-\(k_H\) es la constante de Henry, que depende del gas y del líquido específico a una temperatura determinada ; y \(P\) es la presión 
-parcial del gas sobre el líquido (en atmósferas, mmHg u otras unidades de presión).
+Aquí, \(C\) representa la concentración de gas disuelto en
+el líquido (generalmente expresada en mol/L o en unidades
+de masa/volumen, como g/L); \(k_H\) es la constante de Henry,
+definida en este caso como el cociente entre la concentración
+de equilibrio y la presión parcial del gas, cuyo valor depende
+del gas, del disolvente y de la temperatura; y \(P\) es la
+presión parcial del gas sobre el líquido.
 
-%Cabe destacar que la aplicación de esta ley es pertinente para el caso de estudio debido a que, como se verá más adelante, se 
-%trabajará sobre un sistema de baja concentración, y por lo tanto, dentro de los límites de validez de la ley. Por otro lado, esta 
-%relación ofrece un valor de concentración \(C\) útil para el planteo adimensional de las ecuaciones de transporte.
+Cabe destacar que la ley de Henry, en su formulación lineal,
+constituye una aproximación válida para soluciones diluidas
+y presiones suficientemente bajas, condiciones bajo las
+cuales la fugacidad del gas puede aproximarse mediante su
+presión parcial \citep{weiss1974carbon,diamond2003solubility}.
+En el presente trabajo, donde se consideran presiones de
+\ce{CO2} comprendidas entre 2 y 4 atm y concentraciones
+relativamente bajas del gas disuelto, se adopta esta
+aproximación para describir el equilibrio en la interfaz
+gas-líquido. Por otro lado, esta relación permite establecer
+una concentración de referencia \(C_0=k_H P\), utilizada
+posteriormente en la formulación adimensional de las
+ecuaciones de transporte.
 
-Cabe destacar que la ley de Henry, en su formulación lineal, constituye una aproximación válida para soluciones diluidas y 
-presiones suficientemente bajas, condiciones bajo las cuales la fugacidad del gas puede aproximarse mediante su presión parcial 
-\citep{weiss1974carbon,diamond2003solubility}. 
-En el presente trabajo, donde se consideran presiones de \ce{CO2} comprendidas entre 2 y 4 atm y concentraciones relativamente 
-bajas del gas disuelto, se adopta esta aproximación para describir el equilibrio en la interfaz gas-líquido. Por otro lado, esta 
-relación permite establecer una concentración de referencia \(C_0=k_HP\), utilizada posteriormente en la formulación adimensional 
-de las ecuaciones de transporte.
+Como puede observarse en la ecuación \ref{eqn:Henry}, una
+mayor presión parcial de \ce{CO2} implica una mayor
+concentración de equilibrio del gas disuelto en la fase
+líquida. Inicialmente, el transporte del \ce{CO2} hacia
+el interior del líquido se produce principalmente por
+difusión molecular, generando una región enriquecida en
+soluto próxima a la interfaz. El aumento local de la
+concentración produce un incremento de la densidad de la
+solución, que puede dar lugar a una configuración
+gravitatoriamente inestable. Bajo determinadas condiciones,
+las perturbaciones se amplifican y originan movimientos
+convectivos que contribuyen al transporte del \ce{CO2}
+disuelto \citep{riaz2006onset,outeda2014experimental}.
 
 
-Como puede observarse en la ecuación \ref{eqn:Henry}, una mayor presión \(P\) de \ce{CO2} implica mayor concentración \(C\) disuelta 
-en la fase líquida. A partir de este punto es donde entran en juego los procesos difusivos y advectivos, dado que la acumulación de 
-\ce{CO2(aq)} en la parte superior de la fase acuosa, puede provocar la transición de un régimen al otro, mediante el desarrollo de 
-inestabilidades hidrodinámicas. REFERENCIAS
+%La ley de Henry es un enunciado que, a temperatura constante, establece una relación directamente proporcional entre la presión 
+%parcial de un gas con su solubilidad en un líquido, con el cual se encuentra en contacto \citep{Viadero2019Henry}. 
+
+%En este contexto, esta ley es importante dado que representa un vínculo entre la presión parcial de \ce{CO2} dentro de la celda de Hele-Shaw 
+%y la cantidad de \ce{CO2} disuelto en la fase acuosa. Además, como se verá más adelante, esta relación se incorpora como condición de equilibrio 
+%en la interfaz gas-líquido.
+
+%Matemáticamente, la ley se expresa del siguiente modo:
+
+%\begin {equation}
+%\label{eqn:Henry} 
+%C = k_H\:P
+%\end {equation}
+
+%Aquí, \(C\) representa la concentración de gas disuelto en el líquido (generalmente, expresada en mol/L o en unidades de masa/volumen, 
+%como g/L);
+%\(k_H\) es la constante de Henry, que depende del gas y del líquido específico a una temperatura determinada; y \(P\) es la presión 
+%parcial del gas sobre el líquido (en atmósferas, mmHg u otras unidades de presión).
+
+%Cabe destacar que la ley de Henry, en su formulación lineal, constituye una aproximación válida para soluciones diluidas y 
+%presiones suficientemente bajas, condiciones bajo las cuales la fugacidad del gas puede aproximarse mediante su presión parcial 
+%\citep{weiss1974carbon,diamond2003solubility}. 
+%En el presente trabajo, donde se consideran presiones de \ce{CO2} comprendidas entre 2 y 4 atm y concentraciones relativamente 
+%bajas del gas disuelto, se adopta esta aproximación para describir el equilibrio en la interfaz gas-líquido. Por otro lado, esta 
+%relación permite establecer una concentración de referencia \(C_0=k_HP\), utilizada posteriormente en la formulación adimensional 
+%de las ecuaciones de transporte.
+
+
+%Como puede observarse en la ecuación \ref{eqn:Henry}, una mayor presión \(P\) de \ce{CO2} implica mayor concentración \(C\) disuelta 
+%en la fase líquida. A partir de este punto es donde entran en juego los procesos difusivos y advectivos, dado que la acumulación de 
+%\ce{CO2(aq)} en la parte superior de la fase acuosa, puede provocar la transición de un régimen al otro, mediante el desarrollo de 
+%inestabilidades hidrodinámicas. REFERENCIAS
+
+\section{Inestabilidades hidrodinámicas}
 
 
 \section{Inestabilidades hidrodinámicas}
 
-Se denomina inestabilidad hidrodinámica al fenómeno por el cual pequeñas perturbaciones de un estado de referencia crecen con el tiempo, 
-dando lugar a una evolución que puede apartarse significativamente de la configuración inicial. Su desarrollo depende de la interacción 
-entre los distintos mecanismos físicos que actúan sobre el sistema. Por ejemplo, en ciertos flujos la gravedad puede favorecer el 
-crecimiento de perturbaciones mientras que la difusión tiende a atenuar los gradientes de concentración; en otros, los efectos inerciales, 
+Se denomina inestabilidad hidrodinámica al fenómeno por el cual pequeñas perturbaciones de un estado de referencia crecen con el tiempo,
+dando lugar a una evolución que puede apartarse significativamente de la configuración inicial. Su desarrollo depende de la interacción
+entre los distintos mecanismos físicos que actúan sobre el sistema. Por ejemplo, en ciertos flujos la gravedad puede favorecer el
+crecimiento de perturbaciones mientras que la difusión tiende a atenuar los gradientes de concentración; en otros, los efectos inerciales,
 viscosos o interfaciales desempeñan un papel determinante.
 
-Las inestabilidades hidrodinámicas pueden dar lugar a la formación de estructuras y patrones espaciales, como ondas interfaciales, dedos 
-de fluido y vórtices. La morfología y evolución de estas estructuras dependen de las propiedades de los fluidos, las condiciones de flujo 
+Las inestabilidades hidrodinámicas pueden dar lugar a la formación de estructuras y patrones espaciales, como ondas interfaciales, dedos
+de fluido y vórtices. La morfología y evolución de estas estructuras dependen de las propiedades de los fluidos, las condiciones de flujo
 y los mecanismos físicos involucrados.
 
-Entre los ejemplos más conocidos se encuentran la inestabilidad de Kelvin–Helmholtz, asociada a la presencia de un gradiente de velocidad 
-entre regiones de fluido; la inestabilidad de Saffman–Taylor, que puede desarrollarse cuando un fluido menos viscoso desplaza a otro más 
-viscoso en una celda de Hele-Shaw o en un medio poroso; y la inestabilidad de Rayleigh–Taylor, que aparece cuando la distribución de 
-densidad es gravitacionalmente inestable, como ocurre cuando un fluido más denso se encuentra por encima de otro menos denso 
+Entre los ejemplos más conocidos se encuentran la inestabilidad de Kelvin--Helmholtz, asociada a la presencia de un gradiente de velocidad
+entre regiones de fluido; la inestabilidad de Saffman--Taylor, que puede desarrollarse cuando un fluido menos viscoso desplaza a otro más
+viscoso en una celda de Hele-Shaw o en un medio poroso; y la inestabilidad de Rayleigh--Taylor, que aparece cuando la distribución de
+densidad es gravitacionalmente inestable, como ocurre cuando un fluido más denso se encuentra por encima de otro menos denso
 \citep{SaffmanTaylor1958,Rayleigh1883}.
 
-Esta última inestabilidad es particularmente relevante para el presente trabajo, ya que la disolución de \ce{CO2} incrementa la densidad 
-de la fase acuosa y puede generar una configuración inestable bajo la acción de la gravedad, favoreciendo el desarrollo de estructuras 
-convectivas %\citep{outeda2014experimental}.
+La inestabilidad de Rayleigh-Taylor resulta particularmente
+relevante como antecedente para el presente trabajo, debido
+a que comparte características con los fenómenos convectivos
+inducidos por la disolución de \ce{CO2} en agua. Sin embargo,
+existen diferencias entre ambos mecanismos, que se analizan
+en la siguiente sección.
+
 
 \section{Inestabilidades de Rayleigh-Taylor}
 
@@ -147,6 +264,10 @@ convectivas %\citep{outeda2014experimental}.
 %Para describir cuantitativamente los mecanismos responsables de la evolución de esta inestabilidad, resulta necesario introducir 
 %los fundamentos de los fenómenos de transporte.
 
+
+
+\section{Inestabilidad de Rayleigh-Taylor y convección por disolución}
+
 La inestabilidad de Rayleigh-Taylor, como se mencionó anteriormente,
 es un fenómeno hidrodinámico que se desarrolla cuando un fluido de
 mayor densidad se encuentra sobre otro de menor densidad, en presencia
@@ -155,10 +276,10 @@ fluido más denso hacia el menos denso \citep{Rayleigh1883}.
 
 Esta inestabilidad se caracteriza por el crecimiento de perturbaciones
 en la interfaz entre ambos fluidos, que pueden dar lugar a la
-formación de estructuras similares a dedos, conocidas como
-digitaciones. Según las características del sistema, estas
+formación de estructuras similares a dedos, constituyendo un patrón
+de digitación. Según las características del sistema, estas
 estructuras pueden desarrollarse en ambas fases. Durante su evolución
-no lineal, las digitaciones pueden experimentar deformaciones,
+no lineal, los dedos pueden experimentar deformaciones,
 interacciones y fragmentaciones que favorecen el transporte y
 la mezcla de las especies involucradas.
 
@@ -191,11 +312,11 @@ En este proceso, el \ce{CO2} presente sobre la fase acuosa
 se disuelve inicialmente y se transporta hacia el interior
 del líquido principalmente mediante difusión molecular.
 Como consecuencia, se desarrolla una región enriquecida
-en \ce{CO2}, cuya densidad puede superar la del líquido
+en \ce{CO2}, cuya densidad resulta mayor que la del líquido
 subyacente. Bajo determinadas condiciones, las perturbaciones
 de concentración y densidad se amplifican y dan lugar a
 movimientos convectivos caracterizados por la formación de
-digitaciones descendentes. Estos movimientos incrementan
+dedos descendentes. Estos movimientos incrementan
 el transporte de \ce{CO2} hacia regiones de menor concentración
 y pueden favorecer su disolución respecto de un régimen
 puramente difusivo \citep{Loodts2014}.
@@ -212,7 +333,7 @@ transporte de soluto.
 
 En particular, las inestabilidades inducidas por la disolución
 de \ce{CO2} en agua han sido estudiadas experimentalmente
-en celdas de Hele-Shaw. \citet{Outeda2014} analizaron
+en celdas de Hele-Shaw. \citet{outeda2014experimental} analizaron
 la evolución de los patrones convectivos y caracterizaron
 los regímenes lineal y no lineal de la inestabilidad,
 considerando diferentes presiones de \ce{CO2} y
@@ -221,36 +342,52 @@ concentraciones de indicador de color.
 En el sistema estudiado en esta tesis, la disolución
 de \ce{CO2} genera una región acuosa de mayor densidad
 próxima a la interfaz gas-líquido, que puede volverse
-hidrodinámicamente inestable. La evolución de las
-digitaciones resultantes se encuentra determinada por
+hidrodinámicamente inestable. La evolución de la
+digitación resultante se encuentra determinada por
 el acoplamiento entre difusión, advección y flotabilidad.
 Para describir cuantitativamente estos procesos, resulta
 necesario introducir los fundamentos de los fenómenos
 de transporte.
 
 
-
-
 \section{Fenómenos de transporte}
- 
-Los fenómenos de transporte corresponden a procesos en los que suceden intercambios de masa, energía, momento lineal, y otras magnitudes, 
-entre sistemas. Por ejemplo, pueden identificarse estos fenómenos tanto en tierra, en agua como en la atmósfera. Por lo tanto, debido a 
-su presencia e importancia tanto para procesos naturales, como para sistemas artificiales, los fenómenos de transporte constituyen un 
-tema de interés en campos de ingeniería de procesos, química, biología y mecánica de fluidos.
 
-La comprensión de los fenómenos de transporte es trascendental para describir e interpretar numerosos procesos físicos, dado que permiten 
-explicar la evolución espacial y temporal de magnitudes tales como la concentración, la temperatura o la velocidad de un fluido. De hecho, 
-como resultado de la interacción entre diferentes mecanismos de transporte, como la difusión molecular y la convección inducida por 
-gradientes de densidad, muchos sistemas presentan comportamientos complejos.
+Los fenómenos de transporte corresponden a procesos en los que
+se producen intercambios de masa, energía, cantidad de movimiento
+y otras magnitudes entre diferentes regiones de un sistema o
+entre sistemas. Estos fenómenos pueden identificarse tanto en
+medios terrestres como acuáticos y atmosféricos. Debido a su
+presencia e importancia en procesos naturales y sistemas
+artificiales, constituyen un tema de interés en campos como
+la ingeniería de procesos, la química, la biología y la
+mecánica de fluidos.
 
-Por otro lado, el estudio de estos fenómenos tiene una importancia práctica significativa, ya que sienta las bases para el diseño, 
-control y optimización de sistemas tecnológicos e industriales.
+La comprensión de los fenómenos de transporte es fundamental
+para describir e interpretar numerosos procesos físicos,
+dado que permite explicar la evolución espacial y temporal
+de magnitudes tales como la concentración, la temperatura
+o la velocidad de un fluido. De hecho, como resultado de la
+interacción entre diferentes mecanismos de transporte,
+como la difusión molecular y la convección inducida por
+gradientes de densidad, muchos sistemas presentan
+comportamientos complejos.
 
+Para describir cuantitativamente estos procesos, resulta
+necesario introducir las ecuaciones de conservación y
+transporte correspondientes. En este trabajo se presenta
+una formulación general que contempla el transporte de
+múltiples especies y la posibilidad de reacciones químicas,
+con el propósito de establecer un marco común para los
+distintos sistemas estudiados en la tesis. Posteriormente,
+esta formulación se particulariza al problema de disolución
+de \ce{CO2} en agua, representado mediante un modelo
+simplificado de una única especie, sin considerar
+explícitamente las reacciones químicas.
 
 \section{Difusión}
 
-Cuando un sistema contiene dos o más componentes cuyas
-concentraciones varían espacialmente, se produce un
+Cuando la concentración de una especie química varía
+espacialmente dentro de un medio, puede producirse un
 transporte neto de materia que tiende a reducir dichas
 diferencias. Este fenómeno, denominado difusión, constituye
 uno de los principales mecanismos de transporte de masa.
@@ -266,8 +403,8 @@ mediante las leyes de Fick.
 Para caracterizar este proceso se introduce el flujo difusivo
 de una especie química A, definido como la cantidad de materia
 que atraviesa una unidad de superficie por unidad de tiempo,
-debido al movimiento relativo de dicha especie respecto del
-fluido que la contiene.
+debido al movimiento relativo de dicha especie respecto de
+la velocidad media del fluido.
 
 En el marco de las soluciones diluidas consideradas en este
 trabajo, la primera ley de Fick permite expresar este flujo
@@ -281,18 +418,21 @@ A \citep{bird2020fenomenos}:
 
 donde $\mathbf{J}_A$ representa el flujo difusivo molar
 de la especie A, $D_A$ es su coeficiente de difusión
-y $C_A$ es su concentración molar.
+molecular en el medio considerado y $C_A$ es su
+concentración molar.
 
 El signo negativo indica que el transporte difusivo neto
 ocurre en dirección opuesta al gradiente de concentración,
 es decir, desde las regiones de mayor concentración hacia
 aquellas de menor concentración.
 
-Esta formulación puede extenderse a las distintas especies
-químicas presentes en el sistema, considerando un coeficiente
-de difusión para cada una de ellas. En particular, resulta
-adecuada para describir el transporte de especies disueltas
-en los sistemas diluidos estudiados en este trabajo.
+En el marco de la aproximación de solución diluida, esta
+formulación puede aplicarse a las distintas especies
+químicas presentes en el sistema, considerando un
+coeficiente de difusión para cada una de ellas. En
+particular, resulta adecuada para describir el transporte
+de especies disueltas en los sistemas diluidos estudiados
+en este trabajo.
 
 Sin embargo, la difusión no constituye el único mecanismo
 responsable del transporte de materia. Cuando el fluido se
@@ -302,6 +442,7 @@ mecanismos, junto con la posible producción o consumo
 de especies mediante reacciones químicas, se incorpora
 en la ecuación de balance de masa desarrollada en la
 siguiente sección.
+
 
 
 %OPCIÖN ANTERIOR
@@ -591,7 +732,7 @@ y \( \alpha_{s}\) son los coeficientes de expansión de concentración de cada e
 
 En síntesis, la aproximación de Boussinesq expresa a la densidad \( \rho(C_{s})\) como una aproximación a primer orden en términos de 
 cada una de las concentraciones \(C_{s}\). 
-sta aproximación simplifica el estudio, dado que permite considerar constante la densidad en las ecuaciones de movimiento, excepto en el 
+Esta aproximación simplifica el estudio, dado que permite considerar constante la densidad en las ecuaciones de movimiento, excepto en el 
 término correspondiente a la fuerza gravitatoria, donde las pequeñas variaciones de densidad constituyen el mecanismo que da origen a la 
 convección natural.
 
@@ -626,7 +767,7 @@ debe simplificarse para su aplicación a la geometría y a las escalas caracter�
 
 \section{Modelado de celda de Hele-Shaw}
 Como se mencionó en la sección \ref{cap:Ddde}, el tipo de fenómenos que aquí se describe suele estudiarse experimentalmente en dispositivos 
-denominados celdas de Hele Shaw. Una celda de esta clase puede describirse como una cámara formada por dos placas paralelas transparentes, de 
+denominados celdas de Hele-Shaw. Una celda de esta clase puede describirse como una cámara formada por dos placas paralelas transparentes, de 
 largo  \( L_{x}\) y ancho \( L_{y}\), separadas por un pequeño espesor \(e=2d\). El espesor de la celda es tan pequeño comparado con las otras 
 dimensiones laterales que el flujo en el interior puede aproximarse a un sistema bidimensional (ver figura \ref{fig:Celda de Hele-Shaw}).
 

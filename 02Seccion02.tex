@@ -511,24 +511,29 @@ fluido, puede obtenerse la ecuación de conservación de masa para la mezcla com
 \partial_t \rho + \nabla \cdot (\rho \mathbf{V}) = 0
 \end{equation}
 
-donde $\rho$ representa la densidad total de la mezcla y $\mathbf{V}$ su velocidad media. Esta expresión establece
-que la variación local de masa se encuentra determinada por el flujo de materia que atraviesa las superficies
+donde $\rho$ representa la densidad total de la mezcla y $\mathbf{V}$ su velocidad media.
+El primer término describe la variación temporal local de la densidad, mientras que el segundo
+representa la divergencia del flujo de masa. Esta expresión establece que la variación local
+de masa se encuentra determinada por el flujo de materia que atraviesa las superficies
 del volumen considerado.
 
-En el presente trabajo se supone que las variaciones de densidad son suficientemente pequeñas como para
-considerar al fluido incompresible. Bajo esta hipótesis, la ecuación de continuidad se reduce a:
+En el presente trabajo se adopta la hipótesis de flujo incompresible. Bajo esta aproximación,
+las pequeñas variaciones de densidad asociadas a la concentración se desprecian en la ecuación
+de continuidad, aunque posteriormente se consideran en el término gravitatorio de las ecuaciones
+de movimiento mediante la aproximación de Boussinesq. En consecuencia, la ecuación de continuidad
+se reduce a:
 
 \begin{equation}
 \label{eqn:incompresibilidad}
 \nabla \cdot \mathbf{V} = 0
 \end{equation}
 
-Es decir, se obtiene la condición de incompresibilidad, que será utilizada posteriormente en la formulación
-hidrodinámica del problema.
+Esta condición será utilizada posteriormente en la formulación hidrodinámica del problema.
 
-Por otro lado, para describir el transporte de una especie química A dentro de la mezcla, puede plantearse
-un balance de materia que contemple tanto el movimiento del fluido como la difusión y la posible producción
-o consumo de dicha especie. En términos de su concentración molar, este balance puede expresarse como:
+Por otro lado, para describir el transporte de una especie química A dentro de la mezcla,
+puede plantearse un balance de materia que contemple tanto el movimiento del fluido como
+la difusión y la posible producción o consumo de dicha especie. En términos de su
+concentración molar, este balance puede expresarse como:
 
 \begin{equation}
 \label{eqn:Continuidad A}
@@ -536,17 +541,19 @@ o consumo de dicha especie. En términos de su concentración molar, este balanc
 \nabla \cdot (C_A \mathbf{V} + \mathbf{J}_A) = R_A
 \end{equation}
 
-donde $C_A$ representa la concentración molar de la especie A, $\mathbf{J}_A$ es su flujo difusivo y $R_A$
-representa un término fuente o sumidero de materia, que en los sistemas reactivos considerados en este
-trabajo corresponde a la producción o consumo de la especie A debido a las reacciones químicas.
+donde $C_A$ representa la concentración molar de la especie A, $\mathbf{V}$ es la velocidad
+del fluido portador, $\mathbf{J}_A$ es su flujo difusivo respecto de dicha velocidad y $R_A$
+representa un término fuente o sumidero de materia. En los sistemas reactivos considerados
+en este trabajo, este último corresponde a la producción o consumo de la especie A debido
+a las reacciones químicas.
 
-Esta expresión describe la variación de concentración de A con respecto al tiempo para un punto fijo en el
-espacio. Dicha variación resulta del transporte debido al movimiento del fluido, de la difusión y de las
-reacciones químicas asociadas a la especie A.
+Esta expresión describe la variación de concentración de A con respecto al tiempo para
+un punto fijo en el espacio. Dicha variación resulta del transporte debido al movimiento
+del fluido, de la difusión y de las reacciones químicas asociadas a la especie A.
 
-Para obtener una expresión que permita describir la evolución espacial y temporal de la concentración,
-puede incorporarse la primera ley de Fick, presentada en la sección anterior, en la ecuación de balance
-de materia. De esta manera, se obtiene:
+Para obtener una expresión que permita describir la evolución espacial y temporal de la
+concentración, puede incorporarse la primera ley de Fick, presentada en la sección anterior,
+en la ecuación de balance de materia. De esta manera, se obtiene:
 
 \begin{equation}
 \partial_t C_A +
@@ -554,8 +561,8 @@ de materia. De esta manera, se obtiene:
 \nabla \cdot (D_A \nabla C_A) + R_A
 \end{equation}
 
-Desarrollando el término correspondiente al transporte debido al movimiento del fluido, la expresión anterior
-puede escribirse como:
+Desarrollando el término correspondiente al transporte debido al movimiento del fluido,
+la expresión anterior puede escribirse como:
 
 \begin{equation}
 \label{eqn:Continuidad A concentración grl}
@@ -567,10 +574,10 @@ C_A \nabla \cdot \mathbf{V} +
 
 Esta ecuación contempla la posibilidad de que el coeficiente de difusión varíe espacialmente.
 
-Con frecuencia, al llevar adelante estudios sobre sistemas difusivos, alcanza con considerar que la
-difusividad es constante. En este trabajo, además, se adopta la condición de incompresibilidad
-establecida anteriormente. Bajo estas hipótesis, la expresión \ref{eqn:Continuidad A concentración grl}
-se reduce a:
+En los sistemas estudiados en este trabajo se considera que el coeficiente de difusión
+de cada especie es constante. Además, se adopta la condición de incompresibilidad
+establecida anteriormente. Bajo estas hipótesis, la expresión
+\ref{eqn:Continuidad A concentración grl} se reduce a:
 
 \begin{equation}
 \label{eqn:Continuidad A concentración}
@@ -579,17 +586,19 @@ se reduce a:
 D_A \nabla^2 C_A + R_A
 \end{equation}
 
-Esta expresión se conoce con el nombre de ecuación de transporte de advección-difusión-reacción, debido
-a que cada uno de esos mecanismos se encuentra representado en la ecuación por un término, además
-de la derivada temporal. Modelos con esta estructura se emplean en diversos problemas de transporte
+Esta expresión se conoce con el nombre de ecuación de transporte de
+advección-difusión-reacción, debido a que cada uno de esos mecanismos se encuentra
+representado en la ecuación por un término, además de la derivada temporal.
+Modelos con esta estructura se emplean en diversos problemas de transporte
 reactivo \citep{egidi2022advection}.
 
-Debe notarse que el término reactivo $R_A$, que representa la contribución de las reacciones químicas
-a la evolución de la especie transportada, se encuentra expresado en unidades de velocidad molar
-de producción de A por unidad de volumen.
+Debe notarse que el término reactivo $R_A$, que representa la contribución de las
+reacciones químicas a la evolución de la especie transportada, se encuentra expresado
+en unidades de cantidad de sustancia producida o consumida por unidad de volumen
+y de tiempo.
 
-En forma general, y utilizando subíndices, puede expresarse la ecuación para las demás especies
-$C_s$ del sistema de la siguiente manera:
+En forma general, y utilizando subíndices, puede expresarse la ecuación para las
+demás especies $C_s$ del sistema de la siguiente manera:
 
 \begin{equation}
 \label{eqn:Continuidad i concentración}
@@ -598,21 +607,26 @@ $C_s$ del sistema de la siguiente manera:
 D_s \nabla^2 C_s + R_s
 \end{equation}
 
-Esta formulación resulta adecuada para describir el transporte de especies en soluciones líquidas
-diluidas, bajo las hipótesis consideradas.
+Esta formulación resulta adecuada para describir el transporte de especies en soluciones
+líquidas diluidas, bajo las hipótesis consideradas.
 
-Por otro lado, puede mencionarse que la advección está representada en esta ecuación por el término
-que incluye a $\mathbf{V}$. Dicho término corresponde al transporte de alguna propiedad física, en este
-caso una especie química, debido al movimiento del fluido en sí mismo. Es decir, en el contexto
-de interés, la advección describe el transporte de partículas que son arrastradas por el flujo
-del fluido y, como consecuencia, su desplazamiento a lo largo del campo de velocidad.
+En el caso particular de la disolución de \ce{CO2} en agua, se considera una única
+especie transportada y no se incluyen explícitamente reacciones químicas. Por lo tanto,
+el término reactivo se anula y la ecuación se reduce a una expresión de
+advección-difusión para la concentración de \ce{CO2} disuelto.
 
-Si bien las ecuaciones obtenidas describen el transporte de especies en un campo de velocidad
-dado, en el sistema de interés dicho campo de velocidad no es prescripto. Por ejemplo, la
-disolución de \ce{CO2} en agua produce variaciones locales de concentración que modifican la densidad
-del fluido y pueden generar movimientos convectivos por efecto de la gravedad
-\citep{outeda2014experimental}. De esta manera, el campo de velocidad resulta del acoplamiento
-entre la concentración local de las especies y las ecuaciones de cantidad de movimiento.
+La advección está representada por el término que incluye a $\mathbf{V}$ y describe
+el transporte de una especie química debido al movimiento del fluido. En este caso,
+las partículas disueltas son arrastradas por el flujo y se desplazan de acuerdo
+con el campo de velocidad.
+
+Si bien las ecuaciones obtenidas describen el transporte de especies en un campo
+de velocidad dado, en el sistema de interés dicho campo de velocidad no es prescripto.
+Por ejemplo, la disolución de \ce{CO2} en agua produce variaciones locales de
+concentración que modifican la densidad del fluido y pueden generar movimientos
+convectivos por efecto de la gravedad \citep{outeda2014experimental}.
+De esta manera, el campo de velocidad resulta del acoplamiento entre la
+concentración local de las especies y las ecuaciones de cantidad de movimiento.
 
 
 %A partir de un balance de masa aplicado a un elemento estacionario de volumen, a través del cual circula un fluido, puede obtenerse 
@@ -704,47 +718,56 @@ entre la concentración local de las especies y las ecuaciones de cantidad de mo
 
 \section{Aproximación de Boussinesq}
 
-Si bien se mencionó que en el presente trabajo se considera la hipótesis de fluido incompresible, también es cierto que existen pequeñas 
-variaciones en las concentraciones, las cuales inciden en la densidad. Es decir, la densidad puede expresarse como \( \rho=\rho(C_{k})\). 
-Sin embargo, eso no invalida la hipótesis establecida, dado que en los sistemas de interés esas variaciones resultan pequeñas respecto a la 
-densidad promedio (\(|\rho-\rho_{0}|/\rho_{0}\ll 1\)). Es decir, se consideran sistemas líquidos diluidos.
+Si bien se mencionó que en el presente trabajo se considera la hipótesis de fluido incompresible, también es cierto que existen pequeñas
+variaciones en las concentraciones, las cuales inciden en la densidad. Es decir, la densidad puede depender de las concentraciones de
+las especies presentes en la mezcla. Sin embargo, esto no invalida la aproximación adoptada, dado que en los sistemas de interés
+las variaciones de densidad resultan pequeñas respecto de la densidad de referencia
+($|\rho-\rho_{0}|/\rho_{0}\ll 1$). En particular, se consideran soluciones líquidas diluidas.
 
 Para el caso particular de la disolución de \ce{CO2} en agua, la validez de esta aproximación puede evaluarse a partir
 de la variación relativa de densidad asociada a la concentración del gas disuelto. Considerando una única
 especie y utilizando la ley de Henry para estimar la concentración de equilibrio, se obtienen variaciones
-relativas de densidad inferiores al 1\% para las presiones de trabajo consideradas, a partir de los parámetros físicos
-utilizados en trabajos previos del grupo \citep{binda2018lateral}.
+relativas de densidad inferiores al 1\% para las condiciones experimentales consideradas, a partir de
+los parámetros físicos utilizados en trabajos previos del grupo \citep{binda2018lateral}.
 
-Por lo tanto, puede describirse matemáticamante a la densidad como 
-una constante, excepto por un término asociado a una pequeña variación en las concentraciones:
+Por lo tanto, la dependencia de la densidad con las concentraciones puede aproximarse mediante una expresión
+lineal de la forma:
+
 \begin{equation}
 \label{eqn:Boussinesq}
-\rho(C_{s})=\rho_{0} (1+\sum_s\alpha_{s}\:C_{s})
+\rho=\rho_{0}\left(1+\sum_s\alpha_{s}C_{s}\right)
 \end{equation}
 
-Esta formulación corresponde a una aproximación lineal de la dependencia de la densidad con las concentraciones, en el marco 
-de la aproximación de Boussinesq \citep{zeytounian2003joseph}. Aquí, \( \rho_{0}\) es la densidad del medio libre de especies disueltas 
-y \( \alpha_{s}\) son los coeficientes de expansión de concentración de cada especie \( C_{s}\) involucrada en la mezcla, cuya expresión es:
+Esta formulación corresponde a una aproximación lineal de la dependencia de la densidad con las concentraciones, en el marco
+de la aproximación de Boussinesq \citep{zeytounian2003joseph}. Aquí, $\rho_{0}$ es la densidad del medio en el estado de
+referencia, considerado libre de las especies disueltas, y $\alpha_{s}$ representa el coeficiente de expansión asociado
+a la concentración de cada especie $C_{s}$ involucrada en la mezcla. Estos coeficientes se definen como:
 
 \begin{equation}
-\alpha_{s}=\frac{1}{\rho_0}\frac{\partial\rho}{\partial C_{s}}
+\alpha_{s}=\frac{1}{\rho_0}
+\left.\frac{\partial\rho}{\partial C_{s}}\right|_{0}
 \end{equation}
 
-En síntesis, la aproximación de Boussinesq expresa a la densidad \( \rho(C_{s})\) como una aproximación a primer orden en términos de 
-cada una de las concentraciones \(C_{s}\). 
-Esta aproximación simplifica el estudio, dado que permite considerar constante la densidad en las ecuaciones de movimiento, excepto en el 
-término correspondiente a la fuerza gravitatoria, donde las pequeñas variaciones de densidad constituyen el mecanismo que da origen a la 
-convección natural.
+donde las derivadas se evalúan en el estado de referencia.
+
+En síntesis, esta formulación permite aproximar la dependencia de la densidad con las concentraciones mediante una expansión
+a primer orden. Para el caso particular de la disolución de \ce{CO2} en agua, la suma se reduce a la contribución
+de una única especie.
+
+La aproximación de Boussinesq simplifica el estudio, dado que permite considerar constante la densidad en las ecuaciones
+de movimiento, excepto en el término correspondiente a la fuerza gravitatoria, donde las pequeñas variaciones de densidad
+constituyen el mecanismo que da origen a la convección natural.
 
 \section{Ecuaciones de Navier-Stokes}
 
-A las consideraciones anteriores acerca de las características y propiedades de los fluidos que constituyen los sistemas de estudio de 
-este trabajo, es necesario agregar que se adopta la hipótesis de fluido newtoniano y se considera constante la viscosidad dinámica. 
-La primera hipótesis establece una relación lineal entre las tensiones viscosas y la tasa de deformación del fluido, mientras que 
+A las consideraciones anteriores acerca de las características y propiedades de los fluidos que constituyen los sistemas de estudio de
+este trabajo, es necesario agregar que se adopta la hipótesis de fluido newtoniano y se considera constante la viscosidad dinámica.
+La primera hipótesis establece una relación lineal entre las tensiones viscosas y la tasa de deformación del fluido, mientras que
 la segunda constituye una simplificación adicional del modelo.
 
-Bajo estas condiciones, y considerando la condición de incompresibilidad establecida previamente, las ecuaciones de conservación 
-de cantidad de movimiento, conocidas como ecuaciones de Navier-Stokes, pueden escribirse en forma vectorial como \citep{bird2020fenomenos}:
+Bajo estas condiciones, y considerando la condición de incompresibilidad establecida previamente, las ecuaciones de conservación
+de cantidad de movimiento, conocidas como ecuaciones de Navier-Stokes, pueden escribirse en forma vectorial como
+\citep{bird2020fenomenos}:
 
 \begin{equation}
 \label{eqn:Navier-Stokes}
@@ -756,321 +779,494 @@ de cantidad de movimiento, conocidas como ecuaciones de Navier-Stokes, pueden es
 -\nabla P+\mu\nabla^{2}\mathbf{V}+\rho\mathbf{g}
 \end{equation}
 
-donde \(\mathbf{V}\) es el campo de velocidad del fluido, \(P\) la presión, \(\mathbf{g}\) la aceleración de la gravedad, \(\rho\) la 
-densidad y \(\mu\) la viscosidad dinámica. A partir de esta última se define la viscosidad cinemática como \(\nu=\mu/\rho\).
-La ecuación presentada constituye el punto de partida para describir la dinámica del fluido. En el marco de la aproximación de 
-Boussinesq, desarrollada en la sección anterior, la densidad se considera constante e igual a \(\rho_0\) en los términos inerciales, 
-mientras que su dependencia con la concentración se conserva en el término gravitatorio.
-Junto con la ecuación de continuidad y las ecuaciones de transporte de especies presentadas previamente, las ecuaciones de 
-Navier-Stokes permiten describir el acoplamiento entre los campos de concentración y velocidad. Sin embargo, esta formulación 
+donde $\mathbf{V}$ es el campo de velocidad del fluido, $P$ la presión, $\mathbf{g}$ la aceleración de la gravedad, $\rho$ la
+densidad y $\mu$ la viscosidad dinámica. A partir de esta última se define la viscosidad cinemática como $\nu=\mu/\rho$.
+
+La ecuación presentada constituye el punto de partida para describir la dinámica del fluido. En el marco de la aproximación de
+Boussinesq, desarrollada en la sección anterior, la densidad se considera constante e igual a $\rho_0$ en los términos inerciales,
+mientras que su dependencia con la concentración se conserva en el término gravitatorio. Bajo esta aproximación, la viscosidad
+cinemática se expresa como $\nu=\mu/\rho_0$.
+
+Junto con la ecuación de continuidad y las ecuaciones de transporte de especies presentadas previamente, las ecuaciones de
+Navier-Stokes permiten describir el acoplamiento entre los campos de concentración y velocidad. Sin embargo, esta formulación
 debe simplificarse para su aplicación a la geometría y a las escalas características del problema estudiado.
 
 \section{Modelado de celda de Hele-Shaw}
-Como se mencionó en la sección \ref{cap:Ddde}, el tipo de fenómenos que aquí se describe suele estudiarse experimentalmente en dispositivos 
-denominados celdas de Hele-Shaw. Una celda de esta clase puede describirse como una cámara formada por dos placas paralelas transparentes, de 
-largo  \( L_{x}\) y ancho \( L_{y}\), separadas por un pequeño espesor \(e=2d\). El espesor de la celda es tan pequeño comparado con las otras 
-dimensiones laterales que el flujo en el interior puede aproximarse a un sistema bidimensional (ver figura \ref{fig:Celda de Hele-Shaw}).
+
+Como se mencionó en la sección \ref{cap:Ddde}, el tipo de
+fenómenos que aquí se describe suele estudiarse
+experimentalmente en dispositivos denominados celdas de
+Hele-Shaw. Una celda de esta clase puede describirse como
+una cámara formada por dos placas paralelas transparentes,
+de largo \(L_x\) y ancho \(L_y\), separadas por un pequeño
+espesor \(e=2d\). Cuando el espesor de la celda es pequeño
+en comparación con las escalas características
+del movimiento en el plano de las placas, el
+flujo puede describirse aproximadamente mediante
+un modelo bidimensional \citep{dewit2003}
+(ver figura \ref{fig:Celda de Hele-Shaw}).
+
 
 \begin{figure}[h]
 \centering
-%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.7\textwidth]{00Figuras/Celda de Hele-Shaw.jpg}
-
-\caption{\label{fig:Celda de Hele-Shaw} Representación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los 
+\includegraphics[width=0.7\textwidth]
+{00Figuras/Celda de Hele-Shaw.jpg}
+\caption{\label{fig:Celda de Hele-Shaw}
+Representación esquemática general de una celda de
+Hele-Shaw. Su orientación vertical contempla los
 efectos gravitatorios sobre el flujo.}
 \end{figure}
 
-Esta aproximación es compatible con la suposición de flujo de Poiseuille dentro de la celda. Como consecuencia, las componentes \( V_{x}\) y 
-\( V_{y}\) deben cumplir con la condición de no deslizamiento en \(z=\pm d\) y su distribución debe estar modelada por una función parabólica 
-\( f(z)\):
+Bajo las hipótesis habituales de la aproximación de
+Hele-Shaw, el flujo entre las placas puede describirse
+mediante un perfil de velocidades parabólico en la
+dirección perpendicular a ellas, análogo al correspondiente
+al flujo de Poiseuille. Esta descripción supone que la
+resistencia viscosa asociada al confinamiento entre las
+placas desempeña un papel dominante en la distribución
+transversal de velocidades. En consecuencia, las componentes \(V_x\) y
+\(V_y\) deben satisfacer la condición de no
+deslizamiento en \(z=\pm d\), y pueden
+expresarse mediante una función parabólica
+\(f(z)\) \citep{dewit2003}:
+
 
 \begin{equation}
- V_{x}(x,y,z,t)=f(z) \: U_{x}(x,y,t) 
+V_x(x,y,z,t)=f(z)\,U_x(x,y,t)
 \end{equation}
- \begin{equation}
- V_{y}(x,y,z,t)=f(z) \: U_{y}(x,y,t) 
- \end{equation}
- \begin{equation}
-  V_{z}(x,y,z,t)=0 
-\end{equation}
-
-donde  \( U_{x}\) y \( U_{y}\) representan los valores medios de velocidad en X e Y. Por su parte, \(f(z)\) debe ser \(f(z)=\frac{3}{2}(1-\frac{z^{2}}{d^{2}})\)
-para asegurar que el valor medio, entre \(-d\leq z\leq d\), sea \(<f(z)> = 1\). Aquí, y en lo que sigue, el valor medio entre ambas placas en la dirección \(z\)
-está representado por el operador:
 
 \begin{equation}
-<...> = \frac{1}{2d}\int_{-d}^{+d} \: dz
+V_y(x,y,z,t)=f(z)\,U_y(x,y,t)
 \end{equation}
 
-Este operador es el elemento que, efectivamente, conduce la aproximación de la celda de un espacio tridimensional a un dominio bidimensional. 
-Para completar la aproximación es necesario reescribir la ecuación \ref{eqn:incompresibilidad} (incompresibilidad) en términos de  \(U_{x}\) y \( U_{y}\). Si se realiza tal sustitución se obtiene:
+\begin{equation}
+V_z(x,y,z,t)\approx 0
+\end{equation}
+
+donde \(U_x\) y \(U_y\) representan las componentes de
+la velocidad promedio en el plano de la celda. Por su
+parte, la función \(f(z)\) se define como
+
+\begin{equation}
+f(z)=\frac{3}{2}
+\left(1-\frac{z^2}{d^2}\right),
+\end{equation}
+
+de manera que satisface la condición de no deslizamiento
+en ambas placas y su valor medio es
+\(\langle f(z)\rangle=1\).
+
+Aquí, y en lo que sigue, el promedio entre ambas placas
+en la dirección \(z\) está representado por el operador
+
+\begin{equation}
+\langle \,\cdot\, \rangle =
+\frac{1}{2d}\int_{-d}^{d}(\,\cdot\,)\,dz.
+\end{equation}
+
+Este operador permite obtener una descripción
+bidimensional del movimiento a partir del campo de
+velocidades tridimensional, mediante el promedio en
+la dirección perpendicular a las placas.
+
+En particular, al aplicar este procedimiento a la
+ecuación de incompresibilidad
+\ref{eqn:incompresibilidad}, considerando la ausencia
+de flujo a través de las placas, se obtiene
 
 \begin{equation}
 \label{eqn:incompresibilidad_2D}
-\nabla \cdot \: \textbf{U}=0\ 
+\nabla\cdot\mathbf{U}=0,
 \end{equation}
 
-Por otro lado, la aproximación de dominio bidimensional también requiere aplicar el operador \(<...>\) sobre cada término de las 
-ecuaciones \ref{eqn:Navier-Stokes} (Ec. Navier-Stokes) que dependan de \(z\) para obtener las ecuaciones de movimiento correspondientes. El 
-detalle del cálculo de cada uno de los términos puede consultarse en el Apéndice X. 
-En este contexto, el flujo en la celda se caracteriza por un número de Reynolds bajo, definido como
+donde \(\mathbf{U}=(U_x,U_y)\) representa el campo
+de velocidad promedio y el operador \(\nabla\)
+corresponde a las coordenadas del plano de la celda.
+
+Para obtener una descripción hidrodinámica del flujo
+promedio, es necesario considerar también las ecuaciones
+de Navier-Stokes
+\ref{eqn:Navier-Stokes}. En particular, la contribución
+viscosa asociada a la dirección perpendicular a las
+placas puede evaluarse utilizando el perfil parabólico
+adoptado. Dado que
 
 \begin{equation}
-Re = \frac{\rho U h}{\mu}
+\frac{d^2f}{dz^2}=-\frac{3}{d^2},
 \end{equation}
 
-donde \(U\) es una velocidad característica del flujo y \(h\) una longitud característica del sistema.
-
-Para los sistemas considerados en este trabajo, el valor de \(Re\) resulta mucho menor que la unidad, 
-lo que indica que los efectos inerciales son despreciables frente a los viscosos. Esta condición justifica 
-la simplificación de las ecuaciones de Navier-Stokes y la adopción de un régimen de flujo dominado por la 
-viscosidad, consistente con la aproximación de Darcy.
-
-Considerando la hipótesis de número de Reynolds bajo, régimen cuasiestático y desprecio de los términos inerciales, 
-las ecuaciones de movimiento se reducen a la siguiente expresión:
+se obtiene, para las componentes de velocidad en el
+plano de la celda,
 
 \begin{equation}
-\label{eqn:Descripción_hidrodinámica} 
-\nabla P \approx \mu \nabla^2 \mathbf{U}-\frac{3\mu}{d^2} \: \mathbf{U}+\rho \: \mathbf{g}
+\mu\left\langle
+\frac{\partial^2\mathbf{V}_{\parallel}}
+{\partial z^2}
+\right\rangle
+=-\frac{3\mu}{d^2}\mathbf{U},
 \end{equation}
 
+donde \(\mathbf{V}_{\parallel}=(V_x,V_y)\).
 
-Comúnmente, se hace referencia a esta expresión como aproximación de Brinkman. 
+Este término representa la resistencia viscosa
+ejercida por las placas sobre el movimiento del fluido
+y constituye una contribución característica de la
+descripción hidrodinámica de Hele-Shaw.
+
+Por otra parte, la importancia de los efectos inerciales
+puede estimarse mediante el número de Reynolds,
+
+\begin{equation}
+Re=\frac{\rho_0 U_c L_c}{\mu},
+\end{equation}
+
+donde \(\rho_0\) es la densidad de referencia del fluido,
+\(U_c\) una velocidad característica y \(L_c\) una
+longitud característica del movimiento.
+
+En particular, tomando como longitud característica
+el espesor de la celda, puede definirse
+
+\begin{equation}
+Re_e=\frac{\rho_0 U_c e}{\mu}
+=\frac{U_c e}{\nu},
+\end{equation}
+
+donde \(\nu=\mu/\rho_0\) es la viscosidad cinemática.
+
+En el régimen de flujo viscoso considerado, se supone
+que los efectos inerciales son pequeños frente a la
+resistencia viscosa ejercida por las placas. Esta
+hipótesis, junto con la separación entre el espesor
+de la celda y las escalas características del movimiento
+en su plano, permite adoptar una descripción hidrodinámica
+promediada y cuasiestacionaria. No obstante, la validez
+de las aproximaciones bidimensionales depende de las
+características del flujo, tal como se ha estudiado
+para sistemas de fluidos miscibles en celdas de
+Hele-Shaw \citep{fernandez2002,graf2002}.
+
+Bajo estas hipótesis, puede adoptarse una formulación
+aproximada de tipo Brinkman, que conserva tanto la
+resistencia viscosa ejercida por las placas como la
+contribución asociada a las variaciones espaciales
+del campo de velocidad promedio en el plano de la celda:
+
+\begin{equation}
+\label{eqn:Descripción_hidrodinámica}
+\nabla P \approx
+\mu\nabla^2\mathbf{U}
+-\frac{3\mu}{d^2}\mathbf{U}
++\rho\mathbf{g}.
+\end{equation}
+
+Esta expresión corresponde a una formulación
+de tipo Brinkman para el flujo promedio en
+la celda de Hele-Shaw \citep{dewit2003}.
+El término proporcional a \(\mathbf{U}\)
+representa la resistencia viscosa debida
+al confinamiento entre las placas, mientras
+que el término \(\mu\nabla^2\mathbf{U}\)
+considera la difusión viscosa en el plano
+de la celda.
+
+La formulación anterior constituye el punto de
+partida para los modelos hidrodinámicos considerados
+en este trabajo. En las secciones siguientes se
+presentará su expresión en términos de vorticidad
+y función corriente, así como la aproximación de
+Darcy que se obtiene cuando la contribución viscosa
+en el plano resulta despreciable frente a la
+resistencia ejercida por las placas.
+
+%Como se mencionó en la sección \ref{cap:Ddde}, el tipo de fenómenos que aquí se describe suele estudiarse experimentalmente en dispositivos 
+%denominados celdas de Hele-Shaw. Una celda de esta clase puede describirse como una cámara formada por dos placas paralelas transparentes, de 
+%largo  \( L_{x}\) y ancho \( L_{y}\), separadas por un pequeño espesor \(e=2d\). El espesor de la celda es tan pequeño comparado con las otras 
+%dimensiones laterales que el flujo en el interior puede aproximarse a un sistema bidimensional (ver figura \ref{fig:Celda de Hele-Shaw}).
+
+%\begin{figure}[h]
+%\centering
+%\includegraphics[width=0.7\textwidth]{00Figuras/Celda de Hele-Shaw.jpg}
+
+%\caption{\label{fig:Celda de Hele-Shaw} Representación esquemática general de una celda de Hele-Shaw. Su orientación vertical contempla los 
+%efectos gravitatorios sobre el flujo.}
+%\end{figure}
+
+%Esta aproximación es compatible con la suposición de flujo de Poiseuille dentro de la celda. Como consecuencia, las componentes \( V_{x}\) y 
+%\( V_{y}\) deben cumplir con la condición de no deslizamiento en \(z=\pm d\) y su distribución debe estar modelada por una función parabólica 
+%\( f(z)\):
+
+%\begin{equation}
+% V_{x}(x,y,z,t)=f(z) \: U_{x}(x,y,t) 
+%\end{equation}
+% \begin{equation}
+% V_{y}(x,y,z,t)=f(z) \: U_{y}(x,y,t) 
+% \end{equation}
+% \begin{equation}
+%  V_{z}(x,y,z,t)=0 
+%\end{equation}
+
+%donde  \( U_{x}\) y \( U_{y}\) representan los valores medios de velocidad en X e Y. Por su parte, \(f(z)\) debe ser \(f(z)=\frac{3}{2}(1-\frac{z^{2}}{d^{2}})\)
+%para asegurar que el valor medio, entre \(-d\leq z\leq d\), sea \(<f(z)> = 1\). Aquí, y en lo que sigue, el valor medio entre ambas placas en la dirección \(z\)
+%está representado por el operador:
+
+%\begin{equation}
+%<...> = \frac{1}{2d}\int_{-d}^{+d} \: dz
+%\end{equation}
+
+%Este operador es el elemento que, efectivamente, conduce la aproximación de la celda de un espacio tridimensional a un dominio bidimensional. 
+%Para completar la aproximación es necesario reescribir la ecuación \ref{eqn:incompresibilidad} (incompresibilidad) en términos de  \(U_{x}\) y \( U_{y}\). Si se realiza tal sustitución se obtiene:
+
+%\begin{equation}
+%\label{eqn:incompresibilidad_2D}
+%\nabla \cdot \: \textbf{U}=0\ 
+%\end{equation}
+
+%Por otro lado, la aproximación de dominio bidimensional también requiere aplicar el operador \(<...>\) sobre cada término de las 
+%ecuaciones \ref{eqn:Navier-Stokes} (Ec. Navier-Stokes) que dependan de \(z\) para obtener las ecuaciones de movimiento correspondientes. El 
+%detalle del cálculo de cada uno de los términos puede consultarse en el Apéndice X. 
+%En este contexto, el flujo en la celda se caracteriza por un número de Reynolds bajo, definido como
+
+%\begin{equation}
+%Re = \frac{\rho U h}{\mu}
+%\end{equation}
+
+%donde \(U\) es una velocidad característica del flujo y \(h\) una longitud característica del sistema.
+
+%Para los sistemas considerados en este trabajo, el valor de \(Re\) resulta mucho menor que la unidad, 
+%lo que indica que los efectos inerciales son despreciables frente a los viscosos. Esta condición justifica 
+%la simplificación de las ecuaciones de Navier-Stokes y la adopción de un régimen de flujo dominado por la 
+%viscosidad, consistente con la aproximación de Darcy.
+
+%Considerando la hipótesis de número de Reynolds bajo, régimen cuasiestático y desprecio de los términos inerciales, 
+%las ecuaciones de movimiento se reducen a la siguiente expresión:
+
+%\begin{equation}
+%\label{eqn:Descripción_hidrodinámica} 
+%\nabla P \approx \mu \nabla^2 \mathbf{U}-\frac{3\mu}{d^2} \: \mathbf{U}+\rho \: \mathbf{g}
+%\end{equation}
+
+
+%Comúnmente, se hace referencia a esta expresión como aproximación de Brinkman. 
+
 
 \section{Modelo hidrodinámico}
 \label{sec:modelo_hidrodinamico}
 
-La ecuación \ref{eqn:Descripción_hidrodinámica} constituye la descripción hidrodinámica del flujo promedio en el plano de la celda de Hele-Shaw. 
-%Esta expresión surge de promediar las ecuaciones de movimiento en la dirección perpendicular a las placas y considerar las 
-%hipótesis de flujo de bajo número de Reynolds y régimen cuasiestacionario.% A diferencia de la aproximación clásica de Darcy, 
-%la ecuación conserva el término asociado a las variaciones espaciales de la velocidad en el plano de la celda.
+La ecuación \ref{eqn:Descripción_hidrodinámica}
+proporciona una descripción aproximada del movimiento
+promedio del fluido en el plano de la celda de
+Hele-Shaw. Esta formulación, de tipo Brinkman,
+considera tanto la resistencia viscosa ejercida
+por las placas como la contribución asociada
+a las variaciones espaciales del campo de
+velocidad promedio en el plano.
 
 La ecuación puede escribirse como
 
 \begin{equation}
 \label{eqn:Brinkman dimensional}
-\nabla P = \mu \nabla^2 \mathbf{U}
+\nabla P =
+\mu\nabla^2\mathbf{U}
 -\frac{3\mu}{d^2}\mathbf{U}
-+\rho \mathbf{g}
++\rho\mathbf{g},
 \end{equation}
 
-En esta expresión, \(\mathbf{U}=(U_x,U_y)\) representa el campo de velocidad promedio en el plano de la celda, \(P\) es la presión, \(\mu\) 
-es la viscosidad dinámica, \(\rho\) es la densidad del fluido y \(\mathbf{g}\) es la aceleración de la gravedad.
+donde \(\mathbf{U}=(U_x,U_y)\) representa el campo
+de velocidad promedio, \(P\) es la presión,
+\(\mu\) la viscosidad dinámica, \(\rho\) la
+densidad del fluido y \(\mathbf{g}\) la
+aceleración de la gravedad.
 
-El primer término del segundo miembro,
-
-\begin{equation}
-\mu \nabla^2 \mathbf{U}
-\end{equation}
-
-representa la contribución asociada a la difusión viscosa de la cantidad de movimiento en el plano de la celda. Esta contribución 
-permite considerar las variaciones laterales del campo de velocidad y, por lo tanto, contiene información sobre la estructura espacial del flujo.
-
-El segundo término,
-
-\begin{equation}
--\frac{3\mu}{d^2}\mathbf{U}
-\end{equation}
-
-representa la resistencia viscosa ejercida por las placas sobre el flujo promedio. Esta contribución es consecuencia del perfil 
-parabólico de velocidad adoptado en la dirección \(z\) y constituye el efecto dominante del confinamiento cuando la separación 
-entre las placas es pequeña (ver subsección \ref{subsec:aproximacion_darcy}, Aproximación de Darcy).
-
-Finalmente, el término
-
-\begin{equation}
-\rho \mathbf{g}
-\end{equation}
-
-corresponde a la fuerza sobre el fluido asociada a la gravedad. Debido a que la densidad depende de la concentración de las 
-especies disueltas, este término constituye el mecanismo mediante el cual las variaciones de concentración pueden modificar el 
-campo de velocidad. En particular, la acumulación de \ce{CO2} disuelto produce variaciones de densidad que, bajo la acción de la 
-gravedad, pueden generar el flujo convectivo responsable de la inestabilidad de Rayleigh-Taylor.
+En esta formulación, las variaciones espaciales
+de densidad asociadas a la concentración de las
+especies disueltas intervienen a través del
+término gravitatorio \(\rho\mathbf{g}\).
+En particular, durante la disolución de
+\ce{CO2} en agua, el incremento local de
+densidad puede producir movimientos convectivos
+impulsados por diferencias de densidad,
+responsables del desarrollo de las
+inestabilidades estudiadas.
 
 \subsection{Formulación en términos de vorticidad}
 \label{subsec:vorticidad}
 
-La aproximación de Brinkman contiene el gradiente de presión, una magnitud que no resulta de interés directo para el análisis del 
-movimiento inducido por las variaciones de densidad. Para eliminar explícitamente el campo de presión puede aplicarse el operador 
-rotor a la ecuación \ref{eqn:Brinkman dimensional}. Hay que recordar que \(\mathbf{g}=(g,0,0)\).
+La ecuación de Brinkman contiene el gradiente
+de presión, que puede eliminarse aplicando
+el operador rotor a ambos miembros de la
+ecuación \ref{eqn:Brinkman dimensional}.
 
-Aplicando el operador rotor a ambos miembros se obtiene
+Considerando que la viscosidad es constante
+y definiendo la componente de la vorticidad
+perpendicular al plano de la celda como
 
+\begin{equation}
+\Omega =
+\left(\nabla\times\mathbf{U}\right)_z,
+\end{equation}
+
+se obtiene
 
 \begin{equation}
 \label{eqn:vorticidad Brinkman}
--\nabla^2 \Omega+\frac{3}{d^2}\Omega=\frac{1}{\mu}\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z
+-\nabla^2\Omega
++\frac{3}{d^2}\Omega
+=
+\frac{1}{\mu}
+\left[
+\nabla\times(\rho\mathbf{g})
+\right]_z.
 \end{equation}
 
-Donde
+Dado que el movimiento se describe en el
+plano \(xy\), la vorticidad solo presenta
+una componente perpendicular a dicho plano.
+
+En el sistema de coordenadas considerado,
+la gravedad es constante y está orientada
+en la dirección positiva del eje \(x\),
+de modo que
 
 \begin{equation}
-\Omega = \left(\nabla \times \mathbf{U}\right)_z
+\mathbf{g}=(g,0,0).
 \end{equation}
 
-Notar que la única componente no nula del rotor de la velocidad corresponde a la dirección perpendicular al plano de la 
-celda. 
-
-Dado que la gravedad es constante y está orientada en la dirección \(x\), el término gravitatorio puede desarrollarse como
+Por lo tanto,
 
 \begin{equation}
-\left[\nabla \times \left(\rho \mathbf{g}\right)\right]_z=-g \partial_y \rho
+\left[
+\nabla\times(\rho\mathbf{g})
+\right]_z
+=
+-g\partial_y\rho.
 \end{equation}
 
-Por lo tanto, la ecuación de vorticidad queda finalmente expresada como
+Sustituyendo esta expresión en la ecuación
+de vorticidad, se obtiene
 
 \begin{equation}
 \label{eqn:vorticidad Brinkman final}
--\nabla^2 \Omega+\frac{3}{d^2}\Omega=-\frac{g}{\mu}\partial_y \rho
+-\nabla^2\Omega
++\frac{3}{d^2}\Omega
+=
+-\frac{g}{\mu}\partial_y\rho.
 \end{equation}
 
-Esta expresión muestra de manera explícita el mecanismo mediante el cual las variaciones laterales de densidad generan 
-vorticidad en el fluido. En particular, si la densidad fuese uniforme en la dirección \(y\), el término de generación 
-asociado a la gravedad sería nulo. Por el contrario, los gradientes laterales de densidad producen vorticidad y, en 
-consecuencia, modifican el campo de velocidad.
+Esta ecuación muestra que los gradientes
+laterales de densidad constituyen el término
+fuente de vorticidad en la formulación
+considerada. Cuando la densidad es uniforme
+en la dirección \(y\), dicho término se
+anula. Por el contrario, las variaciones
+laterales de densidad pueden generar
+vorticidad y modificar la estructura
+del campo de velocidades.
 
-La ecuación \ref{eqn:vorticidad Brinkman final} constituye una forma conveniente de la ecuación hidrodinámica para el problema 
-considerado, ya que permite eliminar el campo de presión y expresar directamente la dinámica del flujo en función de la 
-vorticidad y de la distribución de densidad. En la sección siguiente se introducirá una función corriente, a partir de 
-la cual será posible satisfacer automáticamente la condición de incompresibilidad y expresar las componentes de velocidad 
-en términos de una única variable escalar.
+La formulación en términos de vorticidad
+permite eliminar explícitamente la presión
+y relacionar el movimiento del fluido con
+la distribución espacial de densidad.
+
+En la sección siguiente se introduce
+la función corriente, que permite
+satisfacer automáticamente la condición
+de incompresibilidad y recuperar las
+componentes del campo de velocidad
+a partir de una única variable escalar.
+
 
 
 \section{Formulación en términos de la función corriente}
 \label{sec:funcion_corriente}
 
-
-La condición de incompresibilidad establecida en la ecuación \ref{eqn:incompresibilidad_2D} impone que el campo de velocidad promedio satisfaga
-
+La condición de incompresibilidad establecida en la
+ecuación \ref{eqn:incompresibilidad_2D} impone que
+el campo de velocidad promedio satisfaga
 
 \begin{equation}
-\nabla \cdot \mathbf{U}=0
+\nabla\cdot\mathbf{U}=0.
 \end{equation}
 
-
-En un sistema bidimensional, esta condición puede satisfacerse automáticamente mediante la introducción de una función corriente 
-\(\Psi\). De esta manera, las componentes de la velocidad pueden expresarse como
-
+En un sistema bidimensional, esta condición puede
+satisfacerse automáticamente mediante la introducción
+de una función corriente \(\Psi\). De esta manera,
+las componentes de velocidad pueden expresarse como
 
 \begin{equation}
 \label{eqn:Ux}
 U_x=\partial_y\Psi
 \end{equation}
 
-
 y
-
 
 \begin{equation}
 \label{eqn:Uy}
-U_y=-\partial_x\Psi
+U_y=-\partial_x\Psi.
 \end{equation}
 
-
-Con esta definición, la condición de incompresibilidad se satisface de manera idéntica, ya que
-
+Con estas definiciones, la condición de
+incompresibilidad se satisface de manera idéntica,
+ya que
 
 \begin{equation}
-\nabla \cdot \mathbf{U}
+\nabla\cdot\mathbf{U}
 =
-\partial_x U_x+\partial_y U_y
+\partial_xU_x+\partial_yU_y
 =
-\partial_x\partial_y\Psi-\partial_y\partial_x\Psi
-=
-0
+\partial_x\partial_y\Psi
+-\partial_y\partial_x\Psi
+=0.
 \end{equation}
 
+Por lo tanto, la función corriente permite describir
+el campo de velocidad mediante una única variable
+escalar, sin necesidad de imponer explícitamente
+la condición de incompresibilidad durante la
+resolución del sistema.
 
-Por lo tanto, la función corriente permite describir las componentes del campo de velocidad mediante una única variable escalar, 
-evitando la necesidad de imponer explícitamente la condición de incompresibilidad durante la resolución del sistema de ecuaciones.
-
-
-Además, la definición de la función corriente puede relacionarse directamente con la vorticidad introducida anteriormente. 
-Sustituyendo las expresiones de las componentes de velocidad en la definición de vorticidad,
-
+Por otra parte, la función corriente puede
+relacionarse directamente con la vorticidad
+introducida en la sección anterior. A partir
+de su definición,
 
 \begin{equation}
-%\omega=\partial_x U_y-\partial_y U_x
-\Omega=\partial_x U_y-\partial_y U_x
+\Omega=\partial_xU_y-\partial_yU_x,
 \end{equation}
 
-
-se obtiene
-
+y sustituyendo las expresiones de las componentes
+de velocidad, se obtiene
 
 \begin{equation}
-%\omega=\partial_x\left(-\partial_x\psi\right)-\partial_y\left(\partial_y\psi\right)
-\Omega=\partial_x\left(-\partial_x\Psi\right)-\partial_y\left(\partial_y\Psi\right)
+\Omega=
+-\partial_x^2\Psi-\partial_y^2\Psi.
 \end{equation}
 
-
-y, por lo tanto,
-
+Por lo tanto,
 
 \begin{equation}
 \label{eqn:funcion corriente}
-%\omega=-\nabla^2\psi
-\Omega=-\nabla^2\Psi
+\Omega=-\nabla^2\Psi.
 \end{equation}
 
+Esta expresión establece una relación entre
+la vorticidad y la función corriente mediante
+una ecuación de Poisson. Una vez determinada
+la función corriente, las componentes del
+campo de velocidad pueden recuperarse a partir
+de las ecuaciones \ref{eqn:Ux} y \ref{eqn:Uy}.
 
-De esta manera, la función corriente y la vorticidad quedan vinculadas mediante una ecuación de Poisson. Esta relación permite 
-obtener la función corriente a partir de la distribución de vorticidad y, posteriormente, recuperar las componentes del campo 
-de velocidad mediante \ref{eqn:Ux} y \ref{eqn:Uy}.
+De esta manera, la formulación en términos
+de función corriente y vorticidad permite
+describir el flujo bidimensional incompresible
+mediante variables escalares, evitando la
+resolución explícita del campo de presión.
 
-
-%La relación anterior se complementa con la ecuación de vorticidad de Brinkman \ref{eqn:vorticidad Brinkman final}, que puede 
-%escribirse como
-
-
-%\begin{equation}
-%-\nabla^2\omega+\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y\rho
-%\end{equation}
-
-
-%De esta manera, el problema hidrodinámico queda formulado mediante un sistema de dos ecuaciones acopladas: la ecuación de Poisson
-
-
-%\begin{equation}
-%\omega=-\nabla^2\psi
-%\end{equation}
-
-
-%que relaciona la función corriente con la vorticidad, y la ecuación de Brinkman
-
-
-%\begin{equation}
-%-\nabla^2\omega+\frac{3}{d^2}\omega=-\frac{g}{\mu}\partial_y\rho
-%\end{equation}
-
-
-%que relaciona la vorticidad con los gradientes de densidad.
-
-
-%Esta formulación resulta particularmente conveniente para la resolución numérica del problema, ya que permite mantener la función 
-%corriente y la vorticidad como variables independientes, evitando introducir una ecuación diferencial de cuarto orden para la 
-%función corriente.
-
-
-%Una vez determinada la función corriente, las componentes del campo de velocidad pueden recuperarse mediante \ref{eqn:Ux} y \ref{eqn:Uy}
-
-
-%\begin{equation}
-%U_x=\partial_y\psi
-%\end{equation}
-
-
-%y
-
-
-%\begin{equation}
-%U_y=-\partial_x\psi
-%\end{equation}
-
-
-Por lo tanto, la introducción de la función corriente permite satisfacer automáticamente la condición de incompresibilidad y 
-formular el problema hidrodinámico a través del acoplamiento entre la función corriente, la vorticidad y la distribución de 
-densidad.
+Esta formulación constituye la base para
+establecer el acoplamiento entre el campo
+hidrodinámico y el transporte de especies
+disueltas, que se desarrolla en la sección
+siguiente.
 
 \section{Modelo matemático}
 \label{sec:modelo_matematico}

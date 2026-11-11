@@ -4,28 +4,28 @@
 \section{Introducción}
 
 El estudio de la dinámica asociada a procesos de disolución y reacción química en medios confinados requiere resolver de manera 
-simultánea distintos fenómenos de transporte fuertemente acoplados. En particular, la evolución temporal del sistema depende de
-la interacción entre mecanismos de advección, difusión y reacción química, junto con el acoplamiento hidrodinámico generado por
-variaciones locales de densidad. Estas variaciones inducen movimientos convectivos capaces de producir estructuras de digitación
-y patrones de inestabilidad cuya evolución resulta, en general, inaccesible mediante tratamientos analíticos.
+simultánea distintos fenómenos de transporte fuertemente acoplados. En particular, la evolución temporal del sistema depende de 
+la interacción entre mecanismos de advección, difusión y, cuando corresponde, reacción química, junto con el acoplamiento hidrodinámico
+ generado por variaciones locales de densidad. Estas variaciones pueden inducir movimientos convectivos capaces de producir 
+ estructuras de digitación y patrones de inestabilidad cuya evolución resulta, en general, difícil de abordar mediante tratamientos 
+ analíticos.
 
-Con el objetivo de describir numéricamente estos procesos, se desarrolló un modelo bidimensional capaz de reproducir la evolución
+Con el objetivo de describir numéricamente estos procesos, se desarrolló un modelo bidimensional capaz de reproducir la evolución 
 espacio-temporal de sistemas convectivos tanto reactivos como no reactivos. El código implementado permite estudiar escenarios 
-asociados a la disolución de \ce{CO2}, así como sistemas con múltiples especies químicas acopladas mediante reacciones
-de tipo advección–difusión–reacción.
+asociados a la disolución de \ce{CO2} en agua, representados mediante el transporte de una única especie sin reacción química 
+explícita, así como sistemas con múltiples especies acopladas mediante reacciones químicas.
 
-Para la resolución de las ecuaciones gobernantes se empleó un esquema de Finite Difference Method sobre una malla estructurada 
-bidimensional. La elección de este enfoque responde, en parte, a la simplicidad con la que pueden discretizarse las derivadas 
-espaciales y las condiciones de borde del sistema físico. Asimismo, este método permite representar de forma más consistente 
-las fronteras no periódicas presentes en configuraciones experimentales reales. En contraste, ciertos enfoques pseudoespectrales 
-requieren imponer condiciones de periodicidad sobre los bordes del dominio, lo que puede introducir comportamientos alejados de 
-la dinámica física observada experimentalmente.
+Para resolver las ecuaciones gobernantes se desarrolló un algoritmo basado en un método de diferencias finitas sobre una malla 
+estructurada bidimensional. La elección de este enfoque responde, en parte, a la simplicidad con la que pueden discretizarse 
+las derivadas espaciales y las condiciones de borde del sistema físico. Asimismo, permite incorporar directamente condiciones de 
+frontera no periódicas, como las presentes en las configuraciones experimentales consideradas. Esto constituye una alternativa a 
+determinadas implementaciones pseudoespectrales basadas en condiciones periódicas, que pueden requerir modificaciones del dominio 
+para representar fronteras físicas.
 
-El esquema numérico desarrollado posee además una estructura modular que permite resolver diferentes configuraciones físicas 
-dentro de un mismo marco computacional. En particular, el código puede ejecutarse considerando una única especie química, 
-adecuada para modelar procesos de disolución de \ce{CO2} sin reacción química, o extenderse a sistemas con múltiples especies 
-reactivas y productos de reacción, permitiendo estudiar dinámicas convectivas de mayor complejidad.
-
+El algoritmo desarrollado posee una estructura modular que permite resolver diferentes configuraciones físicas dentro de un mismo 
+marco computacional. Esta organización facilita la adaptación de los procedimientos de resolución a las distintas formulaciones 
+hidrodinámicas y ecuaciones de transporte consideradas, así como la implementación de estrategias orientadas a mejorar la 
+eficiencia computacional.
 
 \section{Esquema general del algoritmo}
 La estructura general del código numérico fue desarrollada de manera modular con el objetivo de resolver, en cada paso 
@@ -45,7 +45,7 @@ En el primer caso, cada iteración comienza con la resolución de la ecuación \
 obtener el campo de vorticidad. Posteriormente, a partir de este campo y de la ecuación \ref{eqn:Laplaciano de psi-vorticidad adimensional} 
 se obtiene la función corriente. Esta magnitud permite conocer las componentes del campo de velocidades mediante diferencias 
 finitas centradas. Posteriormente, las velocidades obtenidas son utilizadas para resolver las ecuaciones de transporte 
-de las especies químicas mediante el esquema implícito de dirección alternante (ADI, siglas en inglés).
+de las especies químicas mediante el esquema implícito de dirección alternante (ADI,por sus siglas en inglés).
 
 Finalizada la actualización de las concentraciones, el sistema avanza al siguiente paso temporal y el procedimiento se 
 repite hasta completar el tiempo de simulación. Por su parte, el ciclo principal basado en la aproximación de Darcy, no 
@@ -751,10 +751,6 @@ entre ambas arquitecturas no forman parte de la metodología de resolución prop
 Las pruebas realizadas muestran que las ventajas de la ejecución sobre GPU se vuelven significativas para mallas de alta resolución, 
 donde se observan reducciones importantes en los tiempos de cálculo respecto de las implementaciones sobre CPU. El análisis cuantitativo 
 de estas diferencias se presenta en el capítulo de optimización computacional.
-
-
-
-\section{Validación del modelo numérico}
 
 \subsection{Validación del modelo numérico}
 

@@ -22,71 +22,75 @@ frontera no periódicas, como las presentes en las configuraciones experimentale
 determinadas implementaciones pseudoespectrales basadas en condiciones periódicas, que pueden requerir modificaciones del dominio 
 para representar fronteras físicas.
 
-El algoritmo desarrollado posee una estructura modular que permite resolver diferentes configuraciones físicas dentro de un mismo 
-marco computacional. Esta organización facilita la adaptación de los procedimientos de resolución a las distintas formulaciones 
-hidrodinámicas y ecuaciones de transporte consideradas, así como la implementación de estrategias orientadas a mejorar la 
-eficiencia computacional.
+Los procedimientos numéricos desarrollados se implementaron en programas destinados a resolver distintas configuraciones físicas. 
+Inicialmente, se abordó el problema de la disolución de \ce{CO2} en agua mediante un modelo de transporte acoplado al campo 
+hidrodinámico. Posteriormente, se desarrolló una implementación optimizada orientada a sistemas de transporte más generales, 
+que permite incorporar múltiples especies y reacciones químicas. Las estrategias de resolución y sus características computacionales 
+se describen en las siguientes secciones.
 
-\section{Esquema general del algoritmo}
-La estructura general del código numérico fue desarrollada de manera modular con el objetivo de resolver, en cada paso 
-temporal, el acoplamiento entre el transporte de especies y el flujo hidrodinámico inducido por gradientes de densidad. 
-La lógica general del algoritmo consiste en actualizar secuencialmente el campo hidrodinámico y las concentraciones de 
-las especies químicas presentes, repitiendo este procedimiento hasta alcanzar el tiempo máximo de simulación.
+\section{Arquitectura general del algoritmo}
 
-Inicialmente, el programa recibe los parámetros físicos y numéricos del sistema, entre ellos las dimensiones del 
-dominio, condiciones iniciales, número de puntos de la malla, coeficientes de difusión, números de Rayleigh, paso 
-temporal y tiempo total de simulación. Antes de comenzar la integración temporal, el código realiza un chequeo preliminar 
-de las condiciones de estabilidad numérica asociadas al esquema implementado (ver figura \ref{fig:DiagramaFlujo2026}).
+Los procedimientos numéricos desarrollados permiten resolver el acoplamiento entre el transporte de especies químicas y el campo 
+hidrodinámico inducido por gradientes de densidad. En términos generales, la resolución se organiza mediante una secuencia de operaciones 
+que se repite para cada paso temporal, actualizando los campos hidrodinámicos y las concentraciones hasta alcanzar el tiempo final de 
+simulación.
 
-Una vez verificados estos criterios, comienza el ciclo principal de simulación. Existen dos posibilidades: que el ciclo 
-esté basado en el modelo hidrodinámico de Brinkman o esté basado en la aproximación de Darcy. 
+Inicialmente, se establecen los parámetros físicos y numéricos del sistema, entre ellos las dimensiones del dominio, las condiciones 
+iniciales y de frontera, el número de puntos de la malla, los coeficientes de difusión, los números de Rayleigh, el paso temporal y el 
+tiempo total de simulación. Estos parámetros determinan las condiciones bajo las cuales se resuelven las ecuaciones gobernantes.
 
-En el primer caso, cada iteración comienza con la resolución de la ecuación \ref{eqn:Brinkman adimensional} para 
-obtener el campo de vorticidad. Posteriormente, a partir de este campo y de la ecuación \ref{eqn:Laplaciano de psi-vorticidad adimensional} 
-se obtiene la función corriente. Esta magnitud permite conocer las componentes del campo de velocidades mediante diferencias 
-finitas centradas. Posteriormente, las velocidades obtenidas son utilizadas para resolver las ecuaciones de transporte 
-de las especies químicas mediante el esquema implícito de dirección alternante (ADI,por sus siglas en inglés).
+La resolución del campo hidrodinámico depende de la implementación considerada. En el programa desarrollado para estudiar la 
+disolución de \ce{CO2} en agua se utiliza la aproximación de Darcy, mediante la cual se obtiene directamente la función corriente a 
+partir de la distribución de concentración, de acuerdo con la ecuación \ref{eqn:Darcy adimensional}. Por otra parte, el programa 
+optimizado incorpora la formulación de Brinkman, que requiere resolver inicialmente la ecuación \ref{eqn:Brinkman adimensional} para 
+obtener el campo de vorticidad y, posteriormente, determinar la función corriente mediante la ecuación \ref{eqn:Laplaciano de psi-vorticidad 
+adimensional}. Esta última formulación permite recuperar el modelo de Darcy cuando el parámetro adimensional \(Br\) se anula, aunque se 
+conserva la secuencia de cálculo implementada para Brinkman.
 
-Finalizada la actualización de las concentraciones, el sistema avanza al siguiente paso temporal y el procedimiento se 
-repite hasta completar el tiempo de simulación. Por su parte, el ciclo principal basado en la aproximación de Darcy, no 
-precisa del cálculo de la vorticidad dado que, por estar basado en la ecuación (NRO) ,inicia directamente en la obtención 
-de la función corriente y omite en todo momento el módulo de vorticidad.
+En ambos programas, una vez determinada la función corriente, se calculan las componentes del campo de velocidades mediante diferencias 
+finitas centradas. Estas velocidades se utilizan posteriormente para resolver las ecuaciones de transporte de las especies químicas mediante 
+el método implícito de direcciones alternantes (ADI). De esta manera, las concentraciones se actualizan y proporcionan la información 
+necesaria para calcular el campo hidrodinámico en el siguiente paso temporal.
 
-Por último, los resultados son procesados para generar mapas de concentración, campos de velocidad y 
-diagramas espacio-temporales utilizados en el análisis de la dinámica convectiva.
-
+El procedimiento se repite hasta alcanzar el tiempo final de simulación. Los resultados obtenidos permiten construir mapas de 
+concentración, campos de velocidad y diagramas espacio-temporales empleados para caracterizar la evolución de las estructuras 
+convectivas. La figura \ref{fig:DiagramaFlujo2026} presenta un diagrama de flujo de la secuencia general de resolución.
 
 \begin{figure}[h]
 \centering
-%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
 \includegraphics[width=0.7\textwidth]{00Figuras/Diagrama_de_flujo_2026.png}
-
 \caption{\label{fig:DiagramaFlujo2026} Diagrama de flujo general del algoritmo.}
 \end{figure}
 
-
-%AGREGAR: referencia al número de figura correspondiente al diagrama de flujo.
-
-%AGREGAR: aclaración sobre si las rutinas de distintas especies se resuelven secuencialmente o simultáneamente dentro de 
-%cada iteración temporal.
-
-Las distintas rutinas que conforman el algoritmo numérico se ejecutan de manera secuencial dentro de cada paso 
-temporal. En particular, el cálculo de la función corriente precede a la actualización del campo de velocidades y, 
-posteriormente, a la resolución de las ecuaciones de transporte. De esta manera, cada módulo utiliza la información 
-actualizada obtenida en la etapa inmediatamente anterior.
-
 \section{Discretización espacial}
 
-El dominio de simulación utilizado en este trabajo corresponde a una geometría bidimensional discretizada mediante una 
-malla estructurada regular. Cada punto de la malla se identifica mediante dos índices espaciales i y j, asociados 
-respectivamente a las direcciones horizontal y vertical del sistema. Los espaciamientos de la malla en dichas direcciones 
-se definen como \(\Delta x\) y \(\Delta y\).
+El dominio de simulación considerado en este trabajo corresponde a una
+geometría bidimensional rectangular, de dimensiones \(L_x\) y \(L_y\),
+discretizada mediante una malla estructurada uniforme de
+\((N_x+1)\times(N_y+1)\) nodos. En esta representación, \(N_x\) y
+\(N_y\) corresponden al número de intervalos espaciales en las
+direcciones horizontal y vertical, respectivamente, mientras que
+los nodos incluyen los puntos correspondientes a las fronteras
+del dominio.
 
-La discretización espacial de las ecuaciones gobernantes se realizó utilizando el método de Finite Difference Method. 
-En particular, las derivadas espaciales fueron aproximadas mediante esquemas de diferencias finitas centradas, debido a 
-su simplicidad de implementación y a su adecuado compromiso entre precisión y costo computacional.
+Cada nodo se identifica mediante dos índices espaciales \(i\) y \(j\),
+asociados respectivamente a las direcciones horizontal y vertical
+del sistema. Los pasos espaciales se definen como
 
-Las derivadas primeras de una variable genérica \(\phi\) fueron aproximadas mediante las expresiones
+\begin{equation}
+\Delta x = \frac{L_x}{N_x},
+\qquad
+\Delta y = \frac{L_y}{N_y}.
+\end{equation}
+
+La discretización espacial de las ecuaciones gobernantes se realizó
+utilizando el método de diferencias finitas. En particular, las
+derivadas espaciales se aproximaron mediante diferencias finitas
+centradas, que proporcionan una precisión de segundo orden para
+funciones suficientemente regulares.
+
+Las derivadas primeras de una variable genérica \(\phi\) se aproximan
+mediante las expresiones
 
 \begin{equation}
 \left.\frac{\partial \phi}{\partial x}\right|_{i,j}
@@ -97,56 +101,41 @@ Las derivadas primeras de una variable genérica \(\phi\) fueron aproximadas med
 \begin{equation}
 \left.\frac{\partial \phi}{\partial y}\right|_{i,j}
 \approx
-\frac{\phi_{i,j+1}-\phi_{i,j-1}}{2\Delta y}
+\frac{\phi_{i,j+1}-\phi_{i,j-1}}{2\Delta y}.
 \end{equation}
 
-mientras que el operador Laplaciano bidimensional se discretizó como
+Por su parte, el operador laplaciano bidimensional se discretiza como
 
 \begin{equation}
-\nabla^2 \phi
+\left.\nabla^2\phi\right|_{i,j}
 \approx
 \frac{\phi_{i+1,j}-2\phi_{i,j}+\phi_{i-1,j}}{\Delta x^2}
 +
-\frac{\phi_{i,j+1}-2\phi_{i,j}+\phi_{i,j-1}}{\Delta y^2}
+\frac{\phi_{i,j+1}-2\phi_{i,j}+\phi_{i,j-1}}{\Delta y^2}.
 \end{equation}
 
-Estas aproximaciones poseen un error de truncamiento de segundo orden respecto de los espaciamientos espaciales, tanto para 
-las derivadas primeras como para las derivadas segundas, proporcionando una adecuada resolución de los gradientes involucrados 
-en la dinámica convectiva.
+Estas aproximaciones presentan errores de truncamiento de orden
+\(O(\Delta x^2+\Delta y^2)\), bajo las condiciones de regularidad
+correspondientes. En las simulaciones consideradas se utilizaron
+pasos espaciales iguales, \(\Delta x=\Delta y\), de modo que las
+celdas de la malla resultan cuadradas, aunque el dominio de
+integración puede ser rectangular.
 
-En los casos considerados en este trabajo se utilizó una malla cuadrada, de modo que \(\Delta x=\Delta y\), lo cual simplifica la 
-implementación numérica de las ecuaciones discretizadas y la resolución de los sistemas algebraicos asociados.
+La discretización distingue entre nodos interiores y nodos de frontera.
+En los primeros se aplican las expresiones de diferencias finitas
+presentadas anteriormente, mientras que en los nodos de frontera
+se incorporan las condiciones de borde correspondientes a cada
+variable y configuración física. El tratamiento específico de estas
+condiciones se describe en las secciones dedicadas a la resolución
+del campo hidrodinámico y de las ecuaciones de transporte.
 
-El modelo numérico resuelve las ecuaciones en un dominio bidimensional rectangular discretizado mediante una malla estructurada 
-uniforme. Las dimensiones del dominio se representan mediante \(L_{x}\) y \(L_{y}\), mientras que la longitud característica empleada 
-para la adimensionalización corresponde al espesor \(e\) de la celda de Hele-Shaw. Dependiendo del problema físico considerado, el dominio 
-puede representar la totalidad de la celda o únicamente una región de interés, 
-manteniendo siempre la misma formulación numérica.
-
-El dominio de integración se discretizó mediante una malla estructurada uniforme de \(N_x \times N_y\) nodos. El código fue desarrollado 
-de forma general, permitiendo trabajar con diferentes resoluciones espaciales sin modificar la formulación numérica ni el esquema de 
-resolución. De este modo, el tamaño de la malla puede ajustarse en función de los requerimientos de precisión, estabilidad y costo 
-computacional de cada estudio. Los valores específicos de \(N_x\) y \(N_y\) utilizados en las simulaciones presentadas se indican 
-oportunamente en los capítulos correspondientes.
-
-
-\begin{figure}[h]
-\centering
-%\epsfig{file=00Figuras/Inestabilidad de RT,scale=0.5}% Esta línea la comento pero es la que se usa en este documento para incluir imágenes. Yo conocía la de abajo:
-\includegraphics[width=0.45\textwidth]{00Figuras/representación_malla.png}
-
-\caption[Representación de la malla bidimensional y convención i,j]{
-Representación de la malla bidimensional y convención \(i,j\). 
-La discretización se realiza sobre una malla estructurada regular, 
-donde los índices \(i\) y \(j\) identifican la posición de cada nodo 
-en las direcciones \(x\) e \(y\), respectivamente.
-}
-\label{fig:representación_malla}
-%\caption{\label{fig:representación_malla}
-%Representación de la malla bidimensional y convención i,j.}
-\end{figure}
-
-AGREGAR: aclaración sobre el tratamiento de nodos de borde y nodos internos.
+La resolución espacial puede modificarse mediante la elección de
+\(N_x\) y \(N_y\), sin necesidad de alterar las ecuaciones discretizadas.
+Los valores utilizados en cada conjunto de simulaciones se indican
+en los capítulos correspondientes. La figura
+\ref{fig:representación_malla} muestra esquemáticamente la
+discretización del dominio y la convención adoptada para los
+índices espaciales.
 
 \section{Resolución del campo hidrodinámico}
 \label{sec:campo_hidrodinamico}
